@@ -3,7 +3,7 @@ import { parseSgfPosition, replaySgf } from "./sgf.js";
 import { GoBoard, type StoneColor } from "./board.js";
 import type { SgfPosition } from "./sgf.js";
 
-const supportedTags = new Set(["atari", "capture"]);
+const supportedTags = new Set(["atari", "capture", "connection"]);
 
 export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer" | "tags">): {
   status: "passed" | "failed" | "pending";
@@ -36,6 +36,7 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
 
   let captures = 0;
   let atariFacts = 0;
+  let connectionFacts = 0;
   try {
     for (const coordinate of problem.answer.moves) {
       if (!/^[a-s]{2}$/.test(coordinate)) throw new Error("invalid answer coordinate: " + coordinate);
@@ -47,6 +48,7 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
       const result = board.play(move);
       captures += result.captured.length;
       atariFacts += result.atariGroupsBefore.length;
+      if (result.connectedGroupsBefore.length >= 2) connectionFacts++;
       board = result.board;
       toPlay = toPlay === "B" ? "W" : "B";
     }
@@ -65,6 +67,8 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
       checks.push({ id: "tag:capture", status: captures > 0 ? "passed" : "failed", evidence: `${captures} stones captured by the answer` });
     } else if (tag === "atari") {
       checks.push({ id: "tag:atari", status: atariFacts > 0 ? "passed" : "failed", evidence: `${atariFacts} adjacent groups were in atari before the answer` });
+    } else if (tag === "connection") {
+      checks.push({ id: "tag:connection", status: connectionFacts > 0 ? "passed" : "failed", evidence: `${connectionFacts} answer moves joined at least two previously separate friendly groups` });
     }
   }
   if (checks.some((check) => check.status === "failed")) return { status: "failed", checks };

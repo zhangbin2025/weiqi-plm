@@ -6,6 +6,7 @@ export interface PlayResult {
   board: GoBoard;
   captured: Point[];
   atariGroupsBefore: GroupInfo[];
+  connectedGroupsBefore: GroupInfo[];
 }
 
 export class GoBoard {
@@ -83,6 +84,14 @@ export class GoBoard {
     if (!this.isOnBoard(move)) throw new Error("move is outside board");
     if (this.get(move) !== null) throw new Error("move is on an occupied point");
     const enemy: StoneColor = move.color === "B" ? "W" : "B";
+    const adjacentFriendly = this.neighbours(move)
+      .filter((point) => this.get(point) === move.color)
+      .map((point) => this.groupAt(point));
+    const uniqueFriendly = new Map<string, GroupInfo>();
+    for (const group of adjacentFriendly) {
+      const first = group.stones[0];
+      if (first) uniqueFriendly.set(first.x + "," + first.y, group);
+    }
     const adjacentEnemy = this.neighbours(move)
       .filter((point) => this.get(point) === enemy)
       .map((point) => this.groupAt(point));
@@ -118,7 +127,7 @@ export class GoBoard {
       board = new GoBoard(this.size, nextCells);
     }
     if (board.groupAt(move).liberties.length === 0) throw new Error("move is suicide");
-    return { board, captured, atariGroupsBefore };
+    return { board, captured, atariGroupsBefore, connectedGroupsBefore: [...uniqueFriendly.values()] };
   }
 
   private neighbours(point: Point): Point[] {

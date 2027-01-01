@@ -14,6 +14,26 @@ describe("rule verification", () => {
     ]);
   });
 
+  it("verifies an immediate connection of two separate friendly groups", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]AB[dc][de]PL[B])",
+      answer: { moves: ["dd"], explanation: "Black joins the two adjacent friendly groups." },
+      tags: ["connection"],
+    });
+    expect(result.status).toBe("passed");
+    expect(result.checks.find((check) => check.id === "tag:connection")?.evidence)
+      .toContain("joined at least two previously separate friendly groups");
+  });
+
+  it("does not verify a connection when the move touches fewer than two friendly groups", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]AB[dc]PL[B])",
+      answer: { moves: ["dd"], explanation: "Black plays beside one friendly group." },
+      tags: ["connection"],
+    });
+    expect(result.status).toBe("failed");
+  });
+
   it("does not claim a rule concept is verified when no verifier exists", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]PL[B])",

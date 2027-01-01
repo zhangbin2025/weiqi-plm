@@ -13,6 +13,16 @@ interface ProblemIndex {
   }>;
 }
 
+const sourceConceptTag = (puzzleType: string | undefined): string | undefined => ({
+  "死活": "concept_life_and_death",
+  "手筋": "concept_tesuji",
+  "对杀": "concept_capturing_race",
+  "布局": "concept_opening",
+  "官子": "concept_endgame",
+  "中盘": "concept_middle_game",
+  "棋理": "concept_go_principles",
+} as Record<string, string>)[puzzleType ?? ""];
+
 const indexPath = "problems/index.json";
 const index = JSON.parse(await readFile(indexPath, "utf8")) as ProblemIndex;
 if (index.schemaVersion !== 1 || !Array.isArray(index.problems)) {
@@ -41,6 +51,10 @@ for (const entry of index.problems) {
     // The source provider is written only by the explicit PLM "收录" action.
     // Backfill that user curation event for historical imports; never approve
     // teacherReview here.
+    if (problem.source?.provider === "weiqi-bot-builtin-library") {
+      const conceptTag = sourceConceptTag(problem.source.puzzleType);
+      if (conceptTag && !problem.tags.includes(conceptTag)) problem.tags.push(conceptTag);
+    }
     if (problem.source?.provider === "weiqi-bot-builtin-library" && problem.humanReview.events.length === 0) {
       problem.humanReview = {
         events: [{

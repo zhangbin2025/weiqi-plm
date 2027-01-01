@@ -18,7 +18,7 @@ describe("rule verification", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[aa])",
       answer: { moves: ["bb"], explanation: "Black plays a legal move." },
-      tags: ["imported_from_weiqi_bot", "source_type_死活", "source_rank_15K"],
+      tags: ["imported_from_weiqi_bot", "source_type_死活", "source_rank_15K", "concept_life_and_death"],
       variations: [
         { id: "correct", purpose: "correct", moves: ["bb"] },
         { id: "alternative", purpose: "alternative", moves: ["cc", "dd"] },
@@ -28,6 +28,16 @@ describe("rule verification", () => {
     expect(result.checks.filter((check) => check.id.startsWith("variation:")))
       .toHaveLength(2);
     expect(result.checks.every((check) => check.status === "passed")).toBe(true);
+  });
+
+  it("keeps ChatGPT-reviewed concept labels separate from machine rule coverage", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B])",
+      answer: { moves: ["dd"], explanation: "A basic life-and-death move." },
+      tags: ["concept_life_and_death"],
+    });
+    expect(result.status).toBe("passed");
+    expect(result.checks.some((check) => check.id === "tag:concept_life_and_death")).toBe(false);
   });
 
   it("fails an illegal move in any variation without contaminating the answer branch", () => {

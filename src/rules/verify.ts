@@ -5,7 +5,7 @@ import type { SgfPosition } from "./sgf.js";
 
 const supportedTags = new Set(["atari", "capture", "connection", "escape", "cutting"]);
 const isSourceMetadata = (tag: string): boolean =>
-  tag === "imported_from_weiqi_bot" || tag.startsWith("source_type_") || tag.startsWith("source_rank_");
+  tag === "imported_from_weiqi_bot" || tag.startsWith("source_type_") || tag.startsWith("source_rank_") || tag.startsWith("concept_");
 
 type VerifiableProblem = Pick<ProblemRecord, "sgf" | "answer" | "tags">
   & Partial<Pick<ProblemRecord, "variations">>;

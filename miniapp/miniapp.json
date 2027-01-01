@@ -3,7 +3,7 @@
   "name": "围棋题库审核",
   "description": "从围棋助手内置题库选取原题，由用户决定是否收录；收录后由规则引擎和 ChatGPT 直接审核。",
   "type": "miniapp",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "entry": "index.html",
   "category": "围棋",
   "files": [

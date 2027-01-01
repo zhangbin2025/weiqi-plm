@@ -61,6 +61,11 @@
       {
         "decision": "retained",
         "decidedAt": "2027-01-01T11:41:33.536Z"
+      },
+      {
+        "decision": "voided",
+        "decidedAt": "2027-01-01T21:00:00.000Z",
+        "reason": "2027-01-01：按新决策，旧审核题库整体作废。"
       }
     ]
   }

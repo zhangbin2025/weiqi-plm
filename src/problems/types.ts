@@ -13,7 +13,7 @@ export interface ProblemVariation {
 }
 
 export interface ProblemReviewEvent {
-  decision: "retained" | "discarded";
+  decision: "retained" | "discarded" | "voided";
   decidedAt: string;
   reason?: string;
 }
@@ -46,10 +46,21 @@ export interface ProblemRecord {
   humanReview: {
     events: ProblemReviewEvent[];
   };
+  source?: {
+    provider: string;
+    reference: string;
+    sourceProblemId: string;
+    title: string;
+    puzzleType: string;
+    difficulty: string;
+    date: string;
+    importedAt: string;
+    answerRole: "correct" | "unmarked";
+  };
 }
 
 export function getHumanReviewStatus(
   problem: Pick<ProblemRecord, "humanReview">,
-): "pending" | "retained" | "discarded" {
+): "pending" | "retained" | "discarded" | "voided" {
   return problem.humanReview.events.at(-1)?.decision ?? "pending";
 }

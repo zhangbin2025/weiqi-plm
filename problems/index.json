@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T13:12:01.904Z",
+  "updatedAt": "2027-01-01T20:20:00.000Z",
   "problems": [
     {
       "problemId": "plm-capture-001",
@@ -204,6 +204,62 @@
       "path": "problems/plm-cutting-029/v1.json",
       "sha": "038cb5d6306856e0c66dcd18e098e9f9c7c6a901",
       "humanReviewDecision": "discarded"
+    },
+    {
+      "problemId": "plm-escape-030",
+      "revision": 1,
+      "path": "problems/plm-escape-030/v1.json",
+      "sha": "d74e6e54a6650653e4b5e7a04e09f19e34a6c1b8",
+      "humanReviewDecision": null
+    },
+    {
+      "problemId": "plm-atari-031",
+      "revision": 1,
+      "path": "problems/plm-atari-031/v1.json",
+      "sha": "1cbeaa7f19aad9a2a448993240d2b73f6b89b279",
+      "humanReviewDecision": null
+    },
+    {
+      "problemId": "plm-capture-032",
+      "revision": 1,
+      "path": "problems/plm-capture-032/v1.json",
+      "sha": "a5c6d1fae21bf4c647a80554bf9f245d2ff671b5",
+      "humanReviewDecision": null
+    },
+    {
+      "problemId": "plm-cutting-033",
+      "revision": 1,
+      "path": "problems/plm-cutting-033/v1.json",
+      "sha": "b1189f1eef8cabcca7b418c88bfe4c222e9d10b0",
+      "humanReviewDecision": null
+    },
+    {
+      "problemId": "plm-connection-034",
+      "revision": 1,
+      "path": "problems/plm-connection-034/v1.json",
+      "sha": "dde6113715ffee06331a1aeec6b3836e0e51c308",
+      "humanReviewDecision": null
+    },
+    {
+      "problemId": "plm-atari-035",
+      "revision": 1,
+      "path": "problems/plm-atari-035/v1.json",
+      "sha": "1d57b6e54bfbda117a05589c3981bfbbfe0163bb",
+      "humanReviewDecision": null
+    },
+    {
+      "problemId": "plm-escape-036",
+      "revision": 1,
+      "path": "problems/plm-escape-036/v1.json",
+      "sha": "2f25352bfe957eefeb003959aa255c5704889515",
+      "humanReviewDecision": null
+    },
+    {
+      "problemId": "plm-capture-037",
+      "revision": 1,
+      "path": "problems/plm-capture-037/v1.json",
+      "sha": "349abf81b760f884ed59472c7631cf4cb55f3d45",
+      "humanReviewDecision": null
     }
   ]
 }

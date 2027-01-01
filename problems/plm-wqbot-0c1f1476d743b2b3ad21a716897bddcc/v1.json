@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_14K+"
+    "source_rank_14K+",
+    "concept_life_and_death"
   ],
   "designGoal": "来源题型：死活；原题：#72267。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ca]AW[da]AW[fa]AB[ga]AW[bb]AB[cb]AB[db]AW[eb]AB[gb]AW[hb]AW[bc]AB[dc]AB[ec]AW[hc]AW[cd]AW[dd]AW[ed]AW[fd]AW[gd](;C[正解图];B[fb]))",
@@ -27,22 +28,27 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
         "status": "passed",
-        "evidence": "valid 9x9 SGF position"
+        "evidence": "valid 9x9 SGF root position; variations kept separate"
       },
       {
         "id": "sgf_replay",
         "status": "passed",
-        "evidence": "1 legal main-line moves replayed"
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:variation-0001:legal",
+        "status": "passed",
+        "evidence": "1 moves replayed independently from the root position (correct)"
       },
       {
         "id": "answer_legal",
-        "status": "failed",
-        "evidence": "move is on an occupied point"
+        "status": "passed",
+        "evidence": "1 legal answer moves from the root position"
       }
     ]
   },
@@ -54,7 +60,13 @@
     "verifiedTags": []
   },
   "humanReview": {
-    "events": []
+    "events": [
+      {
+        "decision": "retained",
+        "decidedAt": "2027-01-01T15:30:13.133Z",
+        "reason": "用户在 PLM 中明确收录来源题目。"
+      }
+    ]
   },
   "source": {
     "provider": "weiqi-bot-builtin-library",

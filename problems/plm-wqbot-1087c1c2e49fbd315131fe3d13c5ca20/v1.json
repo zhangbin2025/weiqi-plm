@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_15K"
+    "source_rank_15K",
+    "concept_tesuji"
   ],
   "designGoal": "来源题型：手筋；原题：#45740。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fb]AW[fd]AB[be]AW[de]AW[ee]AB[bf]AB[ef]AB[ff]AB[hf]AB[bg]AW[cg]AW[dg](;C[正解图];B[df];W[cf];B[ce])(;C[变化图];B[ce];W[df])(;C[变化图];B[cf];W[df])(;C[变化图];B[eg];W[ce])(;C[变化图];B[ch];W[ce]))",
@@ -63,22 +64,47 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
         "status": "passed",
-        "evidence": "valid 9x9 SGF position"
+        "evidence": "valid 9x9 SGF root position; variations kept separate"
       },
       {
         "id": "sgf_replay",
         "status": "passed",
-        "evidence": "3 legal main-line moves replayed"
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:variation-0001:legal",
+        "status": "passed",
+        "evidence": "3 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:variation-0002:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:variation-0003:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:variation-0004:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:variation-0005:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
       },
       {
         "id": "answer_legal",
-        "status": "failed",
-        "evidence": "move is on an occupied point"
+        "status": "passed",
+        "evidence": "3 legal answer moves from the root position"
       }
     ]
   },
@@ -90,7 +116,13 @@
     "verifiedTags": []
   },
   "humanReview": {
-    "events": []
+    "events": [
+      {
+        "decision": "retained",
+        "decidedAt": "2027-01-01T15:21:22.801Z",
+        "reason": "用户在 PLM 中明确收录来源题目。"
+      }
+    ]
   },
   "source": {
     "provider": "weiqi-bot-builtin-library",

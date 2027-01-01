@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_14K+"
+    "source_rank_14K+",
+    "concept_life_and_death"
   ],
   "designGoal": "来源题型：死活；原题：#69480。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cb]AB[eb]AB[fb]AB[gb]AW[bc]AW[ec]AW[fc]AW[gc]AB[hc]AW[bd]AB[fd]AW[gd]AB[hd]AW[ce]AB[ee]AW[fe]AW[ge]AB[he]AB[ff]AB[gf](;C[正解图];B[dc];W[ed];B[dd])(;C[失败图];B[ed];W[dc]))",
@@ -39,22 +40,32 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
         "status": "passed",
-        "evidence": "valid 9x9 SGF position"
+        "evidence": "valid 9x9 SGF root position; variations kept separate"
       },
       {
         "id": "sgf_replay",
         "status": "passed",
-        "evidence": "3 legal main-line moves replayed"
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:variation-0001:legal",
+        "status": "passed",
+        "evidence": "3 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:variation-0002:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (incorrect)"
       },
       {
         "id": "answer_legal",
-        "status": "failed",
-        "evidence": "move is on an occupied point"
+        "status": "passed",
+        "evidence": "3 legal answer moves from the root position"
       }
     ]
   },
@@ -66,7 +77,13 @@
     "verifiedTags": []
   },
   "humanReview": {
-    "events": []
+    "events": [
+      {
+        "decision": "retained",
+        "decidedAt": "2027-01-01T15:31:34.377Z",
+        "reason": "用户在 PLM 中明确收录来源题目。"
+      }
+    ]
   },
   "source": {
     "provider": "weiqi-bot-builtin-library",

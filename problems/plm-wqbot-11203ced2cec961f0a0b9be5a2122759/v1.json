@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_14K"
+    "source_rank_14K",
+    "concept_tesuji"
   ],
   "designGoal": "来源题型：手筋；原题：#42973。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[bb]AW[ac]AW[bc]AW[cc]AB[dc]AB[ec]AB[bd]AW[cd]AW[dd]AB[ed]AB[be]AB[ce]AW[de]AB[ee]AW[cf]AB[df]AW[ef]AW[ff]AW[cg]AB[dg]AW[ch]AB[dh]AW[ci]AW[ei](;C[正解图];B[cb];W[bf];B[ab])(;C[变化图];B[bf];W[cb])(;C[变化图];B[ab];W[cb])(;C[变化图];B[ad];W[cb])(;C[变化图];B[eg];W[fg])(;C[变化图];B[fg];W[eg])(;C[变化图];B[fh];W[eh]))",
@@ -79,22 +80,57 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
         "status": "passed",
-        "evidence": "valid 13x13 SGF position"
+        "evidence": "valid 13x13 SGF root position; variations kept separate"
       },
       {
         "id": "sgf_replay",
         "status": "passed",
-        "evidence": "3 legal main-line moves replayed"
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:variation-0001:legal",
+        "status": "passed",
+        "evidence": "3 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:variation-0002:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:variation-0003:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:variation-0004:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:variation-0005:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:variation-0006:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:variation-0007:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
       },
       {
         "id": "answer_legal",
-        "status": "failed",
-        "evidence": "move is on an occupied point"
+        "status": "passed",
+        "evidence": "3 legal answer moves from the root position"
       }
     ]
   },
@@ -106,7 +142,13 @@
     "verifiedTags": []
   },
   "humanReview": {
-    "events": []
+    "events": [
+      {
+        "decision": "retained",
+        "decidedAt": "2027-01-01T15:28:08.048Z",
+        "reason": "用户在 PLM 中明确收录来源题目。"
+      }
+    ]
   },
   "source": {
     "provider": "weiqi-bot-builtin-library",

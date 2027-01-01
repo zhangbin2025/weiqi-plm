@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_15K"
+    "source_rank_15K",
+    "concept_tesuji"
   ],
   "designGoal": "来源题型：手筋；原题：#43549。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[bd]AB[cd]AW[be]AW[ce]AB[de]AW[bf]AB[cf]AW[df]AW[ef]AW[ff]AW[ag]AW[bg]AB[cg]AW[dg]AB[eg]AB[fg]AW[gg]AW[ah]AB[bh]AB[ch]AB[dh]AB[fh]AW[gh]AW[ai]AB[bi]AB[di]AB[ei]AW[fi]AW[gi](;C[正解图];B[ae];W[eh];B[af])(;C[正解图];B[af];W[ae];B[ad];W[eh];B[af]))",
@@ -47,15 +48,20 @@
       {
         "id": "sgf_parse",
         "status": "passed",
-        "evidence": "valid 9x9 SGF position"
+        "evidence": "valid 9x9 SGF root position; variations kept separate"
       },
       {
         "id": "sgf_replay",
         "status": "passed",
-        "evidence": "3 legal main-line moves replayed"
+        "evidence": "0 root-sequence moves replayed"
       },
       {
-        "id": "answer_legal",
+        "id": "variation:variation-0001:legal",
+        "status": "passed",
+        "evidence": "3 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:variation-0002:legal",
         "status": "failed",
         "evidence": "move is on an occupied point"
       }
@@ -69,7 +75,13 @@
     "verifiedTags": []
   },
   "humanReview": {
-    "events": []
+    "events": [
+      {
+        "decision": "retained",
+        "decidedAt": "2027-01-01T15:10:09.750Z",
+        "reason": "用户在 PLM 中明确收录来源题目。"
+      }
+    ]
   },
   "source": {
     "provider": "weiqi-bot-builtin-library",

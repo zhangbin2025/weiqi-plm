@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_15K"
+    "source_rank_15K",
+    "concept_tesuji"
   ],
   "designGoal": "来源题型：手筋；原题：#43004。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[cj]AW[dj]AW[ej]AW[fj]AW[gj]AW[hj]AW[bk]AB[ck]AB[dk]AW[ek]AB[fk]AB[gk]AB[hk]AW[ik]AW[bl]AB[cl]AB[el]AW[fl]AB[hl]AB[cm]AW[dm]AW[em]AW[fm]AB[gm](;C[正解图];B[gl];W[dl];B[el])(;C[变化图];B[bm];W[dl])(;C[变化图];B[dl];W[bm])(;C[变化图];B[il];W[dl]))",
@@ -55,22 +56,42 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
         "status": "passed",
-        "evidence": "valid 13x13 SGF position"
+        "evidence": "valid 13x13 SGF root position; variations kept separate"
       },
       {
         "id": "sgf_replay",
         "status": "passed",
-        "evidence": "3 legal main-line moves replayed"
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:variation-0001:legal",
+        "status": "passed",
+        "evidence": "3 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:variation-0002:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:variation-0003:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:variation-0004:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
       },
       {
         "id": "answer_legal",
-        "status": "failed",
-        "evidence": "move is on an occupied point"
+        "status": "passed",
+        "evidence": "3 legal answer moves from the root position"
       }
     ]
   },
@@ -82,7 +103,13 @@
     "verifiedTags": []
   },
   "humanReview": {
-    "events": []
+    "events": [
+      {
+        "decision": "retained",
+        "decidedAt": "2027-01-01T15:18:20.097Z",
+        "reason": "用户在 PLM 中明确收录来源题目。"
+      }
+    ]
   },
   "source": {
     "provider": "weiqi-bot-builtin-library",

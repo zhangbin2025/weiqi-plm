@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-escape-023",
+  "revision": 1,
+  "createdAt": "2027-01-01T13:05:00.000Z",
+  "difficultyKyu": 19,
+  "tags": [
+    "escape"
+  ],
+  "designGoal": "白先。两颗相连的白子被包围，只剩一个向外的出口。找出能让整块白棋脱离紧气的延伸点。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[bc][dc][cb][bd][dd]AW[cc][cd]PL[W])",
+  "answer": {
+    "moves": [
+      "ce"
+    ],
+    "explanation": "白1下在 ce，沿唯一出口向外延伸，救活两颗相连的白子；此手不提黑子。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:escape",
+        "status": "passed",
+        "evidence": "1 moves extended a friendly group from one liberty to more than one without capturing"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T13:06:00.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "escape"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

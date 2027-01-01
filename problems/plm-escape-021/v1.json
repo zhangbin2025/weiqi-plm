@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-escape-021",
+  "revision": 1,
+  "createdAt": "2027-01-01T13:05:00.000Z",
+  "difficultyKyu": 20,
+  "tags": [
+    "escape"
+  ],
+  "designGoal": "白先。中腹一颗白子只剩最后一口气，找出向外延伸、保住棋块的落点，不要提子。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[bc][cb][dc]AW[cc]PL[W])",
+  "answer": {
+    "moves": [
+      "cd"
+    ],
+    "explanation": "白1下在 cd，向外延伸。原来只有一口气的白棋获得新的气，成功逃出打吃。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:escape",
+        "status": "passed",
+        "evidence": "1 moves extended a friendly group from one liberty to more than one without capturing"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T13:06:00.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "escape"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-connection-022",
+  "revision": 1,
+  "createdAt": "2027-01-01T13:05:00.000Z",
+  "difficultyKyu": 19,
+  "tags": [
+    "connection"
+  ],
+  "designGoal": "黑先。边线上的两颗黑子尚未连通，中间有一个断点。找出直接补上的连接点。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[ab][cb]PL[B])",
+  "answer": {
+    "moves": [
+      "bb"
+    ],
+    "explanation": "黑1下在 bb，连接左右两侧原本分离的黑棋，避免被从中间切开。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:connection",
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T13:06:00.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "connection"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

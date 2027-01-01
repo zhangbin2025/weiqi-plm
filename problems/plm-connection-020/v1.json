@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-connection-020",
+  "revision": 1,
+  "createdAt": "2027-01-01T13:05:00.000Z",
+  "difficultyKyu": 20,
+  "tags": [
+    "connection"
+  ],
+  "designGoal": "黑先。两块黑棋之间留有一个连接点，找出能把两块棋真正连成一块的唯一落点。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[dc][de]PL[B])",
+  "answer": {
+    "moves": [
+      "dd"
+    ],
+    "explanation": "黑1下在 dd，同时与 dc、de 两块原本分离的黑棋相连，形成一个整体。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:connection",
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T13:06:00.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "connection"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

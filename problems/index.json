@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T20:20:00.000Z",
+  "updatedAt": "2027-01-01T20:32:00.000Z",
   "problems": [
     {
       "problemId": "plm-capture-001",
@@ -259,6 +259,20 @@
       "revision": 1,
       "path": "problems/plm-capture-037/v1.json",
       "sha": "349abf81b760f884ed59472c7631cf4cb55f3d45",
+      "humanReviewDecision": null
+    },
+    {
+      "problemId": "plm-connection-038",
+      "revision": 1,
+      "path": "problems/plm-connection-038/v1.json",
+      "sha": "94a2b38b7c4c034af46ec65b3732a71e67c0b95b",
+      "humanReviewDecision": null
+    },
+    {
+      "problemId": "plm-atari-039",
+      "revision": 1,
+      "path": "problems/plm-atari-039/v1.json",
+      "sha": "994e7dad4262aa72fa056fdcd271291bd21cad61",
       "humanReviewDecision": null
     }
   ]

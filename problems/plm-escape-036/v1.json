@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-escape-036",
+  "revision": 1,
+  "createdAt": "2027-01-01T20:10:00.000Z",
+  "difficultyKyu": 20,
+  "tags": [
+    "escape"
+  ],
+  "designGoal": "黑先。黑棋一子被白棋从三面限制，唯一出口在右侧。黑棋应向外长出，避免被封锁。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[dd]AW[cd][dc][de]PL[B])",
+  "answer": {
+    "moves": [
+      "ed"
+    ],
+    "explanation": "黑1向右延伸，原有黑棋由一气变为多气，没有提子。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:escape",
+        "status": "passed",
+        "evidence": "1 moves extended a friendly group from one liberty to more than one without capturing"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T20:10:00.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "escape"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

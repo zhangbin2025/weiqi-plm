@@ -7,11 +7,11 @@
   "tags": [
     "capture"
   ],
-  "designGoal": "黑先。白棋一子已被黑棋从三面围住，只剩上方一口气，黑棋应立即提子。",
-  "sgf": "(;GM[1]FF[4]SZ[9]AB[cd][ed][dd]AW[de]PL[B])",
+  "designGoal": "黑先。白棋一子已被黑棋从三面围住，只剩左侧一口气，黑棋应立即提子。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[ce][ee][df]AW[de]PL[B])",
   "answer": {
     "moves": [
-      "df"
+      "dd"
     ],
     "explanation": "黑1填住白棋最后一口气，将白子提掉。"
   },

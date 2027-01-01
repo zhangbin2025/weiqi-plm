@@ -24,6 +24,7 @@ const baseProblem: ProblemRecord = {
     status: "approved",
     reviewedAt: "2027-01-01T00:01:00.000Z",
     findings: [],
+    verifiedTags: ["eye_making"],
   },
   humanReview: {
     events: [],
@@ -40,7 +41,7 @@ describe("problem records", () => {
     const problem: ProblemRecord = {
       ...baseProblem,
       validation: { status: "pending", checks: [] },
-      teacherReview: { status: "pending", findings: [] },
+      teacherReview: { status: "pending", findings: [], verifiedTags: [] },
       humanReview: {
         events: [{ decision: "retained", decidedAt: "2027-01-01T00:02:00.000Z" }],
       },

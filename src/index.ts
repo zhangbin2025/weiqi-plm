@@ -6,3 +6,4 @@ export * from "./datasets/extract.js";
 export * from "./rules/board.js";
 export * from "./rules/sgf.js";
 export * from "./rules/verify.js";
+export * from "./datasets/build.js";

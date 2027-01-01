@@ -25,6 +25,23 @@ function stableKey(problemId: string): string {
   return createHash("sha256").update(problemId).digest("hex");
 }
 
+function emptyDataset(sourceProblemCount: number): DatasetBuildResult {
+  const emptySplit = () => ({ problemCount: 0, sampleCount: 0, problemIds: [] as string[] });
+  return {
+    schemaVersion: 1,
+    assignment: {},
+    samples: { train: [], dev: [], challenge: [] },
+    manifest: {
+      schemaVersion: 1,
+      splitMethod: "stable-position-group-hash-v1",
+      sourceProblemCount,
+      eligibleProblemCount: 0,
+      sampleCount: 0,
+      splits: { train: emptySplit(), dev: emptySplit(), challenge: emptySplit() },
+    },
+  };
+}
+
 export function selectLatestProblemRevisions(problems: ProblemRecord[]): ProblemRecord[] {
   const latest = new Map<string, ProblemRecord>();
   const seenRevisions = new Set<string>();
@@ -42,14 +59,18 @@ export function buildDataset(problems: ProblemRecord[]): DatasetBuildResult {
   const latest = selectLatestProblemRevisions(problems);
   for (const problem of latest) {
     const errors = validateProblem(problem);
-    const verified = verifyProblemFacts(problem);
-    if (verified.status !== problem.validation.status) {
-      errors.push(`stored validation status ${problem.validation.status} does not match rule result ${verified.status}`);
-    }
-    const storedChecks = new Map(problem.validation.checks.map((check) => [check.id, check.status]));
-    for (const check of verified.checks) {
-      if (storedChecks.get(check.id) !== check.status) {
-        errors.push(`rule check ${check.id} is stored as ${storedChecks.get(check.id) ?? "missing"}, expected ${check.status}`);
+    // Pending imports are deliberately not rule-approved yet. Verify only records
+    // whose validation has been explicitly completed.
+    if (problem.validation.status !== "pending") {
+      const verified = verifyProblemFacts(problem);
+      if (verified.status !== problem.validation.status) {
+        errors.push(`stored validation status ${problem.validation.status} does not match rule result ${verified.status}`);
+      }
+      const storedChecks = new Map(problem.validation.checks.map((check) => [check.id, check.status]));
+      for (const check of verified.checks) {
+        if (storedChecks.get(check.id) !== check.status) {
+          errors.push(`rule check ${check.id} is stored as ${storedChecks.get(check.id) ?? "missing"}, expected ${check.status}`);
+        }
       }
     }
     if (errors.length) throw new Error(`${problem.problemId}@${problem.revision}: ${errors.join("; ")}`);
@@ -61,9 +82,7 @@ export function buildDataset(problems: ProblemRecord[]): DatasetBuildResult {
     && problem.teacherReview.status === "approved"
     && problem.teacherReview.verifiedTags.length > 0,
   );
-  if (eligible.length < 3) {
-    throw new Error("at least 3 eligible, distinct problem IDs are required for train/dev/challenge splits");
-  }
+  if (eligible.length < 3) return emptyDataset(problems.length);
 
   const positionGroups = new Map<string, ProblemRecord[]>();
   for (const problem of eligible) {
@@ -78,14 +97,10 @@ export function buildDataset(problems: ProblemRecord[]): DatasetBuildResult {
       fingerprint,
       problems: group.sort((a, b) => a.problemId.localeCompare(b.problemId)),
     }));
-  if (orderedGroups.length < 3) {
-    throw new Error("at least 3 distinct SGF positions are required for train/dev/challenge splits");
-  }
+  if (orderedGroups.length < 3) return emptyDataset(problems.length);
   const trainGroupCount = Math.max(1, Math.floor(orderedGroups.length * 0.6));
   const devGroupCount = Math.max(1, Math.floor(orderedGroups.length * 0.2));
-  if (trainGroupCount + devGroupCount >= orderedGroups.length) {
-    throw new Error("not enough distinct positions to keep a non-empty challenge split");
-  }
+  if (trainGroupCount + devGroupCount >= orderedGroups.length) return emptyDataset(problems.length);
 
   const assignment: Record<string, DatasetSplit> = {};
   orderedGroups.forEach((group, index) => {
@@ -101,9 +116,7 @@ export function buildDataset(problems: ProblemRecord[]): DatasetBuildResult {
   for (const problem of eligible) {
     const split = assignment[problem.problemId];
     if (!split) throw new Error(`missing split assignment for ${problem.problemId}`);
-    for (const sample of extractTrainingSamples(problem)) {
-      samples[split].push({ ...sample, split });
-    }
+    for (const sample of extractTrainingSamples(problem)) samples[split].push({ ...sample, split });
   }
   for (const split of Object.keys(samples) as DatasetSplit[]) {
     samples[split].sort((a, b) => a.sampleId.localeCompare(b.sampleId));

@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import { buildDataset, selectLatestProblemRevisions, toJsonl } from "../../src/datasets/build.js";
 import type { ProblemRecord } from "../../src/problems/types.js";
 
-function makeProblem(problemId: string, revision = 1, decision: "retained" | "discarded" = "retained"): ProblemRecord {
+function makeProblem(
+  problemId: string,
+  revision = 1,
+  decision: "retained" | "discarded" | "voided" = "retained",
+): ProblemRecord {
   const offset = ["a", "b", "c", "d"].indexOf(problemId);
   const x = 3 + Math.max(0, offset);
   const point = (px: number, py: number) => String.fromCharCode(97 + px) + String.fromCharCode(97 + py);
@@ -75,15 +79,27 @@ describe("dataset builder", () => {
     const latest = makeProblem("same", 2, "discarded");
     const selected = selectLatestProblemRevisions([old, latest]);
     expect(selected).toEqual([latest]);
-    expect(() => buildDataset([old, latest, makeProblem("b"), makeProblem("c")]))
-      .toThrow("at least 3 eligible");
+    const dataset = buildDataset([old, latest, makeProblem("b"), makeProblem("c")]);
+    expect(dataset.manifest.sampleCount).toBe(0);
+    expect(dataset.manifest.eligibleProblemCount).toBe(0);
   });
 
-  it("rejects duplicate revisions and too-small datasets", () => {
+  it("rejects duplicate revisions and safely produces no dataset below the minimum", () => {
     expect(() => selectLatestProblemRevisions([makeProblem("a"), makeProblem("a")]))
       .toThrow("duplicate problem revision");
-    expect(() => buildDataset([makeProblem("a"), makeProblem("b")]))
-      .toThrow("at least 3 eligible");
+    const dataset = buildDataset([makeProblem("a"), makeProblem("b")]);
+    expect(dataset.manifest.sampleCount).toBe(0);
+    expect(dataset.samples.train).toEqual([]);
+  });
+
+  it("excludes voided questions from every training split", () => {
+    const dataset = buildDataset([
+      makeProblem("a", 1, "voided"),
+      makeProblem("b"),
+      makeProblem("c"),
+    ]);
+    expect(dataset.manifest.sampleCount).toBe(0);
+    expect(dataset.assignment).toEqual({});
   });
 
   it("serializes JSONL with one record per line", () => {

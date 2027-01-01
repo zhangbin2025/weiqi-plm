@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-06dc1d69a1637115b58acc92d0a396b7",
+  "revision": 1,
+  "createdAt": "2027-01-01T15:12:57.801Z",
+  "difficultyKyu": 15,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_棋理",
+    "source_rank_15K+"
+  ],
+  "designGoal": "来源题型：棋理；原题：#64538。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[dc]AW[ed]AB[fd]AB[gd]AW[ee]AW[gf](;C[正解图];B[ec]))",
+  "answer": {
+    "moves": [
+      "ec"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "ec"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/06dc1d69a1637115b58acc92d0a396b7",
+    "sourceProblemId": "wqbot-06dc1d69a1637115b58acc92d0a396b7",
+    "title": "#64538",
+    "puzzleType": "棋理",
+    "difficulty": "15K+",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-01T15:12:57.801Z",
+    "answerRole": "correct"
+  }
+}

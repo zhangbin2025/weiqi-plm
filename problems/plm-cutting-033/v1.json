@@ -7,13 +7,13 @@
   "tags": [
     "cutting"
   ],
-  "designGoal": "黑先。两块白棋分别位于中腹左右，黑棋抢占中间的楔入点，使两侧仍是不同棋块。",
-  "sgf": "(;GM[1]FF[4]SZ[9]AW[cc][cb][ec][eb]PL[B])",
+  "designGoal": "黑先。两块白棋分处中腹上方和下方，黑棋应抢占中间楔入点，使两侧仍是不同棋块。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AW[dc][cc][de][ce]PL[B])",
   "answer": {
     "moves": [
-      "dc"
+      "dd"
     ],
-    "explanation": "黑1楔入两块白棋之间，落点同时邻接左右两块白棋，形成切断的棋形要点。"
+    "explanation": "黑1楔入上下两块白棋之间，落点分别邻接两块不同的白棋，形成切断的棋形要点。"
   },
   "variations": [],
   "validation": {

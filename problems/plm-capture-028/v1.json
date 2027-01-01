@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-capture-028",
+  "revision": 1,
+  "createdAt": "2027-01-01T19:40:00.000Z",
+  "difficultyKyu": 19,
+  "tags": [
+    "capture"
+  ],
+  "designGoal": "黑先。中腹一颗白子已经被黑棋封住三口气，只剩最后一口气。找出提掉这颗白子的落点。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[cd][ed][de]AW[dd]PL[B])",
+  "answer": {
+    "moves": [
+      "dc"
+    ],
+    "explanation": "黑1填住白子的最后一口气，将这颗白子提掉。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:capture",
+        "status": "passed",
+        "evidence": "1 stones captured by the answer"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T19:41:00.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "capture"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

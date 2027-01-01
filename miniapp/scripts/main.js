@@ -200,7 +200,6 @@
     const mainFrames = buildFrames(parsed, parsed.moves, parsed.moves.length
       ? (parsed.moves[parsed.moves.length - 1].color === "B" ? "W" : "B") : "B");
     const startBoard = mainFrames[mainFrames.length - 1].board;
-    const base = { ...parsed, setup: [] };
     let board = startBoard.map((row) => [...row]);
     let color = startColor;
     const frames = [{ board, last: null }];
@@ -252,6 +251,7 @@
         label: `变化 ${index + 1}`,
         moves: variation.moves || [],
         color: nextColor,
+        purpose: variation.purpose,
       })),
     ];
     choices.forEach((choice) => {

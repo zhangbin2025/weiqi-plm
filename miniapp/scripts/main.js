@@ -56,15 +56,16 @@
     $("problem").hidden = true;
     status("正在从围棋助手题库抽取原题…");
     try {
-      const item = await api.puzzle.random();
-      if (!item || !item.problemId || !item.imageDataUrl || !Array.isArray(item.variations) || !item.variations.length) {
-        throw new Error("来源题目缺少棋盘或变化，已跳过不完整数据。");
+      let item = null;
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const candidate = await api.puzzle.random();
+        if (!candidate || !candidate.problemId || !candidate.imageDataUrl ||
+            !Array.isArray(candidate.variations) || !candidate.variations.some(v => v.moves?.some(m => m.kind === "play"))) continue;
+        if (state.seen.has(candidate.problemId)) continue;
+        item = candidate;
+        break;
       }
-      if (state.seen.has(item.problemId)) {
-        status("抽到了本次已看过的题目，正在重新抽取…");
-        state.busy = false;
-        return nextPuzzle();
-      }
+      if (!item) throw new Error("连续抽取到已看过或不完整的题目，本次停止请求；请稍后再换题。");
       state.seen.add(item.problemId);
       render(item);
       status("已加载来源原题。确认后可收录；不会自动进入训练集。");
@@ -77,8 +78,9 @@
     }
   }
   function buildRecord(item) {
-    const sourceCorrect = item.variations.find(v => v.role === "correct");
-    const chosen = sourceCorrect || item.variations[0];
+    const sourceCorrect = item.variations.find(v => v.role === "correct" && v.moves.some(m => m.kind === "play"));
+    const chosen = sourceCorrect || item.variations.find(v => v.moves.some(m => m.kind === "play"));
+    if (!chosen) throw new Error("来源题没有可用着法，不能导入。");
     const answerMoves = chosen.moves.filter(m => m.kind === "play").map(toCoord);
     const setup = item.stones.map(stone => (stone.color === "black" ? "AB" : "AW") + "[" +
       String.fromCharCode(97 + stone.x, 97 + stone.y) + "]");

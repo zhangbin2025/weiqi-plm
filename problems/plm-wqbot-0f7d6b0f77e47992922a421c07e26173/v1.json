@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-0f7d6b0f77e47992922a421c07e26173",
+  "revision": 1,
+  "createdAt": "2027-01-01T15:35:45.320Z",
+  "difficultyKyu": 13,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_棋理",
+    "source_rank_13K"
+  ],
+  "designGoal": "来源题型：棋理；原题：#67369。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[gb]AB[fc]AW[gc]AB[ed]AW[fd]AW[gd](;C[正解图];B[eb])(;C[失败图];B[dc];W[fb];B[ec];W[hb]))",
+  "answer": {
+    "moves": [
+      "eb"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "eb"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "incorrect",
+      "moves": [
+        "dc",
+        "fb",
+        "ec",
+        "hb"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/0f7d6b0f77e47992922a421c07e26173",
+    "sourceProblemId": "wqbot-0f7d6b0f77e47992922a421c07e26173",
+    "title": "#67369",
+    "puzzleType": "棋理",
+    "difficulty": "13K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-01T15:35:45.320Z",
+    "answerRole": "correct"
+  }
+}

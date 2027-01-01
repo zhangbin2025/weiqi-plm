@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-escape-030",
+  "revision": 1,
+  "createdAt": "2027-01-01T20:10:00.000Z",
+  "difficultyKyu": 20,
+  "tags": [
+    "escape"
+  ],
+  "designGoal": "黑先。中腹一颗黑子被三颗白子围住，只剩向下的一口气。向外延伸，增加整块黑棋的气。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[dd]AW[cd][ed][dc]PL[B])",
+  "answer": {
+    "moves": [
+      "de"
+    ],
+    "explanation": "黑1向下延伸，与原有黑子连成一块，落子后整块黑棋获得多口气，且没有提子。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:escape",
+        "status": "passed",
+        "evidence": "1 moves extended a friendly group from one liberty to more than one without capturing"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T20:10:00.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "escape"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

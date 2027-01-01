@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:miniapp": "node --check miniapp/scripts/main.js",
-    "validate:problems": "tsx scripts/validate-problems.ts"
+    "validate:problems": "tsx scripts/validate-problems.ts",
+    "build:dataset": "tsx scripts/build-dataset.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

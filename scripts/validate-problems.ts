@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { processProblemForBatch } from "../src/problems/batch.js";
 import { getHumanReviewStatus, type ProblemRecord } from "../src/problems/types.js";
+import { validateProblem } from "../src/problems/validate.js";
 
 interface ProblemIndex {
   schemaVersion: 1;
@@ -10,6 +11,8 @@ interface ProblemIndex {
     revision: number;
     path: string;
     humanReviewDecision?: string;
+    machineValidationStatus?: string;
+    teacherReviewStatus?: string;
   }>;
 }
 
@@ -22,6 +25,16 @@ const sourceConceptTag = (puzzleType: string | undefined): string | undefined =>
   "中盘": "concept_middle_game",
   "棋理": "concept_go_principles",
 } as Record<string, string>)[puzzleType ?? ""];
+
+const reviewManifest = JSON.parse(await readFile("reviews/chatgpt-teacher-review-2027-01-02.json", "utf8")) as {
+  reviewedAt: string;
+  approvedProblemIds: string[];
+  needsRevisionProblemIds: string[];
+  findingsByPuzzleType: Record<string, string>;
+  needsRevisionFinding: string;
+};
+const approvedIds = new Set(reviewManifest.approvedProblemIds);
+const needsRevisionIds = new Set(reviewManifest.needsRevisionProblemIds);
 
 const indexPath = "problems/index.json";
 const index = JSON.parse(await readFile(indexPath, "utf8")) as ProblemIndex;
@@ -78,6 +91,8 @@ for (const entry of index.problems) {
       counts.changed++;
     }
     entry.humanReviewDecision = getHumanReviewStatus(result.problem);
+    entry.machineValidationStatus = result.machineStatus;
+    entry.teacherReviewStatus = result.problem.teacherReview.status;
   } catch (error) {
     failures.push(`${entry.path}: ${error instanceof Error ? error.message : String(error)}`);
   }

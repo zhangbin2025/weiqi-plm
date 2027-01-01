@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-capture-003",
+  "revision": 1,
+  "createdAt": "2027-01-01T11:40:18.233Z",
+  "difficultyKyu": 19,
+  "tags": [
+    "atari",
+    "capture"
+  ],
+  "designGoal": "黑先。白棋两子组成弯曲棋形，黑棋已经封住其他出口。找出白棋棋块唯一的最后一口气。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[bc][dc][cb][bd][ce]AW[cc][cd]PL[B])",
+  "answer": {
+    "moves": [
+      "dd"
+    ],
+    "explanation": "黑1下在 dd，正好占据白棋弯曲两子棋块唯一的气，提掉整块白棋。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:atari",
+        "status": "passed",
+        "evidence": "1 adjacent group was in atari before the answer"
+      },
+      {
+        "id": "tag:capture",
+        "status": "passed",
+        "evidence": "2 stones captured by the answer"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T11:40:18.233Z",
+    "findings": [],
+    "verifiedTags": [
+      "atari",
+      "capture"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

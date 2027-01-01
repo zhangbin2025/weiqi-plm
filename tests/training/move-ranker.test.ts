@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+import { evaluateMoveRanker, trainMoveRanker, uniqueMoveExamples } from "../../src/training/move-ranker.js";
+import type { TrainingSample } from "../../src/datasets/types.js";
+
+function sample(problemId: string, move: string, concept: string): TrainingSample {
+  return {
+    schemaVersion: 1,
+    sampleId: `${problemId}@1:${concept}`,
+    source: { problemId, revision: 1 },
+    input: { sgf: "(;GM[1]FF[4]SZ[9]AB[cc]AW[dd];B[ee])", difficultyKyu: 15 },
+    target: { concept, moves: [move], explanation: "Capture." },
+    split: "train",
+  };
+}
+
+describe("move ranker", () => {
+  it("deduplicates multiple verified tags into one move-learning example", () => {
+    const examples = uniqueMoveExamples([
+      sample("p1", "de", "atari"),
+      sample("p1", "de", "capture"),
+    ]);
+    expect(examples).toHaveLength(1);
+    expect(examples[0]?.candidates.length).toBeGreaterThan(1);
+    expect(examples[0]?.target).toBe("de");
+  });
+
+  it("trains and evaluates a deterministic legal-move ranking model", () => {
+    const examples = uniqueMoveExamples([
+      sample("p1", "de", "atari"),
+      sample("p1", "de", "capture"),
+    ]);
+    const model = trainMoveRanker(examples, { epochs: 5 });
+    expect(model.weights).toHaveLength(model.featureNames.length);
+    expect(model.modelType).toBe("linear-softmax-go-move-ranker");
+    const result = evaluateMoveRanker(model, examples);
+    expect(result.problemCount).toBe(1);
+    expect(result.qualification).toBe("insufficient-independent-problems");
+  });
+
+  it("rejects an illegal target move", () => {
+    expect(() => uniqueMoveExamples([sample("p1", "cc", "capture")]))
+      .toThrow("not a legal candidate");
+  });
+});

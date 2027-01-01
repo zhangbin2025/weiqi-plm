@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { trainMoveRanker, uniqueMoveExamples } from "../src/training/move-ranker.js";
 import type { TrainingSample } from "../src/datasets/types.js";
@@ -5,6 +6,8 @@ import type { TrainingSample } from "../src/datasets/types.js";
 const input = "dist/dataset/train.jsonl";
 const lines = (await readFile(input, "utf8")).split("\n").filter(Boolean);
 const samples = lines.map((line) => JSON.parse(line) as TrainingSample);
+const datasetManifest = JSON.parse(await readFile("dist/dataset/manifest.json", "utf8")) as unknown;
+const datasetSha256 = createHash("sha256").update(await readFile(input)).digest("hex");
 const examples = uniqueMoveExamples(samples);
 const model = trainMoveRanker(examples);
 await mkdir("dist/model", { recursive: true });
@@ -18,6 +21,9 @@ await writeFile("dist/model/training.json", JSON.stringify({
   epochs: model.epochs,
   learningRate: model.learningRate,
   l2: model.l2,
+  datasetSha256,
+  datasetManifest,
+  sourceCommit: process.env.GITHUB_SHA ?? "local",
   qualification: "pipeline-smoke-test-only",
 }, null, 2) + "\n");
 process.stdout.write(`Trained move ranker on ${examples.length} distinct problems (from ${samples.length} tag rows). Smoke test only.\n`);

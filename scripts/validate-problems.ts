@@ -56,10 +56,6 @@ for (const entry of index.problems) {
     // The source provider is written only by the explicit PLM "收录" action.
     // Backfill that user curation event for historical imports. ChatGPT review
     // decisions are applied only for IDs explicitly listed in the review manifest.
-    if (problem.source?.provider === "weiqi-bot-builtin-library") {
-      const conceptTag = sourceConceptTag(problem.source.puzzleType);
-      if (conceptTag && !problem.tags.includes(conceptTag)) problem.tags.push(conceptTag);
-    }
     if (problem.source?.provider === "weiqi-bot-builtin-library" && problem.humanReview.events.length === 0) {
       problem.humanReview = {
         events: [{

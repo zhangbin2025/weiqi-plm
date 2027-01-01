@@ -1,0 +1,72 @@
+import type { ProblemRecord, RuleCheck } from "../problems/types.js";
+import { parseSgfPosition, replaySgf } from "./sgf.js";
+import type { StoneColor } from "./board.js";
+
+const supportedTags = new Set(["atari", "capture"]);
+
+export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer" | "tags">): {
+  status: "passed" | "failed" | "pending";
+  checks: RuleCheck[];
+} {
+  const checks: RuleCheck[] = [];
+  let position;
+  try {
+    position = parseSgfPosition(problem.sgf);
+    checks.push({ id: "sgf_parse", status: "passed", evidence: `valid ${position.size}x${position.size} SGF position` });
+  } catch (error) {
+    checks.push({ id: "sgf_parse", status: "failed", evidence: error instanceof Error ? error.message : String(error) });
+    return { status: "failed", checks };
+  }
+
+  let board;
+  let toPlay: StoneColor;
+  try {
+    ({ board, toPlay } = replaySgf(position));
+    checks.push({ id: "sgf_replay", status: "passed", evidence: `${position.moves.length} legal main-line moves replayed` });
+  } catch (error) {
+    checks.push({ id: "sgf_replay", status: "failed", evidence: error instanceof Error ? error.message : String(error) });
+    return { status: "failed", checks };
+  }
+
+  if (!problem.answer.moves.length) {
+    checks.push({ id: "answer_moves", status: "failed", evidence: "answer has no moves" });
+    return { status: "failed", checks };
+  }
+
+  let captures = 0;
+  let atariFacts = 0;
+  try {
+    for (const coordinate of problem.answer.moves) {
+      if (!/^[a-s]{2}$/.test(coordinate)) throw new Error("invalid answer coordinate: " + coordinate);
+      const move = {
+        x: coordinate.charCodeAt(0) - 97,
+        y: coordinate.charCodeAt(1) - 97,
+        color: toPlay,
+      };
+      const result = board.play(move);
+      captures += result.captured.length;
+      atariFacts += result.atariGroupsBefore.length;
+      board = result.board;
+      toPlay = toPlay === "B" ? "W" : "B";
+    }
+    checks.push({ id: "answer_legal", status: "passed", evidence: `${problem.answer.moves.length} legal answer moves` });
+  } catch (error) {
+    checks.push({ id: "answer_legal", status: "failed", evidence: error instanceof Error ? error.message : String(error) });
+    return { status: "failed", checks };
+  }
+
+  let unsupported = false;
+  for (const tag of problem.tags) {
+    if (!supportedTags.has(tag)) {
+      unsupported = true;
+      checks.push({ id: `tag:${tag}`, status: "pending", evidence: "no dedicated rule verifier yet" });
+    } else if (tag === "capture") {
+      checks.push({ id: "tag:capture", status: captures > 0 ? "passed" : "failed", evidence: `${captures} stones captured by the answer` });
+    } else if (tag === "atari") {
+      checks.push({ id: "tag:atari", status: atariFacts > 0 ? "passed" : "failed", evidence: `${atariFacts} adjacent groups were in atari before the answer` });
+    }
+  }
+  if (checks.some((check) => check.status === "failed")) return { status: "failed", checks };
+  if (unsupported || checks.some((check) => check.status === "pending")) return { status: "pending", checks };
+  return { status: "passed", checks };
+}

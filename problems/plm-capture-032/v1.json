@@ -7,13 +7,13 @@
   "tags": [
     "capture"
   ],
-  "designGoal": "黑先。白棋一子仅剩右侧最后一口气，黑棋落子提掉白子。",
-  "sgf": "(;GM[1]FF[4]SZ[9]AB[cd][dd][de]AW[ed]PL[B])",
+  "designGoal": "黑先。白棋中腹一子仅剩下方最后一口气，黑棋应立即提子。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[cd][ed][dc]AW[dd]PL[B])",
   "answer": {
     "moves": [
-      "ee"
+      "de"
     ],
-    "explanation": "黑1填住白子的最后一口气，提掉白子。"
+    "explanation": "黑1填住白子的最后一口气，将白子提掉。"
   },
   "variations": [],
   "validation": {

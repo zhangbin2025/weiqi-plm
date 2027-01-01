@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-atari-039",
+  "revision": 1,
+  "createdAt": "2027-01-01T20:30:00.000Z",
+  "difficultyKyu": 18,
+  "tags": [
+    "atari"
+  ],
+  "designGoal": "黑先。白棋两子相连，还有两口气。黑棋应先紧住其中一口，使整块白棋只剩一口气。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[cd][dc][de][ee]AW[dd][ed]PL[B])",
+  "answer": {
+    "moves": [
+      "ec"
+    ],
+    "explanation": "黑1占据白棋下方一口气，白棋两子相连的整块棋只剩 fd 一口气，形成打吃。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:atari",
+        "status": "passed",
+        "evidence": "1 adjacent groups were in atari before the answer"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T20:30:00.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "atari"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

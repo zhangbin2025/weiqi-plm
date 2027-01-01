@@ -1,6 +1,6 @@
 {
   "name": "weiqi-plm",
-  "version": "0.1.23",
+  "version": "0.1.24",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,7 +14,8 @@
     "validate:problems": "tsx scripts/validate-problems.ts",
     "build:dataset": "tsx scripts/build-dataset.ts",
     "train:baseline": "tsx scripts/train.ts",
-    "evaluate:baseline": "tsx scripts/evaluate.ts"
+    "evaluate:baseline": "tsx scripts/evaluate.ts",
+    "build:dashboard": "tsx scripts/build-dashboard.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

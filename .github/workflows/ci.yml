@@ -26,3 +26,12 @@ jobs:
       - run: npm run train:baseline
       - run: npm run evaluate:baseline
       - run: npm run check:miniapp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plm-training-run-${{ github.sha }}
+          path: |
+            dist/dataset/
+            dist/model/
+            dist/evaluation/
+          if-no-files-found: error
+          retention-days: 30

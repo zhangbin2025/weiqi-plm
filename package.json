@@ -12,7 +12,9 @@
     "test:watch": "vitest",
     "check:miniapp": "node --check miniapp/scripts/main.js",
     "validate:problems": "tsx scripts/validate-problems.ts",
-    "build:dataset": "tsx scripts/build-dataset.ts"
+    "build:dataset": "tsx scripts/build-dataset.ts",
+    "train:baseline": "tsx scripts/train.ts",
+    "evaluate:baseline": "tsx scripts/evaluate.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

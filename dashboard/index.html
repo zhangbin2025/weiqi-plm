@@ -24,7 +24,8 @@ let data,split="all",model="";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(){
  const ds=split==="all"?null:data.datasets.find(x=>x.id===split);
- const points=ds?ds.knowledgePoints:data.globalKnowledgePoints;
+ const source=ds?ds.knowledgePoints:data.globalKnowledgePoints;
+ const points=source.map(p=>({tag:p.tag,problemCount:p.problemCount,...(p.modelStats[model]||{good:0,bad:0,unassessed:p.problemCount,problems:[]})}));
  $("heading").textContent=(split==="all"?"全部题目":({train:"训练集",dev:"开发集",challenge:"挑战集"}[split]))+" · 棋理标签";
  $("hint").textContent="标签数："+points.length+"；good / bad 只来自当前模型版本的逐题表现审核，缺少记录即为未评估。";
  $("knowledge").innerHTML=points.length?'<div class="table-wrap"><table><thead><tr><th>棋理标签</th><th>涉及题目</th><th>good</th><th>bad</th><th>未评估</th></tr></thead><tbody>'+points.map(p=>'<tr><td>'+esc(p.tag)+'</td><td>'+fmt(p.problemCount)+'</td><td class="good">'+fmt(p.good)+'</td><td class="bad">'+fmt(p.bad)+'</td><td class="unassessed">'+fmt(p.unassessed)+'</td></tr>').join("")+'</tbody></table></div>'+points.map(p=>{
@@ -41,10 +42,8 @@ fetch("./data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.
  data=d;$("stamp").textContent="生成于 "+new Date(d.generatedAt).toLocaleString("zh-CN")+" · "+String(d.sourceCommit).slice(0,7);
  const select=$("model");select.innerHTML='<option value="">尚无模型评估</option>'+d.modelVersions.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");
  model=d.selectedModelVersion||"";select.value=model;
- // Re-render counts for the selected version by using the per-problem records supplied by the builder.
- if(model!==d.selectedModelVersion){select.value=d.selectedModelVersion||"";}
  render();
 }).catch(e=>{$("stamp").textContent="数据读取失败："+e.message;$("knowledge").innerHTML='<div class="empty">无法读取 dashboard/data.json。</div>'});
 document.querySelectorAll("button[data-split]").forEach(b=>b.addEventListener("click",()=>{split=b.dataset.split;render()}));
-$("model").addEventListener("change",()=>{if($("model").value!==data.selectedModelVersion){$("hint").textContent="该版本的逐题数据需由看板构建器重新聚合；当前可用版本："+(data.selectedModelVersion||"暂无");} });
+$("model").addEventListener("change",()=>{model=$("model").value;render()});
 </script></body></html>

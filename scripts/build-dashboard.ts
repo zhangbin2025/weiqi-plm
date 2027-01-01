@@ -41,44 +41,38 @@ const statusFor = (problem: ProblemRecord, tag: string, version: string | null):
 const tags = [...new Set(records.flatMap((p) =>
   p.teacherReview.status === "approved" ? p.teacherReview.verifiedTags : [],
 ))].sort();
+const aggregateTag = (tag: string, members: ProblemRecord[]) => {
+  const problems = members.filter((p) => p.teacherReview.status === "approved" && p.teacherReview.verifiedTags.includes(tag));
+  const modelStats = Object.fromEntries(modelVersions.map((version) => {
+    const rows = problems.map((p) => ({
+      problemId: p.problemId,
+      revision: p.revision,
+      title: p.source?.title ?? p.problemId,
+      difficulty: p.source?.difficulty ?? `${p.difficultyKyu}K`,
+      status: statusFor(p, tag, version),
+      assessedAt: (p.modelAssessments ?? []).filter((a) => a.modelVersion === version)
+        .sort((a, b) => a.assessedAt.localeCompare(b.assessedAt)).at(-1)?.assessedAt ?? null,
+    }));
+    return [version, {
+      good: rows.filter((p) => p.status === "good").length,
+      bad: rows.filter((p) => p.status === "bad").length,
+      unassessed: rows.filter((p) => p.status === "unassessed").length,
+      problems: rows,
+    }];
+  }));
+  return { tag, problemCount: problems.length, modelStats };
+};
 const datasets = (["train", "dev", "challenge"] as const).map((split) => {
   const members = records.filter((p) => splitIds[split].has(p.problemId));
   return {
     id: split,
     problemCount: members.length,
-    knowledgePoints: tags.map((tag) => {
-      const problems = members.filter((p) => p.teacherReview.verifiedTags.includes(tag));
-      const rows = problems.map((p) => ({
-        problemId: p.problemId,
-        revision: p.revision,
-        title: p.source?.title ?? p.problemId,
-        difficulty: p.source?.difficulty ?? `${p.difficultyKyu}K`,
-        status: statusFor(p, tag, selectedModelVersion),
-        assessedAt: (p.modelAssessments ?? []).filter((a) => a.modelVersion === selectedModelVersion)
-          .sort((a, b) => a.assessedAt.localeCompare(b.assessedAt)).at(-1)?.assessedAt ?? null,
-      }));
-      return {
-        tag,
-        problemCount: rows.length,
-        good: rows.filter((p) => p.status === "good").length,
-        bad: rows.filter((p) => p.status === "bad").length,
-        unassessed: rows.filter((p) => p.status === "unassessed").length,
-        problems: rows,
-      };
-    }).filter((item) => item.problemCount > 0),
+    knowledgePoints: tags.map((tag) => aggregateTag(tag, members))
+      .filter((item) => item.problemCount > 0),
   };
 });
-const globalKnowledgePoints = tags.map((tag) => {
-  const problems = records.filter((p) => p.teacherReview.status === "approved" && p.teacherReview.verifiedTags.includes(tag));
-  const rows = problems.map((p) => ({ problemId: p.problemId, status: statusFor(p, tag, selectedModelVersion) }));
-  return {
-    tag,
-    problemCount: rows.length,
-    good: rows.filter((p) => p.status === "good").length,
-    bad: rows.filter((p) => p.status === "bad").length,
-    unassessed: rows.filter((p) => p.status === "unassessed").length,
-  };
-});
+const globalKnowledgePoints = tags.map((tag) => aggregateTag(tag, records))
+  .filter((item) => item.problemCount > 0);
 const report = {
   schemaVersion: 2,
   generatedAt: new Date().toISOString(),

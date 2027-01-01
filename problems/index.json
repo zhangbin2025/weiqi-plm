@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T13:02:37.200Z",
+  "updatedAt": "2027-01-01T19:31:00.000Z",
   "problems": [
     {
       "problemId": "plm-capture-001",
@@ -176,6 +176,20 @@
       "path": "problems/plm-cutting-025/v1.json",
       "sha": "086ac53025f3560021e42a591f717d8d07c1ebc0",
       "humanReviewDecision": "retained"
+    },
+    {
+      "problemId": "plm-escape-026",
+      "revision": 1,
+      "path": "problems/plm-escape-026/v1.json",
+      "sha": "e109de3dbe22dfa7be82ce62e0657631667fb059",
+      "humanReviewDecision": null
+    },
+    {
+      "problemId": "plm-atari-027",
+      "revision": 1,
+      "path": "problems/plm-atari-027/v1.json",
+      "sha": "9dd4fa4dfa79f8911fd09f7e2c6cd5bccc069967",
+      "humanReviewDecision": null
     }
   ]
 }

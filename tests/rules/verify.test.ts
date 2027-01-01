@@ -34,6 +34,26 @@ describe("rule verification", () => {
     expect(result.status).toBe("failed");
   });
 
+  it("verifies an atari that leaves an adjacent enemy group with one liberty", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]AB[bc][cb]AW[cc]PL[B])",
+      answer: { moves: ["dc"], explanation: "Black reduces the adjacent white group to one liberty." },
+      tags: ["atari"],
+    });
+    expect(result.status).toBe("passed");
+    expect(result.checks.find((check) => check.id === "tag:atari")?.evidence).toContain("adjacent groups");
+  });
+
+  it("verifies a cut played between two separate adjacent enemy groups", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]AW[dc][de]PL[B])",
+      answer: { moves: ["dd"], explanation: "Black wedges between two separate white groups." },
+      tags: ["cutting"],
+    });
+    expect(result.status).toBe("passed");
+    expect(result.checks.find((check) => check.id === "tag:cutting")?.evidence).toContain("at least two distinct adjacent enemy groups");
+  });
+
   it("verifies an escape that extends a friendly group from its last liberty", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]AB[bc][cb][dc]AW[cc]PL[W])",

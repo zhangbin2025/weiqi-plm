@@ -3,7 +3,7 @@ import { parseSgfPosition, replaySgf } from "./sgf.js";
 import { GoBoard, type StoneColor } from "./board.js";
 import type { SgfPosition } from "./sgf.js";
 
-const supportedTags = new Set(["atari", "capture", "connection", "escape"]);
+const supportedTags = new Set(["atari", "capture", "connection", "escape", "cutting"]);
 
 export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer" | "tags">): {
   status: "passed" | "failed" | "pending";
@@ -38,6 +38,7 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
   let atariFacts = 0;
   let connectionFacts = 0;
   let escapeFacts = 0;
+  let cuttingFacts = 0;
   try {
     for (const coordinate of problem.answer.moves) {
       if (!/^[a-s]{2}$/.test(coordinate)) throw new Error("invalid answer coordinate: " + coordinate);
@@ -52,7 +53,10 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
       captures += result.captured.length;
       if (endangeredFriendly.length > 0 && result.captured.length === 0
         && result.board.groupAt(move).liberties.length > 1) escapeFacts++;
-      atariFacts += result.atariGroupsBefore.length;
+      const adjacentEnemyGroups = result.board.groups(toPlay === "B" ? "W" : "B").filter((group) =>
+        group.stones.some((stone) => Math.abs(stone.x - move.x) + Math.abs(stone.y - move.y) === 1));
+      atariFacts += Math.max(result.atariGroupsBefore.length, adjacentEnemyGroups.filter((group) => group.liberties.length === 1).length);
+      if (result.captured.length === 0 && adjacentEnemyGroups.length >= 2) cuttingFacts++;
       if (result.connectedGroupsBefore.length >= 2) connectionFacts++;
       board = result.board;
       toPlay = toPlay === "B" ? "W" : "B";
@@ -74,6 +78,8 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
       checks.push({ id: "tag:atari", status: atariFacts > 0 ? "passed" : "failed", evidence: `${atariFacts} adjacent groups were in atari before the answer` });
     } else if (tag === "escape") {
       checks.push({ id: "tag:escape", status: escapeFacts > 0 ? "passed" : "failed", evidence: `${escapeFacts} moves extended a friendly group from one liberty to more than one without capturing` });
+    } else if (tag === "cutting") {
+      checks.push({ id: "tag:cutting", status: cuttingFacts > 0 ? "passed" : "failed", evidence: `${cuttingFacts} moves wedged between at least two distinct adjacent enemy groups without capturing` });
     } else if (tag === "connection") {
       checks.push({ id: "tag:connection", status: connectionFacts > 0 ? "passed" : "failed", evidence: `${connectionFacts} answer moves joined at least two previously separate friendly groups` });
     }

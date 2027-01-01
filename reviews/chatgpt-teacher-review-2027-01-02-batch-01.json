@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-01",
+  "reviewer": "ChatGPT",
+  "workflow": "weiqi-evolution teacher review: reconstruct initial board, replay each supplied branch independently, identify primary Go purpose separately from method and secondary effects; do not infer beyond supplied evidence.",
+  "reviewedAt": "2027-01-01T23:59:06.714Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "a38c33408b538d3087750cfb55e68d15fe6c9c13",
+  "reviewedCount": 10,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-09dbd254d6c5004426a27632f7c00f4c",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [
+        "打吃"
+      ],
+      "tags": [
+        "连接",
+        "打吃"
+      ],
+      "evidence": [
+        "B[fi] fills the gap between the black groups at ei and gi, connecting them.",
+        "The white group at eh-fh-gh falls from two liberties to one; this is a secondary atari effect, not a capture."
+      ],
+      "variationReview": "Only the correct one-move line is supplied; no opponent continuation is invented."
+    },
+    {
+      "problemId": "plm-wqbot-09255a867638411d553f3d424da74026",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [],
+      "tags": [
+        "连接"
+      ],
+      "evidence": [
+        "B[gh] fills the gap between black stones at fh and gg, joining the separated black groups.",
+        "No stones are captured and no adjacent white group is put in atari by the move."
+      ],
+      "variationReview": "Reviewed the three separate alternatives beginning ei, fi, and gi followed by W[gh]. The supplied short lines do not justify inventing later outcomes; source alternative roles are preserved."
+    },
+    {
+      "problemId": "plm-wqbot-2a34ee12f2e4309573a9c2a3d0777db8",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [],
+      "tags": [
+        "连接"
+      ],
+      "evidence": [
+        "B[dc] fills the one-point gap between black cc and ec, joining the two black sections.",
+        "No immediate capture or atari is produced."
+      ],
+      "variationReview": "Reviewed alternatives bb, fb, and dd with W[dc] as independent branches; no unprovided continuation is inferred."
+    },
+    {
+      "problemId": "plm-wqbot-01d8b95b5cdface0801c3509800f3459",
+      "verdict": "approved",
+      "primaryConcept": "紧气",
+      "secondaryConcepts": [],
+      "tags": [
+        "紧气"
+      ],
+      "evidence": [
+        "B[ie] reduces the liberties of the adjacent upper-right white group from three to two.",
+        "This is not atari and does not capture stones; the label is specifically liberty reduction."
+      ],
+      "variationReview": "Reviewed the correct branches ge-if-ie and ie, plus the failed branch if-ig. The supplied lines do not establish the final semeai result, so no result label is added."
+    },
+    {
+      "problemId": "plm-wqbot-0fbe6a5d9593f87d476bd417506dbc8a",
+      "verdict": "approved",
+      "primaryConcept": "直接提子",
+      "secondaryConcepts": [],
+      "tags": [
+        "直接提子"
+      ],
+      "evidence": [
+        "B[ff] occupies the final liberties of the white group ee-fe and removes both stones immediately.",
+        "This is direct capture, not merely atari."
+      ],
+      "variationReview": "Only the correct one-move line is supplied."
+    },
+    {
+      "problemId": "plm-wqbot-0076f7db19c2b8fced140105cb4406c8",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [],
+      "tags": [
+        "连接"
+      ],
+      "evidence": [
+        "B[ff] fills the gap between black fe and fg, joining the upper and lower black sections.",
+        "No immediate capture or atari is produced."
+      ],
+      "variationReview": "Only the correct one-move line is supplied."
+    },
+    {
+      "problemId": "plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "连接",
+        "紧气"
+      ],
+      "evidence": [
+        "B[be] joins the black group at bd to the black chain ce-de-ee.",
+        "As a secondary effect, the white stone at bf loses liberty be; its liberties decrease from four to three."
+      ],
+      "variationReview": "Only the correct one-move line is supplied; no later tactical result is inferred."
+    },
+    {
+      "problemId": "plm-wqbot-110a31a686cd93036fafedf6e42ac8b7",
+      "verdict": "approved",
+      "primaryConcept": "打劫",
+      "secondaryConcepts": [
+        "提子"
+      ],
+      "tags": [
+        "打劫",
+        "提子"
+      ],
+      "evidence": [
+        "B[da] captures W[ea] immediately, but the played black stone is left with the single liberty ea.",
+        "W[ea] can recapture B[da], after which an immediate B[da] recapture would recreate the prior position and is prohibited: this is a ko shape, not an ordinary safe capture."
+      ],
+      "variationReview": "Only the black first move is supplied. The ko shape is established from the board; ko threats and the eventual ko result are not supplied and are not inferred."
+    },
+    {
+      "problemId": "plm-wqbot-0530f4956c79b7763f7d20ba1f33e887",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [],
+      "tags": [
+        "连接"
+      ],
+      "evidence": [
+        "B[ea] fills the gap between the black group around ca-da-cb and the group around eb-fa-fb, connecting them.",
+        "No adjacent white group is captured or put in atari."
+      ],
+      "variationReview": "Only the correct one-move line is supplied."
+    },
+    {
+      "problemId": "plm-wqbot-140c992fe1a56c6ed49052afdced5064",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [],
+      "tags": [
+        "连接"
+      ],
+      "evidence": [
+        "B[gb] fills the gap between black fb and hb, connecting the two black sections.",
+        "The white stone at fa retains its liberty ga; this move does not create atari."
+      ],
+      "variationReview": "Reviewed alternatives ga, da, and ca followed by W[gb] as separate branches; no unshown continuation is inferred."
+    }
+  ]
+}

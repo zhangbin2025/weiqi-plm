@@ -7,7 +7,7 @@ export function extractTrainingSamples(problem: ProblemRecord): TrainingSample[]
     return [];
   }
 
-  return problem.teacherReview.verifiedTags.map((concept) => ({
+  return problem.teacherReview.verifiedTags.map((concept): TrainingSample => ({
     schemaVersion: 1,
     sampleId: `${problem.problemId}@${problem.revision}:${concept}`,
     source: {

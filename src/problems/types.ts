@@ -41,6 +41,7 @@ export interface ProblemRecord {
     status: "pending" | "approved" | "needs_revision" | "rejected";
     reviewedAt?: string;
     findings: string[];
+    verifiedTags: string[];
   };
   humanReview: {
     events: ProblemReviewEvent[];

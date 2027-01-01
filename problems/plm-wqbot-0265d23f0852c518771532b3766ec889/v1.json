@@ -55,11 +55,14 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:00:00.000Z",
     "findings": [
-      "来源题目已导入，必须重新进行独立教师审核。"
+      "ChatGPT棋理审核：局部棋形与着手目标属于基础棋理题。来源分类较宽，因此只确认基础棋理，不臆测更具体的棋理子标签。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "concept_go_principles"
+    ]
   },
   "humanReview": {
     "events": [

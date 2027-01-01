@@ -68,9 +68,9 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "needs_revision",
     "findings": [
-      "来源题目已导入，必须重新进行独立教师审核。"
+      "ChatGPT审核发现：该题来源标记为正确的变化分支在独立回放时出现重复占点，不能作为已确认的正确变化。主答案分支机器核验通过，但在修正并复核该变化前不批准整题进入训练。"
     ],
     "verifiedTags": []
   },

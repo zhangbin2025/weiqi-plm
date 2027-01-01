@@ -80,11 +80,14 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:00:00.000Z",
     "findings": [
-      "来源题目已导入，必须重新进行独立教师审核。"
+      "ChatGPT棋理审核：双方局部棋块相邻，着手目的与气数及先后手次序相关，归类为基础对杀。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "concept_capturing_race"
+    ]
   },
   "humanReview": {
     "events": [

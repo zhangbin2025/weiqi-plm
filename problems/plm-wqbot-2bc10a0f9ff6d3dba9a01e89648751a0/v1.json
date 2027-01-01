@@ -70,11 +70,14 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:00:00.000Z",
     "findings": [
-      "来源题目已导入，必须重新进行独立教师审核。"
+      "ChatGPT棋理审核：局部棋块存在明确的生死对抗，答案围绕局部眼位、活杀急所展开。仅确认基础死活标签；未凭局部形状臆断做眼、破眼、真眼等更细标签。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "concept_life_and_death"
+    ]
   },
   "humanReview": {
     "events": [

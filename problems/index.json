@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T13:14:41.414Z",
+  "updatedAt": "2027-01-01T13:14:54.961Z",
   "problems": [
     {
       "problemId": "plm-capture-001",
@@ -223,8 +223,8 @@
       "problemId": "plm-capture-032",
       "revision": 1,
       "path": "problems/plm-capture-032/v1.json",
-      "sha": "a5c6d1fae21bf4c647a80554bf9f245d2ff671b5",
-      "humanReviewDecision": null
+      "sha": "a12dfd06a836b1a824bb149d6ab45fc5434d2474",
+      "humanReviewDecision": "discarded"
     },
     {
       "problemId": "plm-cutting-033",

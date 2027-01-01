@@ -1,5 +1,5 @@
-import { parseSgfPosition, replaySgf, type StoneColor, type Point } from "../rules/sgf.js";
-import { GoBoard, type GroupInfo } from "../rules/board.js";
+import { parseSgfPosition, replaySgf } from "../rules/sgf.js";
+import { GoBoard, type GroupInfo, type Point, type StoneColor } from "../rules/board.js";
 import type { TrainingSample } from "../datasets/types.js";
 
 export const FEATURE_NAMES = [

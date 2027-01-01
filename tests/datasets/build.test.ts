@@ -1,0 +1,75 @@
+import { describe, expect, it } from "vitest";
+import { buildDataset, selectLatestProblemRevisions, toJsonl } from "../../src/datasets/build.js";
+import type { ProblemRecord } from "../../src/problems/types.js";
+
+function makeProblem(problemId: string, revision = 1, decision: "retained" | "discarded" = "retained"): ProblemRecord {
+  return {
+    schemaVersion: 1,
+    problemId,
+    revision,
+    createdAt: "2027-01-01T00:00:00.000Z",
+    difficultyKyu: 15,
+    tags: ["atari", "capture"],
+    designGoal: "Capture a group in atari.",
+    sgf: "(;GM[1]FF[4]SZ[9])",
+    answer: { moves: ["dd"], explanation: "Captures the group." },
+    variations: [],
+    validation: { status: "passed", checks: [{ id: "answer", status: "passed" }] },
+    teacherReview: {
+      status: "approved",
+      reviewedAt: "2027-01-01T00:01:00.000Z",
+      findings: [],
+      verifiedTags: ["atari", "capture"],
+    },
+    humanReview: {
+      events: [{ decision, decidedAt: "2027-01-01T00:02:00.000Z" }],
+    },
+  };
+}
+
+describe("dataset builder", () => {
+  it("creates deterministic problem-level splits and keeps all labels together", () => {
+    const problems = ["a", "b", "c", "d"].map((id) => makeProblem(id));
+    const first = buildDataset(problems);
+    const second = buildDataset([...problems].reverse());
+    expect(first.assignment).toEqual(second.assignment);
+    expect(first.manifest.sampleCount).toBe(8);
+    expect(first.manifest.eligibleProblemCount).toBe(4);
+    expect(first.manifest.splits.train.problemCount).toBe(2);
+    expect(first.manifest.splits.dev.problemCount).toBe(1);
+    expect(first.manifest.splits.challenge.problemCount).toBe(1);
+    for (const split of ["train", "dev", "challenge"] as const) {
+      const byProblem = new Map<string, Set<string>>();
+      for (const sample of first.samples[split]) {
+        const labels = byProblem.get(sample.source.problemId) ?? new Set<string>();
+        labels.add(sample.target.concept);
+        byProblem.set(sample.source.problemId, labels);
+        expect(sample.split).toBe(split);
+      }
+      for (const labels of byProblem.values()) expect([...labels].sort()).toEqual(["atari", "capture"]);
+    }
+  });
+
+  it("uses only the latest revision, including its latest human decision", () => {
+    const old = makeProblem("same", 1, "retained");
+    const latest = makeProblem("same", 2, "discarded");
+    const selected = selectLatestProblemRevisions([old, latest]);
+    expect(selected).toEqual([latest]);
+    expect(() => buildDataset([old, latest, makeProblem("b"), makeProblem("c")]))
+      .toThrow("at least 3 eligible");
+  });
+
+  it("rejects duplicate revisions and too-small datasets", () => {
+    expect(() => selectLatestProblemRevisions([makeProblem("a"), makeProblem("a")]))
+      .toThrow("duplicate problem revision");
+    expect(() => buildDataset([makeProblem("a"), makeProblem("b")]))
+      .toThrow("at least 3 eligible");
+  });
+
+  it("serializes JSONL with one record per line", () => {
+    const samples = buildDataset(["a", "b", "c"].map((id) => makeProblem(id))).samples.train;
+    const lines = toJsonl(samples).trim().split("\n");
+    expect(lines).toHaveLength(samples.length);
+    expect(lines.map((line) => JSON.parse(line).split)).toEqual(samples.map(() => "train"));
+  });
+});

@@ -45,7 +45,7 @@ describe("problem lifecycle", () => {
   });
 
   it("allows a user to retain a problem independently of machine and teacher approval", () => {
-    expect(() => recordHumanDecision({
+    expect(recordHumanDecision({
       ...approvedProblem,
       validation: { status: "pending", checks: [] },
       teacherReview: { status: "pending", findings: [], verifiedTags: [] },

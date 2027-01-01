@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { verifyProblemFacts } from "../../src/rules/verify.js";
+import { parseSgfPosition } from "../../src/rules/sgf.js";
 
 describe("rule verification", () => {
+  it("keeps the answer point empty in the imported setup position", () => {
+    const position = parseSgfPosition("(;GM[1]FF[4]SZ[9]AB[bc][cb][dc]AW[cc]PL[B])");
+    expect(position.board.get({ x: 2, y: 3 })).toBeNull();
+    expect(position.board.get({ x: 3, y: 2 })).toBe("B");
+  });
+
   it("verifies an atari capture from the SGF board facts", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]AB[bc][cb][dc]AW[cc]PL[B])",

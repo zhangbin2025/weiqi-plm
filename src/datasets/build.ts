@@ -13,7 +13,7 @@ export interface DatasetBuildResult {
   samples: Record<DatasetSplit, TrainingSample[]>;
   manifest: {
     schemaVersion: 1;
-    splitMethod: "stable-problem-hash-v1";
+    splitMethod: "stable-position-group-hash-v1";
     sourceProblemCount: number;
     eligibleProblemCount: number;
     sampleCount: number;
@@ -65,21 +65,34 @@ export function buildDataset(problems: ProblemRecord[]): DatasetBuildResult {
     throw new Error("at least 3 eligible, distinct problem IDs are required for train/dev/challenge splits");
   }
 
-  const ordered = [...eligible].sort((a, b) =>
-    stableKey(a.problemId).localeCompare(stableKey(b.problemId))
-    || a.problemId.localeCompare(b.problemId),
-  );
-  const trainCount = Math.max(1, Math.floor(ordered.length * 0.6));
-  const devCount = Math.max(1, Math.floor(ordered.length * 0.2));
-  if (trainCount + devCount >= ordered.length) {
-    throw new Error("not enough distinct problems to keep a non-empty challenge split");
+  const positionGroups = new Map<string, ProblemRecord[]>();
+  for (const problem of eligible) {
+    const fingerprint = stableKey(problem.sgf.replace(/\\s+/g, ""));
+    const group = positionGroups.get(fingerprint) ?? [];
+    group.push(problem);
+    positionGroups.set(fingerprint, group);
+  }
+  const orderedGroups = [...positionGroups.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([fingerprint, group]) => ({
+      fingerprint,
+      problems: group.sort((a, b) => a.problemId.localeCompare(b.problemId)),
+    }));
+  if (orderedGroups.length < 3) {
+    throw new Error("at least 3 distinct SGF positions are required for train/dev/challenge splits");
+  }
+  const trainGroupCount = Math.max(1, Math.floor(orderedGroups.length * 0.6));
+  const devGroupCount = Math.max(1, Math.floor(orderedGroups.length * 0.2));
+  if (trainGroupCount + devGroupCount >= orderedGroups.length) {
+    throw new Error("not enough distinct positions to keep a non-empty challenge split");
   }
 
   const assignment: Record<string, DatasetSplit> = {};
-  ordered.forEach((problem, index) => {
-    assignment[problem.problemId] = index < trainCount
+  orderedGroups.forEach((group, index) => {
+    const split: DatasetSplit = index < trainGroupCount
       ? "train"
-      : index < trainCount + devCount ? "dev" : "challenge";
+      : index < trainGroupCount + devGroupCount ? "dev" : "challenge";
+    for (const problem of group.problems) assignment[problem.problemId] = split;
   });
 
   const samples: Record<DatasetSplit, TrainingSample[]> = {
@@ -97,7 +110,7 @@ export function buildDataset(problems: ProblemRecord[]): DatasetBuildResult {
   }
 
   const splitProblemIds = (split: DatasetSplit) =>
-    ordered.filter((problem) => assignment[problem.problemId] === split)
+    eligible.filter((problem) => assignment[problem.problemId] === split)
       .map((problem) => problem.problemId).sort();
   const splitStats = (["train", "dev", "challenge"] as const).reduce((result, split) => {
     result[split] = {
@@ -130,7 +143,7 @@ export function buildDataset(problems: ProblemRecord[]): DatasetBuildResult {
     samples,
     manifest: {
       schemaVersion: 1,
-      splitMethod: "stable-problem-hash-v1",
+      splitMethod: "stable-position-group-hash-v1",
       sourceProblemCount: problems.length,
       eligibleProblemCount: eligible.length,
       sampleCount: Object.values(samples).reduce((sum, items) => sum + items.length, 0),

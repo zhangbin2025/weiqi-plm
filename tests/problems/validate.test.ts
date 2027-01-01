@@ -24,6 +24,36 @@ const baseProblem: ProblemRecord = {
 };
 
 describe("problem records", () => {
+  it("tracks model mastery only against teacher-verified dynamic knowledge tags", () => {
+    const problem: ProblemRecord = {
+      ...baseProblem,
+      modelAssessments: [{
+        modelVersion: "purpose-v4.2",
+        assessedAt: "2027-01-02T00:00:00.000Z",
+        assessments: [{ tag: "eye_making", status: "good", evidence: "Correctly explains the move's eye-making purpose." }],
+      }],
+    };
+    expect(validateProblem(problem)).toEqual([]);
+  });
+
+  it("rejects model mastery labels without teacher verification or evidence", () => {
+    const problem: ProblemRecord = {
+      ...baseProblem,
+      modelAssessments: [{
+        modelVersion: "purpose-v4.2",
+        assessedAt: "2027-01-02T00:00:00.000Z",
+        assessments: [
+          { tag: "挖", status: "good" },
+          { tag: "eye_making", status: "bad" },
+        ],
+      }],
+    };
+    expect(validateProblem(problem)).toEqual(expect.arrayContaining([
+      "model assessment tag is not teacher-verified: 挖",
+      "model assessment requires evidence for eye_making",
+    ]));
+  });
+
   it("accepts a reviewed candidate without treating it as retained", () => {
     expect(validateProblem(baseProblem)).toEqual([]);
     expect(getHumanReviewStatus(baseProblem)).toBe("pending");

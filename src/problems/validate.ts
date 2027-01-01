@@ -59,6 +59,31 @@ export function validateProblem(problem: ProblemRecord): string[] {
     verifiedTags.add(tag);
   }
 
+  const modelAssessmentKeys = new Set<string>();
+  for (const record of problem.modelAssessments ?? []) {
+    if (!record.modelVersion.trim()) errors.push("model assessment requires modelVersion");
+    if (!isTimestamp(record.assessedAt)) errors.push("model assessment requires an ISO assessedAt timestamp");
+    const assessmentTags = new Set<string>();
+    for (const assessment of record.assessments) {
+      if (!verifiedTags.has(assessment.tag)) {
+        errors.push(`model assessment tag is not teacher-verified: ${assessment.tag}`);
+      }
+      if (assessmentTags.has(assessment.tag)) {
+        errors.push(`duplicate model assessment tag: ${assessment.tag}`);
+      }
+      assessmentTags.add(assessment.tag);
+      if (!["good", "bad", "unassessed"].includes(assessment.status)) {
+        errors.push(`invalid model assessment status for tag: ${assessment.tag}`);
+      }
+      if (assessment.status !== "unassessed" && !assessment.evidence?.trim()) {
+        errors.push(`model assessment requires evidence for ${assessment.tag}`);
+      }
+    }
+    const key = `${record.modelVersion}@${record.assessedAt}`;
+    if (modelAssessmentKeys.has(key)) errors.push(`duplicate model assessment record: ${key}`);
+    modelAssessmentKeys.add(key);
+  }
+
   let previousDecisionAt = "";
   for (const event of problem.humanReview.events) {
     if (!isTimestamp(event.decidedAt)) {

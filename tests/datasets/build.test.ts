@@ -62,6 +62,14 @@ describe("dataset builder", () => {
     }
   });
 
+  it("keeps identical SGF positions together to prevent cross-split leakage", () => {
+    const problems = ["a", "b", "c", "d"].map((id) => makeProblem(id));
+    const duplicate = makeProblem("e");
+    expect(duplicate.sgf).toBe(problems[0]?.sgf);
+    const dataset = buildDataset([...problems, duplicate]);
+    expect(dataset.assignment.a).toBe(dataset.assignment.e);
+  });
+
   it("uses only the latest revision, including its latest human decision", () => {
     const old = makeProblem("same", 1, "retained");
     const latest = makeProblem("same", 2, "discarded");

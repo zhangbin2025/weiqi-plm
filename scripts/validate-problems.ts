@@ -43,7 +43,7 @@ if (index.schemaVersion !== 1 || !Array.isArray(index.problems)) {
 }
 const seenPaths = new Set<string>();
 const failures: string[] = [];
-const counts = { passed: 0, pending: 0, failed: 0, changed: 0, retained: 0 };
+const counts = { passed: 0, pending: 0, failed: 0, changed: 0, retained: 0, teacherApproved: 0, needsRevision: 0 };
 for (const entry of index.problems) {
   if (!/^problems\/[a-zA-Z0-9_-]+\/v[1-9][0-9]*\.json$/.test(entry.path)) {
     failures.push(`${entry.problemId}: invalid index path ${entry.path}`);
@@ -62,8 +62,8 @@ for (const entry of index.problems) {
     }
 
     // The source provider is written only by the explicit PLM "收录" action.
-    // Backfill that user curation event for historical imports; never approve
-    // teacherReview here.
+    // Backfill that user curation event for historical imports. ChatGPT review
+    // decisions are applied only for IDs explicitly listed in the review manifest.
     if (problem.source?.provider === "weiqi-bot-builtin-library") {
       const conceptTag = sourceConceptTag(problem.source.puzzleType);
       if (conceptTag && !problem.tags.includes(conceptTag)) problem.tags.push(conceptTag);
@@ -83,8 +83,43 @@ for (const entry of index.problems) {
       failures.push(`${entry.path}: ${result.errors.join("; ")}`);
       continue;
     }
+    if (needsRevisionIds.has(result.problem.problemId)) {
+      result.problem.teacherReview = {
+        status: "needs_revision",
+        findings: [reviewManifest.needsRevisionFinding],
+        verifiedTags: [],
+      };
+    } else if (approvedIds.has(result.problem.problemId)) {
+      const conceptTag = sourceConceptTag(result.problem.source?.puzzleType);
+      if (result.machineStatus === "passed"
+          && result.problem.source?.answerRole === "correct"
+          && conceptTag) {
+        result.problem.teacherReview = {
+          status: "approved",
+          reviewedAt: reviewManifest.reviewedAt,
+          findings: [reviewManifest.findingsByPuzzleType[result.problem.source.puzzleType]
+            ?? "ChatGPT审核：仅确认基础题型标签，不推断未核实的细分棋理。"],
+          verifiedTags: [conceptTag],
+        };
+      } else {
+        result.problem.teacherReview = {
+          status: "pending",
+          findings: ["ChatGPT暂不批准：来源答案角色、基础题型或机器事实核验未满足审核条件。"],
+          verifiedTags: [],
+        };
+      }
+    }
+
+    const reviewErrors = validateProblem(result.problem);
+    if (reviewErrors.length) {
+      failures.push(`${entry.path}: ${reviewErrors.join("; ")}`);
+      continue;
+    }
+
     counts[result.machineStatus]++;
     if (getHumanReviewStatus(result.problem) === "retained") counts.retained++;
+    if (result.problem.teacherReview.status === "approved") counts.teacherApproved++;
+    if (result.problem.teacherReview.status === "needs_revision") counts.needsRevision++;
     const updated = JSON.stringify(result.problem, null, 2) + "\n";
     if (updated !== original) {
       await writeFile(entry.path, updated);

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-capture-011",
+  "revision": 1,
+  "createdAt": "2027-01-01T12:00:06.000Z",
+  "difficultyKyu": 22,
+  "tags": [
+    "atari",
+    "capture"
+  ],
+  "designGoal": "黑先。白棋3子直线棋块，仅剩一口气。找出黑棋唯一能提掉整块白棋的落点。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[dd][df][ec][eg][fd][fe][ff]AW[ed][ee][ef]PL[B])",
+  "answer": {
+    "moves": [
+      "de"
+    ],
+    "explanation": "黑1下在 de，占据白棋3子棋块唯一的最后一口气，合法提掉整块白棋。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:atari",
+        "status": "passed",
+        "evidence": "1 adjacent group was in atari before the answer"
+      },
+      {
+        "id": "tag:capture",
+        "status": "passed",
+        "evidence": "3 stones captured by the answer"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T12:00:06.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "atari",
+      "capture"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

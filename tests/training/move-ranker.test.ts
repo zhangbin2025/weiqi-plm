@@ -32,6 +32,7 @@ describe("move ranker", () => {
     const model = trainMoveRanker(examples, { epochs: 5 });
     expect(model.weights).toHaveLength(model.featureNames.length);
     expect(model.modelType).toBe("linear-softmax-go-move-ranker");
+    expect(model.qualification).toBe("smoke-test-only-not-for-promotion");
     const result = evaluateMoveRanker(model, examples);
     expect(result.problemCount).toBe(1);
     expect(result.qualification).toBe("insufficient-independent-problems");

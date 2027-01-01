@@ -1,0 +1,133 @@
+import { createHash } from "node:crypto";
+import { extractTrainingSamples } from "./extract.js";
+import { validateProblem } from "../problems/validate.js";
+import { getHumanReviewStatus, type ProblemRecord } from "../problems/types.js";
+import type { TrainingSample } from "./types.js";
+
+export type DatasetSplit = "train" | "dev" | "challenge";
+
+export interface DatasetBuildResult {
+  schemaVersion: 1;
+  assignment: Record<string, DatasetSplit>;
+  samples: Record<DatasetSplit, TrainingSample[]>;
+  manifest: {
+    schemaVersion: 1;
+    splitMethod: "stable-problem-hash-v1";
+    sourceProblemCount: number;
+    eligibleProblemCount: number;
+    sampleCount: number;
+    splits: Record<DatasetSplit, { problemCount: number; sampleCount: number; problemIds: string[] }>;
+  };
+}
+
+function stableKey(problemId: string): string {
+  return createHash("sha256").update(problemId).digest("hex");
+}
+
+export function selectLatestProblemRevisions(problems: ProblemRecord[]): ProblemRecord[] {
+  const latest = new Map<string, ProblemRecord>();
+  const seenRevisions = new Set<string>();
+  for (const problem of problems) {
+    const key = `${problem.problemId}@${problem.revision}`;
+    if (seenRevisions.has(key)) throw new Error(`duplicate problem revision: ${key}`);
+    seenRevisions.add(key);
+    const previous = latest.get(problem.problemId);
+    if (!previous || problem.revision > previous.revision) latest.set(problem.problemId, problem);
+  }
+  return [...latest.values()].sort((a, b) => a.problemId.localeCompare(b.problemId));
+}
+
+export function buildDataset(problems: ProblemRecord[]): DatasetBuildResult {
+  const latest = selectLatestProblemRevisions(problems);
+  for (const problem of latest) {
+    const errors = validateProblem(problem);
+    if (errors.length) throw new Error(`${problem.problemId}@${problem.revision}: ${errors.join("; ")}`);
+  }
+
+  const eligible = latest.filter((problem) =>
+    getHumanReviewStatus(problem) === "retained"
+    && problem.validation.status === "passed"
+    && problem.teacherReview.status === "approved"
+    && problem.teacherReview.verifiedTags.length > 0,
+  );
+  if (eligible.length < 3) {
+    throw new Error("at least 3 eligible, distinct problem IDs are required for train/dev/challenge splits");
+  }
+
+  const ordered = [...eligible].sort((a, b) =>
+    stableKey(a.problemId).localeCompare(stableKey(b.problemId))
+    || a.problemId.localeCompare(b.problemId),
+  );
+  const trainCount = Math.max(1, Math.floor(ordered.length * 0.6));
+  const devCount = Math.max(1, Math.floor(ordered.length * 0.2));
+  if (trainCount + devCount >= ordered.length) {
+    throw new Error("not enough distinct problems to keep a non-empty challenge split");
+  }
+
+  const assignment: Record<string, DatasetSplit> = {};
+  ordered.forEach((problem, index) => {
+    assignment[problem.problemId] = index < trainCount
+      ? "train"
+      : index < trainCount + devCount ? "dev" : "challenge";
+  });
+
+  const samples: Record<DatasetSplit, TrainingSample[]> = {
+    train: [], dev: [], challenge: [],
+  };
+  for (const problem of eligible) {
+    const split = assignment[problem.problemId];
+    if (!split) throw new Error(`missing split assignment for ${problem.problemId}`);
+    for (const sample of extractTrainingSamples(problem)) {
+      samples[split].push({ ...sample, split });
+    }
+  }
+  for (const split of Object.keys(samples) as DatasetSplit[]) {
+    samples[split].sort((a, b) => a.sampleId.localeCompare(b.sampleId));
+  }
+
+  const splitProblemIds = (split: DatasetSplit) =>
+    ordered.filter((problem) => assignment[problem.problemId] === split)
+      .map((problem) => problem.problemId).sort();
+  const splitStats = (["train", "dev", "challenge"] as const).reduce((result, split) => {
+    result[split] = {
+      problemCount: splitProblemIds(split).length,
+      sampleCount: samples[split].length,
+      problemIds: splitProblemIds(split),
+    };
+    return result;
+  }, {} as DatasetBuildResult["manifest"]["splits"]);
+
+  const allAssigned = Object.values(assignment);
+  if (!allAssigned.includes("train") || !allAssigned.includes("dev") || !allAssigned.includes("challenge")) {
+    throw new Error("dataset split is incomplete");
+  }
+  const problemSplitCount = new Map<string, number>();
+  for (const split of ["train", "dev", "challenge"] as const) {
+    for (const sample of samples[split]) {
+      problemSplitCount.set(sample.source.problemId, (problemSplitCount.get(sample.source.problemId) ?? 0) + 1);
+    }
+  }
+  if ([...problemSplitCount.keys()].some((problemId) =>
+    ["train", "dev", "challenge"].filter((split) =>
+      samples[split as DatasetSplit].some((sample) => sample.source.problemId === problemId),
+    ).length !== 1,
+  )) throw new Error("problem leakage detected across dataset splits");
+
+  return {
+    schemaVersion: 1,
+    assignment,
+    samples,
+    manifest: {
+      schemaVersion: 1,
+      splitMethod: "stable-problem-hash-v1",
+      sourceProblemCount: problems.length,
+      eligibleProblemCount: eligible.length,
+      sampleCount: Object.values(samples).reduce((sum, items) => sum + items.length, 0),
+      splits: splitStats,
+    },
+  };
+}
+
+export function toJsonl(samples: TrainingSample[]): string {
+  return samples.length ? samples.map((sample) => JSON.stringify(sample)).join("\n") + "\n" : "";
+}

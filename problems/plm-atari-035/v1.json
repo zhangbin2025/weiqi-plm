@@ -50,6 +50,11 @@
     ]
   },
   "humanReview": {
-    "events": []
+    "events": [
+      {
+        "decision": "discarded",
+        "decidedAt": "2027-01-01T13:13:58.309Z"
+      }
+    ]
   }
 }

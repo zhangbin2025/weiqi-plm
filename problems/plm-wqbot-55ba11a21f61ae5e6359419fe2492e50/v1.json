@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-55ba11a21f61ae5e6359419fe2492e50",
+  "revision": 1,
+  "createdAt": "2027-01-01T15:24:17.353Z",
+  "difficultyKyu": 14,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_手筋",
+    "source_rank_14K"
+  ],
+  "designGoal": "来源题型：手筋；原题：#77403。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AB[ec]AW[be]AW[ce]AW[ge]AW[he]AB[eg]AB[eh](;C[正解图];B[ee])(;C[失败图];B[ef];W[ee])(;C[失败图];B[ed];W[ee]))",
+  "answer": {
+    "moves": [
+      "ee"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "ee"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "incorrect",
+      "moves": [
+        "ef",
+        "ee"
+      ]
+    },
+    {
+      "id": "variation-0003",
+      "purpose": "incorrect",
+      "moves": [
+        "ed",
+        "ee"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/55ba11a21f61ae5e6359419fe2492e50",
+    "sourceProblemId": "wqbot-55ba11a21f61ae5e6359419fe2492e50",
+    "title": "#77403",
+    "puzzleType": "手筋",
+    "difficulty": "14K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-01T15:24:17.353Z",
+    "answerRole": "correct"
+  }
+}

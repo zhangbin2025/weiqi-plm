@@ -3,7 +3,7 @@ import { parseSgfPosition, replaySgf } from "./sgf.js";
 import { GoBoard, type StoneColor } from "./board.js";
 import type { SgfPosition } from "./sgf.js";
 
-const supportedTags = new Set(["atari", "capture", "connection"]);
+const supportedTags = new Set(["atari", "capture", "connection", "escape"]);
 
 export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer" | "tags">): {
   status: "passed" | "failed" | "pending";
@@ -37,6 +37,7 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
   let captures = 0;
   let atariFacts = 0;
   let connectionFacts = 0;
+  let escapeFacts = 0;
   try {
     for (const coordinate of problem.answer.moves) {
       if (!/^[a-s]{2}$/.test(coordinate)) throw new Error("invalid answer coordinate: " + coordinate);
@@ -45,8 +46,12 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
         y: coordinate.charCodeAt(1) - 97,
         color: toPlay,
       };
+      const endangeredFriendly = board.groups(toPlay).filter((group) => group.liberties.length === 1
+        && group.liberties[0]?.x === move.x && group.liberties[0]?.y === move.y);
       const result = board.play(move);
       captures += result.captured.length;
+      if (endangeredFriendly.length > 0 && result.captured.length === 0
+        && result.board.groupAt(move).liberties.length > 1) escapeFacts++;
       atariFacts += result.atariGroupsBefore.length;
       if (result.connectedGroupsBefore.length >= 2) connectionFacts++;
       board = result.board;
@@ -67,6 +72,8 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
       checks.push({ id: "tag:capture", status: captures > 0 ? "passed" : "failed", evidence: `${captures} stones captured by the answer` });
     } else if (tag === "atari") {
       checks.push({ id: "tag:atari", status: atariFacts > 0 ? "passed" : "failed", evidence: `${atariFacts} adjacent groups were in atari before the answer` });
+    } else if (tag === "escape") {
+      checks.push({ id: "tag:escape", status: escapeFacts > 0 ? "passed" : "failed", evidence: `${escapeFacts} moves extended a friendly group from one liberty to more than one without capturing` });
     } else if (tag === "connection") {
       checks.push({ id: "tag:connection", status: connectionFacts > 0 ? "passed" : "failed", evidence: `${connectionFacts} answer moves joined at least two previously separate friendly groups` });
     }

@@ -34,6 +34,16 @@ describe("rule verification", () => {
     expect(result.status).toBe("failed");
   });
 
+  it("verifies an escape that extends a friendly group from its last liberty", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]AB[bc][cb][dc]AW[cc]PL[W])",
+      answer: { moves: ["cd"], explanation: "White extends from its only liberty and saves the group." },
+      tags: ["escape"],
+    });
+    expect(result.status).toBe("passed");
+    expect(result.checks.find((check) => check.id === "tag:escape")?.evidence).toContain("extended a friendly group");
+  });
+
   it("does not claim a rule concept is verified when no verifier exists", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]PL[B])",

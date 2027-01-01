@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { evaluateMoveRanker, uniqueMoveExamples, type MoveRankerModel } from "../src/training/move-ranker.js";
 import type { TrainingSample } from "../src/datasets/types.js";
@@ -6,12 +7,20 @@ async function loadSamples(path: string): Promise<TrainingSample[]> {
   const content = await readFile(path, "utf8");
   return content.split("\n").filter(Boolean).map((line) => JSON.parse(line) as TrainingSample);
 }
-const model = JSON.parse(await readFile("dist/model/move-ranker.json", "utf8")) as MoveRankerModel;
+const modelBytes = await readFile("dist/model/move-ranker.json");
+const model = JSON.parse(modelBytes.toString("utf8")) as MoveRankerModel;
+const modelSha256 = createHash("sha256").update(modelBytes).digest("hex");
+const devBytes = await readFile("dist/dataset/dev.jsonl");
+const challengeBytes = await readFile("dist/dataset/challenge.jsonl");
 const dev = evaluateMoveRanker(model, uniqueMoveExamples(await loadSamples("dist/dataset/dev.jsonl")));
 const challenge = evaluateMoveRanker(model, uniqueMoveExamples(await loadSamples("dist/dataset/challenge.jsonl")));
 const report = {
   schemaVersion: 1,
   modelType: model.modelType,
+  modelSha256,
+  sourceCommit: process.env.GITHUB_SHA ?? "local",
+  devDatasetSha256: createHash("sha256").update(devBytes).digest("hex"),
+  challengeDatasetSha256: createHash("sha256").update(challengeBytes).digest("hex"),
   evaluationTask: "first-answer-move-ranking",
   dev,
   challenge,

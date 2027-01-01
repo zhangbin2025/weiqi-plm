@@ -18,7 +18,7 @@ export function createNextRevision(
     supersedes: previous.revision,
     createdAt,
     validation: { status: "pending", checks: [] },
-    teacherReview: { status: "pending", findings: [] },
+    teacherReview: { status: "pending", findings: [], verifiedTags: [] },
     humanReview: { events: [] },
   };
   const errors = validateProblem(next);

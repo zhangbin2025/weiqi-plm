@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-connection-038",
+  "revision": 1,
+  "createdAt": "2027-01-01T20:30:00.000Z",
+  "difficultyKyu": 20,
+  "tags": [
+    "connection"
+  ],
+  "designGoal": "黑先。上下两颗黑子之间只隔一个空点，找出能把两块棋直接连成一块的落点。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[dc][de]PL[B])",
+  "answer": {
+    "moves": [
+      "dd"
+    ],
+    "explanation": "黑1下在两颗黑子之间，同时连接原本分离的两块黑棋。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:connection",
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T20:30:00.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "connection"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

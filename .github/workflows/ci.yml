@@ -23,4 +23,6 @@ jobs:
       - run: npm test
       - run: npm run validate:problems
       - run: npm run build:dataset
+      - run: npm run train:baseline
+      - run: npm run evaluate:baseline
       - run: npm run check:miniapp

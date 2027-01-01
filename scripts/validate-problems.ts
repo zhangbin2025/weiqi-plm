@@ -16,21 +16,13 @@ interface ProblemIndex {
   }>;
 }
 
-const sourceConceptTag = (puzzleType: string | undefined): string | undefined => ({
-  "死活": "concept_life_and_death",
-  "手筋": "concept_tesuji",
-  "对杀": "concept_capturing_race",
-  "布局": "concept_opening",
-  "官子": "concept_endgame",
-  "中盘": "concept_middle_game",
-  "棋理": "concept_go_principles",
-} as Record<string, string>)[puzzleType ?? ""];
-
 const reviewManifest = JSON.parse(await readFile("reviews/chatgpt-teacher-review-2027-01-02.json", "utf8")) as {
   reviewedAt: string;
   approvedProblemIds: string[];
   needsRevisionProblemIds: string[];
   findingsByPuzzleType: Record<string, string>;
+  verifiedTagsByProblemId?: Record<string, string[]>;
+  findingsByProblemId?: Record<string, string>;
   needsRevisionFinding: string;
 };
 const approvedIds = new Set(reviewManifest.approvedProblemIds);
@@ -90,16 +82,21 @@ for (const entry of index.problems) {
         verifiedTags: [],
       };
     } else if (approvedIds.has(result.problem.problemId)) {
-      const conceptTag = sourceConceptTag(result.problem.source?.puzzleType);
+      const reviewedTags = reviewManifest.verifiedTagsByProblemId?.[result.problem.problemId]
+        ?? result.problem.teacherReview.verifiedTags;
       if (result.machineStatus === "passed"
           && result.problem.source?.answerRole === "correct"
-          && conceptTag) {
+          && reviewedTags.length > 0) {
+        for (const tag of reviewedTags) {
+          if (!result.problem.tags.includes(tag)) result.problem.tags.push(tag);
+        }
         result.problem.teacherReview = {
           status: "approved",
           reviewedAt: reviewManifest.reviewedAt,
-          findings: [reviewManifest.findingsByPuzzleType[result.problem.source.puzzleType]
-            ?? "ChatGPT审核：仅确认基础题型标签，不推断未核实的细分棋理。"],
-          verifiedTags: [conceptTag],
+          findings: [reviewManifest.findingsByProblemId?.[result.problem.problemId]
+            ?? reviewManifest.findingsByPuzzleType[result.problem.source.puzzleType]
+            ?? "ChatGPT逐题审核已确认对应棋理标签。"],
+          verifiedTags: reviewedTags,
         };
       } else {
         result.problem.teacherReview = {

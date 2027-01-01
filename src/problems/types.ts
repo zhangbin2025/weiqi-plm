@@ -1,4 +1,5 @@
 export type CheckStatus = "passed" | "failed" | "pending";
+export type ModelKnowledgeStatus = "good" | "bad" | "unassessed";
 
 export interface RuleCheck {
   id: string;
@@ -16,6 +17,19 @@ export interface ProblemReviewEvent {
   decision: "retained" | "discarded" | "voided";
   decidedAt: string;
   reason?: string;
+}
+
+export interface ModelKnowledgeAssessment {
+  tag: string;
+  status: ModelKnowledgeStatus;
+  evidence?: string;
+  outputRef?: string;
+}
+
+export interface ModelAssessmentRecord {
+  modelVersion: string;
+  assessedAt: string;
+  assessments: ModelKnowledgeAssessment[];
 }
 
 export interface ProblemRecord {
@@ -43,6 +57,8 @@ export interface ProblemRecord {
     findings: string[];
     verifiedTags: string[];
   };
+  /** Per-model performance on each teacher-verified knowledge point. Missing entries mean unassessed. */
+  modelAssessments?: ModelAssessmentRecord[];
   humanReview: {
     events: ProblemReviewEvent[];
   };

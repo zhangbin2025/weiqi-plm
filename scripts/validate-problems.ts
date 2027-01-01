@@ -6,7 +6,7 @@ async function findProblemFiles(directory: string): Promise<string[]> {
   const entries = await readdir(directory, { withFileTypes: true });
   const files: string[] = [];
   for (const entry of entries) {
-    if (entry.name.startsWith(".")) continue;
+    if (entry.name.startsWith(".") || entry.name === "index.json") continue;
     const fullPath = path.join(directory, entry.name);
     if (entry.isDirectory()) files.push(...await findProblemFiles(fullPath));
     else if (entry.isFile() && entry.name.endsWith(".json")) files.push(fullPath);

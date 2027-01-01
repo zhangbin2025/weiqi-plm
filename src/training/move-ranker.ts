@@ -26,6 +26,7 @@ export interface MoveExample {
 export interface MoveRankerModel {
   schemaVersion: 1;
   modelType: "linear-softmax-go-move-ranker";
+  qualification: "smoke-test-only-not-for-promotion";
   featureNames: string[];
   weights: number[];
   trainingProblemCount: number;
@@ -184,6 +185,7 @@ export function trainMoveRanker(
   return {
     schemaVersion: 1,
     modelType: "linear-softmax-go-move-ranker",
+    qualification: "smoke-test-only-not-for-promotion",
     featureNames: [...FEATURE_NAMES],
     weights,
     trainingProblemCount: examples.length,

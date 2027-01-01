@@ -1,6 +1,7 @@
 import type { ProblemRecord, RuleCheck } from "../problems/types.js";
 import { parseSgfPosition, replaySgf } from "./sgf.js";
-import type { StoneColor } from "./board.js";
+import { GoBoard, type StoneColor } from "./board.js";
+import type { SgfPosition } from "./sgf.js";
 
 const supportedTags = new Set(["atari", "capture"]);
 
@@ -9,7 +10,7 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
   checks: RuleCheck[];
 } {
   const checks: RuleCheck[] = [];
-  let position;
+  let position: SgfPosition;
   try {
     position = parseSgfPosition(problem.sgf);
     checks.push({ id: "sgf_parse", status: "passed", evidence: `valid ${position.size}x${position.size} SGF position` });
@@ -18,7 +19,7 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
     return { status: "failed", checks };
   }
 
-  let board;
+  let board: GoBoard;
   let toPlay: StoneColor;
   try {
     ({ board, toPlay } = replaySgf(position));

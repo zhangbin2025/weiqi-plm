@@ -7,13 +7,13 @@
   "tags": [
     "atari"
   ],
-  "designGoal": "黑先。白棋中腹一子有两口气，黑棋应先紧住上方气口，形成打吃。",
+  "designGoal": "黑先。白棋中腹一子有两口气，黑棋应先紧住下方气口，形成打吃。",
   "sgf": "(;GM[1]FF[4]SZ[9]AB[cd][ed]AW[dd]PL[B])",
   "answer": {
     "moves": [
-      "db"
+      "dc"
     ],
-    "explanation": "黑1落在白棋上方气口，使白棋只剩另一口气，形成打吃。"
+    "explanation": "黑1落在白棋的一口气上，使白棋只剩另一口气，形成打吃。"
   },
   "variations": [],
   "validation": {

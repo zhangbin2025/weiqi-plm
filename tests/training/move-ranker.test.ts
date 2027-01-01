@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { evaluateMoveRanker, trainMoveRanker, uniqueMoveExamples } from "../../src/training/move-ranker.js";
+import { evaluateMoveRanker, FEATURE_NAMES, trainMoveRanker, uniqueMoveExamples } from "../../src/training/move-ranker.js";
 import type { TrainingSample } from "../../src/datasets/types.js";
 
 function sample(problemId: string, move: string, concept: string): TrainingSample {
@@ -7,7 +7,7 @@ function sample(problemId: string, move: string, concept: string): TrainingSampl
     schemaVersion: 1,
     sampleId: `${problemId}@1:${concept}`,
     source: { problemId, revision: 1 },
-    input: { sgf: "(;GM[1]FF[4]SZ[9]AB[cc]AW[dd];B[ee])", difficultyKyu: 15 },
+    input: { sgf: "(;GM[1]FF[4]SZ[9]AB[ce][ee][df]AW[de])", difficultyKyu: 15 },
     target: { concept, moves: [move], explanation: "Capture." },
     split: "train",
   };
@@ -21,7 +21,16 @@ describe("move ranker", () => {
     ]);
     expect(examples).toHaveLength(1);
     expect(examples[0]?.candidates.length).toBeGreaterThan(1);
-    expect(examples[0]?.target).toBe("de");
+    expect(examples[0]?.target).toBe("dd");
+  });
+
+  it("encodes the answer capture and adjacent atari as board-derived candidate features", () => {
+    const example = uniqueMoveExamples([sample("p1", "dd", "capture")])[0];
+    const target = example?.candidates.find((candidate) => candidate.coordinate === "dd");
+    expect(target).toBeDefined();
+    expect(target?.features[FEATURE_NAMES.indexOf("enemy_atari_groups")]).toBe(1);
+    expect(target?.features[FEATURE_NAMES.indexOf("captured_stones")]).toBeGreaterThan(0);
+    expect(target?.features[FEATURE_NAMES.indexOf("captured_groups")]).toBe(1);
   });
 
   it("trains and evaluates a deterministic legal-move ranking model", () => {
@@ -39,7 +48,7 @@ describe("move ranker", () => {
   });
 
   it("rejects an illegal target move", () => {
-    expect(() => uniqueMoveExamples([sample("p1", "cc", "capture")]))
+    expect(() => uniqueMoveExamples([sample("p1", "ce", "capture")]))
       .toThrow("not a legal candidate");
   });
 });

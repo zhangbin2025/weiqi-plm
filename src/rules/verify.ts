@@ -80,7 +80,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       if (!/^[a-s]{2}$/.test(coordinate)) throw new Error("invalid answer coordinate: " + coordinate);
       const move = {
         x: coordinate.charCodeAt(0) - 97,
-        y: coordinate.charCodeAt(0) - 97,
+        y: coordinate.charCodeAt(1) - 97,
         color: toPlay,
       };
       const endangeredFriendly = board.groups(toPlay).filter((group) => group.liberties.length === 1

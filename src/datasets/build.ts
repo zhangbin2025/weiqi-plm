@@ -67,7 +67,7 @@ export function buildDataset(problems: ProblemRecord[]): DatasetBuildResult {
 
   const positionGroups = new Map<string, ProblemRecord[]>();
   for (const problem of eligible) {
-    const fingerprint = stableKey(problem.sgf.replace(/\\s+/g, ""));
+    const fingerprint = stableKey(problem.sgf.replace(/\s+/g, ""));
     const group = positionGroups.get(fingerprint) ?? [];
     group.push(problem);
     positionGroups.set(fingerprint, group);

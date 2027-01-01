@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-01133be49390e3243e72d8ad85109523",
+  "revision": 1,
+  "createdAt": "2027-01-01T15:31:02.173Z",
+  "difficultyKyu": 14,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_死活",
+    "source_rank_14K+"
+  ],
+  "designGoal": "来源题型：死活；原题：#77707。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[fa]AW[ga]AW[ha]AW[ab]AB[db]AB[eb]AB[fb]AB[gb]AW[hb]AW[ac]AW[cc]AW[dc]AW[ec]AB[fc]AB[gc]AW[hc]AW[ad]AB[cd]AW[dd]AW[ed]AW[fd]AB[gd]AW[hd]AW[ae]AB[de]AW[ee]AW[fe]AB[ge]AW[he]AB[ie]AW[af]AB[ef]AW[ff]AW[gf]AB[hf]AB[if]AW[ag]AW[dg]AB[fg]AB[gg]AW[hg]AW[ah]AW[ch]AW[hh](;C[正解图];B[bc];W[cb];B[bb];W[ca];B[ba];W[da];B[ea])(;C[失败图];B[bc];W[cb];B[ca];W[bb])(;C[失败图];B[bc];W[cb];B[bb];W[ca];B[da];W[ea])(;C[失败图];B[cb];W[bc]))",
+  "answer": {
+    "moves": [
+      "bc",
+      "cb",
+      "bb",
+      "ca",
+      "ba",
+      "da",
+      "ea"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "bc",
+        "cb",
+        "bb",
+        "ca",
+        "ba",
+        "da",
+        "ea"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "incorrect",
+      "moves": [
+        "bc",
+        "cb",
+        "ca",
+        "bb"
+      ]
+    },
+    {
+      "id": "variation-0003",
+      "purpose": "incorrect",
+      "moves": [
+        "bc",
+        "cb",
+        "bb",
+        "ca",
+        "da",
+        "ea"
+      ]
+    },
+    {
+      "id": "variation-0004",
+      "purpose": "incorrect",
+      "moves": [
+        "cb",
+        "bc"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/01133be49390e3243e72d8ad85109523",
+    "sourceProblemId": "wqbot-01133be49390e3243e72d8ad85109523",
+    "title": "#77707",
+    "puzzleType": "死活",
+    "difficulty": "14K+",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-01T15:31:02.173Z",
+    "answerRole": "correct"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-capture-004",
+  "revision": 1,
+  "createdAt": "2027-01-01T11:40:18.233Z",
+  "difficultyKyu": 18,
+  "tags": [
+    "atari",
+    "capture"
+  ],
+  "designGoal": "黑先。白棋三子连成一块，外围只留一个缺口。判断黑棋应从哪里收紧气数并完成提子。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[bc][cb][cd][db][dd][fc][eb]AW[cc][dc][ec]PL[B])",
+  "answer": {
+    "moves": [
+      "ed"
+    ],
+    "explanation": "黑1下在 ed，填掉白棋三子连块仅剩的一口气，合法提掉三颗白子。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:atari",
+        "status": "passed",
+        "evidence": "1 adjacent group was in atari before the answer"
+      },
+      {
+        "id": "tag:capture",
+        "status": "passed",
+        "evidence": "3 stones captured by the answer"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T11:40:18.233Z",
+    "findings": [],
+    "verifiedTags": [
+      "atari",
+      "capture"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-capture-032",
+  "revision": 1,
+  "createdAt": "2027-01-01T20:10:00.000Z",
+  "difficultyKyu": 19,
+  "tags": [
+    "capture"
+  ],
+  "designGoal": "黑先。白棋一子仅剩右侧最后一口气，黑棋落子提掉白子。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[cd][dd][de]AW[ed]PL[B])",
+  "answer": {
+    "moves": [
+      "ee"
+    ],
+    "explanation": "黑1填住白子的最后一口气，提掉白子。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:capture",
+        "status": "passed",
+        "evidence": "1 stones captured by the answer"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T20:10:00.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "capture"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

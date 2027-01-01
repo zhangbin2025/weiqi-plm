@@ -45,8 +45,24 @@
     }
   ],
   "validation": {
-    "status": "pending",
-    "checks": []
+    "status": "failed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "2 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "failed",
+        "evidence": "move is on an occupied point"
+      }
+    ]
   },
   "teacherReview": {
     "status": "pending",

@@ -26,7 +26,7 @@ describe("rule verification", () => {
 
   it("rejects an illegal suicide answer", () => {
     const result = verifyProblemFacts({
-      sgf: "(;GM[1]FF[4]SZ[9]AB[bc][cb][dc][cd]PL[B])",
+      sgf: "(;GM[1]FF[4]SZ[9]AW[bc][cb][dc][cd]PL[B])",
       answer: { moves: ["cc"], explanation: "Illegal move." },
       tags: ["capture"],
     });

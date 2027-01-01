@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-capture-001",
+  "revision": 1,
+  "createdAt": "2027-01-01T11:10:00.000Z",
+  "difficultyKyu": 20,
+  "tags": [
+    "atari",
+    "capture"
+  ],
+  "designGoal": "黑先，白棋只有一口气。黑棋应下在哪里？",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[bc][cb][dc]AW[cc]PL[B])",
+  "answer": {
+    "moves": [
+      "cd"
+    ],
+    "explanation": "黑1落在白棋最后一口气 cd，提掉白棋一子。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:atari",
+        "status": "passed",
+        "evidence": "1 adjacent group was in atari before the answer"
+      },
+      {
+        "id": "tag:capture",
+        "status": "passed",
+        "evidence": "1 stone captured by the answer"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T11:11:00.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "atari",
+      "capture"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

@@ -48,6 +48,12 @@ export function validateProblem(problem: ProblemRecord): string[] {
        !isTimestamp(problem.teacherReview.reviewedAt))) {
     errors.push("approved teacher review requires reviewedAt");
   }
+  const verifiedTags = new Set<string>();
+  for (const tag of problem.teacherReview.verifiedTags) {
+    if (!problem.tags.includes(tag)) errors.push(`verified tag is not a problem tag: ${tag}`);
+    if (verifiedTags.has(tag)) errors.push(`duplicate verified tag: ${tag}`);
+    verifiedTags.add(tag);
+  }
 
   let previousDecisionAt = "";
   for (const event of problem.humanReview.events) {

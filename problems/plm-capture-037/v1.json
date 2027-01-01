@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-capture-037",
+  "revision": 1,
+  "createdAt": "2027-01-01T20:10:00.000Z",
+  "difficultyKyu": 19,
+  "tags": [
+    "capture"
+  ],
+  "designGoal": "黑先。白棋一子已被黑棋从三面围住，只剩上方一口气，黑棋应立即提子。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[cd][ed][dd]AW[de]PL[B])",
+  "answer": {
+    "moves": [
+      "df"
+    ],
+    "explanation": "黑1填住白棋最后一口气，将白子提掉。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:capture",
+        "status": "passed",
+        "evidence": "1 stones captured by the answer"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T20:10:00.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "capture"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

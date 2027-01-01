@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-cutting-025",
+  "revision": 1,
+  "createdAt": "2027-01-01T13:12:00.000Z",
+  "difficultyKyu": 19,
+  "tags": [
+    "cutting"
+  ],
+  "designGoal": "黑先。两块白棋彼此分离，中间的要点不能让白棋顺利连通。找出从中间楔入、同时贴近两块白棋的断点。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AW[dc][de]PL[B])",
+  "answer": {
+    "moves": [
+      "dd"
+    ],
+    "explanation": "黑1下在 dd，楔入两块白棋之间，使双方仍保持分离，形成局部切断。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:cutting",
+        "status": "passed",
+        "evidence": "1 moves wedged between at least two distinct adjacent enemy groups without capturing"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T13:13:00.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "cutting"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

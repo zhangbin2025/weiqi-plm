@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-atari-024",
+  "revision": 1,
+  "createdAt": "2027-01-01T13:12:00.000Z",
+  "difficultyKyu": 20,
+  "tags": [
+    "atari"
+  ],
+  "designGoal": "黑先。白棋只有两口气，黑棋不能急于提子。找出能把白棋打吃、制造下一手提子威胁的落点。",
+  "sgf": "(;GM[1]FF[4]SZ[9]AB[bc][cb]AW[cc]PL[B])",
+  "answer": {
+    "moves": [
+      "dc"
+    ],
+    "explanation": "黑1下在 dc，将白棋气数减为一口，形成打吃；此手并未提子。"
+  },
+  "variations": [],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF position"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 legal main-line moves replayed"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer move"
+      },
+      {
+        "id": "tag:atari",
+        "status": "passed",
+        "evidence": "1 adjacent groups were in atari before the answer or after the move"
+      }
+    ]
+  },
+  "teacherReview": {
+    "status": "approved",
+    "reviewedAt": "2027-01-01T13:13:00.000Z",
+    "findings": [],
+    "verifiedTags": [
+      "atari"
+    ]
+  },
+  "humanReview": {
+    "events": []
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-02b19fd107aa3cc15f5e3fbafceab917",
+  "revision": 1,
+  "createdAt": "2027-01-01T15:20:14.067Z",
+  "difficultyKyu": 15,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_手筋",
+    "source_rank_15K"
+  ],
+  "designGoal": "来源题型：手筋；原题：#46172。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[dd]AW[de]AB[ee]AW[bf]AW[df]AB[ef]AW[cg]AB[dg]AW[eg]AB[fg]AB[gg]AW[ah]AW[bh]AB[ch]AB[dh]AW[eh]AW[gh]AB[bi](;C[正解图];B[fh])(;C[变化图];B[ei];W[fh];B[hh];W[di];B[ci];W[ai])(;C[变化图];B[hh];W[di]))",
+  "answer": {
+    "moves": [
+      "fh"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "fh"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "alternative",
+      "moves": [
+        "ei",
+        "fh",
+        "hh",
+        "di",
+        "ci",
+        "ai"
+      ]
+    },
+    {
+      "id": "variation-0003",
+      "purpose": "alternative",
+      "moves": [
+        "hh",
+        "di"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/02b19fd107aa3cc15f5e3fbafceab917",
+    "sourceProblemId": "wqbot-02b19fd107aa3cc15f5e3fbafceab917",
+    "title": "#46172",
+    "puzzleType": "手筋",
+    "difficulty": "15K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-01T15:20:14.067Z",
+    "answerRole": "correct"
+  }
+}

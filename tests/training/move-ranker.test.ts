@@ -16,8 +16,8 @@ function sample(problemId: string, move: string, concept: string): TrainingSampl
 describe("move ranker", () => {
   it("deduplicates multiple verified tags into one move-learning example", () => {
     const examples = uniqueMoveExamples([
-      sample("p1", "de", "atari"),
-      sample("p1", "de", "capture"),
+      sample("p1", "dd", "atari"),
+      sample("p1", "dd", "capture"),
     ]);
     expect(examples).toHaveLength(1);
     expect(examples[0]?.candidates.length).toBeGreaterThan(1);
@@ -26,8 +26,8 @@ describe("move ranker", () => {
 
   it("trains and evaluates a deterministic legal-move ranking model", () => {
     const examples = uniqueMoveExamples([
-      sample("p1", "de", "atari"),
-      sample("p1", "de", "capture"),
+      sample("p1", "dd", "atari"),
+      sample("p1", "dd", "capture"),
     ]);
     const model = trainMoveRanker(examples, { epochs: 5 });
     expect(model.weights).toHaveLength(model.featureNames.length);

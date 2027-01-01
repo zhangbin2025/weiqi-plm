@@ -85,6 +85,11 @@ export function createMoveExample(sample: TrainingSample): MoveExample {
       const edgeDistance = Math.min(x, y, position.size - 1 - x, position.size - 1 - y);
       const center = (position.size - 1) / 2;
       const centerDistance = (Math.abs(x - center) + Math.abs(y - center)) / (2 * center || 1);
+      const capturedGroups = opposingGroups.filter((group) =>
+        group.stones.some((stone) => result.captured.some((captured) =>
+          captured.x === stone.x && captured.y === stone.y,
+        )),
+      ).length;
       const features = [
         1,
         x / Math.max(1, position.size - 1),
@@ -96,12 +101,12 @@ export function createMoveExample(sample: TrainingSample): MoveExample {
         adjacent.filter((next) => board.get(next) === null).length / 4,
         ownGroups.length / 4,
         opposingGroups.length / 4,
-        Math.min(5, ...ownGroups.map((group) => group.liberties.length)) / 5,
-        Math.min(5, ...opposingGroups.map((group) => group.liberties.length)) / 5,
+        ownGroups.length ? Math.min(5, ...ownGroups.map((group) => group.liberties.length)) / 5 : 0,
+        opposingGroups.length ? Math.min(5, ...opposingGroups.map((group) => group.liberties.length)) / 5 : 0,
         ownAtari / Math.max(1, friendlyGroups.length),
         enemyAtari / Math.max(1, enemyGroups.length),
         result.captured.length / boardArea,
-        new Set(result.captured.map((stone) => coordinate(stone))).size / boardArea,
+        capturedGroups / Math.max(1, opposingGroups.length),
         Math.min(5, resultingGroup.liberties.length) / 5,
         resultingGroup.stones.length / boardArea,
         resultingGroup.liberties.length === 1 ? 1 : 0,

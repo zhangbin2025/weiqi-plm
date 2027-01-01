@@ -1,23 +1,30 @@
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { buildDataset, toJsonl } from "../src/datasets/build.js";
 import type { ProblemRecord } from "../src/problems/types.js";
 
-async function findProblemFiles(directory: string): Promise<string[]> {
-  const entries = await readdir(directory, { withFileTypes: true });
-  const files: string[] = [];
-  for (const entry of entries) {
-    if (entry.name.startsWith(".") || entry.name === "index.json") continue;
-    const fullPath = path.join(directory, entry.name);
-    if (entry.isDirectory()) files.push(...await findProblemFiles(fullPath));
-    else if (entry.isFile() && entry.name.endsWith(".json")) files.push(fullPath);
-  }
-  return files;
+interface ProblemIndex {
+  schemaVersion: 1;
+  problems: Array<{ problemId: string; revision: number; path: string }>;
 }
-
-const files = await findProblemFiles("problems");
+const index = JSON.parse(await readFile("problems/index.json", "utf8")) as ProblemIndex;
+if (index.schemaVersion !== 1 || !Array.isArray(index.problems)) {
+  throw new Error("problems/index.json has an unsupported schema");
+}
+const paths = new Set<string>();
 const problems: ProblemRecord[] = [];
-for (const file of files) problems.push(JSON.parse(await readFile(file, "utf8")) as ProblemRecord);
+for (const entry of index.problems) {
+  if (!/^problems\/[a-zA-Z0-9_-]+\/v[1-9][0-9]*\.json$/.test(entry.path)) {
+    throw new Error(`invalid indexed problem path: ${entry.path}`);
+  }
+  if (paths.has(entry.path)) throw new Error(`duplicate indexed problem path: ${entry.path}`);
+  paths.add(entry.path);
+  const problem = JSON.parse(await readFile(entry.path, "utf8")) as ProblemRecord;
+  if (problem.problemId !== entry.problemId || problem.revision !== entry.revision) {
+    throw new Error(`index identity mismatch: ${entry.path}`);
+  }
+  problems.push(problem);
+}
 
 const dataset = buildDataset(problems);
 const outputDirectory = "dist/dataset";

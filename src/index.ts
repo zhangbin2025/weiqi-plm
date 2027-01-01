@@ -8,3 +8,4 @@ export * from "./rules/sgf.js";
 export * from "./rules/verify.js";
 export * from "./datasets/build.js";
 export * from "./training/move-ranker.js";
+export * from "./problems/batch.js";

@@ -1,49 +1,58 @@
-import { readdir, readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { validateProblem, verifyProblemFacts, type ProblemRecord } from "../src/index.js";
+import { processProblemForBatch } from "../src/problems/batch.js";
+import type { ProblemRecord } from "../src/problems/types.js";
 
-async function findProblemFiles(directory: string): Promise<string[]> {
-  const entries = await readdir(directory, { withFileTypes: true });
-  const files: string[] = [];
-  for (const entry of entries) {
-    if (entry.name.startsWith(".") || entry.name === "index.json") continue;
-    const fullPath = path.join(directory, entry.name);
-    if (entry.isDirectory()) files.push(...await findProblemFiles(fullPath));
-    else if (entry.isFile() && entry.name.endsWith(".json")) files.push(fullPath);
-  }
-  return files;
+interface ProblemIndex {
+  schemaVersion: 1;
+  updatedAt: string;
+  problems: Array<{ problemId: string; revision: number; path: string }>;
 }
 
-const files = await findProblemFiles("problems");
+const indexPath = "problems/index.json";
+const index = JSON.parse(await readFile(indexPath, "utf8")) as ProblemIndex;
+if (index.schemaVersion !== 1 || !Array.isArray(index.problems)) {
+  throw new Error("problems/index.json has an unsupported schema");
+}
+const seenPaths = new Set<string>();
 const failures: string[] = [];
-let pending = 0;
-for (const file of files) {
+const counts = { passed: 0, pending: 0, failed: 0, changed: 0 };
+for (const entry of index.problems) {
+  if (!/^problems\/[a-zA-Z0-9_-]+\/v[1-9][0-9]*\.json$/.test(entry.path)) {
+    failures.push(`${entry.problemId}: invalid index path ${entry.path}`);
+    continue;
+  }
+  if (seenPaths.has(entry.path)) {
+    failures.push(`${entry.problemId}: duplicate index path ${entry.path}`);
+    continue;
+  }
+  seenPaths.add(entry.path);
   try {
-    const problem = JSON.parse(await readFile(file, "utf8")) as ProblemRecord;
-    const errors = validateProblem(problem);
-    if (problem.validation.status === "pending") {
-      pending++;
-    } else {
-      const verified = verifyProblemFacts(problem);
-      if (verified.status !== problem.validation.status) {
-        errors.push(`stored validation status ${problem.validation.status} does not match rule result ${verified.status}`);
-      }
-      const storedChecks = new Map(problem.validation.checks.map((check) => [check.id, check.status]));
-      for (const check of verified.checks) {
-        if (storedChecks.get(check.id) !== check.status) {
-          errors.push(`rule check ${check.id} is stored as ${storedChecks.get(check.id) ?? "missing"}, expected ${check.status}`);
-        }
-      }
+    const original = await readFile(entry.path, "utf8");
+    const problem = JSON.parse(original) as ProblemRecord;
+    if (problem.problemId !== entry.problemId || problem.revision !== entry.revision) {
+      throw new Error("index identity does not match problem record");
     }
-    if (errors.length) failures.push(`${file}: ${errors.join("; ")}`);
+    const result = processProblemForBatch(problem);
+    if (result.errors.length) {
+      failures.push(`${entry.path}: ${result.errors.join("; ")}`);
+      continue;
+    }
+    counts[result.machineStatus]++;
+    const updated = JSON.stringify(result.problem, null, 2) + "\n";
+    if (updated !== original) {
+      await writeFile(entry.path, updated);
+      counts.changed++;
+    }
   } catch (error) {
-    failures.push(`${file}: ${error instanceof Error ? error.message : String(error)}`);
+    failures.push(`${entry.path}: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
-
+process.stdout.write(
+  `Processed ${index.problems.length} indexed problems: `
+  + `passed=${counts.passed}, pending=${counts.pending}, failed=${counts.failed}, changed=${counts.changed}.\n`,
+);
 if (failures.length) {
   for (const failure of failures) process.stderr.write(failure + "\n");
   process.exitCode = 1;
-} else {
-  process.stdout.write(`Validated ${files.length} problem records; ${pending} pending validation.\n`);
 }

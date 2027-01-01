@@ -5,16 +5,20 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -22,6 +26,16 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run validate:problems
+      - name: Persist machine verification results
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add problems
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: persist daily problem verification"
+            git push
+          fi
       - run: npm run build:dataset
       - run: npm run train:baseline
       - run: npm run evaluate:baseline

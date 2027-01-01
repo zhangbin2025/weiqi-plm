@@ -10,11 +10,13 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check:miniapp": "node --check miniapp/scripts/main.js"
+    "check:miniapp": "node --check miniapp/scripts/main.js",
+    "validate:problems": "tsx scripts/validate-problems.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
     "typescript": "^5.4.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "tsx": "^4.19.2"
   }
 }

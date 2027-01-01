@@ -3,6 +3,12 @@ import { buildDataset, selectLatestProblemRevisions, toJsonl } from "../../src/d
 import type { ProblemRecord } from "../../src/problems/types.js";
 
 function makeProblem(problemId: string, revision = 1, decision: "retained" | "discarded" = "retained"): ProblemRecord {
+  const offset = ["a", "b", "c", "d"].indexOf(problemId);
+  const x = 3 + Math.max(0, offset);
+  const point = (px: number, py: number) => String.fromCharCode(97 + px) + String.fromCharCode(97 + py);
+  const target = point(x, 3);
+  const center = point(x, 4);
+  const sgf = `(;GM[1]FF[4]SZ[9]AB[${point(x - 1, 4)}][${point(x + 1, 4)}][${point(x, 5)}]AW[${center}])`;
   return {
     schemaVersion: 1,
     problemId,
@@ -11,10 +17,16 @@ function makeProblem(problemId: string, revision = 1, decision: "retained" | "di
     difficultyKyu: 15,
     tags: ["atari", "capture"],
     designGoal: "Capture a group in atari.",
-    sgf: "(;GM[1]FF[4]SZ[9])",
-    answer: { moves: ["dd"], explanation: "Captures the group." },
+    sgf,
+    answer: { moves: [target], explanation: "Captures the group." },
     variations: [],
-    validation: { status: "passed", checks: [{ id: "answer", status: "passed" }] },
+    validation: { status: "passed", checks: [
+      { id: "sgf_parse", status: "passed" },
+      { id: "sgf_replay", status: "passed" },
+      { id: "answer_legal", status: "passed" },
+      { id: "tag:atari", status: "passed" },
+      { id: "tag:capture", status: "passed" },
+    ] },
     teacherReview: {
       status: "approved",
       reviewedAt: "2027-01-01T00:01:00.000Z",

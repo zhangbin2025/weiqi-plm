@@ -201,8 +201,6 @@
       ? (parsed.moves[parsed.moves.length - 1].color === "B" ? "W" : "B") : "B");
     const startBoard = mainFrames[mainFrames.length - 1].board;
     const base = { ...parsed, setup: [] };
-    const combined = buildFrames({ ...base, setup: [] }, [], startColor);
-    combined[0].board = startBoard;
     let board = startBoard.map((row) => [...row]);
     let color = startColor;
     const frames = [{ board, last: null }];
@@ -261,6 +259,7 @@
       button.type = "button";
       button.className = "line-choice" + (choice.main ? " active" : "");
       button.textContent = choice.label;
+      if (choice.purpose) button.title = choice.purpose;
       button.addEventListener("click", () => {
         if (choice.main) {
           state.frames = mainFrames;
@@ -337,7 +336,9 @@
     $("discard").disabled = true;
     setStatus("正在写回审核结果…");
     try {
-      item.problem.humanReview = item.problem.humanReview || { events: [] };
+      if (!item.problem.humanReview || !Array.isArray(item.problem.humanReview.events)) {
+        item.problem.humanReview = { events: [] };
+      }
       item.problem.humanReview.events.push({
         decision,
         decidedAt: new Date().toISOString(),
@@ -356,6 +357,7 @@
       }
     } catch (error) {
       setStatus(error instanceof Error ? error.message : String(error), true);
+      state.busy = false;
       await loadQueue();
     } finally {
       state.busy = false;

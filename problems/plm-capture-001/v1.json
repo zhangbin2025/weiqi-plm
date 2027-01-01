@@ -57,6 +57,11 @@
     ]
   },
   "humanReview": {
-    "events": []
+    "events": [
+      {
+        "decision": "retained",
+        "decidedAt": "2027-01-01T11:29:25.912Z"
+      }
+    ]
   }
 }

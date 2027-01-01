@@ -33,6 +33,10 @@ export function validateProblem(problem: ProblemRecord): string[] {
   if (problem.answer.moves.length === 0) errors.push("answer must contain at least one move");
   if (!problem.answer.explanation.trim()) errors.push("answer explanation is required");
 
+  if (problem.validation.status === "passed"
+      && problem.validation.checks.some((check) => check.status !== "passed")) {
+    errors.push("validation cannot pass while a rule check is pending or failed");
+  }
   const checkIds = new Set<string>();
   for (const check of problem.validation.checks) {
     if (!check.id.trim()) errors.push("rule check id is required");

@@ -195,7 +195,7 @@
       })),
       validation: { status: "pending", checks: [] },
       teacherReview: { status: "pending", findings: ["来源题目已导入，必须重新进行独立教师审核。"], verifiedTags: [] },
-      humanReview: { events: [] },
+      humanReview: { events: [{ decision: "retained", decidedAt: new Date().toISOString(), reason: "用户在 PLM 中明确收录来源题目。" }] },
       source: {
         provider: "weiqi-bot-builtin-library",
         reference: item.sourceReference,

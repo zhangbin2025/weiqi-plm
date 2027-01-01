@@ -22,6 +22,8 @@ function readValue(source: string, start: number): { value: string; next: number
   throw new Error("unterminated SGF property");
 }
 
+// Parse every child tree, but return only the root sequence. Variations are
+// independent continuations and must never be flattened into the initial line.
 function parseTree(source: string): SgfNode[] {
   let index = 0;
   const skip = () => { while (/\s/.test(source[index] || "")) index++; };
@@ -54,16 +56,14 @@ function parseTree(source: string): SgfNode[] {
     const sequence: SgfNode[] = [];
     skip();
     while (source[index] === ";") sequence.push(parseNode());
-    let firstChild: SgfNode[] | undefined;
     skip();
     while (source[index] === "(") {
-      const child = parseGameTree();
-      if (!firstChild) firstChild = child;
+      parseGameTree();
       skip();
     }
     if (source[index] !== ")") throw new Error("unterminated SGF game tree");
     index++;
-    return [...sequence, ...(firstChild ?? [])];
+    return sequence;
   };
   const nodes = parseGameTree();
   skip();

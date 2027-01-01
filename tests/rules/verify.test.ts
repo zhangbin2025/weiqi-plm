@@ -14,6 +14,36 @@ describe("rule verification", () => {
     ]);
   });
 
+  it("replays every imported variation independently from the root position", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[aa])",
+      answer: { moves: ["bb"], explanation: "Black plays a legal move." },
+      tags: ["imported_from_weiqi_bot", "source_type_死活", "source_rank_15K"],
+      variations: [
+        { id: "correct", purpose: "correct", moves: ["bb"] },
+        { id: "alternative", purpose: "alternative", moves: ["cc", "dd"] },
+      ],
+    });
+    expect(result.status).toBe("passed");
+    expect(result.checks.filter((check) => check.id.startsWith("variation:")))
+      .toHaveLength(2);
+    expect(result.checks.every((check) => check.status === "passed")).toBe(true);
+  });
+
+  it("fails an illegal move in any variation without contaminating the answer branch", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[aa])",
+      answer: { moves: ["bb"], explanation: "Black plays a legal move." },
+      tags: ["imported_from_weiqi_bot"],
+      variations: [
+        { id: "correct", purpose: "correct", moves: ["bb"] },
+        { id: "bad", purpose: "incorrect", moves: ["aa"] },
+      ],
+    });
+    expect(result.status).toBe("failed");
+    expect(result.checks.find((check) => check.id === "variation:bad:legal")?.status).toBe("failed");
+  });
+
   it("verifies an immediate connection of two separate friendly groups", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]AB[dc][de]PL[B])",

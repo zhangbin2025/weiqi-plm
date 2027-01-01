@@ -1,4 +1,4 @@
-import { getHumanReviewStatus, type ProblemRecord } from "./types.js";
+import { type ProblemRecord } from "./types.js";
 
 const isTimestamp = (value: string): boolean =>
   Number.isFinite(Date.parse(value)) && /^\d{4}-\d{2}-\d{2}T/.test(value);
@@ -70,15 +70,7 @@ export function validateProblem(problem: ProblemRecord): string[] {
     previousDecisionAt = event.decidedAt;
   }
 
-  const humanStatus = getHumanReviewStatus(problem);
-  if (humanStatus === "retained") {
-    if (problem.validation.status !== "passed") {
-      errors.push("a problem cannot be retained before rule validation passes");
-    }
-    if (problem.teacherReview.status !== "approved") {
-      errors.push("a problem cannot be retained before teacher approval");
-    }
-  }
-
+  // Retention records the user's curation choice. Machine verification and
+  // ChatGPT's teacher review are independent gates for training eligibility.
   return errors;
 }

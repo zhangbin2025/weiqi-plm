@@ -11,24 +11,16 @@ const baseProblem: ProblemRecord = {
   tags: ["eye_making", "life_and_death"],
   designGoal: "Test a clear eye-making objective.",
   sgf: "(;GM[1]FF[4]SZ[9];B[cc];W[dd])",
-  answer: {
-    moves: ["ee"],
-    explanation: "The move secures the eye point.",
-  },
+  answer: { moves: ["ee"], explanation: "The move secures the eye point." },
   variations: [],
-  validation: {
-    status: "passed",
-    checks: [{ id: "sgf_parse", status: "passed" }],
-  },
+  validation: { status: "passed", checks: [{ id: "sgf_parse", status: "passed" }] },
   teacherReview: {
     status: "approved",
     reviewedAt: "2027-01-01T00:01:00.000Z",
     findings: [],
     verifiedTags: ["eye_making"],
   },
-  humanReview: {
-    events: [],
-  },
+  humanReview: { events: [] },
 };
 
 describe("problem records", () => {
@@ -37,7 +29,7 @@ describe("problem records", () => {
     expect(getHumanReviewStatus(baseProblem)).toBe("pending");
   });
 
-  it("requires rule validation and teacher approval before retention", () => {
+  it("keeps user retention independent from machine and teacher review gates", () => {
     const problem: ProblemRecord = {
       ...baseProblem,
       validation: { status: "pending", checks: [] },
@@ -46,11 +38,7 @@ describe("problem records", () => {
         events: [{ decision: "retained", decidedAt: "2027-01-01T00:02:00.000Z" }],
       },
     };
-
-    expect(validateProblem(problem)).toEqual(expect.arrayContaining([
-      "a problem cannot be retained before rule validation passes",
-      "a problem cannot be retained before teacher approval",
-    ]));
+    expect(validateProblem(problem)).toEqual([]);
     expect(getHumanReviewStatus(problem)).toBe("retained");
   });
 
@@ -65,7 +53,6 @@ describe("problem records", () => {
         }],
       },
     };
-
     expect(validateProblem(problem)).toEqual([]);
     expect(getHumanReviewStatus(problem)).toBe("discarded");
   });

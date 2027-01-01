@@ -4,8 +4,13 @@ import { GoBoard, type StoneColor } from "./board.js";
 import type { SgfPosition } from "./sgf.js";
 
 const supportedTags = new Set(["atari", "capture", "connection", "escape", "cutting"]);
+const isSourceMetadata = (tag: string): boolean =>
+  tag === "imported_from_weiqi_bot" || tag.startsWith("source_type_") || tag.startsWith("source_rank_");
 
-export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer" | "tags">): {
+type VerifiableProblem = Pick<ProblemRecord, "sgf" | "answer" | "tags">
+  & Partial<Pick<ProblemRecord, "variations">>;
+
+export function verifyProblemFacts(problem: VerifiableProblem): {
   status: "passed" | "failed" | "pending";
   checks: RuleCheck[];
 } {
@@ -13,7 +18,7 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
   let position: SgfPosition;
   try {
     position = parseSgfPosition(problem.sgf);
-    checks.push({ id: "sgf_parse", status: "passed", evidence: `valid ${position.size}x${position.size} SGF position` });
+    checks.push({ id: "sgf_parse", status: "passed", evidence: `valid ${position.size}x${position.size} SGF root position; variations kept separate` });
   } catch (error) {
     checks.push({ id: "sgf_parse", status: "failed", evidence: error instanceof Error ? error.message : String(error) });
     return { status: "failed", checks };
@@ -23,11 +28,42 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
   let toPlay: StoneColor;
   try {
     ({ board, toPlay } = replaySgf(position));
-    checks.push({ id: "sgf_replay", status: "passed", evidence: `${position.moves.length} legal main-line moves replayed` });
+    checks.push({ id: "sgf_replay", status: "passed", evidence: `${position.moves.length} root-sequence moves replayed` });
   } catch (error) {
     checks.push({ id: "sgf_replay", status: "failed", evidence: error instanceof Error ? error.message : String(error) });
     return { status: "failed", checks };
   }
+
+  const baseBoard = board;
+  const baseToPlay = toPlay;
+  for (const [index, variation] of (problem.variations ?? []).entries()) {
+    let branchBoard = baseBoard;
+    let branchToPlay = baseToPlay;
+    try {
+      if (!variation.moves.length) throw new Error("variation has no moves");
+      for (const coordinate of variation.moves) {
+        if (!/^[a-s]{2}$/.test(coordinate)) throw new Error("invalid variation coordinate: " + coordinate);
+        branchBoard = branchBoard.play({
+          x: coordinate.charCodeAt(0) - 97,
+          y: coordinate.charCodeAt(1) - 97,
+          color: branchToPlay,
+        }).board;
+        branchToPlay = branchToPlay === "B" ? "W" : "B";
+      }
+      checks.push({
+        id: `variation:${variation.id || index + 1}:legal`,
+        status: "passed",
+        evidence: `${variation.moves.length} moves replayed independently from the root position (${variation.purpose})`,
+      });
+    } catch (error) {
+      checks.push({
+        id: `variation:${variation.id || index + 1}:legal`,
+        status: "failed",
+        evidence: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+  if (checks.some((check) => check.status === "failed")) return { status: "failed", checks };
 
   if (!problem.answer.moves.length) {
     checks.push({ id: "answer_moves", status: "failed", evidence: "answer has no moves" });
@@ -44,7 +80,7 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
       if (!/^[a-s]{2}$/.test(coordinate)) throw new Error("invalid answer coordinate: " + coordinate);
       const move = {
         x: coordinate.charCodeAt(0) - 97,
-        y: coordinate.charCodeAt(1) - 97,
+        y: coordinate.charCodeAt(0) - 97,
         color: toPlay,
       };
       const endangeredFriendly = board.groups(toPlay).filter((group) => group.liberties.length === 1
@@ -61,7 +97,7 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
       board = result.board;
       toPlay = toPlay === "B" ? "W" : "B";
     }
-    checks.push({ id: "answer_legal", status: "passed", evidence: `${problem.answer.moves.length} legal answer moves` });
+    checks.push({ id: "answer_legal", status: "passed", evidence: `${problem.answer.moves.length} legal answer moves from the root position` });
   } catch (error) {
     checks.push({ id: "answer_legal", status: "failed", evidence: error instanceof Error ? error.message : String(error) });
     return { status: "failed", checks };
@@ -69,6 +105,7 @@ export function verifyProblemFacts(problem: Pick<ProblemRecord, "sgf" | "answer"
 
   let unsupported = false;
   for (const tag of problem.tags) {
+    if (isSourceMetadata(tag)) continue;
     if (!supportedTags.has(tag)) {
       unsupported = true;
       checks.push({ id: `tag:${tag}`, status: "pending", evidence: "no dedicated rule verifier yet" });

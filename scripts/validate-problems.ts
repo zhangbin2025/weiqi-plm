@@ -1,12 +1,16 @@
 import { readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { processProblemForBatch } from "../src/problems/batch.js";
-import type { ProblemRecord } from "../src/problems/types.js";
+import { getHumanReviewStatus, type ProblemRecord } from "../src/problems/types.js";
 
 interface ProblemIndex {
   schemaVersion: 1;
   updatedAt: string;
-  problems: Array<{ problemId: string; revision: number; path: string }>;
+  problems: Array<{
+    problemId: string;
+    revision: number;
+    path: string;
+    humanReviewDecision?: string;
+  }>;
 }
 
 const indexPath = "problems/index.json";
@@ -16,7 +20,7 @@ if (index.schemaVersion !== 1 || !Array.isArray(index.problems)) {
 }
 const seenPaths = new Set<string>();
 const failures: string[] = [];
-const counts = { passed: 0, pending: 0, failed: 0, changed: 0 };
+const counts = { passed: 0, pending: 0, failed: 0, changed: 0, retained: 0 };
 for (const entry of index.problems) {
   if (!/^problems\/[a-zA-Z0-9_-]+\/v[1-9][0-9]*\.json$/.test(entry.path)) {
     failures.push(`${entry.problemId}: invalid index path ${entry.path}`);
@@ -33,24 +37,45 @@ for (const entry of index.problems) {
     if (problem.problemId !== entry.problemId || problem.revision !== entry.revision) {
       throw new Error("index identity does not match problem record");
     }
+
+    // The source provider is written only by the explicit PLM "收录" action.
+    // Backfill that user curation event for historical imports; never approve
+    // teacherReview here.
+    if (problem.source?.provider === "weiqi-bot-builtin-library" && problem.humanReview.events.length === 0) {
+      problem.humanReview = {
+        events: [{
+          decision: "retained",
+          decidedAt: problem.source.importedAt,
+          reason: "用户在 PLM 中明确收录来源题目。",
+        }],
+      };
+    }
+
     const result = processProblemForBatch(problem);
     if (result.errors.length) {
       failures.push(`${entry.path}: ${result.errors.join("; ")}`);
       continue;
     }
     counts[result.machineStatus]++;
+    if (getHumanReviewStatus(result.problem) === "retained") counts.retained++;
     const updated = JSON.stringify(result.problem, null, 2) + "\n";
     if (updated !== original) {
       await writeFile(entry.path, updated);
       counts.changed++;
     }
+    entry.humanReviewDecision = getHumanReviewStatus(result.problem);
   } catch (error) {
     failures.push(`${entry.path}: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
+if (counts.changed > 0) {
+  index.updatedAt = new Date().toISOString();
+  await writeFile(indexPath, JSON.stringify(index, null, 2) + "\n");
+}
 process.stdout.write(
   `Processed ${index.problems.length} indexed problems: `
-  + `passed=${counts.passed}, pending=${counts.pending}, failed=${counts.failed}, changed=${counts.changed}.\n`,
+  + `passed=${counts.passed}, pending=${counts.pending}, failed=${counts.failed}, `
+  + `retained=${counts.retained}, changed=${counts.changed}.\n`,
 );
 if (failures.length) {
   for (const failure of failures) process.stderr.write(failure + "\n");

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "planId": "weiqi-plm-original-problem-plan-1000",
   "createdAt": "2027-01-01",
-  "status": "backlog",
+  "status": "void",
   "total": 1000,
   "executionPolicy": "严格按Q0001至Q1000顺序逐条执行。每条完成后记录题目ID和状态；失败则记录原因并修订该条，不得用换坐标的近似题冒充完成。计划条目是独立内容规格，不代表题目已生成或验证通过。",
   "antiDuplicationPolicy": [
@@ -19018,5 +19018,7 @@
         "事实核验和真实教师审核通过前不得进入训练集"
       ]
     }
-  ]
+  ],
+  "supersededBy": "plans/problem-plan-1000-v2.json",
+  "voidReason": "作废：原计划由模板拼接，概念与场景错配且存在语义重复风险，禁止继续执行。"
 }

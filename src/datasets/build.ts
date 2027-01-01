@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { extractTrainingSamples } from "./extract.js";
 import { validateProblem } from "../problems/validate.js";
 import { getHumanReviewStatus, type ProblemRecord } from "../problems/types.js";
+import { verifyProblemFacts } from "../rules/verify.js";
 import type { TrainingSample } from "./types.js";
 
 export type DatasetSplit = "train" | "dev" | "challenge";
@@ -41,6 +42,16 @@ export function buildDataset(problems: ProblemRecord[]): DatasetBuildResult {
   const latest = selectLatestProblemRevisions(problems);
   for (const problem of latest) {
     const errors = validateProblem(problem);
+    const verified = verifyProblemFacts(problem);
+    if (verified.status !== problem.validation.status) {
+      errors.push(`stored validation status ${problem.validation.status} does not match rule result ${verified.status}`);
+    }
+    const storedChecks = new Map(problem.validation.checks.map((check) => [check.id, check.status]));
+    for (const check of verified.checks) {
+      if (storedChecks.get(check.id) !== check.status) {
+        errors.push(`rule check ${check.id} is stored as ${storedChecks.get(check.id) ?? "missing"}, expected ${check.status}`);
+      }
+    }
     if (errors.length) throw new Error(`${problem.problemId}@${problem.revision}: ${errors.join("; ")}`);
   }
 

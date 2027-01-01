@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createNextRevision, recordHumanDecision } from "../../src/problems/lifecycle.js";
+import { getHumanReviewStatus } from "../../src/problems/types.js";
 import type { ProblemRecord } from "../../src/problems/types.js";
 
 const approvedProblem: ProblemRecord = {
@@ -43,7 +44,7 @@ describe("problem lifecycle", () => {
     expect(next.humanReview.events).toEqual([]);
   });
 
-  it("does not allow a user to retain an unapproved problem", () => {
+  it("allows a user to retain a problem independently of machine and teacher approval", () => {
     expect(() => recordHumanDecision({
       ...approvedProblem,
       validation: { status: "pending", checks: [] },
@@ -52,7 +53,16 @@ describe("problem lifecycle", () => {
     }, {
       decision: "retained",
       decidedAt: "2027-01-01T00:03:00.000Z",
-    })).toThrow(/cannot be retained/);
+    })).toMatchObject({ humanReview: { events: [{ decision: "retained" }] } });
+    expect(getHumanReviewStatus(recordHumanDecision({
+      ...approvedProblem,
+      validation: { status: "pending", checks: [] },
+      teacherReview: { status: "pending", findings: [], verifiedTags: [] },
+      humanReview: { events: [] },
+    }, {
+      decision: "retained",
+      decidedAt: "2027-01-01T00:03:00.000Z",
+    }))).toBe("retained");
   });
 
   it("appends review decisions without erasing earlier decisions", () => {

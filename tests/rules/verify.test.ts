@@ -8,7 +8,7 @@ describe("rule verification", () => {
       answer: { moves: ["cd"], explanation: "Black plays the last liberty and captures the white stone." },
       tags: ["atari", "capture"],
     });
-    expect(result.status).toBe("passed");
+    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
     expect(result.checks.map((check) => check.id)).toEqual([
       "sgf_parse", "sgf_replay", "answer_legal", "tag:atari", "tag:capture",
     ]);
@@ -24,7 +24,7 @@ describe("rule verification", () => {
         { id: "alternative", purpose: "alternative", moves: ["cc", "dd"] },
       ],
     });
-    expect(result.status).toBe("passed");
+    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
     expect(result.checks.filter((check) => check.id.startsWith("variation:")))
       .toHaveLength(2);
     expect(result.checks.every((check) => check.status === "passed")).toBe(true);
@@ -36,7 +36,7 @@ describe("rule verification", () => {
       answer: { moves: ["dd"], explanation: "A basic life-and-death move." },
       tags: ["concept_life_and_death"],
     });
-    expect(result.status).toBe("passed");
+    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
     expect(result.checks.some((check) => check.id === "tag:concept_life_and_death")).toBe(false);
   });
 
@@ -60,7 +60,7 @@ describe("rule verification", () => {
       answer: { moves: ["dd"], explanation: "Black joins the two adjacent friendly groups." },
       tags: ["connection"],
     });
-    expect(result.status).toBe("passed");
+    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
     expect(result.checks.find((check) => check.id === "tag:connection")?.evidence)
       .toContain("joined at least two previously separate friendly groups");
   });
@@ -80,7 +80,7 @@ describe("rule verification", () => {
       answer: { moves: ["dc"], explanation: "Black reduces the adjacent white group to one liberty." },
       tags: ["atari"],
     });
-    expect(result.status).toBe("passed");
+    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
     expect(result.checks.find((check) => check.id === "tag:atari")?.evidence).toContain("adjacent groups");
   });
 
@@ -90,7 +90,7 @@ describe("rule verification", () => {
       answer: { moves: ["dd"], explanation: "Black wedges between two separate white groups." },
       tags: ["cutting"],
     });
-    expect(result.status).toBe("passed");
+    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
     expect(result.checks.find((check) => check.id === "tag:cutting")?.evidence).toContain("at least two distinct adjacent enemy groups");
   });
 
@@ -100,7 +100,7 @@ describe("rule verification", () => {
       answer: { moves: ["cd"], explanation: "White extends from its only liberty and saves the group." },
       tags: ["escape"],
     });
-    expect(result.status).toBe("passed");
+    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
     expect(result.checks.find((check) => check.id === "tag:escape")?.evidence).toContain("extended a friendly group");
   });
 

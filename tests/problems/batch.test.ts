@@ -23,7 +23,7 @@ function problem(tag: string): ProblemRecord {
 describe("daily problem batch", () => {
   it("persists machine checks for pending imports without teacher approval", () => {
     const result = processProblemForBatch(problem("capture"));
-    expect(result.machineStatus).toBe("passed");
+    expect(result.machineStatus, JSON.stringify(result.problem.validation.checks)).toBe("passed");
     expect(result.problem.validation.status).toBe("passed");
     expect(result.problem.validation.checks.map((check) => check.id)).toContain("tag:capture");
     expect(result.problem.teacherReview.status).toBe("pending");

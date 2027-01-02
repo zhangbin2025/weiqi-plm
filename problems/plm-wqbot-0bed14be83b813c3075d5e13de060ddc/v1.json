@@ -7,7 +7,11 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_14K+"
+    "source_rank_14K+",
+    "连环打吃",
+    "打吃",
+    "提子",
+    "靠"
   ],
   "designGoal": "来源题型：死活；原题：#69779。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cd]AB[ed]AW[ee]AB[fe]AW[bf]AW[ef]AB[ff]AW[bg]AB[cg]AB[eg]AW[ch](;C[正解图];B[de];W[df];B[cf];W[dg];B[dh])(;C[正解图];B[ce];W[df];B[cf];W[dg];B[dh])(;C[正解图];B[ce];W[cf];B[df])(;C[失败图];B[df];W[de]))",
@@ -99,15 +103,108 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连环打吃",
+        "status": "passed",
+        "evidence": "2 solver moves created new atari pressure at indices [0,2]; repeated forcing sequence=true"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "4 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "4 stones captured by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "5 answer moves were played in direct contact with an enemy group"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:42:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连环打吃",
+      "次要棋理/效果：打吃、提子、靠",
+      "In the correct line B[de]-W[df]-B[cf]-W[dg]-B[dh], Black creates successive atari threats at de and cf; after the second white reply, B[dh] captures four white stones.",
+      "Reviewed all three supplied correct continuations and the failed B[df]-W[de] branch. The first two correct continuations preserve the forcing atari sequence; the shorter third correct line ends before the final capture and is not used as capture evidence."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连环打吃",
+      "打吃",
+      "提子",
+      "靠"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连环打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] and B[cf] each create a new atari on a white group, separated by the opponent replies W[df] and W[dg].",
+        "opponentResponseMoveIndices": [
+          1,
+          3
+        ]
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "cf"
+        ],
+        "evidence": "The answer creates successive atari threats at de and cf.",
+        "opponentResponseMoveIndices": [
+          1,
+          3
+        ]
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          4
+        ],
+        "points": [
+          "dh"
+        ],
+        "evidence": "B[dh] captures four white stones after W[dg]."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] is directly adjacent to the white group at ee.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

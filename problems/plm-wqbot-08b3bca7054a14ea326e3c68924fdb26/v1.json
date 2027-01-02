@@ -7,7 +7,12 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_14K"
+    "source_rank_14K",
+    "挤",
+    "切断",
+    "靠",
+    "延伸",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#90099。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[db]AB[eb]AW[ec]AB[fc]AW[ed]AB[fd]AW[ce]AW[ee]AB[fe]AW[cf]AB[df]AW[ef]AB[ff]AW[cg]AB[dg]AB[eg](;C[正解图];B[de];W[dd];B[cd])(;C[正解图];B[de];W[cd];B[dd]))",
@@ -66,15 +71,128 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:挤",
+        "status": "passed",
+        "evidence": "2 moves reduced liberties of at least two adjacent enemy groups at once"
+      },
+      {
+        "id": "tag:切断",
+        "status": "passed",
+        "evidence": "2 moves were played adjacent to at least two distinct enemy groups without capturing"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "3 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "2 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:42:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：切断、靠、延伸、紧气",
+      "In the correct line, B[de] is played between the separate white groups at ce and ee, reducing liberties of both. It also extends the black group at df. The subsequent W[dd]-B[cd] continuation keeps the local pressure.",
+      "Reviewed both supplied correct continuations B[de]-W[dd]-B[cd] and B[de]-W[cd]-B[dd]. Both begin with the same squeeze/cutting move at de; neither branch is treated as proof of a capture."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "切断",
+      "靠",
+      "延伸",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "挤",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] reduces liberties of both adjacent, separate white groups at ce and ee.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "切断",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] is adjacent to two separate enemy groups without capturing either.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] is in direct contact with the white groups at ce and ee.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] extends the existing black group at df.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "The move reduces liberties of both adjacent white groups.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

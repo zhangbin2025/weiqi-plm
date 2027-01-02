@@ -7,7 +7,13 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_14K"
+    "source_rank_14K",
+    "打吃",
+    "提子",
+    "挤",
+    "切断",
+    "靠",
+    "延伸"
   ],
   "designGoal": "来源题型：死活；原题：#94979。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[df]AB[ef]AW[ff]AW[gf]AW[hf]AB[dg]AW[eg]AB[fg]AB[gg]AW[ig]AB[dh]AW[eh]AW[fh]AW[hh]AB[di]AW[ei](;C[正解图];B[gh];W[gi];B[fi])(;C[失败图];B[gi];W[gh]))",
@@ -65,15 +71,146 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "4 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "8 stones captured by the answer"
+      },
+      {
+        "id": "tag:挤",
+        "status": "passed",
+        "evidence": "1 moves reduced liberties of at least two adjacent enemy groups at once"
+      },
+      {
+        "id": "tag:切断",
+        "status": "passed",
+        "evidence": "1 moves were played adjacent to at least two distinct enemy groups without capturing"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "3 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:42:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：提子、挤、切断、靠、延伸",
+      "B[gh] contacts two separate white groups, reduces both groups' liberties, and puts one group in atari. After W[gi], B[fi] captures four white stones.",
+      "Reviewed the correct line B[gh]-W[gi]-B[fi] and the failed alternative B[gi]-W[gh]. The correct line contains the initial squeeze/atari and the later four-stone capture; the failed branch does not reproduce this sequence."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "提子",
+      "挤",
+      "切断",
+      "靠",
+      "延伸"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gh"
+        ],
+        "evidence": "B[gh] leaves one adjacent white group with exactly one liberty.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "fi"
+        ],
+        "evidence": "B[fi] captures four white stones after W[gi]."
+      },
+      {
+        "tag": "挤",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gh"
+        ],
+        "evidence": "B[gh] reduces liberties of two separate adjacent white groups.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "切断",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gh"
+        ],
+        "evidence": "B[gh] is adjacent to two separate white groups without capturing either.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gh"
+        ],
+        "evidence": "B[gh] directly contacts the white groups on both sides.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gh"
+        ],
+        "evidence": "B[gh] extends the existing black group at gg.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

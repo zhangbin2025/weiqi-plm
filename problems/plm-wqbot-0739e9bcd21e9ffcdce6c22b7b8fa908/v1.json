@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_14K+"
+    "source_rank_14K+",
+    "靠",
+    "延伸",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#89965。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[W]AW[da]AB[ea]AW[ga]AW[db]AB[eb]AB[fb]AB[gb]AB[hb]AB[ib]AW[dc]AW[ec]AW[fc]AW[gc]AW[hc]AW[ic](;C[正解图];W[ha]))",
@@ -48,15 +51,77 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:42:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：延伸、紧气",
+      "White W[ha] extends the existing white group at ga, directly contacts B[hb], and reduces the liberties of the adjacent black group.",
+      "Reviewed the only supplied correct move with White to play. The contact, extension, and liberty reduction are concrete; no continuation is supplied."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "延伸",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ha"
+        ],
+        "evidence": "W[ha] is directly adjacent to the black group at hb."
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ha"
+        ],
+        "evidence": "W[ha] extends the existing white group at ga."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ha"
+        ],
+        "evidence": "W[ha] removes a liberty from the adjacent black group at hb."
+      }
+    ]
   },
   "humanReview": {
     "events": []

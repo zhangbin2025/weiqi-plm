@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-v4-eye-making-import-01",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T02:19:00.846Z",
+  "sourceRepository": "zhangbin2025/weiqi-evolution",
+  "sourceRevision": "88a258ff1bf5ebaa80eaa1888754e4d62a9e945c",
+  "reviewedCount": 8,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-001238f56621747042b58383319e206b",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [
+        "做眼"
+      ],
+      "tags": [
+        "连接",
+        "做眼"
+      ],
+      "evidence": [
+        "move:0",
+        "state:0",
+        "state:1",
+        "point:2,7",
+        "point:0,8",
+        "point:2,8",
+        "V4 teacher annotation confidence: 0.98.",
+        "V4 source problem revision: e8c22e1b45b828c10cc4c5439f454f0ed3e418c7.",
+        "V4多标签补充：黑C8连接原本分离的两块黑棋，A9、C9两个空点最终均由同一连通黑棋块围住，形成两只真眼。connection仍是该手的直接动作；eye_making是经棋盘事实核验的支持概念。此标注不把make_two_eyes简单映射成eye_making。"
+      ],
+      "variationReview": "Correct branch wqbot-001238f56621747042b58383319e206b-v0001: ch. V4多标签补充：黑C8连接原本分离的两块黑棋，A9、C9两个空点最终均由同一连通黑棋块围住，形成两只真眼。connection仍是该手的直接动作；eye_making是经棋盘事实核验的支持概念。此标注不把make_two_eyes简单映射成eye_making。 Other supplied branches are retained separately for PLM replay; human retention remains pending."
+    },
+    {
+      "problemId": "plm-wqbot-04fc6059a1a9c7b532eac860d31f98c5",
+      "verdict": "approved",
+      "primaryConcept": "做眼",
+      "secondaryConcepts": [
+        "连接"
+      ],
+      "tags": [
+        "做眼",
+        "连接"
+      ],
+      "evidence": [
+        "move:0",
+        "move:2",
+        "move:4",
+        "state:0",
+        "state:5",
+        "point:12,5",
+        "point:10,4",
+        "point:12,4",
+        "point:9,5",
+        "V4 teacher annotation confidence: 0.97.",
+        "V4 source problem revision: 34e0790e0b60931732d3ec31fab0618fd9aaba3d.",
+        "V4多标签补充：黑M6是做眼的先手准备点；后续K5、M5按次序接通黑棋，最终J6的四个正交邻点均属于同一黑棋块，形成真眼。该目标已由原V3教师审核确认；此补充只增加eye_making标签，不改写V3原有make_eyes/real_eye/eye_shape标签。"
+      ],
+      "variationReview": "Correct branch wqbot-04fc6059a1a9c7b532eac860d31f98c5-v0001: mf kc ke md me. V4多标签补充：黑M6是做眼的先手准备点；后续K5、M5按次序接通黑棋，最终J6的四个正交邻点均属于同一黑棋块，形成真眼。该目标已由原V3教师审核确认；此补充只增加eye_making标签，不改写V3原有make_eyes/real_eye/eye_shape标签。 Other supplied branches are retained separately for PLM replay; human retention remains pending."
+    },
+    {
+      "problemId": "plm-wqbot-0010775b62ae4363b3fdf81a137b06bf",
+      "verdict": "approved",
+      "primaryConcept": "做眼",
+      "secondaryConcepts": [
+        "连接",
+        "提子"
+      ],
+      "tags": [
+        "做眼",
+        "连接",
+        "提子"
+      ],
+      "evidence": [
+        "move:0",
+        "move:2",
+        "state:0",
+        "state:3",
+        "point:5,1",
+        "point:5,0",
+        "V4 teacher annotation confidence: 0.98.",
+        "V4 source problem revision: 34e0790e0b60931732d3ec31fab0618fd9aaba3d.",
+        "逐题教师复核V3已审核目标：F2连接两块棋是方法，随后F1提子形成第二眼，整体目标是连接后做活；eye_making作为支持概念，不能把连接或提子误作唯一目的。"
+      ],
+      "variationReview": "Correct branch wqbot-0010775b62ae4363b3fdf81a137b06bf-v0001: fb ea fa. 逐题教师复核V3已审核目标：F2连接两块棋是方法，随后F1提子形成第二眼，整体目标是连接后做活；eye_making作为支持概念，不能把连接或提子误作唯一目的。 Other supplied branches are retained separately for PLM replay; human retention remains pending."
+    },
+    {
+      "problemId": "plm-wqbot-001c650f44c59f20bd40ed28da604652",
+      "verdict": "approved",
+      "primaryConcept": "做眼",
+      "secondaryConcepts": [],
+      "tags": [
+        "做眼"
+      ],
+      "evidence": [
+        "move:4",
+        "state:4",
+        "state:5",
+        "point:8,2",
+        "point:8,4",
+        "point:6,3",
+        "V4 teacher annotation confidence: 0.98.",
+        "V4 source problem revision: 9bd5a836454f457eec3cc4937a74cd954b9c8946.",
+        "逐题教师复核V3已审核目标：正确变化按次序占据I3/I5一带，在I4形成第二眼；错误次序让白棋抢占要点。eye_making是life_death主目标下的明确支持概念。"
+      ],
+      "variationReview": "Correct branch wqbot-001c650f44c59f20bd40ed28da604652-v0001: ic ha ie fc fe. 逐题教师复核V3已审核目标：正确变化按次序占据I3/I5一带，在I4形成第二眼；错误次序让白棋抢占要点。eye_making是life_death主目标下的明确支持概念。 Other supplied branches are retained separately for PLM replay; human retention remains pending."
+    },
+    {
+      "problemId": "plm-wqbot-03dfe74e9b381d3edc399b65558b694a",
+      "verdict": "approved",
+      "primaryConcept": "做眼",
+      "secondaryConcepts": [
+        "提子"
+      ],
+      "tags": [
+        "做眼",
+        "提子"
+      ],
+      "evidence": [
+        "move:0",
+        "move:2",
+        "state:0",
+        "state:3",
+        "point:4,2",
+        "point:4,6",
+        "V4 teacher annotation confidence: 0.99.",
+        "V4 source problem revision: 34e0790e0b60931732d3ec31fab0618fd9aaba3d.",
+        "逐题教师复核V3已审核目标：先E3提子形成第一眼，再E7形成第二眼；次序颠倒会被白棋抢占E3。提子是手段，主目的明确是两眼成形，因此增加eye_making支持概念。"
+      ],
+      "variationReview": "Correct branch wqbot-03dfe74e9b381d3edc399b65558b694a-v0001: ec db eg. 逐题教师复核V3已审核目标：先E3提子形成第一眼，再E7形成第二眼；次序颠倒会被白棋抢占E3。提子是手段，主目的明确是两眼成形，因此增加eye_making支持概念。 Other supplied branches are retained separately for PLM replay; human retention remains pending."
+    },
+    {
+      "problemId": "plm-wqbot-018da13ec6071b87c71e6983cef3f406",
+      "verdict": "approved",
+      "primaryConcept": "做眼",
+      "secondaryConcepts": [],
+      "tags": [
+        "做眼"
+      ],
+      "evidence": [
+        "variation:wqbot-018da13ec6071b87c71e6983cef3f406-v0001",
+        "move:0",
+        "point:0,14",
+        "point:4,14",
+        "V4 teacher annotation confidence: 0.99.",
+        "V4 source problem revision: e8c22e1b45b828c10cc4c5439f454f0ed3e418c7.",
+        "逐题教师复核V3已审核目标与棋盘连通性：黑(4,15)补齐边界，原有(0,14)真眼保留，(4,14)成为同一连通黑棋块的第二只独立真眼。不是仅凭目标文字映射标签。"
+      ],
+      "variationReview": "Correct branch wqbot-018da13ec6071b87c71e6983cef3f406-v0001: ep cq. 逐题教师复核V3已审核目标与棋盘连通性：黑(4,15)补齐边界，原有(0,14)真眼保留，(4,14)成为同一连通黑棋块的第二只独立真眼。不是仅凭目标文字映射标签。 Other supplied branches are retained separately for PLM replay; human retention remains pending."
+    },
+    {
+      "problemId": "plm-wqbot-0477e9982c5de09cdf8b383ab4bddc80",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [
+        "做眼"
+      ],
+      "tags": [
+        "连接",
+        "做眼"
+      ],
+      "evidence": [
+        "variation:wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0001",
+        "move:0",
+        "point:9,18",
+        "point:13,18",
+        "V4 teacher annotation confidence: 0.99.",
+        "V4 source problem revision: e8c22e1b45b828c10cc4c5439f454f0ed3e418c7.",
+        "逐题教师复核V3已审核目标与棋盘连通性：黑(10,18)连接两块原本分离的黑棋，落子后(9,18)与原有(13,18)两只真眼均归属于同一连通黑棋块。连接是手段，做眼活棋是明确目标。"
+      ],
+      "variationReview": "Correct branch wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0001: ks. 逐题教师复核V3已审核目标与棋盘连通性：黑(10,18)连接两块原本分离的黑棋，落子后(9,18)与原有(13,18)两只真眼均归属于同一连通黑棋块。连接是手段，做眼活棋是明确目标。 Other supplied branches are retained separately for PLM replay; human retention remains pending."
+    },
+    {
+      "problemId": "plm-wqbot-07e37b74dadf18aa96191a785e9e3082",
+      "verdict": "approved",
+      "primaryConcept": "做眼",
+      "secondaryConcepts": [],
+      "tags": [
+        "做眼"
+      ],
+      "evidence": [
+        "variation:wqbot-07e37b74dadf18aa96191a785e9e3082-v0001",
+        "move:0",
+        "point:0,8",
+        "point:2,8",
+        "V4 teacher annotation confidence: 0.99.",
+        "V4 source problem revision: e8c22e1b45b828c10cc4c5439f454f0ed3e418c7.",
+        "逐题教师复核V3已审核目标与棋盘连通性：黑(3,8)补齐边界，原有(0,8)真眼保留，(2,8)成为同一连通黑棋块的第二只独立真眼。"
+      ],
+      "variationReview": "Correct branch wqbot-07e37b74dadf18aa96191a785e9e3082-v0001: di. 逐题教师复核V3已审核目标与棋盘连通性：黑(3,8)补齐边界，原有(0,8)真眼保留，(2,8)成为同一连通黑棋块的第二只独立真眼。 Other supplied branches are retained separately for PLM replay; human retention remains pending."
+    }
+  ]
+}

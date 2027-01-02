@@ -1,21 +1,17 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "649e1b0cc2bb51b2cc8c68e4fbbf5ff2b4263957",
-  "workflowRunId": "53237655398",
-  "snapshotPath": "pipeline/runs/53237655398",
+  "sourceCommit": "a3a30955e0596d1fd1165e4ed4e2bb50cd9b35c7",
+  "workflowRunId": "53237881446",
+  "snapshotPath": "pipeline/runs/53237881446",
   "modelVersion": "plm-concepts-2626df61f3bf",
   "comparisonModels": {
     "evolutionV4": {
-      "available": true,
-      "model": {
-        "modelId": "weiqi-explainer-v4-purpose",
-        "version": "0.5.23-purpose-eye-focused-loss-r53069506453"
-      },
-      "successfulPredictionCount": 125,
+      "available": false,
+      "successfulPredictionCount": 0,
       "errorCount": 0
     }
   },
-  "sourceProblemCount": 246,
+  "sourceProblemCount": 249,
   "reviewedProblemCount": 147,
   "evaluationReferenceProblemCount": 50,
   "ruleTestCaseCount": 246,
@@ -34,8 +30,8 @@
       "sha256": "69cbbdc1bfb27c282449a036d68c31c36b131983d2bda7c48e2c2cb214bad528"
     },
     "rule-checks.jsonl": {
-      "recordCount": 1652,
-      "sha256": "7544d2098b290dae7089d9ca1c81fe6368f27db144d1348cb210a8f57b7bc177"
+      "recordCount": 1664,
+      "sha256": "ce1469be783203c2d4c73dfdc59c85d790fc2dd27eb2c3ba510547a69b8184ed"
     },
     "rule-test-cases.jsonl": {
       "recordCount": 246,
@@ -43,19 +39,19 @@
     },
     "model-inference.jsonl": {
       "recordCount": 50,
-      "sha256": "45e481d1a3fa233e6ec084e2b7ba64a5207118c5ff77772060842728b7863633"
+      "sha256": "53c06ee7d726892883ea327ef522c69c1a0a97793fd07872acd45d33176c7a82"
     },
     "evaluation-references.jsonl": {
       "recordCount": 50,
       "sha256": "d69b2d98b9e257e34c1a50a57fc625121c1e27683911b1d411905d161c37d9a6"
     },
     "evolution-v4-inference.jsonl": {
-      "recordCount": 125,
-      "sha256": "a783ceebe607551526da4b7f44e61bb3d740bd348cfd432a88ca14f3f5870094"
+      "recordCount": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "model-assessments.jsonl": {
-      "recordCount": 411,
-      "sha256": "7978e0c3e4388571044e4d9df19a4ae28f1e6b00a29084fc6a4a9584ccf5b3a0"
+      "recordCount": 461,
+      "sha256": "19538c9a1724c92d27cf6e46848ddbb6b4f203a1c12b3e043872af89420c05ba"
     }
   }
 }

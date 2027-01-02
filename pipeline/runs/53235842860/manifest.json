@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "72e799ae3e440b5a63f006d81e1e25261f192abb",
+  "workflowRunId": "53235842860",
+  "snapshotPath": "pipeline/runs/53235842860",
+  "modelVersion": "plm-concepts-760c56da0505",
+  "comparisonModels": {
+    "evolutionV4": {
+      "available": false,
+      "successfulPredictionCount": 0,
+      "errorCount": 0
+    }
+  },
+  "sourceProblemCount": 223,
+  "reviewedProblemCount": 147,
+  "artifacts": {
+    "teacher-reviews.jsonl": {
+      "recordCount": 147,
+      "sha256": "eab406234486a833081c19fa6c7446581708f1328ff82ad6c02e3608aee76219"
+    },
+    "concept-tags.jsonl": {
+      "recordCount": 277,
+      "sha256": "583af034018992af38bb3c2ec533e7b1472da930b5c2f0e488a5f6237c41c6c7"
+    },
+    "training-samples.jsonl": {
+      "recordCount": 246,
+      "sha256": "816c6f933f15c046d7538af63f902d2a654d613789eeac487ed9059ba74a5090"
+    },
+    "rule-checks.jsonl": {
+      "recordCount": 1531,
+      "sha256": "06f65d3332441963b5928079d52cdc103cb253b20ef8af165e19662d661a38d3"
+    },
+    "model-inference.jsonl": {
+      "recordCount": 50,
+      "sha256": "e6fea00bdcd015438de46f2fd135de80f109ec414ebe7850a983a4d8a081fac6"
+    },
+    "evolution-v4-inference.jsonl": {
+      "recordCount": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "model-assessments.jsonl": {
+      "recordCount": 411,
+      "sha256": "7978e0c3e4388571044e4d9df19a4ae28f1e6b00a29084fc6a4a9584ccf5b3a0"
+    }
+  }
+}

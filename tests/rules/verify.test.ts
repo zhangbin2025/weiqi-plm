@@ -396,4 +396,24 @@ describe("rule verification", () => {
     expect(result.status).toBe("failed");
     expect(result.checks.at(-1)?.id).toBe("answer_legal");
   });
+  it("verifies breaking an opponent single-point true eye by making it false", () => {
+    const sgf = "(;GM[1]FF[4]SZ[9]PL[B]AW[de][fe][ed][ef][ce][be][bd][bc][cc][dc][ec][fc][gc][hc][hd][he][hf][hg][gg][fg][eg][eh][dh][ch][bh][bg][bf])";
+    const result = verifyProblemFacts({
+      sgf,
+      answer: { moves: ["dd", "aa", "fd"], explanation: "Black occupies two diagonal points and destroys White's single-point eye." },
+      tags: ["破眼"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:破眼")?.status).toBe("passed");
+    expect(result.checks.find((check) => check.id === "tag:破眼")?.evidence).toContain("ee");
+  });
+
+  it("keeps an unproven multi-point or partial eye attack pending", () => {
+    const sgf = "(;GM[1]FF[4]SZ[9]PL[B]AW[de][fe][ed][ef][ce][be][bd][bc][cc][dc][ec][fc][gc][hc][hd][he][hf][hg][gg][fg][eg][eh][dh][ch][bh][bg][bf])";
+    const result = verifyProblemFacts({
+      sgf,
+      answer: { moves: ["dd", "aa"], explanation: "One diagonal move does not yet destroy the opponent's true eye." },
+      tags: ["破眼"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:破眼")?.status).toBe("pending");
+  });
 });

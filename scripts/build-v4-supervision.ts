@@ -137,7 +137,7 @@ for (const [problemId, groups] of evidenceByProblem) {
   if (!problem) throw new Error("teacher-evidenced problem is missing: " + problemId);
   const split = splitByProblem.get(problemId);
   if (!split) throw new Error("teacher-evidenced problem has no dataset split: " + problemId);
-  const input = toEvolutionV4Problem(problem, { includeAlternative: true });
+  const input = toEvolutionV4Problem(problem, { includeAlternative: true, includeIncorrect: true });
   for (const group of groups.values()) {
     const primary = [...group.tags].filter(([, role]) => role === "primary").map(([tag]) => tag);
     if (primary.length > 1) {

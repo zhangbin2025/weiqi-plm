@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "e23a7aad34896eda7fa4c9e8f10650af0548decc",
-  "workflowRunId": "53231221370",
-  "modelVersion": "plm-concepts-729c56c835c8",
+  "sourceCommit": "2d66aa916f22541c5c89f9f8886206517d5368d6",
+  "workflowRunId": "53231378085",
+  "modelVersion": "plm-concepts-7893284629f3",
   "comparisonModels": {
     "evolutionV4": {
       "available": true,
@@ -27,7 +27,7 @@
     },
     "training-samples.jsonl": {
       "recordCount": 238,
-      "sha256": "2e33cb3fba2ba0ecf84a1288ae00f27202edd2b692e7380a5c9a7ec06ac11f8b"
+      "sha256": "f073ac47c3e635857bf6f57db115ab1eefc7495aba78aacd26f9a9069ca3d9c0"
     },
     "rule-checks.jsonl": {
       "recordCount": 1385,
@@ -35,7 +35,7 @@
     },
     "model-inference.jsonl": {
       "recordCount": 49,
-      "sha256": "1519756e5dc12c5649b7de57224b0355ba8a4e18c5b1e8b3baf647d26b90522e"
+      "sha256": "68042556d9c934bd129fd33370c9a8b4b180e6eaa3ba328c891a983230288046"
     },
     "evolution-v4-inference.jsonl": {
       "recordCount": 122,

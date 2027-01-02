@@ -55,8 +55,13 @@ async function fetchBytes(url) {
     const [{ readFile }, { fileURLToPath }] = await Promise.all([import('node:fs/promises'), import('node:url')]);
     const path = fileURLToPath(url);
     if (path.endsWith('.onnx')) {
-      const encoded = (await readFile(path + '.base64', 'utf8')).replace(/\\s+/g, '');
-      return new Uint8Array(Buffer.from(encoded, 'base64'));
+      try {
+        const encoded = (await readFile(path + '.base64', 'utf8')).replace(/\\s+/g, '');
+        return new Uint8Array(Buffer.from(encoded, 'base64'));
+      } catch (error) {
+        if (error?.code !== 'ENOENT') throw error;
+        return new Uint8Array(await readFile(path));
+      }
     }
     return new Uint8Array(await readFile(path));
   }

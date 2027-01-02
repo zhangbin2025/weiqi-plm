@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+  "revision": 1,
+  "createdAt": "2027-01-02T00:27:24.229Z",
+  "difficultyKyu": 13,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_死活",
+    "source_rank_13K"
+  ],
+  "designGoal": "来源题型：死活；原题：#66675。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ba]AW[ca]AW[da]AB[ea]AB[bb]AW[cb]AW[eb]AW[fb]AW[gb]AB[hb]AW[ib]AB[bc]AW[cc]AB[ec]AB[fc]AB[gc]AW[hc]AB[bd]AW[cd]AB[dd]AB[ed]AW[hd]AB[be]AB[ce]AW[de]AW[ee]AW[fe]AW[he](;C[正解图];B[db];W[fa];B[dc];W[ea];B[ga])(;C[正解图];B[db];W[fa];B[dc];W[ha];B[ea])(;C[正解图];B[db];W[dc];B[db])(;C[失败图];B[dc];W[db];B[ha];W[gd]))",
+  "answer": {
+    "moves": [
+      "db",
+      "fa",
+      "dc",
+      "ea",
+      "ga"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "db",
+        "fa",
+        "dc",
+        "ea",
+        "ga"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "correct",
+      "moves": [
+        "db",
+        "fa",
+        "dc",
+        "ha",
+        "ea"
+      ]
+    },
+    {
+      "id": "variation-0003",
+      "purpose": "correct",
+      "moves": [
+        "db",
+        "dc",
+        "db"
+      ]
+    },
+    {
+      "id": "variation-0004",
+      "purpose": "incorrect",
+      "moves": [
+        "dc",
+        "db",
+        "ha",
+        "gd"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/260b489a239c3f15c87bc557736fb16c",
+    "sourceProblemId": "wqbot-260b489a239c3f15c87bc557736fb16c",
+    "title": "#66675",
+    "puzzleType": "死活",
+    "difficulty": "13K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T00:27:24.229Z",
+    "answerRole": "correct"
+  }
+}

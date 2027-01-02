@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-033fdd458c55d634955a91c9ca650219",
+  "revision": 1,
+  "createdAt": "2027-01-02T00:21:34.606Z",
+  "difficultyKyu": 13,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_死活",
+    "source_rank_13K+"
+  ],
+  "designGoal": "来源题型：死活；原题：#98616。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[db]AB[fb]AW[gb]AB[ec]AW[fc]AW[hc]AB[dd]AW[ed]AB[de]AW[ee]AW[ge]AB[df]AB[eg]AW[fg](;C[正解图];B[fd];W[gc];B[fe];W[ef];B[ff])(;C[正解图];B[fd];W[fe];B[gc])(;C[正解图];B[fd];W[gd];B[gc])(;C[正解图];B[fd];W[gc];B[fe];W[ff];B[ef])(;C[失败图];B[gc];W[gd]))",
+  "answer": {
+    "moves": [
+      "fd",
+      "gc",
+      "fe",
+      "ef",
+      "ff"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "fd",
+        "gc",
+        "fe",
+        "ef",
+        "ff"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "correct",
+      "moves": [
+        "fd",
+        "fe",
+        "gc"
+      ]
+    },
+    {
+      "id": "variation-0003",
+      "purpose": "correct",
+      "moves": [
+        "fd",
+        "gd",
+        "gc"
+      ]
+    },
+    {
+      "id": "variation-0004",
+      "purpose": "correct",
+      "moves": [
+        "fd",
+        "gc",
+        "fe",
+        "ff",
+        "ef"
+      ]
+    },
+    {
+      "id": "variation-0005",
+      "purpose": "incorrect",
+      "moves": [
+        "gc",
+        "gd"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/033fdd458c55d634955a91c9ca650219",
+    "sourceProblemId": "wqbot-033fdd458c55d634955a91c9ca650219",
+    "title": "#98616",
+    "puzzleType": "死活",
+    "difficulty": "13K+",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T00:21:34.606Z",
+    "answerRole": "correct"
+  }
+}

@@ -7,7 +7,11 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_对杀",
-    "source_rank_14K"
+    "source_rank_14K",
+    "提子",
+    "打吃",
+    "靠",
+    "延伸"
   ],
   "designGoal": "来源题型：对杀；原题：#74698。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[gc]AW[fe]AW[ge]AW[he]AW[ff]AB[gf]AB[hf]AB[dg]AB[eg]AB[fg]AW[gg]AB[dh]AW[eh]AW[fh]AW[gh]AB[di]AB[ei]AW[fi]AW[gi](;C[正解图];B[hg];W[hh];B[ih];W[if];B[hi]))",
@@ -56,15 +60,96 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [4]: 14 stones captured by the answer"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [2]: 1 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves extended one existing friendly group without bridging two separate groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:35:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：提子",
+      "次要棋理/效果：打吃、靠、延伸",
+      "完整正解B[hg]-W[hh]-B[ih]-W[if]-B[hi]中，B[ih]使白棋群只剩一口气，最终B[hi]实际提掉该白棋群；规则回放确认提掉14枚白子。",
+      "起手B[hg]与己方B[hf]正交相连，同时与W[gg]正交接触。",
+      "逐手回放唯一提供的完整正解。B[hg]延伸己方棋并贴靠白棋；B[ih]形成打吃；白棋W[if]应对后，B[hi]完成提子。提子列为主概念，其他标签落在有明确棋盘事实的具体着手。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "提子",
+      "打吃",
+      "靠",
+      "延伸"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hg"
+        ],
+        "evidence": "B[hg]与W[gg]正交相邻，直接贴靠白棋。"
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hg"
+        ],
+        "evidence": "B[hg]与己方B[hf]正交相邻，延伸并连接现有黑棋群。"
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "ih"
+        ],
+        "evidence": "B[ih]后，W[hh]所在白棋群只剩一口气，形成打吃。"
+      },
+      {
+        "tag": "提子",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          4
+        ],
+        "points": [
+          "hi"
+        ],
+        "evidence": "B[hi]落下后实际提掉被围白棋群，共14枚白子。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

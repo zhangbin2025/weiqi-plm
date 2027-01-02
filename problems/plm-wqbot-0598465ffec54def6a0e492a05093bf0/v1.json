@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K+"
+    "source_rank_12K+",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#93386。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ea]AW[ha]AW[ia]AB[bb]AW[db]AB[eb]AW[fb]AW[gb]AW[ib]AB[cc]AB[dc]AB[ec]AB[fc]AW[gc]AW[hc]AW[ic]AB[gd]AB[hd]AB[id](;C[正解图];B[fa]))",
@@ -48,15 +49,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:46:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "B[fa] leaves the white stone at ea with exactly one liberty at da.",
+      "Reviewed the only supplied correct move. B[fa] is in atari itself with one liberty at ga, but it also puts W[ea] into atari at da; no capture or sacrifice compensation is supplied."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fa"
+        ],
+        "evidence": "B[fa] leaves the adjacent white stone at ea with only one liberty at da."
+      }
+    ]
   },
   "humanReview": {
     "events": []

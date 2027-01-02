@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "打吃",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#89394。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[db]AB[eb]AB[fb]AW[ec]AW[fc]AB[gc]AW[ed]AB[fd]AB[gd]AB[fe]AW[cf](;C[正解图];B[de];W[dd];B[cd];W[ee];B[ef])(;C[正解图];B[de];W[cc];B[dc];W[cd];B[dd]))",
@@ -72,15 +74,59 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [4]: 1 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [4]: 4 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:35:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：紧气",
+      "正解第一变化B[de]-W[dd]-B[cd]-W[ee]-B[ef]中，最后B[ef]落下后白棋群只剩一口气，形成打吃。第二条正解变化B[de]-W[cc]-B[dc]-W[cd]-B[dd]中，最后B[dd]也将白棋群压至一气。",
+      "两条正解变化分别回放核验。打吃只标在最后造成白棋群一气的着手；变化没有实际提子，不标提子，也不把题型标签当作棋理证据。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          4
+        ],
+        "points": [
+          "ef"
+        ],
+        "evidence": "In the first correct variation, B[ef] leaves the white group with one liberty; in the second correct variation, B[dd] likewise leaves the white group with one liberty."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          4
+        ],
+        "points": [
+          "ef"
+        ],
+        "evidence": "B[ef] occupies a liberty point and reduces the connected white group to one liberty; the second correct variation's B[dd] produces the same liberty reduction."
+      }
+    ]
   },
   "humanReview": {
     "events": []

@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_13K"
+    "source_rank_13K",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#43309。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[bb]AB[cb]AW[db]AB[ac]AW[cc]AW[dc]AW[be]AW[ce]AW[ee]AB[bf]AB[cg](;C[正解图];B[ae])(;C[变化图];B[bc];W[ae])(;C[变化图];B[aa];W[ae])(;C[变化图];B[ca];W[ae])(;C[变化图];B[ad];W[ae]))",
@@ -100,15 +102,59 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:46:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[ae] directly contacts the white group at be/ce and reduces its liberties.",
+      "Reviewed the correct move B[ae] and all four alternative first moves B[bc], B[aa], B[ca], and B[ad], each followed by W[ae]. The correct point at ae contacts the white group and reduces its liberties; no atari or capture is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ae"
+        ],
+        "evidence": "B[ae] is orthogonally adjacent to the white group at be/ce."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ae"
+        ],
+        "evidence": "B[ae] removes a liberty from the adjacent white group at be/ce."
+      }
+    ]
   },
   "humanReview": {
     "events": []

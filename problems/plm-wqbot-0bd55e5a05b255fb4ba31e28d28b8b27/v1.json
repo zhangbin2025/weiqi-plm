@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K"
+    "source_rank_13K",
+    "二间跳",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#89560。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ba]AB[ca]AB[ea]AB[fa]AB[ga]AB[ha]AW[bb]AB[cb]AB[db]AB[eb]AW[fb]AW[gb]AW[hb]AB[ib]AW[bc]AW[cc]AW[dc]AW[ec]AW[fc]AB[gc]AB[hc]AW[bd]AB[cd]AB[dd]AB[ed]AW[fd]AW[gd]AW[hd]AW[be]AB[ce]AB[ee]AW[fe]AB[ge]AB[he]AW[bf]AB[cf]AB[df]AB[ef]AW[ff]AW[gf]AW[hf]AB[if]AW[bg]AW[cg]AW[dg]AB[eg]AB[fg]AB[gg]AB[hg]AB[ig]AW[dh]AW[eh]AW[fh]AW[gh]AW[hh]AW[ih](;C[正解图];B[id];W[ic];B[hc];W[ie];B[he]))",
@@ -56,15 +59,77 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:二间跳",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves make a two-space jump from an existing friendly stone"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:46:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：二间跳",
+      "次要棋理/效果：靠、紧气",
+      "B[id] is a straight two-point jump from the existing black stone at if, with ie empty, and directly contacts the large white group at hd.",
+      "Reviewed the full supplied correct line B[id]-W[ic]-B[hc]-W[ie]-B[he]. The first move is a two-point jump from B[if] and contacts the adjacent white group at hd; the white group remains large with many liberties, so no atari or capture is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "二间跳",
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "二间跳",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "id"
+        ],
+        "evidence": "B[id] is two grid points from B[if] on the same line, with ie empty."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "id"
+        ],
+        "evidence": "B[id] is orthogonally adjacent to the white group at hd."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "id"
+        ],
+        "evidence": "B[id] removes a liberty from the adjacent white group at hd."
+      }
+    ]
   },
   "humanReview": {
     "events": []

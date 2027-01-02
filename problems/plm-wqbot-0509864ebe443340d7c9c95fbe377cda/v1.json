@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_13K"
+    "source_rank_13K",
+    "二间跳"
   ],
   "designGoal": "来源题型：手筋；原题：#43172。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[cd]AB[dd]AB[ed]AB[fd]AW[cf]AW[gf]AW[cg]AW[gg]AW[ch]AB[dh]AB[eh]AB[fh]AW[gh](;C[正解图];B[ef]))",
@@ -48,15 +49,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:二间跳",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves make a two-space jump from an existing friendly stone"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:02:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：二间跳",
+      "B[ef] is a straight two-point jump from the existing black stone at ed, with ee empty.",
+      "Reviewed the only supplied correct move. The two-point jump relation is directly verifiable; no enemy group is adjacent and no tactical outcome is inferred."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "二间跳"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "二间跳",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ef"
+        ],
+        "evidence": "B[ef] is two grid points from B[ed] on the same line, with ee empty."
+      }
+    ]
   },
   "humanReview": {
     "events": []

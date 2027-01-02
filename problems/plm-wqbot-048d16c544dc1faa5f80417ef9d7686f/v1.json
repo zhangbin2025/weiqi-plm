@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_15K"
+    "source_rank_15K",
+    "延伸",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#45326。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[bb]AW[cb]AW[db]AW[eb]AW[fb]AB[gb]AB[bc]AB[cc]AW[ec]AB[fc]AB[gc]AB[cd]AW[dd]AB[fd]AB[hd]AB[ce]AW[ee]AW[fe]AW[ge]AB[cf]AW[df](;C[正解图];B[ed];W[de];B[dc])(;C[变化图];B[de];W[ed])(;C[变化图];B[dc];W[ed])(;C[变化图];B[dg];W[ed]))",
@@ -91,15 +94,77 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:02:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：延伸",
+      "次要棋理/效果：靠、紧气",
+      "B[ed] extends the existing black group at fc/fd/gb/gc and directly contacts the white groups at dd and ec, reducing their liberties.",
+      "Reviewed the correct line B[ed]-W[de]-B[dc] and all three alternative first moves B[de], B[dc], and B[dg]. The first move is a friendly extension with direct contact against adjacent white groups; the line does not establish a capture."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "延伸",
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "延伸",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ed"
+        ],
+        "evidence": "B[ed] is orthogonally adjacent to the existing black group at fd/fc."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ed"
+        ],
+        "evidence": "B[ed] is orthogonally adjacent to the white groups at dd and ec."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ed"
+        ],
+        "evidence": "B[ed] removes liberties from the adjacent white groups."
+      }
+    ]
   },
   "humanReview": {
     "events": []

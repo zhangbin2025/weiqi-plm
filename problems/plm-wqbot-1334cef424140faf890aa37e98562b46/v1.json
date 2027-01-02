@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_9K"
+    "source_rank_9K",
+    "紧气",
+    "逃出",
+    "连接"
   ],
   "designGoal": "来源题型：手筋；原题：#74111。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[hb]AB[jb]AW[hd]AB[jd]AB[kd]AB[ld]AB[md]AW[ie]AW[le]AW[jf]AW[kf]AW[jh]AB[kh]AB[lh]AB[mh]AW[ji]AW[kj]AW[lj](;C[正解图];B[lf];W[lg];B[mf];W[ke];B[me];W[kg];B[mg])(;C[正解图];B[lf];W[lg];B[mf];W[kg];B[mg];W[ke];B[me])(;C[变化图];B[lf];W[mf];B[lg];W[ke];B[me]))",
@@ -94,15 +97,71 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "7 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
+      },
+      {
+        "id": "tag:逃出",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [2]: 1 moves extended a friendly group from one liberty to more than one without capturing"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [4,6]: 4 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T08:10:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：逃出",
+      "次要棋理/效果：紧气、连接",
+      "B[lf] reduces liberties of two adjacent white groups.",
+      "B[mf] saves the endangered black group by occupying its last liberty.",
+      "B[me] and B[mg] each join previously separate black groups.",
+      "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "紧气",
+      "逃出",
+      "连接"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "evidence": "B[lf] reduces liberties of two adjacent white groups."
+      },
+      {
+        "tag": "逃出",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "evidence": "B[mf] saves the endangered black group by occupying its last liberty."
+      },
+      {
+        "tag": "连接",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          4,
+          6
+        ],
+        "evidence": "B[me] and B[mg] each join previously separate black groups."
+      }
+    ]
   },
   "humanReview": {
     "events": [

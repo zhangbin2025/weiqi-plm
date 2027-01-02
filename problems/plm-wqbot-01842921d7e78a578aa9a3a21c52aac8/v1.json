@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_9K"
+    "source_rank_9K",
+    "连接",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#36356。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[fa]AW[ga]AW[ha]AB[eb]AB[gb]AW[hb]AW[cc]AW[dc]AB[ec]AB[gc]AW[hc]AW[ed]AW[fd]AW[gd]AB[hd]AW[ce]AB[he]AB[gf]AB[gh](;C[正解图];B[fc];W[db];B[ia])(;C[变化图];B[fb];W[db])(;C[变化图];B[ic];W[fc];B[fb];W[db])(;C[变化图];B[ib];W[fc];B[fb];W[db])(;C[变化图];B[db];W[fc];B[fb];W[cb]))",
@@ -110,15 +112,54 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves joined at least two previously separate friendly groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T08:10:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "次要棋理/效果：紧气",
+      "B[fc] joins the black groups around fa/eb and gc/hd.",
+      "B[fc] also reduces liberties of an adjacent white group; no capture or atari is claimed from this move.",
+      "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连接",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "evidence": "B[fc] joins the black groups around fa/eb and gc/hd."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "evidence": "B[fc] also reduces liberties of an adjacent white group; no capture or atari is claimed from this move."
+      }
+    ]
   },
   "humanReview": {
     "events": [

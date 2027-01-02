@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_9K"
+    "source_rank_9K",
+    "连接",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#44685。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[gb]AW[hb]AB[bc]AB[cc]AB[gc]AW[hc]AW[cd]AB[dd]AB[ed]AW[fd]AB[gd]AW[hd]AW[ce]AW[de]AW[ee]AW[fe]AW[ge]AB[he]AB[hf]AB[gg](;C[正解图];B[eb];W[fc];B[fb])(;C[变化图];B[ec];W[fc];B[fb];W[eb])(;C[变化图];B[fc];W[ec];B[dc];W[eb])(;C[变化图];B[db];W[fb])(;C[变化图];B[fb];W[eb])(;C[变化图];B[ha];W[fb]))",
@@ -121,15 +123,54 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [2]: 1 answer moves joined at least two previously separate friendly groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [2]: 2 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T08:10:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "次要棋理/效果：紧气",
+      "B[fb] joins two black groups.",
+      "B[fb] also reduces liberties of an adjacent white group.",
+      "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连接",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "evidence": "B[fb] joins two black groups."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "evidence": "B[fb] also reduces liberties of an adjacent white group."
+      }
+    ]
   },
   "humanReview": {
     "events": [

@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_9K+"
+    "source_rank_9K+",
+    "连接",
+    "逃出",
+    "提子"
   ],
   "designGoal": "来源题型：手筋；原题：#8136。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[da]AB[ea]AW[db]AB[eb]AB[hb]AW[dc]AB[ec]AW[fc]AW[gc]AW[dd]AW[ed]AB[fd]AW[gd]AB[hd]AB[fe]AB[ge]AB[gg](;C[正解图];B[ga];W[hc];B[ic];W[he];B[id];W[ib];B[ia];W[ie];B[ib])(;C[正解图];B[ga];W[fa];B[fb])(;C[正解图];B[ga];W[hc];B[ic];W[he];B[gb];W[id];B[ib];W[fb];B[fa];W[hd];B[hf])(;C[正解图];B[ga];W[hc];B[ic];W[he];B[fb];W[id];B[ib])(;C[变化图];B[ga];W[hc];B[ic];W[he];B[gb];W[id];B[ib];W[hf];B[fb];W[hd];B[hg])(;C[变化图];B[ga];W[hc];B[ic];W[he];B[fb];W[id];B[ib];W[hf];B[gb];W[hd];B[fh])(;C[变化图];B[ga];W[hc];B[ic];W[he];B[gb];W[id];B[ib];W[hf];B[fb];W[hd];B[fh])(;C[变化图];B[ga];W[fb];B[fa])(;C[变化图];B[ga];W[gb];B[hc])(;C[失败图];B[fb];W[gb])(;C[失败图];B[fa];W[ga])(;C[失败图];B[gb];W[fb])(;C[失败图];B[ha];W[fb])(;C[失败图];B[hc];W[fb])(;C[失败图];B[ga];W[hc];B[ic];W[he];B[ie];W[id]))",
@@ -294,15 +297,72 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "9 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [4,8]: 2 answer moves joined at least two previously separate friendly groups"
+      },
+      {
+        "id": "tag:逃出",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [4,8]: 2 moves extended a friendly group from one liberty to more than one without capturing"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [6]: 1 stones captured by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T08:10:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "次要棋理/效果：逃出、提子",
+      "B[id] and B[ib] each join previously separate black groups.",
+      "B[id] and B[ib] each occupy the last liberty of an endangered black group and extend it.",
+      "B[ia] captures one white stone.",
+      "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接",
+      "逃出",
+      "提子"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连接",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          4,
+          8
+        ],
+        "evidence": "B[id] and B[ib] each join previously separate black groups."
+      },
+      {
+        "tag": "逃出",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          4,
+          8
+        ],
+        "evidence": "B[id] and B[ib] each occupy the last liberty of an endangered black group and extend it."
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          6
+        ],
+        "evidence": "B[ia] captures one white stone."
+      }
+    ]
   },
   "humanReview": {
     "events": [

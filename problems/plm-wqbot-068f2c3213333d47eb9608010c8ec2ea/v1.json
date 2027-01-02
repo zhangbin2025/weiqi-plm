@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_9K"
+    "source_rank_9K",
+    "连接"
   ],
   "designGoal": "来源题型：手筋；原题：#69146。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ba]AB[ca]AB[ea]AW[fa]AW[ga]AW[ha]AW[bb]AB[cb]AW[db]AB[eb]AW[fb]AB[gb]AW[hb]AW[bc]AB[cc]AB[dc]AW[fc]AB[gc]AW[hc]AW[cd]AB[dd]AB[gd]AW[hd]AB[id]AW[ce]AW[de]AB[ee]AB[ge]AB[he]AB[df]AW[ef]AB[ff]AW[cg]AW[dg]AW[eg]AB[fg]AW[ch]AB[dh]AB[eh](;C[正解图];B[ed])(;C[失败图];B[fd];W[ec];B[da];W[ed])(;C[失败图];B[fd];W[ec];B[ed];W[da]))",
@@ -78,15 +79,37 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T08:10:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "B[ed] joins two previously separate black groups in the local position.",
+      "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连接",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "evidence": "B[ed] joins two previously separate black groups in the local position."
+      }
+    ]
   },
   "humanReview": {
     "events": [

@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_9K"
+    "source_rank_9K",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#79822。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fb]AW[gb]AW[hb]AW[dc]AB[fc]AB[gc]AW[hc]AB[fd]AW[gd]AB[hd]AW[de]AW[ge]AB[ff]AB[gh](;C[正解图];B[he];W[gf];B[hf];W[gg];B[fg];W[hg];B[hh])(;C[失败图];B[he];W[gf];B[gg];W[hf];B[hg];W[ie];B[fe];W[id]))",
@@ -79,15 +80,37 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "7 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T08:10:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：紧气",
+      "B[he] reduces liberties of an adjacent white group; the correct sequence continues the pressure without a demonstrated capture or atari.",
+      "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "紧气",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "evidence": "B[he] reduces liberties of an adjacent white group; the correct sequence continues the pressure without a demonstrated capture or atari."
+      }
+    ]
   },
   "humanReview": {
     "events": [

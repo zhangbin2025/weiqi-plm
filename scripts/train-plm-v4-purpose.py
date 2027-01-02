@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""Train PLM's V4 bidirectional-GRU purpose model from approved teacher evidence."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import random
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch import nn
+import torch.nn.functional as F
+
+from training.v4_purpose_model import (
+    INPUT_FEATURE_COUNT, PURPOSE_ROLE_NAMES, GoPurposeUnderstandingV4, ExportablePurposeModel,
+)
+
+SPLITS = ("train", "dev", "challenge")
+
+
+def read_rows(directory: Path):
+    result = {}
+    seen = {}
+    for split in SPLITS:
+        path = directory / f"{split}.jsonl"
+        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        for row in rows:
+            problem_id = row["problemId"]
+            if problem_id in seen and seen[problem_id] != split:
+                raise ValueError(f"problem split leakage: {problem_id} appears in {seen[problem_id]} and {split}")
+            seen[problem_id] = split
+            if row["split"] != split:
+                raise ValueError(f"{problem_id}: row split does not match {split} file")
+            features = np.asarray(row["features"], dtype=np.float32)
+            if features.ndim != 2 or features.shape[1] != INPUT_FEATURE_COUNT or not len(features):
+                raise ValueError(f"{problem_id}/{row['variationId']}: invalid V4 feature sequence shape {features.shape}")
+            if not np.isfinite(features).all():
+                raise ValueError(f"{problem_id}/{row['variationId']}: non-finite V4 features")
+            if row.get("primaryConcept") is not None and row["primaryConcept"] not in {
+                item["concept"] for item in row["targets"]
+            }:
+                raise ValueError(f"{problem_id}: primary target is absent from role targets")
+        result[split] = rows
+    if not result["train"] or not result["dev"] or not result["challenge"]:
+        raise ValueError("V4 PLM training requires non-empty train, dev, and challenge splits")
+    return result
+
+
+def collate(rows, concepts, device):
+    lengths = torch.tensor([len(row["features"]) for row in rows], dtype=torch.long)
+    sequences = np.zeros((len(rows), int(lengths.max()), INPUT_FEATURE_COUNT), dtype=np.float32)
+    roles = np.zeros((len(rows), len(concepts), len(PURPOSE_ROLE_NAMES)), dtype=np.float32)
+    primary = np.full((len(rows),), -1, dtype=np.int64)
+    concept_index = {name: index for index, name in enumerate(concepts)}
+    role_index = {name: index for index, name in enumerate(PURPOSE_ROLE_NAMES)}
+    for i, row in enumerate(rows):
+        features = np.asarray(row["features"], dtype=np.float32)
+        sequences[i, :len(features)] = features
+        for target in row["targets"]:
+            if target["concept"] in concept_index:
+                roles[i, concept_index[target["concept"]], role_index[target["role"]]] = 1.0
+        if row.get("primaryConcept") in concept_index:
+            primary[i] = concept_index[row["primaryConcept"]]
+    return (
+        torch.from_numpy(sequences).to(device),
+        lengths.to(device),
+        torch.from_numpy(roles).to(device),
+        torch.from_numpy(primary).to(device),
+    )
+
+
+def metrics(model, rows, concepts, device):
+    model.eval()
+    grouped = defaultdict(list)
+    with torch.inference_mode():
+        for offset in range(0, len(rows), 8):
+            batch = rows[offset:offset + 8]
+            sequences, lengths, roles, primary = collate(batch, concepts, device)
+            output = model(sequences, lengths)
+            for i, row in enumerate(batch):
+                grouped[row["problemId"]].append({
+                    "roleProbability": output["concept_roles"][i].sigmoid().cpu().numpy(),
+                    "roles": roles[i].cpu().numpy(),
+                    "primaryLogits": output["primary_concept"][i].cpu().numpy(),
+                    "primary": int(primary[i].item()),
+                })
+    tp = fp = fn = 0
+    primary_correct = primary_total = 0
+    predictions = []
+    for problem_id, branches in sorted(grouped.items()):
+        role_targets = [item["roles"] for item in branches]
+        if any(not np.array_equal(role_targets[0], target) for target in role_targets[1:]):
+            raise ValueError(f"{problem_id}: teacher role targets differ between variations")
+        probability = np.mean([item["roleProbability"] for item in branches], axis=0)
+        predicted = probability >= 0.5
+        actual = role_targets[0] >= 0.5
+        tp += int(np.logical_and(predicted, actual).sum())
+        fp += int(np.logical_and(predicted, np.logical_not(actual)).sum())
+        fn += int(np.logical_and(np.logical_not(predicted), actual).sum())
+        primary_targets = {item["primary"] for item in branches}
+        if len(primary_targets) != 1:
+            raise ValueError(f"{problem_id}: primary targets differ between variations")
+        primary_target = next(iter(primary_targets))
+        primary_logits = np.mean([item["primaryLogits"] for item in branches], axis=0)
+        primary_prediction = int(np.argmax(primary_logits))
+        if primary_target >= 0:
+            primary_total += 1
+            primary_correct += int(primary_prediction == primary_target)
+        predictions.append({
+            "problemId": problem_id,
+            "variationCount": len(branches),
+            "predictedPrimaryConcept": concepts[primary_prediction],
+            "teacherPrimaryConcept": concepts[primary_target] if primary_target >= 0 else None,
+            "primaryCorrect": (primary_prediction == primary_target) if primary_target >= 0 else None,
+            "predictedConceptRoles": [
+                {"concept": concepts[c], "role": PURPOSE_ROLE_NAMES[r], "probability": float(probability[c, r])}
+                for c in range(len(concepts)) for r in range(len(PURPOSE_ROLE_NAMES))
+                if probability[c, r] >= 0.5
+            ],
+            "teacherConceptRoles": [
+                {"concept": concepts[c], "role": PURPOSE_ROLE_NAMES[r]}
+                for c in range(len(concepts)) for r in range(len(PURPOSE_ROLE_NAMES))
+                if actual[c, r]
+            ],
+        })
+    precision = tp / max(1, tp + fp)
+    recall = tp / max(1, tp + fn)
+    return {
+        "problemCount": len(grouped),
+        "conceptRolePrecision": precision,
+        "conceptRoleRecall": recall,
+        "conceptRoleMicroF1": 2 * precision * recall / max(1e-12, precision + recall),
+        "primaryConceptAccuracy": primary_correct / max(1, primary_total),
+        "primaryEvaluatedProblemCount": primary_total,
+        "variationSequenceCount": len(rows),
+        "predictions": predictions,
+    }
+
+
+def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_sha: str):
+    import onnx
+    import onnxruntime as ort
+
+    wrapper = ExportablePurposeModel(model.cpu().eval()).eval()
+    model_path = output_dir / "purpose-v4.onnx"
+    sample = torch.zeros((1, 3, INPUT_FEATURE_COUNT), dtype=torch.float32)
+    torch.onnx.export(
+        wrapper, (sample,), str(model_path),
+        input_names=["move_features"],
+        output_names=["concept_roles", "primary_concept"],
+        dynamic_axes={
+            "move_features": {1: "move_count"},
+            "concept_roles": {0: "batch"},
+            "primary_concept": {0: "batch"},
+        },
+        opset_version=17,
+        do_constant_folding=True,
+        external_data=False,
+    )
+    exported = onnx.load_model(str(model_path), load_external_data=False)
+    onnx.checker.check_model(exported)
+    session = ort.InferenceSession(str(model_path), providers=["CPUExecutionProvider"])
+    for length in (1, 3, 7):
+        sample = np.random.default_rng(42 + length).normal(
+            size=(1, length, INPUT_FEATURE_COUNT)
+        ).astype(np.float32)
+        with torch.inference_mode():
+            expected = wrapper(torch.from_numpy(sample))
+        actual = session.run(None, {"move_features": sample})
+        for left, right in zip(expected, actual):
+            if not np.allclose(left.numpy(), right, rtol=1e-4, atol=1e-5):
+                raise RuntimeError(f"ONNX parity failed for sequence length {length}")
+    model_sha = hashlib.sha256(model_path.read_bytes()).hexdigest()
+    manifest = {
+        "schemaVersion": "4.0.0",
+        "modelId": "weiqi-plm-v4-purpose",
+        "version": "plm-v4-purpose-" + dataset_sha[:12],
+        "modelType": "rule-conditioned-branch-consistent-bidirectional-gru",
+        "sourceRepository": "zhangbin2025/weiqi-evolution",
+        "architecture": "GoPurposeUnderstandingV4",
+        "preprocessingVersion": "counterfactual-rule-features-v5",
+        "inputFeatureCount": INPUT_FEATURE_COUNT,
+        "conceptNames": concepts,
+        "roleNames": list(PURPOSE_ROLE_NAMES),
+        "modelFile": model_path.name,
+        "modelSha256": model_sha,
+        "checkpointSha256": checkpoint_sha,
+        "datasetSha256": dataset_sha,
+        "runtime": "onnxruntime-web",
+        "experimental": True,
+    }
+    (output_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dataset-dir", type=Path, default=Path("dist/dataset/v4-purpose-supervision"))
+    parser.add_argument("--output-dir", type=Path, default=Path("models/plm-v4-purpose/current"))
+    parser.add_argument("--epochs", type=int, default=200)
+    parser.add_argument("--patience", type=int, default=25)
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+    rows = read_rows(args.dataset_dir)
+    concepts = sorted({target["concept"] for row in rows["train"] for target in row["targets"]})
+    if not concepts:
+        raise ValueError("training split has no approved concept targets")
+    concept_index = {name: index for index, name in enumerate(concepts)}
+    if any(row.get("primaryConcept") is not None and row["primaryConcept"] not in concept_index for row in rows["train"]):
+        raise ValueError("training primary target is outside the training vocabulary")
+
+    digest = hashlib.sha256()
+    for split in SPLITS:
+        digest.update((args.dataset_dir / f"{split}.jsonl").read_bytes())
+    dataset_sha = digest.hexdigest()
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    torch.set_num_threads(1)
+    torch.set_num_interop_threads(1)
+    torch.use_deterministic_algorithms(True)
+    if hasattr(torch.backends, "mkldnn"):
+        torch.backends.mkldnn.deterministic = True
+        torch.backends.mkldnn.enabled = False
+    device = torch.device("cpu")
+    model = GoPurposeUnderstandingV4(len(concepts)).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=0.003, weight_decay=0.01)
+
+    branch_counts = Counter(row["problemId"] for row in rows["train"])
+    sample_weights = torch.tensor([1.0 / branch_counts[row["problemId"]] for row in rows["train"]], dtype=torch.float32, device=device)
+    positive = np.zeros((len(concepts), len(PURPOSE_ROLE_NAMES)), dtype=np.float32)
+    effective = 0.0
+    primary_counts = np.zeros(len(concepts), dtype=np.float32)
+    for row in rows["train"]:
+        weight = 1.0 / branch_counts[row["problemId"]]
+        effective += weight
+        for target in row["targets"]:
+            if target["concept"] in concept_index:
+                positive[concept_index[target["concept"]], PURPOSE_ROLE_NAMES.index(target["role"])] += weight
+        if row.get("primaryConcept") in concept_index:
+            primary_counts[concept_index[row["primaryConcept"]]] += weight
+    raw_pos = np.where(positive > 0, np.maximum(1.0, (effective - positive) / np.maximum(positive, 1e-12)), 1.0)
+    pos_weight = torch.tensor(np.clip(raw_pos, 1.0, 25.0), dtype=torch.float32, device=device)
+    class_weights = np.zeros(len(concepts), dtype=np.float32)
+    present = primary_counts > 0
+    class_weights[present] = effective / (max(1, int(present.sum())) * primary_counts[present])
+    class_weights = torch.tensor(class_weights, dtype=torch.float32, device=device)
+
+    best_score = -1.0
+    best_epoch = 0
+    stale = 0
+    history = []
+    output_dir = args.output_dir
+    output_dir.mkdir(parents=True, exist_ok=True)
+    checkpoint_path = output_dir / "checkpoint-v4-purpose.pt"
+    base_order = list(range(len(rows["train"])))
+    for epoch in range(1, args.epochs + 1):
+        model.train()
+        order = base_order.copy()
+        random.Random(args.seed + epoch).shuffle(order)
+        for offset in range(0, len(order), 8):
+            indices = order[offset:offset + 8]
+            batch = [rows["train"][i] for i in indices]
+            sequences, lengths, role_targets, primary_targets = collate(batch, concepts, device)
+            weights = sample_weights[indices]
+            optimizer.zero_grad(set_to_none=True)
+            output = model(sequences, lengths)
+            role_loss = F.binary_cross_entropy_with_logits(
+                output["concept_roles"], role_targets, pos_weight=pos_weight, reduction="none",
+            ).mean(dim=(1, 2))
+            valid_primary = primary_targets >= 0
+            primary_loss = torch.zeros(len(batch), dtype=torch.float32, device=device)
+            if valid_primary.any():
+                primary_loss[valid_primary] = F.cross_entropy(
+                    output["primary_concept"][valid_primary],
+                    primary_targets[valid_primary],
+                    weight=class_weights,
+                    reduction="none",
+                )
+            loss = ((role_loss + primary_loss) * weights).sum() / weights.sum().clamp(min=1e-6)
+            loss.backward()
+            nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
+
+        dev = metrics(model, rows["dev"], concepts, device)
+        score = 0.5 * dev["conceptRoleMicroF1"] + 0.5 * dev["primaryConceptAccuracy"]
+        history.append({"epoch": epoch, "developmentScore": score, "development": {k:v for k,v in dev.items() if k != "predictions"}})
+        if score > best_score:
+            best_score, best_epoch, stale = score, epoch, 0
+            torch.save({
+                "modelVersion": "plm-v4-purpose-" + dataset_sha[:12],
+                "modelState": model.state_dict(),
+                "conceptNames": concepts,
+                "roleNames": list(PURPOSE_ROLE_NAMES),
+                "inputFeatureCount": INPUT_FEATURE_COUNT,
+                "datasetSha256": dataset_sha,
+                "trainingSequenceCount": len(rows["train"]),
+                "trainingProblemCount": len(branch_counts),
+            }, checkpoint_path)
+        else:
+            stale += 1
+            if stale >= args.patience:
+                break
+
+    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
+    model.load_state_dict(checkpoint["modelState"])
+    dev_report = metrics(model, rows["dev"], concepts, device)
+    challenge_report = metrics(model, rows["challenge"], concepts, device)
+    train_report = metrics(model, rows["train"], concepts, device)
+    checkpoint_sha = hashlib.sha256(checkpoint_path.read_bytes()).hexdigest()
+    manifest = export_onnx(model, concepts, output_dir, dataset_sha, checkpoint_sha)
+    report = {
+        "schemaVersion": 1,
+        "qualification": "experimental-plm-v4-purpose-model",
+        "architecture": "weiqi-evolution GoPurposeUnderstandingV4 bidirectional GRU + attention",
+        "preprocessingVersion": "counterfactual-rule-features-v5",
+        "featureCount": INPUT_FEATURE_COUNT,
+        "datasetSha256": dataset_sha,
+        "model": manifest,
+        "splits": {
+            split: {
+                "sequenceCount": len(rows[split]),
+                "problemCount": len({row["problemId"] for row in rows[split]}),
+            } for split in SPLITS
+        },
+        "conceptNamesFromTrainingOnly": concepts,
+        "primaryTargetMaskedSequenceCount": sum(row.get("primaryConcept") is None for split in SPLITS for row in rows[split]),
+        "bestEpoch": best_epoch,
+        "bestDevelopmentScore": best_score,
+        "training": {k:v for k,v in train_report.items() if k != "predictions"},
+        "development": {k:v for k,v in dev_report.items() if k != "predictions"},
+        "challenge": {k:v for k,v in challenge_report.items() if k != "predictions"},
+        "history": history,
+    }
+    (output_dir / "training-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    (output_dir / "challenge-predictions.jsonl").write_text(
+        "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in challenge_report["predictions"])
+    )
+    print(json.dumps({k:v for k,v in report.items() if k != "history"}, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

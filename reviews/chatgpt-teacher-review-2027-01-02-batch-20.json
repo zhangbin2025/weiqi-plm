@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-20",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T03:34:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "dc3815626f8c311fddc2b52167ac60c6e9d8a769",
+  "reviewedCount": 12,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-04b0b695c2a43df37d499ce1f6c82266",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "延伸",
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "延伸",
+        "紧气"
+      ],
+      "evidence": [
+        "B[ee] extends the existing black group at fe, directly contacts W[ed], and reduces the liberties of the adjacent white group."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The contact, extension, and liberty reduction are concrete; no continuation is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] is directly adjacent to the white group at ed."
+        },
+        {
+          "tag": "延伸",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] extends the existing black group at fe."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "The adjacent white group at ed loses a liberty after B[ee]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01a3d02e0def866684b8e9e62b4fbb7f",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "靠",
+        "紧气"
+      ],
+      "tags": [
+        "打吃",
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[ec] directly contacts W[ed] and reduces that white stone's liberties from two to one, putting it in atari."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The immediate atari, contact, and liberty reduction are directly verifiable; no opponent reply is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ec"
+          ],
+          "evidence": "B[ec] leaves the adjacent white stone at ed with exactly one liberty."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ec"
+          ],
+          "evidence": "B[ec] is directly adjacent to the white stone at ed."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ec"
+          ],
+          "evidence": "B[ec] removes one of the two liberties of W[ed]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0716b56fd9883a108fc0bfc65c3376c7",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气",
+        "小飞"
+      ],
+      "tags": [
+        "靠",
+        "紧气",
+        "小飞"
+      ],
+      "evidence": [
+        "On the 13x13 board, B[di] directly contacts the white group at dj-dk and reduces its liberties from four to three. It is also a small-knight 2-by-1 offset from B[ck]."
+      ],
+      "variationReview": "Reviewed the only supplied correct move on the 13x13 board. The contact, liberty reduction, and small-knight geometry are concrete; no continuation is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "di"
+          ],
+          "evidence": "B[di] is directly adjacent to the white group at dj-dk."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "di"
+          ],
+          "evidence": "The white group at dj-dk loses one liberty, from four to three."
+        },
+        {
+          "tag": "小飞",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "di"
+          ],
+          "evidence": "B[di] is at a 2-by-1 small-knight offset from B[ck]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0f11a12665f0c278b8c3d06374220a4c",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气",
+        "小飞"
+      ],
+      "tags": [
+        "靠",
+        "紧气",
+        "小飞"
+      ],
+      "evidence": [
+        "B[ee] directly contacts W[fe] and reduces that white group's liberties. It is also a small-knight 2-by-1 offset from B[fc]."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The contact, liberty reduction, and small-knight shape are directly verifiable; no opponent reply is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] is directly adjacent to the white group at fe."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] removes a liberty from the adjacent white group at fe."
+        },
+        {
+          "tag": "小飞",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] is at a 2-by-1 small-knight offset from B[fc]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0a98520df07b24f736a4dfb49d180441",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [],
+      "tags": [
+        "延伸"
+      ],
+      "evidence": [
+        "B[de] extends the existing black group at dd by one adjacent point."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The local extension is concrete; no opponent reply or failed branch is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "延伸",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "de"
+          ],
+          "evidence": "B[de] is orthogonally adjacent to the existing black group at dd."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-111b53bb290c16d8c79d8c35cf2ca11e",
+      "verdict": "approved",
+      "primaryConcept": "小飞",
+      "secondaryConcepts": [],
+      "tags": [
+        "小飞"
+      ],
+      "evidence": [
+        "B[de] is a small-knight 2-by-1 offset from the existing black stone at bd."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The 2-by-1 small-knight geometry is directly verifiable; no continuation is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "小飞",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "de"
+          ],
+          "evidence": "B[de] is at a 2-by-1 small-knight offset from B[bd]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01b1c5400487554e2b97a5256b64f152",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[dc] directly contacts W[ec] and reduces the liberties of that white group. The supplied failed branch begins with B[dd]-W[cb], not the same contact move."
+      ],
+      "variationReview": "Reviewed the correct move B[dc] and failed alternative B[dd]-W[cb]. The correct move's contact and liberty reduction are concrete; the failed branch does not reproduce the same point.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "dc"
+          ],
+          "evidence": "B[dc] is directly adjacent to the white group at ec."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "dc"
+          ],
+          "evidence": "B[dc] removes a liberty from the adjacent white group at ec."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0b38d9a7aac1d5f0a70f0e1ce72e7da9",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [],
+      "tags": [
+        "延伸"
+      ],
+      "evidence": [
+        "B[ef] extends the existing black group at ee by one adjacent point."
+      ],
+      "variationReview": "Reviewed the correct move B[ef] and the failed alternative sequence B[ff]-W[ef]-B[fe]-W[db]. The correct move extends the ee group directly; the alternative allows the supplied white reply at ef.",
+      "tagEvidence": [
+        {
+          "tag": "延伸",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ef"
+          ],
+          "evidence": "B[ef] is orthogonally adjacent to the existing black group at ee."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0e6545c091880e3ccf1a5dd1d04e457a",
+      "verdict": "approved",
+      "primaryConcept": "二间跳",
+      "secondaryConcepts": [],
+      "tags": [
+        "二间跳"
+      ],
+      "evidence": [
+        "B[gh] is a straight two-point jump from the existing black stone at gf, with gg empty."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The geometric jump is directly verifiable; no opponent reply is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "二间跳",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gh"
+          ],
+          "evidence": "B[gh] is two grid points from B[gf] on the same line, with gg empty."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01f5d3d04cf21dd3077226367030aa1f",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "延伸",
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "延伸",
+        "紧气"
+      ],
+      "evidence": [
+        "B[gc] extends the existing black group at gd, directly contacts W[fc], and reduces that white group's liberties."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The contact, extension, and liberty reduction are concrete; no continuation is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gc"
+          ],
+          "evidence": "B[gc] is directly adjacent to the white group at fc."
+        },
+        {
+          "tag": "延伸",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gc"
+          ],
+          "evidence": "B[gc] extends the existing black group at gd."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gc"
+          ],
+          "evidence": "The adjacent white group at fc loses a liberty after B[gc]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-07ac1ee8cb2e8ba446f1841fc7d8cb37",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "靠",
+        "紧气"
+      ],
+      "tags": [
+        "打吃",
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[dg] directly contacts W[eg] and reduces that white stone's liberties from two to one, putting it in atari."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The atari, contact, and liberty reduction are concrete; no opponent reply is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "dg"
+          ],
+          "evidence": "B[dg] leaves the adjacent white stone at eg with exactly one liberty."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "dg"
+          ],
+          "evidence": "B[dg] is directly adjacent to the white stone at eg."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "dg"
+          ],
+          "evidence": "B[dg] removes one of the two liberties of W[eg]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-168ca5c235e86ba5df373219cd36aef0",
+      "verdict": "approved",
+      "primaryConcept": "二间跳",
+      "secondaryConcepts": [
+        "小飞"
+      ],
+      "tags": [
+        "二间跳",
+        "小飞"
+      ],
+      "evidence": [
+        "B[ef] is a straight two-point jump from B[gf], with ff empty, and is also a small-knight 2-by-1 offset from B[ce]."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. Both the straight jump and the 2-by-1 small-knight relation are directly verifiable from the setup; no continuation is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "二间跳",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ef"
+          ],
+          "evidence": "B[ef] is two grid points from B[gf] on the same line, with ff empty."
+        },
+        {
+          "tag": "小飞",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ef"
+          ],
+          "evidence": "B[ef] is at a 2-by-1 small-knight offset from B[ce]."
+        }
+      ]
+    }
+  ]
+}

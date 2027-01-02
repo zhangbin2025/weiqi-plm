@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-03bc9f869956d9a84938a5fd1316cae3",
+  "revision": 1,
+  "createdAt": "2027-01-02T00:01:16.435Z",
+  "difficultyKyu": 11,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_对杀",
+    "source_rank_11K+"
+  ],
+  "designGoal": "来源题型：对杀；原题：#22846。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[db]AW[eb]AW[fb]AW[gb]AB[hb]AB[cc]AB[ec]AB[fc]AB[gc]AW[hc]AW[gd]AW[hd]AW[gg](;C[正解图];B[ha];W[ib];B[ea];W[ic];B[ga])(;C[正解图];B[ha];W[ib];B[ea];W[ic];B[fa])(;C[正解图];B[ha];W[ib];B[ga])(;C[正解图];B[ha];W[ib];B[fa])(;C[正解图];B[ga];W[ib];B[ha])(;C[变化图];B[ha];W[ga];B[ea])(;C[失败图];B[ib];W[ha])(;C[失败图];B[ia];W[ga];B[ea];W[ic])(;C[失败图];B[ea];W[ha];B[ib];W[ic]))",
+  "answer": {
+    "moves": [
+      "ha",
+      "ib",
+      "ea",
+      "ic",
+      "ga"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "ha",
+        "ib",
+        "ea",
+        "ic",
+        "ga"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "correct",
+      "moves": [
+        "ha",
+        "ib",
+        "ea",
+        "ic",
+        "fa"
+      ]
+    },
+    {
+      "id": "variation-0003",
+      "purpose": "correct",
+      "moves": [
+        "ha",
+        "ib",
+        "ga"
+      ]
+    },
+    {
+      "id": "variation-0004",
+      "purpose": "correct",
+      "moves": [
+        "ha",
+        "ib",
+        "fa"
+      ]
+    },
+    {
+      "id": "variation-0005",
+      "purpose": "correct",
+      "moves": [
+        "ga",
+        "ib",
+        "ha"
+      ]
+    },
+    {
+      "id": "variation-0006",
+      "purpose": "alternative",
+      "moves": [
+        "ha",
+        "ga",
+        "ea"
+      ]
+    },
+    {
+      "id": "variation-0007",
+      "purpose": "incorrect",
+      "moves": [
+        "ib",
+        "ha"
+      ]
+    },
+    {
+      "id": "variation-0008",
+      "purpose": "incorrect",
+      "moves": [
+        "ia",
+        "ga",
+        "ea",
+        "ic"
+      ]
+    },
+    {
+      "id": "variation-0009",
+      "purpose": "incorrect",
+      "moves": [
+        "ea",
+        "ha",
+        "ib",
+        "ic"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/03bc9f869956d9a84938a5fd1316cae3",
+    "sourceProblemId": "wqbot-03bc9f869956d9a84938a5fd1316cae3",
+    "title": "#22846",
+    "puzzleType": "对杀",
+    "difficulty": "11K+",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T00:01:16.435Z",
+    "answerRole": "correct"
+  }
+}

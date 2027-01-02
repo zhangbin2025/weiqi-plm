@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "referenceVocabulary": {
+    "repository": "zhangbin2025/weiqi-evolution",
+    "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+    "conceptCount": 99,
+    "policy": "reference-only; related concepts are not asserted as synonyms or teacher labels"
+  },
+  "dynamicConceptPolicy": {
+    "fixedMaximum": null,
+    "unknownTeacherTags": "preserve verbatim as independent PLM concepts; do not reject a problem because a tag is absent from the reference vocabulary",
+    "mapping": "add a relation only when the semantic relationship is supported; related is not equivalent"
+  },
+  "mappings": {
+    "做眼": {
+      "evolutionV4RelatedConcepts": [
+        "eye_making",
+        "make_eye",
+        "make_eyes",
+        "eye"
+      ],
+      "relation": "related"
+    },
+    "破眼": {
+      "evolutionV4RelatedConcepts": [
+        "eye_breaking",
+        "false_eye",
+        "eye_vs_no_eye"
+      ],
+      "relation": "related"
+    },
+    "打吃": {
+      "evolutionV4RelatedConcepts": [
+        "atari",
+        "direct_atari",
+        "continue_atari_pressure"
+      ],
+      "relation": "related"
+    },
+    "提子": {
+      "evolutionV4RelatedConcepts": [
+        "capture",
+        "capture_multiple_stones",
+        "capture_single_stone"
+      ],
+      "relation": "related"
+    },
+    "直接提子": {
+      "evolutionV4RelatedConcepts": [
+        "direct_capture",
+        "capture_by_last_liberty",
+        "capture_last_liberty"
+      ],
+      "relation": "related"
+    },
+    "收气": {
+      "evolutionV4RelatedConcepts": [
+        "reduce_opponent_liberties",
+        "liberty_reduction",
+        "collect_opponent_liberties"
+      ],
+      "relation": "related"
+    },
+    "紧气": {
+      "evolutionV4RelatedConcepts": [
+        "tighten_liberties",
+        "liberty_squeeze",
+        "reduce_opponent_liberties"
+      ],
+      "relation": "related"
+    },
+    "长气": {
+      "evolutionV4RelatedConcepts": [
+        "increase_own_liberties",
+        "liberty_increase"
+      ],
+      "relation": "related"
+    },
+    "切断": {
+      "evolutionV4RelatedConcepts": [
+        "cut",
+        "cut_between_groups",
+        "multi_group_cut"
+      ],
+      "relation": "related"
+    },
+    "连接": {
+      "evolutionV4RelatedConcepts": [
+        "connection",
+        "diagonal_connection",
+        "connect_to_escape"
+      ],
+      "relation": "related"
+    },
+    "防止连接": {
+      "evolutionV4RelatedConcepts": [
+        "prevent_connection",
+        "deny_connection_escape",
+        "block_connection"
+      ],
+      "relation": "related"
+    },
+    "逃出": {
+      "evolutionV4RelatedConcepts": [
+        "escape",
+        "escape_group",
+        "escape_by_extension",
+        "escape_by_connection"
+      ],
+      "relation": "related"
+    },
+    "征子": {
+      "evolutionV4RelatedConcepts": [
+        "ladder_attack"
+      ],
+      "relation": "related"
+    },
+    "打劫": {
+      "evolutionV4RelatedConcepts": [
+        "ko"
+      ],
+      "relation": "related"
+    },
+    "双打": {
+      "evolutionV4RelatedConcepts": [
+        "double_atari"
+      ],
+      "relation": "related"
+    },
+    "倒脱靴": {
+      "evolutionV4RelatedConcepts": [
+        "snapback",
+        "snapback_capture"
+      ],
+      "relation": "related"
+    },
+    "弃子": {
+      "evolutionV4RelatedConcepts": [
+        "sacrifice_cut"
+      ],
+      "relation": "related"
+    },
+    "扑": {
+      "evolutionV4RelatedConcepts": [
+        "throw_in"
+      ],
+      "relation": "related"
+    }
+  }
+}

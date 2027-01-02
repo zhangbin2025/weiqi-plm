@@ -84,6 +84,24 @@ describe("rule verification", () => {
     expect(snapback.checks.find((check) => check.id === "tag:倒脱靴")?.status).toBe("passed");
   });
 
+  it("verifies repeated atari pressure across a full alternating sequence", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cc]AW[bd]AW[be]AB[ce]AB[de]AB[af]AB[bf]AW[cf]AW[df]AW[ef]AW[bg]AB[cg]AB[dg]AB[eg]AB[fg]AW[bh]AW[ch]AW[dh]AW[eh])",
+      answer: { moves: ["ee", "ff", "gf", "fe", "fd", "ge", "he", "gd", "gc"], explanation: "Black repeatedly puts the adjacent white group under atari pressure." },
+      tags: ["连环打吃"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:连环打吃")?.status).toBe("passed");
+  });
+
+  it("does not call a single atari a repeated atari sequence", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[bc][cb]AW[cc])",
+      answer: { moves: ["cd"], explanation: "Black creates only one atari." },
+      tags: ["连环打吃"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:连环打吃")?.status).toBe("failed");
+  });
+
   it("verifies a forcing sacrifice followed by a capture", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]PL[B]AW[bc][dc][cd][gf]AB[ff][gg][ge])",

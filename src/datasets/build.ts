@@ -59,29 +59,31 @@ export function buildDataset(problems: ProblemRecord[]): DatasetBuildResult {
   const latest = selectLatestProblemRevisions(problems);
   for (const problem of latest) {
     const errors = validateProblem(problem);
-    // Pending imports are deliberately not rule-approved yet. Verify only records
-    // whose validation has been explicitly completed.
-    if (problem.validation.status !== "pending") {
-      const verified = verifyProblemFacts(problem);
-      if (verified.status !== problem.validation.status) {
-        errors.push(`stored validation status ${problem.validation.status} does not match rule result ${verified.status}`);
-      }
-      const storedChecks = new Map(problem.validation.checks.map((check) => [check.id, check.status]));
-      for (const check of verified.checks) {
-        if (storedChecks.get(check.id) !== check.status) {
-          errors.push(`rule check ${check.id} is stored as ${storedChecks.get(check.id) ?? "missing"}, expected ${check.status}`);
-        }
+    const verified = verifyProblemFacts(problem);
+    if (verified.status !== problem.validation.status) {
+      errors.push(`stored validation status ${problem.validation.status} does not match rule result ${verified.status}`);
+    }
+    const storedChecks = new Map(problem.validation.checks.map((check) => [check.id, check.status]));
+    for (const check of verified.checks) {
+      if (storedChecks.get(check.id) !== check.status) {
+        errors.push(`rule check ${check.id} is stored as ${storedChecks.get(check.id) ?? "missing"}, expected ${check.status}`);
       }
     }
     if (errors.length) throw new Error(`${problem.problemId}@${problem.revision}: ${errors.join("; ")}`);
   }
 
-  const eligible = latest.filter((problem) =>
-    getHumanReviewStatus(problem) === "retained"
-    && problem.validation.status === "passed"
-    && problem.teacherReview.status === "approved"
-    && problem.teacherReview.verifiedTags.length > 0,
-  );
+  const eligible = latest.filter((problem) => {
+    const validationAllowsTraining = problem.validation.status === "passed"
+      || (problem.validation.status === "pending"
+        && problem.validation.checks.length > 0
+        && problem.validation.checks.every((check) =>
+          check.status === "passed" || (check.status === "pending" && check.id.startsWith("tag:")),
+        ));
+    return getHumanReviewStatus(problem) === "retained"
+      && validationAllowsTraining
+      && problem.teacherReview.status === "approved"
+      && problem.teacherReview.verifiedTags.length > 0;
+  });
   if (eligible.length < 3) return emptyDataset(problems.length);
 
   const positionGroups = new Map<string, ProblemRecord[]>();

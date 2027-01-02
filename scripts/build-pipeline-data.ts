@@ -137,6 +137,16 @@ for (const split of ["train", "dev", "challenge"] as const) {
 }
 trainingSamples.sort((a, b) => String(a.sampleId).localeCompare(String(b.sampleId)));
 
+const v4PurposeManifest = JSON.parse(await readFile(
+  "dist/dataset/v4-purpose-supervision/manifest.json", "utf8",
+)) as JsonObject;
+const v4PurposeSupervision: Record<"train" | "dev" | "challenge", JsonObject[]> = {
+  train: await readJsonl("dist/dataset/v4-purpose-supervision/train.jsonl"),
+  dev: await readJsonl("dist/dataset/v4-purpose-supervision/dev.jsonl"),
+  challenge: await readJsonl("dist/dataset/v4-purpose-supervision/challenge.jsonl"),
+};
+const v4PurposeSkipped = await readJsonl("dist/dataset/v4-purpose-supervision/skipped.jsonl");
+
 const modelManifest = JSON.parse(await readFile("models/plm-concepts/current/manifest.json", "utf8")) as JsonObject;
 const modelInference: JsonObject[] = [];
 for (const split of ["dev", "challenge"] as const) {
@@ -238,6 +248,10 @@ const outputs: Array<[string, JsonObject[]]> = [
   ["orphaned-review-records.jsonl", orphanedTeacherReviews],
   ["concept-tags.jsonl", conceptTags],
   ["training-samples.jsonl", trainingSamples],
+  ["v4-purpose-supervision-train.jsonl", v4PurposeSupervision.train],
+  ["v4-purpose-supervision-dev.jsonl", v4PurposeSupervision.dev],
+  ["v4-purpose-supervision-challenge.jsonl", v4PurposeSupervision.challenge],
+  ["v4-purpose-supervision-skipped.jsonl", v4PurposeSkipped],
   ["rule-checks.jsonl", ruleChecks],
   ["rule-test-cases.jsonl", ruleTestCases],
   ["model-inference.jsonl", modelInference],
@@ -260,6 +274,14 @@ const manifest = {
   workflowRunId,
   snapshotPath: snapshotDir,
   modelVersion: modelManifest.modelVersion,
+  v4PurposeSupervision: {
+    modelArchitecture: v4PurposeManifest.modelArchitecture ?? null,
+    preprocessingVersion: v4PurposeManifest.preprocessingVersion ?? null,
+    featureCount: v4PurposeManifest.featureCount ?? null,
+    concepts: v4PurposeManifest.concepts ?? [],
+    splits: v4PurposeManifest.splits ?? {},
+    skippedVariationCount: v4PurposeManifest.skippedVariationCount ?? v4PurposeSkipped.length,
+  },
   comparisonModels: {
     evolutionV4: evolutionV4Manifest ? {
       available: true,

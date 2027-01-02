@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "c27a9283c0b5238cb9786b19b48a0ab823661192",
+  "workflowRunId": "53249429986",
+  "snapshotPath": "pipeline/runs/53249429986",
+  "modelVersion": "plm-concepts-56c9628f17af",
+  "comparisonModels": {
+    "evolutionV4": {
+      "available": false,
+      "successfulPredictionCount": 0,
+      "errorCount": 0
+    }
+  },
+  "sourceProblemCount": 358,
+  "reviewedProblemCount": 358,
+  "orphanedReviewRecordCount": 0,
+  "orphanedReviewProblemIds": [],
+  "evaluationReferenceProblemCount": 50,
+  "ruleTestCaseCount": 774,
+  "inferenceContainsTeacherLabels": false,
+  "artifacts": {
+    "teacher-reviews.jsonl": {
+      "recordCount": 358,
+      "sha256": "eb081dbf8e5c41d27dfc013031530e7f5f656eb8c13fce990148364aa98254cb"
+    },
+    "orphaned-review-records.jsonl": {
+      "recordCount": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "concept-tags.jsonl": {
+      "recordCount": 791,
+      "sha256": "8024505214712693187251e2f3b292683e8ec9e3f79bd3d150fa3cecf5254c18"
+    },
+    "training-samples.jsonl": {
+      "recordCount": 255,
+      "sha256": "777c64b176d457a81bab36e03275f012f82ea203daf4896849992a1772d2fd86"
+    },
+    "rule-checks.jsonl": {
+      "recordCount": 2638,
+      "sha256": "3f06ca4767d027e7b2234e3b47182bc4797c37bb313c3e3b30357575b323ea8c"
+    },
+    "rule-test-cases.jsonl": {
+      "recordCount": 774,
+      "sha256": "6a5afe5bf877a89cb6fc3e50cc7bb3ef60e20eaf5d22cf806e877b512bf114b7"
+    },
+    "model-inference.jsonl": {
+      "recordCount": 50,
+      "sha256": "28a0b7665ffdacb56ffa4868e95c6d7546ca18a2c74947401f194e90e60c645d"
+    },
+    "evaluation-references.jsonl": {
+      "recordCount": 50,
+      "sha256": "ca5146bd22741ad91ce1e92683bd5f8eb51201a31c7c243ade85575fde4dae57"
+    },
+    "evolution-v4-inference.jsonl": {
+      "recordCount": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "model-assessments.jsonl": {
+      "recordCount": 581,
+      "sha256": "1d94d69282ceff2edee86cd474c1001a2e09ed43cf083cf494473cd5b98f2d5a"
+    }
+  }
+}

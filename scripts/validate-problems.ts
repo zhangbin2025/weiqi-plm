@@ -21,6 +21,7 @@ interface ReviewEntry {
   /** Explicit per-tag adjudication allows verified and candidate tags to coexist. */
   verifiedTags?: string[];
   candidateTags?: string[];
+  excludedTags?: string[];
 }
 interface ReviewBatch {
   schemaVersion: 1; reviewId: string; reviewer: "ChatGPT"; reviewedAt: string;
@@ -76,6 +77,10 @@ for (const item of index.problems) {
         ?? (entry.verdict === "approved" ? reviewedTags : [])).map((tag) => tag.trim()).filter(Boolean))];
       const candidateTags = [...new Set((entry.candidateTags
         ?? (entry.verdict === "approved" ? [] : reviewedTags)).map((tag) => tag.trim()).filter(Boolean))];
+      const excludedTags = [...new Set((entry.excludedTags ?? []).map((tag) => tag.trim()).filter(Boolean))];
+      if (excludedTags.some((tag) => verifiedTags.includes(tag) || candidateTags.includes(tag))) {
+        throw new Error("a teacher tag cannot be both excluded and verified/candidate");
+      }
       if (verifiedTags.some((tag) => candidateTags.includes(tag))) {
         throw new Error("a teacher tag cannot be both verified and candidate");
       }
@@ -92,6 +97,7 @@ for (const item of index.problems) {
         ],
         verifiedTags,
         candidateTags,
+        excludedTags,
         ...(entry.tagEvidence ? { tagEvidence: entry.tagEvidence.map((item) => ({ ...item })) } : {}),
       };
     } else {

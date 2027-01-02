@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_10K+"
+    "source_rank_10K+",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#50913。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[ic]AW[kc]AB[ke]AW[jh]AB[kh]AW[kj](;C[正解图];B[jg])(;C[失败图];B[ji];W[ki]))",
@@ -61,15 +63,59 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:31:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "On the 13x13 board, B[jg] directly contacts the white stone at jh and reduces its liberties; the white group still has two liberties, so this is not an atari.",
+      "Reviewed the correct move B[jg] and the failed alternative B[ji]-W[ki]. The supported local facts are contact and liberty reduction against W[jh]; no capture or atari is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "jg"
+        ],
+        "evidence": "B[jg] is orthogonally adjacent to W[jh]."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "jg"
+        ],
+        "evidence": "B[jg] removes one liberty from W[jh], leaving two liberties."
+      }
+    ]
   },
   "humanReview": {
     "events": []

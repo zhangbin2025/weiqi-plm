@@ -46,7 +46,6 @@ export function validateProblem(problem: ProblemRecord): string[] {
   const candidateTags = new Set<string>();
   for (const tag of problem.teacherReview.candidateTags ?? []) {
     if (!tag.trim()) errors.push("candidate tags must be non-empty");
-    if (!problem.tags.includes(tag)) errors.push(`candidate tag is not a problem tag: ${tag}`);
     if (verifiedTags.has(tag)) errors.push(`candidate tag cannot also be verified: ${tag}`);
     if (candidateTags.has(tag)) errors.push(`duplicate candidate tag: ${tag}`);
     candidateTags.add(tag);

@@ -71,7 +71,7 @@ describe("dataset builder", () => {
       String.fromCharCode(97 + x) + String.fromCharCode(97 + y);
     const problems = Array.from({ length: 20 }, (_, index) => {
       const problem = makeProblem(`p${index}`);
-      problem.sgf = problem.sgf.replace("SZ[9]", `SZ[9]AB[${point(index % 3, Math.floor(index / 3))}]`);
+      problem.sgf = problem.sgf.replace("SZ[9]", `SZ[9]AB[${point(index % 9, Math.floor(index / 9))}]`);
       return problem;
     });
     const dataset = buildDataset(problems);

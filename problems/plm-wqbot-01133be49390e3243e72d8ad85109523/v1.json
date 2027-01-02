@@ -263,6 +263,30 @@
           "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-2626df61f3bf",
+      "assessedAt": "2027-01-02T02:46:58.043Z",
+      "assessments": [
+        {
+          "tag": "破眼",
+          "status": "bad",
+          "evidence": "教师审核确认该题包含“破眼”，但模型词表没有该标签，无法输出该概念。",
+          "outputRef": "pipeline/runs/53237506746/model-inference.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.318644，predicted=false，未识别该棋理。训练题支持数=30。",
+          "outputRef": "pipeline/runs/53237506746/model-inference.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        },
+        {
+          "tag": "角部死活",
+          "status": "bad",
+          "evidence": "教师审核确认该题包含“角部死活”，但模型词表没有该标签，无法输出该概念。",
+          "outputRef": "pipeline/runs/53237506746/model-inference.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        }
+      ]
     }
   ]
 }

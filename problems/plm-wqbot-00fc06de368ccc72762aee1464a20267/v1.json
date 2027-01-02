@@ -174,6 +174,24 @@
           "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00fc06de368ccc72762aee1464a20267"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-2626df61f3bf",
+      "assessedAt": "2027-01-02T02:46:58.043Z",
+      "assessments": [
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“靠”；模型概率=0.183099，predicted=false，未识别该棋理。训练题支持数=14。",
+          "outputRef": "pipeline/runs/53237506746/model-inference.jsonl#plm-wqbot-00fc06de368ccc72762aee1464a20267"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.382961，predicted=false，未识别该棋理。训练题支持数=30。",
+          "outputRef": "pipeline/runs/53237506746/model-inference.jsonl#plm-wqbot-00fc06de368ccc72762aee1464a20267"
+        }
+      ]
     }
   ]
 }

@@ -219,6 +219,24 @@
           "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-2626df61f3bf",
+      "assessedAt": "2027-01-02T02:46:58.043Z",
+      "assessments": [
+        {
+          "tag": "挖",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“挖”；模型概率=0.080149，predicted=false，未识别该棋理。训练题支持数=1。",
+          "outputRef": "pipeline/runs/53237506746/model-inference.jsonl#plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“靠”；模型概率=0.250286，predicted=false，未识别该棋理。训练题支持数=14。",
+          "outputRef": "pipeline/runs/53237506746/model-inference.jsonl#plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07"
+        }
+      ]
     }
   ]
 }

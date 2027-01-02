@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "reviewId": "chatgpt-plm-2027-01-02-corrections-13",
   "reviewer": "ChatGPT",
-  "reviewedAt": "2027-01-02T09:10:00.000Z",
+  "reviewedAt": "2027-01-02T09:20:00.000Z",
   "sourceRepository": "zhangbin2025/weiqi-plm",
-  "sourceRevision": "00a4eb93977ba94d64f89c6c3bd65f22b28a9c91",
-  "reviewedCount": 2,
+  "sourceRevision": "537d12490dd36291d022318a50328b2112f674f3",
+  "reviewedCount": 4,
   "problems": [
     {
       "problemId": "plm-wqbot-019b8132ce84a99f310ea6d9a4699841",
@@ -130,6 +130,104 @@
             "gd"
           ],
           "evidence": "B[gd] reduces liberties of both adjacent white groups."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0076f7db19c2b8c2fced140105cb4406c8",
+      "verdict": "approved",
+      "primaryConcept": "刺",
+      "secondaryConcepts": [
+        "连接"
+      ],
+      "tags": [
+        "刺",
+        "连接"
+      ],
+      "evidence": [
+        "B[ff] occupies the shared point between the separate white stones at ef and gf, while also joining the previously separate black groups at fe and fg."
+      ],
+      "variationReview": "Second-pass tactical refinement: B[ff] is a peep/刺 at the shared gap between two distinct white groups, and the same move connects two separate friendly groups. Both effects are directly verifiable in the root position.",
+      "tagEvidence": [
+        {
+          "tag": "刺",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ff"
+          ],
+          "evidence": "W[ef] and W[gf] are separate groups on opposite sides of B[ff]; B[ff] occupies their shared gap."
+        },
+        {
+          "tag": "连接",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ff"
+          ],
+          "evidence": "B[ff] joins the previously separate black groups at fe and fg."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-02b19fd107aa3cc15f5e3fbafceab917",
+      "verdict": "approved",
+      "primaryConcept": "刺",
+      "secondaryConcepts": [
+        "挤",
+        "紧气"
+      ],
+      "tags": [
+        "刺",
+        "挤",
+        "紧气"
+      ],
+      "evidence": [
+        "B[fh] occupies the shared point between the separate white groups at eh/eg and gh, peeping between them while reducing liberties on both sides."
+      ],
+      "variationReview": "Second-pass tactical refinement: the move is not only a squeeze. It is played at the shared cutting point between distinct enemy groups on opposite sides, the specific peep/刺 pattern.",
+      "tagEvidence": [
+        {
+          "tag": "刺",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "fh"
+          ],
+          "evidence": "The white groups at eh/eg and gh are separate and lie on opposite sides of B[fh]; B[fh] occupies their shared gap."
+        },
+        {
+          "tag": "挤",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "fh"
+          ],
+          "evidence": "B[fh] reduces liberties of both adjacent white groups at eh/eg and gh."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "fh"
+          ],
+          "evidence": "B[fh] reduces liberties of the adjacent white groups."
         }
       ]
     }

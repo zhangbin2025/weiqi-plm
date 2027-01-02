@@ -40,19 +40,20 @@ describe("dynamic Go-concept classifier", () => {
     expect(examples[0]?.features).toHaveLength(CONCEPT_FEATURE_NAMES.length);
   });
 
-  it("uses later answer moves and alternative branches, not only the first move", () => {
+  it("uses the supplied answer sequence but never consumes branch-role metadata", () => {
     const shortLine = sample("p1", "打吃", ["cd"]);
     const longerLine = sample("p2", "打吃", ["cd", "de"]);
-    const withAlternative = sample("p3", "打吃", ["cd"], [
-      { id: "bad", purpose: "incorrect", moves: ["aa", "bb"] },
+    const withUnlabelledBranch = sample("p3", "打吃", ["cd"], [
+      { id: "branch", moves: ["aa", "bb"] },
     ]);
     const shortFeatures = extractConceptFeatures(shortLine);
     const longerFeatures = extractConceptFeatures(longerLine);
-    const alternativeFeatures = extractConceptFeatures(withAlternative);
+    const branchFeatures = extractConceptFeatures(withUnlabelledBranch);
     const moveCountIndex = CONCEPT_FEATURE_NAMES.indexOf("sequence_answer_move_count");
-    const incorrectCountIndex = CONCEPT_FEATURE_NAMES.indexOf("incorrect_branch_count");
     expect(longerFeatures[moveCountIndex]).toBeGreaterThan(shortFeatures[moveCountIndex]!);
-    expect(alternativeFeatures[incorrectCountIndex]).toBeGreaterThan(shortFeatures[incorrectCountIndex]!);
+    expect(branchFeatures).toEqual(shortFeatures);
+    expect(CONCEPT_FEATURE_NAMES).toHaveLength(41);
+    expect(CONCEPT_FEATURE_NAMES.some(name => /correct|incorrect|alternative|purpose/i.test(name))).toBe(false);
   });
 
   it("trains and predicts arbitrary teacher-created tags without a fixed label enum", () => {

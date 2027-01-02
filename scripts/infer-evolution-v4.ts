@@ -38,7 +38,7 @@ try {
       continue;
     }
     try {
-      const result = await explainer.infer(toEvolutionV4Problem(problem));
+      const result = await explainer.infer(toEvolutionV4Problem(problem, { includeAlternative: true, includeIncorrect: true }));
       predictions.push({
         problemId: problem.problemId, revision: problem.revision, split: reference.split,
         status: "ok", model: result.model, understanding: result.understanding,

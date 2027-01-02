@@ -49,8 +49,8 @@
     "incidental"
   ],
   "modelFile": "purpose-v4.onnx",
-  "modelSha256": "8d27b6cc9fdf6639ced3228b4a7f29a1dabcb8cd17fa4da06036402266bf3524",
-  "checkpointSha256": "3e59ca47a9f9adf475ca492152782628cfbaa59851151af55890ec0b89f66dfb",
+  "modelSha256": "3d4a2c39644d0878c43fd6a8af8982f456b3b0627cd645960c7eb6cca8283ddc",
+  "checkpointSha256": "9b7889ff0f55de662c12355e39ee41bcc9e209816ca15e26994ecf035c583453",
   "datasetSha256": "749d60f191cb1b6767acaac3565bdd9d281e522c2484b759112ba21d02e2ea6a",
   "runtime": "onnxruntime-web",
   "experimental": true

@@ -43,6 +43,15 @@ export function validateProblem(problem: ProblemRecord): string[] {
     if (verifiedTags.has(tag)) errors.push(`duplicate verified tag: ${tag}`);
     verifiedTags.add(tag);
   }
+  const excludedTags = new Set<string>();
+  for (const tag of problem.teacherReview.excludedTags ?? []) {
+    if (!tag.trim()) errors.push("excluded tags must be non-empty");
+    if (verifiedTags.has(tag) || (problem.teacherReview.candidateTags ?? []).includes(tag)) {
+      errors.push(`excluded tag cannot also be verified or candidate: ${tag}`);
+    }
+    if (excludedTags.has(tag)) errors.push(`duplicate excluded tag: ${tag}`);
+    excludedTags.add(tag);
+  }
   const candidateTags = new Set<string>();
   for (const tag of problem.teacherReview.candidateTags ?? []) {
     if (!tag.trim()) errors.push("candidate tags must be non-empty");

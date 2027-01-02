@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "modelSchemaVersion": 2,
-  "modelVersion": "plm-concepts-760c56da0505",
+  "modelVersion": "plm-concepts-2626df61f3bf",
   "modelType": "multilabel-go-concept-sequence-classifier",
   "trainingProblemCount": 75,
   "conceptCount": 28,
@@ -66,10 +66,10 @@
     "防止连接": 1,
     "靠": 14
   },
-  "datasetSha256": "760c56da05050f9286ed8279a6becaacebb9b0034f6659b23c3625160cf87574",
-  "trainedAt": "2027-01-02T02:39:46.516Z",
+  "datasetSha256": "2626df61f3bf3eb429fb0750d40d5d6f149851c0623aea008d80e5ada31fa7b5",
+  "trainedAt": "2027-01-02T02:42:32.880Z",
   "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-  "evaluatedAt": "2027-01-02T02:39:47.099Z",
+  "evaluatedAt": "2027-01-02T02:42:33.376Z",
   "devProblemCount": 25,
   "challengeProblemCount": 25,
   "evaluationReferenceProblemCount": 50,

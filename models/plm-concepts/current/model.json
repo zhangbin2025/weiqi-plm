@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "modelType": "multilabel-go-concept-sequence-classifier",
-  "modelVersion": "plm-concepts-760c56da0505",
+  "modelVersion": "plm-concepts-2626df61f3bf",
   "featureNames": [
     "bias",
     "board_size",
@@ -1867,5 +1867,5 @@
   "epochs": 500,
   "learningRate": 0.08,
   "l2": 0.001,
-  "trainedAt": "2027-01-02T02:39:46.516Z"
+  "trainedAt": "2027-01-02T02:42:32.880Z"
 }

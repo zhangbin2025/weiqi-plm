@@ -106,14 +106,24 @@ describe("rule verification", () => {
     expect(result.checks.find((check) => check.id === "variation:ko:legal")?.evidence).toContain("illegal immediate ko recapture");
   });
 
-  it("keeps unsupported dynamic concepts pending without blocking legal dataset eligibility", () => {
+  it("verifies eye-making when an answer creates a new true eye for one friendly group", () => {
     const result = verifyProblemFacts({
-      sgf: "(;GM[1]FF[4]SZ[9]PL[B])",
-      answer: { moves: ["dd"], explanation: "Test move." },
-      tags: ["eye_making"],
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AW[bf][df][bg][dg][eg][eh]AB[ah][bh][dh][bi][di])",
+      answer: { moves: ["ch"], explanation: "Black connects the two friendly groups and creates a second true eye." },
+      tags: ["做眼"],
     });
-    expect(result.status).toBe("pending");
-    expect(result.checks.at(-1)?.status).toBe("pending");
+    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
+    expect(result.checks.find((check) => check.id === "tag:做眼")?.evidence).toContain("true-eye");
+  });
+
+  it("does not mistake an ordinary move for eye-making", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[dd][fd]AW[ed])",
+      answer: { moves: ["ee"], explanation: "Black makes a local move without creating a true eye." },
+      tags: ["做眼"],
+    });
+    expect(result.status).toBe("failed");
+    expect(result.checks.find((check) => check.id === "tag:做眼")?.status).toBe("failed");
   });
 
   it("replays every imported variation independently from the root position", () => {

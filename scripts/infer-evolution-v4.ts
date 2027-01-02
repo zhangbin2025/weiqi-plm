@@ -7,7 +7,7 @@ interface IndexEntry { problemId: string; revision: number; path: string }
 interface EvaluationReference { problemId: string; revision: number; split: "dev" | "challenge" }
 
 const modelVersion = "0.5.23-purpose-eye-focused-loss-r53069506453";
-const modelBaseUrl = "https://raw.githubusercontent.com/zhangbin2025/weiqi-evolution/main/models/candidates-v4/"
+const modelBaseUrl = "https://api.github.com/repos/zhangbin2025/weiqi-evolution/contents/models/candidates-v4/"
   + modelVersion + "/onnx/";
 const outputDir = "dist/comparison/weiqi-evolution-v4";
 const index = JSON.parse(await readFile("problems/index.json", "utf8")) as { problems: IndexEntry[] };

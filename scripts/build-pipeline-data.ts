@@ -4,6 +4,7 @@ import type { ProblemRecord } from "../src/problems/types.js";
 import type { TrainingSample } from "../src/datasets/types.js";
 import { buildRuleRegressionCases } from "../src/rules/test-cases.js";
 import { partitionProblemReviewRecords } from "../src/pipeline/reviews.js";
+import { parseSgfPosition, replaySgf } from "../src/rules/sgf.js";
 
 type JsonObject = Record<string, unknown>;
 const outputDir = "pipeline/current";
@@ -173,6 +174,65 @@ for (const row of evolutionV4Inference) {
   row.outputRef = `${snapshotDir}/evolution-v4-inference.jsonl#${String(row.problemId)}`;
 }
 
+const v4ByProblem = new Map(evolutionV4Inference
+  .filter((row) => row.status === "ok")
+  .map((row) => [String(row.problemId), row]));
+const referenceByProblem = new Map(evaluationReferences
+  .map((row) => [String(row.problemId), row]));
+const problemById = new Map(problems.map((problem) => [problem.problemId, problem]));
+const modelComparisons: JsonObject[] = [];
+for (const prediction of modelInference) {
+  const problemId = String(prediction.problemId);
+  const v4 = v4ByProblem.get(problemId);
+  const reference = referenceByProblem.get(problemId);
+  const problem = problemById.get(problemId);
+  if (!v4 || !reference || !problem) continue;
+  const position = parseSgfPosition(problem.sgf);
+  const replayed = replaySgf(position);
+  const stones: Array<{ x: number; y: number; color: "black" | "white" }> = [];
+  for (let y = 0; y < position.size; y++) {
+    for (let x = 0; x < position.size; x++) {
+      const color = replayed.board.get({ x, y });
+      if (color) stones.push({ x, y, color: color === "B" ? "black" : "white" });
+    }
+  }
+  const understanding = v4.understanding as JsonObject;
+  const purpose = understanding.purpose as JsonObject | undefined;
+  modelComparisons.push({
+    problemId,
+    revision: problem.revision,
+    title: problem.source?.title ?? problemId,
+    difficulty: problem.source?.difficulty ?? "",
+    board: {
+      boardSize: position.size,
+      nextPlayer: replayed.toPlay === "B" ? "black" : "white",
+      stones,
+    },
+    answer: {
+      moves: problem.answer.moves,
+      variations: problem.variations.map((variation) => ({
+        id: variation.id, purpose: variation.purpose, moves: variation.moves,
+      })),
+    },
+    models: {
+      plm: { modelVersion: prediction.modelVersion, predictions: prediction.predictions },
+      evolutionV4: {
+        model: v4.model,
+        primaryConcept: purpose?.primaryConcept ?? understanding.primaryConcept ?? null,
+        conceptRoles: understanding.conceptRoles ?? purpose?.conceptRoles ?? [],
+        uncertainty: understanding.uncertainty ?? null,
+        verifiedVariationFacts: understanding.verifiedVariationFacts ?? [],
+      },
+    },
+    reference: {
+      type: reference.referenceType,
+      verifiedTags: reference.verifiedTags,
+      teacherEvidence: reference.teacherEvidence,
+    },
+  });
+}
+modelComparisons.sort((a, b) => String(a.problemId).localeCompare(String(b.problemId)));
+
 const artifacts: Record<string, { recordCount: number; sha256: string }> = {};
 const outputs: Array<[string, JsonObject[]]> = [
   ["teacher-reviews.jsonl", teacherReviews],
@@ -185,6 +245,7 @@ const outputs: Array<[string, JsonObject[]]> = [
   ["evaluation-references.jsonl", evaluationReferences],
   ["evolution-v4-inference.jsonl", evolutionV4Inference],
   ["model-assessments.jsonl", modelAssessments],
+  ["model-comparison.jsonl", modelComparisons],
 ];
 await mkdir(outputDir, { recursive: true });
 await mkdir(snapshotDir, { recursive: true });

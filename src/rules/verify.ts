@@ -5,7 +5,7 @@ import type { SgfPosition } from "./sgf.js";
 
 type RuleConcept = "atari" | "doubleAtari" | "capture" | "connection" | "extension" | "escape"
   | "cutting" | "pressure" | "squeeze" | "contact" | "ko" | "snapback" | "jump" | "captureOrPressure" | "eyeMaking"
-  | "sacrifice" | "sacrificeCapture" | "sacrificeConnection" | "sacrificeAtari" | "sequentialAtari";
+  | "sacrifice" | "sacrificeCapture" | "sacrificeConnection" | "sacrificeAtari" | "sequentialAtari" | "smallKnight";
 const ruleConceptByTag = new Map<string, RuleConcept>([
   ["atari", "atari"], ["打吃", "atari"],
   ["双打", "doubleAtari"],
@@ -18,7 +18,7 @@ const ruleConceptByTag = new Map<string, RuleConcept>([
   ["收气", "captureOrPressure"],
   ["弃子", "sacrifice"], ["弃子换取提子", "sacrificeCapture"],
   ["弃子换取连接", "sacrificeConnection"], ["弃子引征", "sacrificeAtari"],
-  ["连环打吃", "sequentialAtari"],
+  ["连环打吃", "sequentialAtari"], ["小飞", "smallKnight"],
   ["做眼", "eyeMaking"], ["eye_making", "eyeMaking"],
 ]);
 const isSourceMetadata = (tag: string): boolean =>
@@ -107,6 +107,14 @@ function isSimpleKo(before: GoBoard, move: Move, after: GoBoard, captured: Point
   } catch {
     return false;
   }
+}
+
+function isSmallKnightMove(board: GoBoard, move: Move): boolean {
+  return board.groups(move.color).some((group) => group.stones.some((stone) => {
+    const dx = Math.abs(stone.x - move.x);
+    const dy = Math.abs(stone.y - move.y);
+    return (dx === 2 && dy === 1) || (dx === 1 && dy === 2);
+  }));
 }
 
 function isTwoSpaceJump(board: GoBoard, move: Move): boolean {
@@ -205,6 +213,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
   let koFacts = 0;
   let snapbackFacts = 0;
   let jumpFacts = 0;
+  let smallKnightFacts = 0;
   const eyeMakingFacts: { moveIndex: number; move: Move; createdPoints: Point[] }[] = [];
   const vulnerableSolverGroups: { moveIndex: number; stones: Point[]; forcingKinds: string[] }[] = [];
   const sacrificeEvents: {
@@ -234,6 +243,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       const endangeredFriendly = board.groups(toPlay).filter((group) =>
         group.liberties.length === 1 && samePoint(group.liberties[0]!, move));
       const jumpBefore = isTwoSpaceJump(board, move);
+      const smallKnightBefore = isSmallKnightMove(board, move);
       const eyesBefore = toPlay === solverColor ? singlePointEyeMap(board, solverColor) : undefined;
       const beforeMove = board;
       const result = board.play(move);
@@ -269,6 +279,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       if (reducedEnemyGroups.length >= 2) squeezeFacts++;
       if (adjacentEnemyBefore.length > 0) contactFacts++;
       if (jumpBefore) jumpFacts++;
+      if (move.color === solverColor && smallKnightBefore) smallKnightFacts++;
       if (isSimpleKo(board, move, result.board, result.captured)) koFacts++;
       if (moveIndex === 1 && firstMove) {
         firstMoveWasCaptured = result.captured.some((point) => samePoint(point, firstMove!));
@@ -359,6 +370,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       case "ko": passed = koFacts > 0; evidence = `${koFacts} answer moves create a simple ko recapture shape`; break;
       case "snapback": passed = snapbackFacts > 0; evidence = `${snapbackFacts} answer sequences sacrifice a stone and immediately recapture a larger group`; break;
       case "jump": passed = jumpFacts > 0; evidence = `${jumpFacts} answer moves make a two-space jump from an existing friendly stone`; break;
+      case "smallKnight": passed = smallKnightFacts > 0; evidence = `${smallKnightFacts} answer moves use a 2-by-1 knight-move offset from an existing friendly stone`; break;
       case "captureOrPressure": passed = captures > 0 || pressureFacts > 0; evidence = `${captures} stones captured; ${pressureFacts} moves reduced adjacent enemy liberties`; break;
       case "eyeMaking": {
         passed = eyeMakingFacts.length > 0;

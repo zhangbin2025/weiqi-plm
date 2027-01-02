@@ -196,6 +196,8 @@ const concepts = [...new Set([
   ...[...outputs.train, ...outputs.dev, ...outputs.challenge].flatMap((row) => [
     ...row.targets.map((target) => target.concept), ...row.untypedTargets, ...row.negativeTargets,
   ]),
+  ...[...problems.values()].filter((problem) => problem.teacherReview.status === "approved")
+    .flatMap((problem) => [...problem.teacherReview.verifiedTags, ...(problem.teacherReview.excludedTags ?? [])]),
 ])].sort((a, b) => a.localeCompare(b));
 const outputDir = "dist/dataset/v4-purpose-supervision";
 await mkdir(outputDir, { recursive: true });

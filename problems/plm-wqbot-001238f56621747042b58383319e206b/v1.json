@@ -101,7 +101,42 @@
       "连接",
       "做眼"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连接",
+        "role": "primary",
+        "variationId": "wqbot-001238f56621747042b58383319e206b-v0001",
+        "moveIndices": [
+          0
+        ],
+        "stateIndices": [
+          0,
+          1
+        ],
+        "points": [
+          "ch"
+        ],
+        "evidence": "黑C8连接原本分离的两块黑棋；落子前后棋块连通性发生变化。"
+      },
+      {
+        "tag": "做眼",
+        "role": "supporting",
+        "variationId": "wqbot-001238f56621747042b58383319e206b-v0001",
+        "moveIndices": [
+          0
+        ],
+        "stateIndices": [
+          0,
+          1
+        ],
+        "points": [
+          "ai",
+          "ci"
+        ],
+        "evidence": "连接后A9、C9两个空点均由同一连通黑棋块围住，形成两只真眼。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

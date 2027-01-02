@@ -135,7 +135,29 @@
     "verifiedTags": [
       "做眼"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "做眼",
+        "role": "primary",
+        "variationId": "wqbot-018da13ec6071b87c71e6983cef3f406-v0001",
+        "moveIndices": [
+          0
+        ],
+        "opponentResponseMoveIndices": [
+          1
+        ],
+        "stateIndices": [
+          0,
+          1
+        ],
+        "points": [
+          "ao",
+          "eo"
+        ],
+        "evidence": "黑E16补齐边界，原有A15真眼保留，E15成为同一连通黑棋块的第二只独立真眼。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

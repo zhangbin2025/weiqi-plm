@@ -102,7 +102,52 @@
       "做眼",
       "提子"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "做眼",
+        "role": "primary",
+        "variationId": "wqbot-03dfe74e9b381d3edc399b65558b694a-v0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "opponentResponseMoveIndices": [
+          1
+        ],
+        "stateIndices": [
+          0,
+          3
+        ],
+        "points": [
+          "ec",
+          "eg"
+        ],
+        "evidence": "先E3提子形成第一眼，再E7形成第二眼；提子是手段，主目的为两眼成形。",
+        "counterfactual": "若把先后次序颠倒，白棋会抢占E3，正确做眼顺序被破坏。"
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "wqbot-03dfe74e9b381d3edc399b65558b694a-v0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "opponentResponseMoveIndices": [
+          1
+        ],
+        "stateIndices": [
+          0,
+          3
+        ],
+        "points": [
+          "ec",
+          "eg"
+        ],
+        "evidence": "E3、E7两手均涉及提子，分别为形成第一眼和第二眼服务。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

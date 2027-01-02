@@ -89,7 +89,26 @@
     "verifiedTags": [
       "做眼"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "做眼",
+        "role": "primary",
+        "variationId": "wqbot-07e37b74dadf18aa96191a785e9e3082-v0001",
+        "moveIndices": [
+          0
+        ],
+        "stateIndices": [
+          0,
+          1
+        ],
+        "points": [
+          "ai",
+          "ci"
+        ],
+        "evidence": "黑D9补齐边界，原有A9真眼保留，C9成为同一连通黑棋块的第二只独立真眼。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

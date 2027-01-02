@@ -187,7 +187,32 @@
     "verifiedTags": [
       "做眼"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "做眼",
+        "role": "primary",
+        "variationId": "wqbot-001c650f44c59f20bd40ed28da604652-v0001",
+        "moveIndices": [
+          4
+        ],
+        "opponentResponseMoveIndices": [
+          1,
+          3
+        ],
+        "stateIndices": [
+          4,
+          5
+        ],
+        "points": [
+          "ic",
+          "ie",
+          "gd"
+        ],
+        "evidence": "正确变化依次占据I3/I5一带，在I4形成第二眼；错误次序让白棋抢占要点。",
+        "counterfactual": "若改变正确次序，白棋会抢占做眼要点，第二眼无法形成。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

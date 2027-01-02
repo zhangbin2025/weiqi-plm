@@ -123,7 +123,63 @@
       "连接",
       "提子"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "做眼",
+        "role": "primary",
+        "variationId": "wqbot-0010775b62ae4363b3fdf81a137b06bf-v0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "opponentResponseMoveIndices": [
+          1
+        ],
+        "stateIndices": [
+          0,
+          3
+        ],
+        "points": [
+          "fb",
+          "fa"
+        ],
+        "evidence": "F2连接两块棋是方法，随后F1提子形成第二眼；整体目标是连接后做活。"
+      },
+      {
+        "tag": "连接",
+        "role": "supporting",
+        "variationId": "wqbot-0010775b62ae4363b3fdf81a137b06bf-v0001",
+        "moveIndices": [
+          0
+        ],
+        "opponentResponseMoveIndices": [
+          1
+        ],
+        "stateIndices": [
+          0
+        ],
+        "points": [
+          "fb"
+        ],
+        "evidence": "F2连接两块原本分离的黑棋，是后续做眼的前置手段。"
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "wqbot-0010775b62ae4363b3fdf81a137b06bf-v0001",
+        "moveIndices": [
+          2
+        ],
+        "stateIndices": [
+          3
+        ],
+        "points": [
+          "fa"
+        ],
+        "evidence": "F1提掉白棋，形成第二眼；提子是做眼手段而非唯一棋理目的。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

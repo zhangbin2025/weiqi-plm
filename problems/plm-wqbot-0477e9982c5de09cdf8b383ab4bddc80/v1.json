@@ -149,7 +149,42 @@
       "连接",
       "做眼"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连接",
+        "role": "primary",
+        "variationId": "wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0001",
+        "moveIndices": [
+          0
+        ],
+        "stateIndices": [
+          0,
+          1
+        ],
+        "points": [
+          "ks"
+        ],
+        "evidence": "黑K19连接两块原本分离的黑棋，改变棋块连通性。"
+      },
+      {
+        "tag": "做眼",
+        "role": "supporting",
+        "variationId": "wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0001",
+        "moveIndices": [
+          0
+        ],
+        "stateIndices": [
+          0,
+          1
+        ],
+        "points": [
+          "js",
+          "ns"
+        ],
+        "evidence": "连接后J19与N19两只真眼均归属于同一连通黑棋块，连接是手段，做眼活棋是目标。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

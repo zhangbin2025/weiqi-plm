@@ -66,6 +66,21 @@ describe("dataset builder", () => {
     }
   });
 
+  it("allocates 70/15/15 across sufficiently large independent position groups", () => {
+    const point = (x: number, y: number) =>
+      String.fromCharCode(97 + x) + String.fromCharCode(97 + y);
+    const problems = Array.from({ length: 20 }, (_, index) => {
+      const problem = makeProblem(`p${index}`);
+      problem.sgf = problem.sgf.replace("SZ[9]", `SZ[9]AB[${point(index % 3, Math.floor(index / 3))}]`);
+      return problem;
+    });
+    const dataset = buildDataset(problems);
+    expect(dataset.manifest.eligibleProblemCount).toBe(20);
+    expect(dataset.manifest.splits.train.problemCount).toBe(14);
+    expect(dataset.manifest.splits.dev.problemCount).toBe(3);
+    expect(dataset.manifest.splits.challenge.problemCount).toBe(3);
+  });
+
   it("trains teacher-approved samples while a dynamic concept rule remains pending", () => {
     const a = makeProblem("a");
     a.tags.push("弃子");

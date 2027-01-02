@@ -17,16 +17,7 @@ export const CONCEPT_FEATURE_NAMES = [
   "sequence_answer_contact_events", "sequence_answer_escape_events",
   "sequence_answer_jump_events", "sequence_answer_mean_own_liberties",
   "sequence_answer_min_own_liberties", "sequence_answer_mean_own_group_size",
-  "sequence_answer_opponent_response_moves", "correct_branch_count",
-  "incorrect_branch_count", "alternative_branch_count",
-  "correct_mean_capture_count", "incorrect_mean_capture_count",
-  "correct_mean_atari_events", "incorrect_mean_atari_events",
-  "correct_mean_pressure_events", "incorrect_mean_pressure_events",
-  "correct_mean_connection_events", "incorrect_mean_connection_events",
-  "correct_minus_incorrect_captures", "correct_minus_incorrect_atari",
-  "correct_minus_incorrect_pressure", "correct_minus_incorrect_connection",
-  "answer_matches_correct_branch", "distinct_correct_first_moves",
-  "distinct_incorrect_first_moves",
+  "sequence_answer_opponent_response_moves",
 ] as const;
 
 export interface ConceptExample {
@@ -226,40 +217,7 @@ function meanMetric(rows: SequenceSummary[], key: keyof SequenceSummary): number
 
 function extractSequenceFeatures(sample: TrainingSample, board: GoBoard, toPlay: StoneColor): number[] {
   const answer = summarizeSequence(board, toPlay, sample.target.moves);
-  const byPurpose = (purpose: string) => {
-    const seen = new Set<string>();
-    return sample.input.variations
-      .filter((variation) => variation.purpose === purpose && variation.moves.length > 0)
-      .filter((variation) => {
-        const key = variation.moves.join(",");
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
-      })
-      .map((variation) => summarizeSequence(board, toPlay, variation.moves));
-  };
-  const correct = byPurpose("correct");
-  const incorrect = byPurpose("incorrect");
-  const alternative = byPurpose("alternative");
-  const answerIsCorrectBranch = sample.input.variations.some((variation) =>
-    variation.purpose === "correct" && variation.moves.join(",") === sample.target.moves.join(","));
-  const correctWithAnswer = answerIsCorrectBranch ? correct : [answer, ...correct];
-  const area = board.size * board.size;
-  const countScale = 1 / Math.max(1, area);
-  const correctFirstMoves = new Set(sample.input.variations
-    .filter((variation) => variation.purpose === "correct" && variation.moves[0])
-    .map((variation) => variation.moves[0]));
-  const incorrectFirstMoves = new Set(sample.input.variations
-    .filter((variation) => variation.purpose === "incorrect" && variation.moves[0])
-    .map((variation) => variation.moves[0]));
-  const correctCaptures = meanMetric(correctWithAnswer, "captures") * countScale;
-  const incorrectCaptures = meanMetric(incorrect, "captures") * countScale;
-  const correctAtari = meanMetric(correctWithAnswer, "atariEvents") * countScale;
-  const incorrectAtari = meanMetric(incorrect, "atariEvents") * countScale;
-  const correctPressure = meanMetric(correctWithAnswer, "pressureEvents") * countScale;
-  const incorrectPressure = meanMetric(incorrect, "pressureEvents") * countScale;
-  const correctConnection = meanMetric(correctWithAnswer, "connectionEvents") * countScale;
-  const incorrectConnection = meanMetric(incorrect, "connectionEvents") * countScale;
+  const countScale = 1 / Math.max(1, board.size * board.size);
   return [
     answer.moveCount / Math.max(1, board.size),
     answer.captures * countScale,
@@ -274,25 +232,6 @@ function extractSequenceFeatures(sample: TrainingSample, board: GoBoard, toPlay:
     answer.minOwnLiberties / board.size,
     answer.meanOwnGroupSize * countScale,
     answer.opponentResponseMoves / Math.max(1, answer.moveCount),
-    correctWithAnswer.length / 10,
-    incorrect.length / 10,
-    alternative.length / 10,
-    correctCaptures,
-    incorrectCaptures,
-    correctAtari,
-    incorrectAtari,
-    correctPressure,
-    incorrectPressure,
-    correctConnection,
-    incorrectConnection,
-    correctCaptures - incorrectCaptures,
-    correctAtari - incorrectAtari,
-    correctPressure - incorrectPressure,
-    correctConnection - incorrectConnection,
-    sample.input.variations.some((variation) => variation.purpose === "correct"
-      && variation.moves.join(",") === sample.target.moves.join(",")) ? 1 : 0,
-    correctFirstMoves.size / 10,
-    incorrectFirstMoves.size / 10,
   ];
 }
 

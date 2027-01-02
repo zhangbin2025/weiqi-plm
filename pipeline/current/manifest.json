@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "016dd04bbfbfa20f0ac753610462e80c0cd7166e",
-  "workflowRunId": "53254290948",
-  "snapshotPath": "pipeline/runs/53254290948",
-  "modelVersion": "plm-concepts-ce2e289db872",
+  "sourceCommit": "1f635b9d83a389a1843ca1f028297586d0515ab7",
+  "workflowRunId": "53254666774",
+  "snapshotPath": "pipeline/runs/53254666774",
+  "modelVersion": "plm-concepts-1ec5db4830f6",
   "comparisonModels": {
     "evolutionV4": {
       "available": false,
@@ -15,7 +15,7 @@
   "reviewedProblemCount": 358,
   "orphanedReviewRecordCount": 0,
   "orphanedReviewProblemIds": [],
-  "evaluationReferenceProblemCount": 42,
+  "evaluationReferenceProblemCount": 108,
   "ruleTestCaseCount": 787,
   "inferenceContainsTeacherLabels": false,
   "artifacts": {
@@ -32,8 +32,8 @@
       "sha256": "3da2528683bca189f8e4fdb32e6390c9011bb53e10ae0b91c9c13b8fd0a96ff5"
     },
     "training-samples.jsonl": {
-      "recordCount": 268,
-      "sha256": "3d6bb28897ea98b88719729286ef284470835413843ddc8adfdd813e97f7c786"
+      "recordCount": 787,
+      "sha256": "b10078ccba6418723a40bec5349673e80c550befb0a84dced78efd1d8f43d928"
     },
     "rule-checks.jsonl": {
       "recordCount": 2849,
@@ -41,15 +41,15 @@
     },
     "rule-test-cases.jsonl": {
       "recordCount": 787,
-      "sha256": "4cd7ed922d4e6fc702c578cb0eea962f9278499a72a448244c4b66839adb67a4"
+      "sha256": "a26cd7b3e18518be44b72977600b52c1f6af515b972111b51bd62ff95ede2fbc"
     },
     "model-inference.jsonl": {
-      "recordCount": 42,
-      "sha256": "ace59e2b338624ae8358784f03a6d45cf0ac3185fff2f09e4c8364ba0f2ad056"
+      "recordCount": 108,
+      "sha256": "c107a3c85e3baea050c559f66409b225145dcf9a3c56072f0e99e271514d5971"
     },
     "evaluation-references.jsonl": {
-      "recordCount": 42,
-      "sha256": "c256a6dea3e13849129aca12d621d628c4eb3efdaa9ba8f9cbfd103aaf23df35"
+      "recordCount": 108,
+      "sha256": "974116e52aeb43d5eb69a6fba9a52f5633de40a9bc3702e16d4f1972073c217b"
     },
     "evolution-v4-inference.jsonl": {
       "recordCount": 0,

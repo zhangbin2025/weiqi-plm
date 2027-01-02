@@ -8,7 +8,7 @@
     "imported_from_weiqi_bot",
     "source_type_官子",
     "source_rank_12K+",
-    "延伸"
+    "连接"
   ],
   "designGoal": "来源题型：官子；原题：#54303。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[ka]AW[la]AB[hb]AB[ib]AW[lb]AB[ec]AB[gc]AW[ic]AB[jc]AB[kc]AW[lc]AW[id]AW[jd]AW[kd](;C[正解图];B[kb]))",
@@ -28,7 +28,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -51,27 +51,27 @@
         "evidence": "1 legal answer moves from the root position"
       },
       {
-        "id": "tag:延伸",
-        "status": "failed",
-        "evidence": "variation-0001 moves [0]: 0 answer moves extended one existing friendly group without bridging two separate groups"
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T10:10:00.000Z",
+    "reviewedAt": "2027-01-02T13:00:00.000Z",
     "findings": [
-      "主旨棋理：延伸",
-      "正解 B[kb] 与根局面黑棋 B[ka] 正交相邻，是沿边延伸既有棋链；没有连接两个分离棋块的证据。",
-      "Correct the candidate from connection to extension based on the directly visible adjacency and resulting chain extension."
+      "主旨棋理：连接",
+      "更正棋理标签：根局面 B[ka] 与 B[kc] 属于分离棋块，正解 B[kb] 同时与二者正交相邻，填入中间点将两块连接；不是单纯延伸。",
+      "Correct the concept from extension to connection. B[kb] bridges the two separate root-position stones/groups B[ka] and B[kc] by occupying the point between them."
     ],
     "verifiedTags": [
-      "延伸"
+      "连接"
     ],
     "candidateTags": [],
     "tagEvidence": [
       {
-        "tag": "延伸",
+        "tag": "连接",
         "role": "primary",
         "variationId": "variation-0001",
         "moveIndices": [
@@ -80,7 +80,7 @@
         "points": [
           "kb"
         ],
-        "evidence": "B[kb] is orthogonally adjacent to B[ka], extending the existing edge chain."
+        "evidence": "B[kb] is orthogonally adjacent to both pre-existing B[ka] and B[kc], joining the two previously separate friendly groups."
       }
     ]
   },

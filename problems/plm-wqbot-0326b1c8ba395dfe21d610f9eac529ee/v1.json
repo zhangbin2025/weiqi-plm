@@ -44,7 +44,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -73,18 +73,18 @@
       },
       {
         "id": "tag:连接",
-        "status": "failed",
-        "evidence": "variation-0001 moves [0]: 0 answer moves joined at least two previously separate friendly groups"
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [4]: 2 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T10:10:00.000Z",
+    "reviewedAt": "2027-01-02T13:00:00.000Z",
     "findings": [
       "主旨棋理：连接",
-      "正解首手 B[fc] 同时连接根局面中原本分离的黑棋 B[ec] 与 B[fd]，占据两块棋之间的正交桥接点。",
-      "Approve the directly verifiable connection fact; keep the larger tactical objective separate."
+      "更正连接发生手数：首手 B[fc] 只与既有 B[fd] 相邻，是延伸；正解第 5 手 B[ec] 与既有 B[eb]、前序 B[fc] 正交相邻，才把原本分离的黑棋块连接起来。",
+      "Move the connection evidence from move index 0 to move index 4. B[ec] is adjacent to B[eb] and B[fc]; B[fc] is already connected to B[fd]. The first move B[fc] alone does not connect the two root groups."
     ],
     "verifiedTags": [
       "连接"
@@ -96,12 +96,12 @@
         "role": "primary",
         "variationId": "variation-0001",
         "moveIndices": [
-          0
+          4
         ],
         "points": [
-          "fc"
+          "ec"
         ],
-        "evidence": "B[fc] joins the previously separate black groups containing B[ec] and B[fd]."
+        "evidence": "At move index 4, B[ec] is orthogonally adjacent to pre-existing B[eb] and prior B[fc], which is connected to B[fd]; this move joins the previously separate friendly groups."
       }
     ]
   },

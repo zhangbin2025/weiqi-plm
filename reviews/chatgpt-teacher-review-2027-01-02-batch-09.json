@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-09",
+  "reviewer": "ChatGPT",
+  "workflow": "weiqi-evolution teacher review: reconstruct the board, inspect immediate effects, distinguish purpose from method and side effects, and audit every supplied branch independently.",
+  "reviewedAt": "2027-01-02T00:15:01.012Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "a38c33408b538d3087750cfb55e68d15fe6c9c13",
+  "reviewedCount": 5,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-064534e58c27a8e6660aad606159dd2d",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[he] is a contact play against the white group around ge-fe-fd and extends the black group from hf.",
+        "The four-stone white group loses liberty he (six to five); no capture or atari occurs."
+      ],
+      "variationReview": "Reviewed correct one-move he and failed alternative gf-he independently."
+    },
+    {
+      "problemId": "plm-wqbot-01e8826dd338e619e06c41e55b2f7079",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "连接",
+        "紧气"
+      ],
+      "evidence": [
+        "B[ee] fills the gap between black de and fe-ge, joining the black stones into one group.",
+        "The white stone ef loses liberty ee (four to three); it is not in atari."
+      ],
+      "variationReview": "Only the correct one-move line is supplied."
+    },
+    {
+      "problemId": "plm-wqbot-10b8d211ade7209469e77817494d704a",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[ec] is a contact play against W[dc].",
+        "It removes liberty ec from that white stone (three to two); no capture or atari occurs."
+      ],
+      "variationReview": "Only the correct one-move line is supplied."
+    },
+    {
+      "problemId": "plm-wqbot-0f7d6b0f77e47992922a421c07e26173",
+      "verdict": "approved",
+      "primaryConcept": "二间跳",
+      "secondaryConcepts": [
+        "棋形补强"
+      ],
+      "tags": [
+        "二间跳",
+        "棋形补强"
+      ],
+      "evidence": [
+        "B[eb] creates a two-line jump from the existing black stone at ed, leaving the intervening point ec as the one-point gap.",
+        "This is a shape/extension move; it does not immediately capture or reduce the liberties of the nearby white group. The competing B[dc] line does not make the same efficient extension."
+      ],
+      "variationReview": "Reviewed correct one-move eb and failed branch dc-fb-ec-hb independently; the annotation is limited to the visible shape principle."
+    },
+    {
+      "problemId": "plm-wqbot-0fb1c1c1ce97f013b11ec5a21240a6a5",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [],
+      "tags": [
+        "打吃"
+      ],
+      "evidence": [
+        "The white stone ed has two liberties, ec and ee, before the move.",
+        "B[ee] occupies one liberty and leaves ec as the sole liberty, putting the white stone in atari."
+      ],
+      "variationReview": "Only the correct one-move line is supplied."
+    }
+  ]
+}

@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_13K"
+    "source_rank_13K",
+    "打吃",
+    "延伸"
   ],
   "designGoal": "来源题型：手筋；原题：#36677。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ed]AB[gd]AW[ge]AW[df]AB[ef]AB[ff]AW[gf]AB[hf]AW[eg]AW[fg]AB[gg]AB[hg]AW[gh]AW[hh](;C[正解图];B[he])(;C[正解图];B[fe];W[he];B[hd];W[ie];B[id]))",
@@ -64,15 +66,59 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves extended one existing friendly group without bridging two separate groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:34:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：延伸",
+      "B[he] extends the existing black group at hf/hg and leaves the white group at ge/gf with only one liberty at fe.",
+      "Reviewed the correct move B[he] and the longer correct continuation B[fe]-W[he]-B[hd]-W[ie]-B[id]. The selected move directly extends the black group and puts the adjacent white group at ge/gf in atari; no capture is claimed in the one-move answer."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "延伸"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "he"
+        ],
+        "evidence": "B[he] leaves the white group at ge/gf with exactly one liberty at fe."
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "he"
+        ],
+        "evidence": "B[he] is orthogonally adjacent to the existing black group at hf/hg."
+      }
+    ]
   },
   "humanReview": {
     "events": []

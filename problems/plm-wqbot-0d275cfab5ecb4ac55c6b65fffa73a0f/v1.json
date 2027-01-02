@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#10124。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ea]AW[fa]AW[ga]AB[eb]AW[fb]AW[hb]AB[ec]AW[fc]AW[gc]AB[hc]AB[ed]AB[fd]AB[gd]AB[hd](;C[正解图];B[ib])(;C[失败图];B[ia];W[ib]))",
@@ -61,15 +63,59 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:34:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[ib] directly contacts the white stone at hb and reduces its liberties from three to two.",
+      "Reviewed the correct move B[ib] and failed alternative B[ia]-W[ib]. The correct move contacts W[hb] and reduces its liberties, but does not put it in atari or capture it."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ib"
+        ],
+        "evidence": "B[ib] is orthogonally adjacent to W[hb]."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ib"
+        ],
+        "evidence": "B[ib] removes one liberty from W[hb], leaving two liberties."
+      }
+    ]
   },
   "humanReview": {
     "events": []

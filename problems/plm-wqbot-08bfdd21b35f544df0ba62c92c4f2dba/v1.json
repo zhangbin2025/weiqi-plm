@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "靠",
+    "延伸",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#95862。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[hc]AB[jc]AB[kc]AB[lc]AW[kd]AW[ld]AW[ie]AW[je]AW[ke]AB[le]AB[me]AW[jf]AB[kf]AB[lf]AW[jg]AW[kg]AW[lg]AB[mg]AW[ih]AB[jh]AB[kh]AB[lh]AB[mh]AW[ii]AW[kj]AW[lj](;C[正解图];B[md]))",
@@ -48,15 +51,77 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:34:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：延伸、紧气",
+      "On the 13x13 board, B[md] extends the existing black group at me and directly contacts the white group around ld/ie/je/ke/jf/jg/kg/lg, reducing its liberties.",
+      "Reviewed the only supplied correct move. B[md] is adjacent to the black group at me and the white group at ld; the white group retains several liberties, so no atari or capture is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "延伸",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "md"
+        ],
+        "evidence": "B[md] is orthogonally adjacent to the white group at ld/ie/je/ke/jf/jg/kg/lg."
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "md"
+        ],
+        "evidence": "B[md] extends the existing black group at me."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "md"
+        ],
+        "evidence": "B[md] removes a liberty from the adjacent white group."
+      }
+    ]
   },
   "humanReview": {
     "events": []

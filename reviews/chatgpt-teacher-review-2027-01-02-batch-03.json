@@ -96,12 +96,15 @@
     {
       "problemId": "plm-wqbot-04bdf901f2e40c3fca85bc62e19a15c9",
       "verdict": "needs_revision",
-      "primaryConcept": "边上手筋（具体棋理待修正变化后复核）",
+      "primaryConcept": "靠",
       "secondaryConcepts": [],
-      "tags": [],
+      "tags": [
+        "靠"
+      ],
       "evidence": [
         "The correct branches begin with different edge points (em, cm, dm, fm); the move sequence suggests an edge tesuji, but the complete tactical purpose should not be overclaimed from the source labels alone.",
-        "Variation 0003 B[dm]-W[em]-B[fm]-W[cm]-B[dm] repeats B[dm] while the original black stone remains on the point, making the branch illegal."
+        "Variation 0003 B[dm]-W[em]-B[fm]-W[cm]-B[dm] repeats B[dm] while the original black stone remains on the point, making the branch illegal.",
+        "B[em] is directly adjacent to W[el] on the edge, establishing a local contact/靠 fact. The overall edge tesuji remains needs_revision because one supplied branch is illegal."
       ],
       "variationReview": "Variations 0001, 0002 and 0004 are distinct supplied branches; variation 0003 is illegal due to repeated occupied point. Keep the whole problem out of approved training until the source branch is corrected or removed."
     },
@@ -158,10 +161,13 @@
       "verdict": "needs_revision",
       "primaryConcept": "打吃",
       "secondaryConcepts": [],
-      "tags": [],
+      "tags": [
+        "打吃"
+      ],
       "evidence": [
         "B[ei] occupies one of the two liberties (di, ei) of the white three-stone group dg-dh-eh, leaving it in atari.",
-        "Variation 0002 B[di]-W[ei]-B[fi]-W[ce]-B[di] repeats B[di] at the end while the original stone remains on the board; this is an illegal branch."
+        "Variation 0002 B[di]-W[ei]-B[fi]-W[ce]-B[di] repeats B[di] at the end while the original stone remains on the board; this is an illegal branch.",
+        "B[ei] occupies one of the two liberties of the white group at dg-dh-eh, leaving it in atari; this local fact is established even though an alternative branch is illegal."
       ],
       "variationReview": "The correct branches 0001 and 0003 support the atari concept, but variation 0002 is illegal. Keep the whole problem needs_revision until the branch is corrected or removed; no verified training tag is released."
     }

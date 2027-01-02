@@ -22,7 +22,7 @@ from training.v4_purpose_model import (
 )
 
 SPLITS = ("train", "dev", "challenge")
-TRAINING_ALGORITHM_VERSION = "plm-v4-purpose-regularized-v3-default-thresholds"
+TRAINING_ALGORITHM_VERSION = "plm-v4-purpose-concept-role-branch-outcome-v4"
 
 
 def read_rows(directory: Path):
@@ -51,6 +51,8 @@ def read_rows(directory: Path):
             untyped_tags = row.get("untypedTargets", [])
             if len(untyped_tags) != len(set(untyped_tags)) or explicit_tags.intersection(untyped_tags):
                 raise ValueError(f"{problem_id}/{row['variationId']}: duplicate or conflicting untyped tag targets")
+            if row.get("variationOutcome", "unresolved") not in {"works", "fails", "unresolved"}:
+                raise ValueError("invalid variation outcome target")
             if row.get("evidenceScope") == "problem-shared" and not untyped_tags:
                 raise ValueError(f"{problem_id}/{row['variationId']}: problem-shared sample has no untyped targets")
         result[split] = rows
@@ -67,6 +69,7 @@ def collate(rows, concepts, device):
     untyped = np.zeros((len(rows), len(concepts)), dtype=np.float32)
     presence = np.zeros((len(rows), len(concepts)), dtype=np.float32)
     primary = np.full((len(rows),), -1, dtype=np.int64)
+    outcomes = np.full((len(rows),), -1, dtype=np.int64)
     concept_index = {name: index for index, name in enumerate(concepts)}
     role_index = {name: index for index, name in enumerate(PURPOSE_ROLE_NAMES)}
     for i, row in enumerate(rows):
@@ -86,6 +89,10 @@ def collate(rows, concepts, device):
                 role_mask[i, ci, :] = 0.0
         if row.get("primaryConcept") in concept_index:
             primary[i] = concept_index[row["primaryConcept"]]
+        if row.get("variationOutcome") == "works":
+            outcomes[i] = 0
+        elif row.get("variationOutcome") == "fails":
+            outcomes[i] = 1
     return (
         torch.from_numpy(sequences).to(device),
         lengths.to(device),
@@ -94,6 +101,7 @@ def collate(rows, concepts, device):
         torch.from_numpy(role_mask).to(device),
         torch.from_numpy(untyped).to(device),
         torch.from_numpy(presence).to(device),
+        torch.from_numpy(outcomes).to(device),
     )
 
 
@@ -122,14 +130,17 @@ def metrics(model, rows, concepts, device, role_threshold=0.5, presence_threshol
     tp = fp = fn = 0.0
     presence_tp = presence_fp = presence_fn = 0.0
     primary_correct = primary_total = 0.0
+    outcome_correct = outcome_total = 0.0
     primary_evaluated_problem_ids = set()
     with torch.inference_mode():
         for offset in range(0, len(rows), 8):
             batch = rows[offset:offset + 8]
-            sequences, lengths, roles, primary, role_mask, untyped, presence = collate(batch, concepts, device)
+            sequences, lengths, roles, primary, role_mask, untyped, presence, outcomes = collate(batch, concepts, device)
             output = model(sequences, lengths)
             probabilities = output["concept_roles"].sigmoid().cpu().numpy()
             primary_logits = output["primary_concept"].cpu().numpy()
+            outcome_logits = output["variation_outcome"].cpu().numpy()
+            outcome_targets = outcomes.cpu().numpy()
             role_targets = roles.cpu().numpy()
             role_valid = role_mask.cpu().numpy() > 0
             presence_targets = presence.cpu().numpy() > 0
@@ -161,6 +172,11 @@ def metrics(model, rows, concepts, device, role_threshold=0.5, presence_threshol
                     presence_totals[concept_position, 1] += weight * int(predicted_presence[concept_position] and not actual_presence[concept_position])
                     presence_totals[concept_position, 2] += weight * int(not predicted_presence[concept_position] and actual_presence[concept_position])
                     presence_totals[concept_position, 3] += weight * int(actual_presence[concept_position])
+                outcome_target = int(outcome_targets[index])
+                outcome_prediction = int(np.argmax(outcome_logits[index]))
+                if outcome_target >= 0:
+                    outcome_total += weight
+                    outcome_correct += weight * int(outcome_prediction == outcome_target)
                 primary_target = int(primary_targets[index])
                 primary_prediction = int(np.argmax(primary_logits[index]))
                 if primary_target >= 0:
@@ -172,6 +188,10 @@ def metrics(model, rows, concepts, device, role_threshold=0.5, presence_threshol
                 grouped_predictions.append({
                     "problemId": row["problemId"],
                     "variationId": row["variationId"],
+                    "teacherVariationOutcome": row.get("variationOutcome", "unresolved"),
+                    "predictedVariationOutcome": ("works" if outcome_prediction == 0 else "fails"),
+                    "variationOutcomeConfidence": float(torch.softmax(torch.from_numpy(outcome_logits[index]), dim=0).max().item()),
+                    "variationOutcomeCorrect": (outcome_prediction == outcome_target) if outcome_target >= 0 else None,
                     "evidenceScope": row.get("evidenceScope", "move-specific"),
                     "predictedPrimaryConcept": concepts[primary_prediction],
                     "teacherPrimaryConcept": concepts[primary_target] if primary_target >= 0 else None,
@@ -252,6 +272,8 @@ def metrics(model, rows, concepts, device, role_threshold=0.5, presence_threshol
         "conceptPresenceMicroF1": 2 * presence_precision * presence_recall / max(1e-12, presence_precision + presence_recall),
         "conceptPresenceMetrics": per_concept_presence,
         "primaryConceptAccuracy": primary_correct / max(1e-12, primary_total),
+        "variationOutcomeAccuracy": outcome_correct / max(1e-12, outcome_total),
+        "variationOutcomeCount": outcome_total,
         "primaryConceptMetrics": primary_by_concept,
         "primaryEvaluatedProblemCount": len(primary_evaluated_problem_ids),
         "unseenTeacherRoleTargetCount": len(unseen_role_targets),
@@ -341,11 +363,12 @@ def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_
     torch.onnx.export(
         wrapper, (sample,), str(model_path),
         input_names=["move_features"],
-        output_names=["concept_roles", "primary_concept"],
+        output_names=["concept_roles", "primary_concept", "variation_outcome"],
         dynamic_axes={
             "move_features": {1: "move_count"},
             "concept_roles": {0: "batch"},
             "primary_concept": {0: "batch"},
+            "variation_outcome": {0: "batch"},
         },
         opset_version=17,
         do_constant_folding=True,
@@ -377,13 +400,13 @@ def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_
         "inputFeatureCount": INPUT_FEATURE_COUNT,
         "conceptNames": concepts,
         "roleNames": list(PURPOSE_ROLE_NAMES),
+        "variationOutcomeNames": ["works", "fails"],
         "decisionThresholds": thresholds,
         "modelFile": model_path.name,
         "modelSha256": model_sha,
         "checkpointSha256": checkpoint_sha,
         "datasetSha256": dataset_sha,
         "runtime": "onnxruntime-web",
-        "experimental": True,
     }
     (output_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     return manifest
@@ -483,7 +506,7 @@ def main():
         for offset in range(0, len(order), 8):
             indices = order[offset:offset + 8]
             batch = [rows["train"][i] for i in indices]
-            sequences, lengths, role_targets, primary_targets, role_mask, untyped_targets, _ = collate(batch, concepts, device)
+            sequences, lengths, role_targets, primary_targets, role_mask, untyped_targets, _, outcome_targets = collate(batch, concepts, device)
             weights = sample_weights[indices]
             optimizer.zero_grad(set_to_none=True)
             output = model(sequences, lengths)
@@ -496,6 +519,12 @@ def main():
             untyped_loss = -(
                 torch.log(presence_probabilities.clamp(min=1e-6)) * untyped_targets
             ).sum(dim=1) / untyped_targets.sum(dim=1).clamp(min=1.0)
+            valid_outcome = outcome_targets >= 0
+            outcome_loss = torch.zeros(len(batch), dtype=torch.float32, device=device)
+            if valid_outcome.any():
+                outcome_loss[valid_outcome] = F.cross_entropy(
+                    output["variation_outcome"][valid_outcome], outcome_targets[valid_outcome], reduction="none",
+                )
             valid_primary = primary_targets >= 0
             primary_loss = torch.zeros(len(batch), dtype=torch.float32, device=device)
             if valid_primary.any():
@@ -505,7 +534,7 @@ def main():
                     weight=class_weights,
                     reduction="none",
                 )
-            loss = ((role_loss + untyped_loss + primary_loss) * weights).sum() / weights.sum().clamp(min=1e-6)
+            loss = ((role_loss + untyped_loss + primary_loss + 0.5 * outcome_loss) * weights).sum() / weights.sum().clamp(min=1e-6)
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
@@ -514,7 +543,8 @@ def main():
         score = (
             0.4 * dev["conceptPresenceMicroF1"]
             + 0.3 * dev["conceptRoleMicroF1"]
-            + 0.3 * dev["primaryConceptAccuracy"]
+            + 0.25 * dev["primaryConceptAccuracy"]
+            + 0.15 * dev["variationOutcomeAccuracy"]
         )
         history.append({"epoch": epoch, "developmentScore": score, "development": {k:v for k,v in dev.items() if k != "predictions"}})
         if score > best_score:

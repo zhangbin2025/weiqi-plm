@@ -56,6 +56,9 @@ def collate(rows, concepts, device):
     lengths = torch.tensor([len(row["features"]) for row in rows], dtype=torch.long)
     sequences = np.zeros((len(rows), int(lengths.max()), INPUT_FEATURE_COUNT), dtype=np.float32)
     roles = np.zeros((len(rows), len(concepts), len(PURPOSE_ROLE_NAMES)), dtype=np.float32)
+    role_mask = np.ones_like(roles, dtype=np.float32)
+    untyped = np.zeros((len(rows), len(concepts)), dtype=np.float32)
+    presence = np.zeros((len(rows), len(concepts)), dtype=np.float32)
     primary = np.full((len(rows),), -1, dtype=np.int64)
     concept_index = {name: index for index, name in enumerate(concepts)}
     role_index = {name: index for index, name in enumerate(PURPOSE_ROLE_NAMES)}
@@ -64,7 +67,17 @@ def collate(rows, concepts, device):
         sequences[i, :len(features)] = features
         for target in row["targets"]:
             if target["concept"] in concept_index:
-                roles[i, concept_index[target["concept"]], role_index[target["role"]]] = 1.0
+                ci = concept_index[target["concept"]]
+                roles[i, ci, role_index[target["role"]]] = 1.0
+                presence[i, ci] = 1.0
+        for concept in row.get("untypedTargets", []):
+            if concept in concept_index:
+                ci = concept_index[concept]
+                untyped[i, ci] = 1.0
+                presence[i, ci] = 1.0
+                # Presence is teacher-verified, but its primary/supporting role is unknown.
+                role_mask[i, ci, role_index["primary"]] = 0.0
+                role_mask[i, ci, role_index["supporting"]] = 0.0
         if row.get("primaryConcept") in concept_index:
             primary[i] = concept_index[row["primaryConcept"]]
     return (
@@ -72,51 +85,79 @@ def collate(rows, concepts, device):
         lengths.to(device),
         torch.from_numpy(roles).to(device),
         torch.from_numpy(primary).to(device),
+        torch.from_numpy(role_mask).to(device),
+        torch.from_numpy(untyped).to(device),
+        torch.from_numpy(presence).to(device),
     )
 
 
 def metrics(model, rows, concepts, device):
     model.eval()
     problem_branch_counts = Counter(row["problemId"] for row in rows)
-    concept_index = {name: index for index, name in enumerate(concepts)}
     grouped_predictions = []
     role_totals = np.zeros((len(concepts), len(PURPOSE_ROLE_NAMES), 4), dtype=np.float64)
+    presence_totals = np.zeros((len(concepts), 4), dtype=np.float64)
     primary_totals = np.zeros((len(concepts), 2), dtype=np.float64)
     unseen_role_targets = set()
+    unseen_presence_targets = set()
     unseen_primary_targets = set()
     known_concepts = set(concepts)
     for row in rows:
         for target in row["targets"]:
             if target["concept"] not in known_concepts:
                 unseen_role_targets.add((row["problemId"], target["concept"], target["role"]))
+                unseen_presence_targets.add((row["problemId"], target["concept"]))
+        for concept in row.get("untypedTargets", []):
+            if concept not in known_concepts:
+                unseen_presence_targets.add((row["problemId"], concept))
         if row.get("primaryConcept") is not None and row["primaryConcept"] not in known_concepts:
             unseen_primary_targets.add((row["problemId"], row["primaryConcept"]))
 
     tp = fp = fn = 0.0
+    presence_tp = presence_fp = presence_fn = 0.0
     primary_correct = primary_total = 0.0
     primary_evaluated_problem_ids = set()
     with torch.inference_mode():
         for offset in range(0, len(rows), 8):
             batch = rows[offset:offset + 8]
-            sequences, lengths, roles, primary = collate(batch, concepts, device)
+            sequences, lengths, roles, primary, role_mask, untyped, presence = collate(batch, concepts, device)
             output = model(sequences, lengths)
             probabilities = output["concept_roles"].sigmoid().cpu().numpy()
             primary_logits = output["primary_concept"].cpu().numpy()
             role_targets = roles.cpu().numpy()
+            role_valid = role_mask.cpu().numpy() > 0
+            presence_targets = presence.cpu().numpy() > 0
             primary_targets = primary.cpu().numpy()
+            presence_probabilities = 1.0 - (
+                (1.0 - probabilities[:, :, PURPOSE_ROLE_NAMES.index("primary")])
+                * (1.0 - probabilities[:, :, PURPOSE_ROLE_NAMES.index("supporting")])
+            )
             for index, row in enumerate(batch):
                 weight = 1.0 / problem_branch_counts[row["problemId"]]
-                predicted = probabilities[index] >= 0.5
-                actual = role_targets[index] >= 0.5
-                tp += weight * int(np.logical_and(predicted, actual).sum())
-                fp += weight * int(np.logical_and(predicted, np.logical_not(actual)).sum())
-                fn += weight * int(np.logical_and(np.logical_not(predicted), actual).sum())
+                predicted_roles = probabilities[index] >= 0.5
+                actual_roles = role_targets[index] >= 0.5
+                valid = role_valid[index]
+                tp += weight * int(np.logical_and(np.logical_and(predicted_roles, actual_roles), valid).sum())
+                fp += weight * int(np.logical_and(np.logical_and(predicted_roles, np.logical_not(actual_roles)), valid).sum())
+                fn += weight * int(np.logical_and(np.logical_and(np.logical_not(predicted_roles), actual_roles), valid).sum())
                 for concept_position in range(len(concepts)):
                     for role_position in range(len(PURPOSE_ROLE_NAMES)):
-                        role_totals[concept_position, role_position, 0] += weight * int(predicted[concept_position, role_position] and actual[concept_position, role_position])
-                        role_totals[concept_position, role_position, 1] += weight * int(predicted[concept_position, role_position] and not actual[concept_position, role_position])
-                        role_totals[concept_position, role_position, 2] += weight * int(not predicted[concept_position, role_position] and actual[concept_position, role_position])
-                        role_totals[concept_position, role_position, 3] += weight * int(actual[concept_position, role_position])
+                        if not valid[concept_position, role_position]:
+                            continue
+                        role_totals[concept_position, role_position, 0] += weight * int(predicted_roles[concept_position, role_position] and actual_roles[concept_position, role_position])
+                        role_totals[concept_position, role_position, 1] += weight * int(predicted_roles[concept_position, role_position] and not actual_roles[concept_position, role_position])
+                        role_totals[concept_position, role_position, 2] += weight * int(not predicted_roles[concept_position, role_position] and actual_roles[concept_position, role_position])
+                        role_totals[concept_position, role_position, 3] += weight * int(actual_roles[concept_position, role_position])
+                predicted_presence = presence_probabilities[index] >= 0.5
+                actual_presence = presence_targets[index]
+                presence_tp += weight * int(np.logical_and(predicted_presence, actual_presence).sum())
+                presence_fp += weight * int(np.logical_and(predicted_presence, np.logical_not(actual_presence)).sum())
+                presence_fn += weight * int(np.logical_and(np.logical_not(predicted_presence), actual_presence).sum())
+                for concept_position in range(len(concepts)):
+                    presence_totals[concept_position, 0] += weight * int(predicted_presence[concept_position] and actual_presence[concept_position])
+                    presence_totals[concept_position, 1] += weight * int(predicted_presence[concept_position] and not actual_presence[concept_position])
+                    presence_totals[concept_position, 2] += weight * int(not predicted_presence[concept_position] and actual_presence[concept_position])
+                    presence_totals[concept_position, 3] += weight * int(actual_presence[concept_position])
                 primary_target = int(primary_targets[index])
                 primary_prediction = int(np.argmax(primary_logits[index]))
                 if primary_target >= 0:
@@ -128,6 +169,7 @@ def metrics(model, rows, concepts, device):
                 grouped_predictions.append({
                     "problemId": row["problemId"],
                     "variationId": row["variationId"],
+                    "evidenceScope": row.get("evidenceScope", "move-specific"),
                     "predictedPrimaryConcept": concepts[primary_prediction],
                     "teacherPrimaryConcept": concepts[primary_target] if primary_target >= 0 else None,
                     "primaryCorrect": (primary_prediction == primary_target) if primary_target >= 0 else None,
@@ -138,15 +180,23 @@ def metrics(model, rows, concepts, device):
                         for role_position in range(len(PURPOSE_ROLE_NAMES))
                         if probabilities[index, concept_position, role_position] >= 0.5
                     ],
+                    "predictedConceptPresence": [
+                        {"concept": concepts[concept_position], "probability": float(presence_probabilities[index, concept_position])}
+                        for concept_position in range(len(concepts))
+                        if predicted_presence[concept_position]
+                    ],
                     "teacherConceptRoles": [
                         {"concept": concepts[concept_position], "role": PURPOSE_ROLE_NAMES[role_position]}
                         for concept_position in range(len(concepts))
                         for role_position in range(len(PURPOSE_ROLE_NAMES))
-                        if actual[concept_position, role_position]
+                        if actual_roles[concept_position, role_position] and valid[concept_position, role_position]
                     ],
+                    "teacherUntypedConcepts": list(row.get("untypedTargets", [])),
                 })
     precision = tp / max(1e-12, tp + fp)
     recall = tp / max(1e-12, tp + fn)
+    presence_precision = presence_tp / max(1e-12, presence_tp + presence_fp)
+    presence_recall = presence_tp / max(1e-12, presence_tp + presence_fn)
     per_concept_roles = []
     for concept_position, concept in enumerate(concepts):
         for role_position, role in enumerate(PURPOSE_ROLE_NAMES):
@@ -159,6 +209,17 @@ def metrics(model, rows, concepts, device):
                 "precision": role_precision, "recall": role_recall,
                 "f1": 2 * role_precision * role_recall / max(1e-12, role_precision + role_recall),
             })
+    per_concept_presence = []
+    for concept_position, concept in enumerate(concepts):
+        presence_tp_c, presence_fp_c, presence_fn_c, support = presence_totals[concept_position].tolist()
+        p = presence_tp_c / max(1e-12, presence_tp_c + presence_fp_c)
+        r = presence_tp_c / max(1e-12, presence_tp_c + presence_fn_c)
+        per_concept_presence.append({
+            "concept": concept, "support": support,
+            "predictedPositive": presence_tp_c + presence_fp_c,
+            "precision": p, "recall": r,
+            "f1": 2 * p * r / max(1e-12, p + r),
+        })
     primary_by_concept = [
         {
             "concept": concept,
@@ -174,6 +235,10 @@ def metrics(model, rows, concepts, device):
         "conceptRoleRecall": recall,
         "conceptRoleMicroF1": 2 * precision * recall / max(1e-12, precision + recall),
         "conceptRoleMetrics": per_concept_roles,
+        "conceptPresencePrecision": presence_precision,
+        "conceptPresenceRecall": presence_recall,
+        "conceptPresenceMicroF1": 2 * presence_precision * presence_recall / max(1e-12, presence_precision + presence_recall),
+        "conceptPresenceMetrics": per_concept_presence,
         "primaryConceptAccuracy": primary_correct / max(1e-12, primary_total),
         "primaryConceptMetrics": primary_by_concept,
         "primaryEvaluatedProblemCount": len(primary_evaluated_problem_ids),
@@ -181,6 +246,11 @@ def metrics(model, rows, concepts, device):
         "unseenTeacherRoleTargets": [
             {"problemId": problem_id, "concept": concept, "role": role}
             for problem_id, concept, role in sorted(unseen_role_targets)
+        ],
+        "unseenTeacherConceptPresenceCount": len(unseen_presence_targets),
+        "unseenTeacherConceptPresenceTargets": [
+            {"problemId": problem_id, "concept": concept}
+            for problem_id, concept in sorted(unseen_presence_targets)
         ],
         "unseenPrimaryTargetCount": len(unseen_primary_targets),
         "unseenPrimaryTargets": [
@@ -257,7 +327,11 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     rows = read_rows(args.dataset_dir)
-    concepts = sorted({target["concept"] for row in rows["train"] for target in row["targets"]})
+    concepts = sorted({
+        concept
+        for row in rows["train"]
+        for concept in [*(target["concept"] for target in row["targets"]), *row.get("untypedTargets", [])]
+    })
     if not concepts:
         raise ValueError("training split has no approved concept targets")
     concept_index = {name: index for index, name in enumerate(concepts)}
@@ -316,13 +390,22 @@ def main():
         for offset in range(0, len(order), 8):
             indices = order[offset:offset + 8]
             batch = [rows["train"][i] for i in indices]
-            sequences, lengths, role_targets, primary_targets = collate(batch, concepts, device)
+            sequences, lengths, role_targets, primary_targets, role_mask, untyped_targets, _ = collate(batch, concepts, device)
             weights = sample_weights[indices]
             optimizer.zero_grad(set_to_none=True)
             output = model(sequences, lengths)
-            role_loss = F.binary_cross_entropy_with_logits(
+            role_loss_values = F.binary_cross_entropy_with_logits(
                 output["concept_roles"], role_targets, pos_weight=pos_weight, reduction="none",
-            ).mean(dim=(1, 2))
+            )
+            role_loss = (role_loss_values * role_mask).sum(dim=(1, 2)) / role_mask.sum(dim=(1, 2)).clamp(min=1.0)
+            role_probabilities = output["concept_roles"].sigmoid()
+            presence_probabilities = 1.0 - (
+                (1.0 - role_probabilities[:, :, PURPOSE_ROLE_NAMES.index("primary")])
+                * (1.0 - role_probabilities[:, :, PURPOSE_ROLE_NAMES.index("supporting")])
+            )
+            untyped_loss = -(
+                torch.log(presence_probabilities.clamp(min=1e-6)) * untyped_targets
+            ).sum(dim=1) / untyped_targets.sum(dim=1).clamp(min=1.0)
             valid_primary = primary_targets >= 0
             primary_loss = torch.zeros(len(batch), dtype=torch.float32, device=device)
             if valid_primary.any():
@@ -332,13 +415,17 @@ def main():
                     weight=class_weights,
                     reduction="none",
                 )
-            loss = ((role_loss + primary_loss) * weights).sum() / weights.sum().clamp(min=1e-6)
+            loss = ((role_loss + untyped_loss + primary_loss) * weights).sum() / weights.sum().clamp(min=1e-6)
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
 
         dev = metrics(model, rows["dev"], concepts, device)
-        score = 0.5 * dev["conceptRoleMicroF1"] + 0.5 * dev["primaryConceptAccuracy"]
+        score = (
+            0.4 * dev["conceptPresenceMicroF1"]
+            + 0.3 * dev["conceptRoleMicroF1"]
+            + 0.3 * dev["primaryConceptAccuracy"]
+        )
         history.append({"epoch": epoch, "developmentScore": score, "development": {k:v for k,v in dev.items() if k != "predictions"}})
         if score > best_score:
             best_score, best_epoch, stale = score, epoch, 0
@@ -380,6 +467,8 @@ def main():
         },
         "conceptNamesFromTrainingOnly": concepts,
         "primaryTargetMaskedSequenceCount": sum(row.get("primaryConcept") is None for split in SPLITS for row in rows[split]),
+        "problemSharedSequenceCount": sum(row.get("evidenceScope") == "problem-shared" for split in SPLITS for row in rows[split]),
+        "untypedTagTargetCount": sum(len(row.get("untypedTargets", [])) for split in SPLITS for row in rows[split]),
         "bestEpoch": best_epoch,
         "bestDevelopmentScore": best_score,
         "training": {k:v for k,v in train_report.items() if k != "predictions"},

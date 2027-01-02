@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_10K+"
+    "source_rank_10K+",
+    "连接",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#48869。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[gb]AW[hb]AW[fc]AB[gc]AW[fd]AB[gd]AW[fe]AW[ge]AB[he]AB[ef]AB[ff]AB[gf]AW[hg](;C[正解图];B[hf])(;C[失败图];B[hd];W[hf]))",
@@ -35,15 +38,103 @@
     }
   ],
   "validation": {
-    "status": "pending",
-    "checks": []
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF root position; variations kept separate"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:variation-0001:legal",
+        "status": "passed",
+        "evidence": "1 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:variation-0002:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (incorrect)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves joined at least two previously separate friendly groups"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
+      }
+    ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:41:35.000Z",
     "findings": [
-      "来源题目已导入，必须重新进行独立教师审核。"
+      "主旨棋理：连接",
+      "次要棋理/效果：靠、紧气",
+      "B[hf]同时与己方B[gf]和B[he]正交相邻，补上两枚原本斜向相邻的黑棋之间的连接点；同时正交接触W[hg]并减少其气。",
+      "正解B[hf]占据黑棋两块斜向棋群之间的共同连接点，并直接接触W[hg]。失败变化B[hd]-W[hf]显示白棋可先占据该连接点；因此连接是有变化支持的主要棋理。未声称提子或打吃。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接",
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连接",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf]与B[gf]、B[he]分别正交相邻，将两枚原本仅斜向相邻的黑棋接成一体。"
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf]与W[hg]正交相邻，直接贴靠白棋。"
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf]占据W[hg]的一口气；该白棋仍有其他气，因此不是打吃。"
+      }
+    ]
   },
   "humanReview": {
     "events": []
@@ -58,5 +149,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T03:40:00.895Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

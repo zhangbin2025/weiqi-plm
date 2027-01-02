@@ -98,6 +98,16 @@ for (const item of index.problems) {
     }
     // Apply teacher tags before machine verification so every new concept gets
     // an explicit passed/failed/pending rule check in the same persisted record.
+    // Legacy assessments that only recorded a predicted-label hit cannot remain
+    // "good" after the stricter reasoning-evidence contract was introduced.
+    problem.modelAssessments = (problem.modelAssessments ?? []).map((record) => ({
+      ...record,
+      assessments: record.assessments.map((assessment) =>
+        assessment.status === "good" && (!assessment.modelEvidence?.trim() || !assessment.outputRef?.trim())
+          ? { ...assessment, status: "unassessed" as const }
+          : assessment,
+      ),
+    }));
     const result = processProblemForBatch(problem);
     if (result.errors.length) throw new Error(result.errors.join("; "));
     counts[result.machineStatus]++;

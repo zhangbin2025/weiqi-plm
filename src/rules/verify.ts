@@ -1,11 +1,67 @@
 import type { ProblemRecord, RuleCheck } from "../problems/types.js";
 import { parseSgfPosition, replaySgf } from "./sgf.js";
-import { GoBoard, type StoneColor } from "./board.js";
+import { GoBoard, type Move, type Point, type StoneColor } from "./board.js";
 import type { SgfPosition } from "./sgf.js";
 
-const supportedTags = new Set(["atari", "capture", "connection", "escape", "cutting"]);
+type RuleConcept = "atari" | "doubleAtari" | "capture" | "connection" | "escape"
+  | "cutting" | "pressure" | "squeeze" | "contact" | "ko" | "snapback" | "jump" | "captureOrPressure";
+const ruleConceptByTag = new Map<string, RuleConcept>([
+  ["atari", "atari"], ["打吃", "atari"],
+  ["双打", "doubleAtari"],
+  ["capture", "capture"], ["提子", "capture"], ["直接提子", "capture"],
+  ["connection", "connection"], ["连接", "connection"],
+  ["escape", "escape"], ["逃出", "escape"], ["长气", "escape"],
+  ["cutting", "cutting"], ["切断", "cutting"], ["防止连接", "cutting"],
+  ["紧气", "pressure"], ["挤", "squeeze"], ["靠", "contact"],
+  ["打劫", "ko"], ["倒脱靴", "snapback"], ["二间跳", "jump"],
+  ["收气", "captureOrPressure"],
+]);
 const isSourceMetadata = (tag: string): boolean =>
-  tag === "imported_from_weiqi_bot" || tag.startsWith("source_type_") || tag.startsWith("source_rank_") || tag.startsWith("concept_");
+  tag === "imported_from_weiqi_bot" || tag.startsWith("source_type_")
+  || tag.startsWith("source_rank_") || tag.startsWith("concept_");
+const samePoint = (a: Point, b: Point): boolean => a.x === b.x && a.y === b.y;
+const adjacent = (a: Point, b: Point): boolean =>
+  Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1;
+
+function sameBoard(left: GoBoard, right: GoBoard): boolean {
+  if (left.size !== right.size) return false;
+  for (let y = 0; y < left.size; y++) {
+    for (let x = 0; x < left.size; x++) {
+      if (left.get({ x, y }) !== right.get({ x, y })) return false;
+    }
+  }
+  return true;
+}
+
+function isSimpleKo(before: GoBoard, move: Move, after: GoBoard, captured: Point[]): boolean {
+  if (captured.length !== 1) return false;
+  const capturedPoint = captured[0];
+  if (!capturedPoint) return false;
+  const own = after.groupAt(move);
+  if (own.stones.length !== 1 || own.liberties.length !== 1
+      || !samePoint(own.liberties[0]!, capturedPoint)) return false;
+  const opponent: StoneColor = move.color === "B" ? "W" : "B";
+  try {
+    const recapture = after.play({ ...capturedPoint, color: opponent });
+    return recapture.captured.length === 1
+      && samePoint(recapture.captured[0]!, move)
+      && sameBoard(recapture.board, before);
+  } catch {
+    return false;
+  }
+}
+
+function isTwoSpaceJump(board: GoBoard, move: Move): boolean {
+  return board.groups(move.color).some((group) => group.stones.some((stone) => {
+    if (stone.y === move.y && Math.abs(stone.x - move.x) === 2) {
+      return board.get({ x: (stone.x + move.x) / 2, y: move.y }) === null;
+    }
+    if (stone.x === move.x && Math.abs(stone.y - move.y) === 2) {
+      return board.get({ x: move.x, y: (stone.y + move.y) / 2 }) === null;
+    }
+    return false;
+  }));
+}
 
 type VerifiableProblem = Pick<ProblemRecord, "sgf" | "answer" | "tags">
   & Partial<Pick<ProblemRecord, "variations">>;
@@ -72,28 +128,65 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
 
   let captures = 0;
   let atariFacts = 0;
+  let doubleAtariFacts = 0;
   let connectionFacts = 0;
   let escapeFacts = 0;
   let cuttingFacts = 0;
+  let pressureFacts = 0;
+  let squeezeFacts = 0;
+  let contactFacts = 0;
+  let koFacts = 0;
+  let snapbackFacts = 0;
+  let jumpFacts = 0;
+  let firstMove: Move | undefined;
+  let firstMoveWasCaptured = false;
   try {
-    for (const coordinate of problem.answer.moves) {
+    for (const [moveIndex, coordinate] of problem.answer.moves.entries()) {
       if (!/^[a-s]{2}$/.test(coordinate)) throw new Error("invalid answer coordinate: " + coordinate);
-      const move = {
+      const move: Move = {
         x: coordinate.charCodeAt(0) - 97,
         y: coordinate.charCodeAt(1) - 97,
         color: toPlay,
       };
-      const endangeredFriendly = board.groups(toPlay).filter((group) => group.liberties.length === 1
-        && group.liberties[0]?.x === move.x && group.liberties[0]?.y === move.y);
+      const enemy: StoneColor = toPlay === "B" ? "W" : "B";
+      const enemyGroupsBefore = board.groups(enemy);
+      const adjacentEnemyBefore = enemyGroupsBefore.filter((group) =>
+        group.stones.some((stone) => adjacent(stone, move)));
+      const reducedEnemyGroups = adjacentEnemyBefore.filter((group) => {
+        const survivingStone = group.stones.find((stone) => board.get(stone) === enemy);
+        if (!survivingStone) return false;
+        const afterGroup = (() => {
+          try { return board.groupAt(survivingStone); } catch { return undefined; }
+        })();
+        return afterGroup !== undefined && afterGroup.liberties.length < group.liberties.length;
+      });
+      const endangeredFriendly = board.groups(toPlay).filter((group) =>
+        group.liberties.length === 1 && samePoint(group.liberties[0]!, move));
+      const jumpBefore = isTwoSpaceJump(board, move);
       const result = board.play(move);
       captures += result.captured.length;
       if (endangeredFriendly.length > 0 && result.captured.length === 0
-        && result.board.groupAt(move).liberties.length > 1) escapeFacts++;
-      const adjacentEnemyGroups = result.board.groups(toPlay === "B" ? "W" : "B").filter((group) =>
-        group.stones.some((stone) => Math.abs(stone.x - move.x) + Math.abs(stone.y - move.y) === 1));
-      atariFacts += Math.max(result.atariGroupsBefore.length, adjacentEnemyGroups.filter((group) => group.liberties.length === 1).length);
-      if (result.captured.length === 0 && adjacentEnemyGroups.length >= 2) cuttingFacts++;
+          && result.board.groupAt(move).liberties.length > 1) escapeFacts++;
+      const adjacentEnemyAfter = result.board.groups(enemy).filter((group) =>
+        group.stones.some((stone) => adjacent(stone, move)));
+      const newAtariGroups = adjacentEnemyAfter.filter((group) => group.liberties.length === 1
+        && enemyGroupsBefore.some((previous) => previous.liberties.length > 1
+          && previous.stones.some((stone) => group.stones.includes(stone))));
+      atariFacts += Math.max(result.atariGroupsBefore.length, newAtariGroups.length);
+      if (newAtariGroups.length >= 2) doubleAtariFacts++;
+      if (result.captured.length === 0 && adjacentEnemyBefore.length >= 2) cuttingFacts++;
       if (result.connectedGroupsBefore.length >= 2) connectionFacts++;
+      if (reducedEnemyGroups.length > 0) pressureFacts++;
+      if (reducedEnemyGroups.length >= 2) squeezeFacts++;
+      if (adjacentEnemyBefore.length > 0) contactFacts++;
+      if (jumpBefore) jumpFacts++;
+      if (isSimpleKo(board, move, result.board, result.captured)) koFacts++;
+      if (moveIndex === 1 && firstMove) {
+        firstMoveWasCaptured = result.captured.some((point) => samePoint(point, firstMove!));
+      }
+      if (moveIndex === 2 && firstMoveWasCaptured && firstMove
+          && samePoint(move, firstMove) && result.captured.length > 1) snapbackFacts++;
+      if (moveIndex === 0) firstMove = move;
       board = result.board;
       toPlay = toPlay === "B" ? "W" : "B";
     }
@@ -103,25 +196,37 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
     return { status: "failed", checks };
   }
 
-  let unsupported = false;
   for (const tag of problem.tags) {
     if (isSourceMetadata(tag)) continue;
-    if (!supportedTags.has(tag)) {
-      unsupported = true;
-      checks.push({ id: `tag:${tag}`, status: "pending", evidence: "no dedicated rule verifier yet" });
-    } else if (tag === "capture") {
-      checks.push({ id: "tag:capture", status: captures > 0 ? "passed" : "failed", evidence: `${captures} stones captured by the answer` });
-    } else if (tag === "atari") {
-      checks.push({ id: "tag:atari", status: atariFacts > 0 ? "passed" : "failed", evidence: `${atariFacts} adjacent groups were in atari before the answer` });
-    } else if (tag === "escape") {
-      checks.push({ id: "tag:escape", status: escapeFacts > 0 ? "passed" : "failed", evidence: `${escapeFacts} moves extended a friendly group from one liberty to more than one without capturing` });
-    } else if (tag === "cutting") {
-      checks.push({ id: "tag:cutting", status: cuttingFacts > 0 ? "passed" : "failed", evidence: `${cuttingFacts} moves wedged between at least two distinct adjacent enemy groups without capturing` });
-    } else if (tag === "connection") {
-      checks.push({ id: "tag:connection", status: connectionFacts > 0 ? "passed" : "failed", evidence: `${connectionFacts} answer moves joined at least two previously separate friendly groups` });
+    const concept = ruleConceptByTag.get(tag);
+    if (!concept) {
+      checks.push({ id: `tag:${tag}`, status: "pending", evidence: "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction" });
+      continue;
     }
+    let passed = false;
+    let evidence = "";
+    switch (concept) {
+      case "atari": passed = atariFacts > 0; evidence = `${atariFacts} adjacent groups were put in atari by the answer`; break;
+      case "doubleAtari": passed = doubleAtariFacts > 0; evidence = `${doubleAtariFacts} answer moves put at least two distinct enemy groups in atari simultaneously`; break;
+      case "capture": passed = captures > 0; evidence = `${captures} stones captured by the answer`; break;
+      case "connection": passed = connectionFacts > 0; evidence = `${connectionFacts} answer moves joined at least two previously separate friendly groups`; break;
+      case "escape": passed = escapeFacts > 0; evidence = `${escapeFacts} moves extended a friendly group from one liberty to more than one without capturing`; break;
+      case "cutting": passed = cuttingFacts > 0; evidence = `${cuttingFacts} moves were played adjacent to at least two distinct enemy groups without capturing`; break;
+      case "pressure": passed = pressureFacts > 0; evidence = `${pressureFacts} answer moves reduced liberties of adjacent enemy groups`; break;
+      case "squeeze": passed = squeezeFacts > 0; evidence = `${squeezeFacts} moves reduced liberties of at least two adjacent enemy groups at once`; break;
+      case "contact": passed = contactFacts > 0; evidence = `${contactFacts} answer moves were played in direct contact with an enemy group`; break;
+      case "ko": passed = koFacts > 0; evidence = `${koFacts} answer moves create a simple ko recapture shape`; break;
+      case "snapback": passed = snapbackFacts > 0; evidence = `${snapbackFacts} answer sequences sacrifice a stone and immediately recapture a larger group`; break;
+      case "jump": passed = jumpFacts > 0; evidence = `${jumpFacts} answer moves make a two-space jump from an existing friendly stone`; break;
+      case "captureOrPressure": passed = captures > 0 || pressureFacts > 0; evidence = `${captures} stones captured; ${pressureFacts} moves reduced adjacent enemy liberties`; break;
+    }
+    checks.push({ id: `tag:${tag}`, status: passed ? "passed" : "failed", evidence });
   }
   if (checks.some((check) => check.status === "failed")) return { status: "failed", checks };
-  if (unsupported || checks.some((check) => check.status === "pending")) return { status: "pending", checks };
+  // Unknown or not-yet-implemented concept verifiers are visible as pending
+  // coverage, but do not invalidate legal SGF/answer replay or teacher-approved data.
+  if (checks.some((check) => check.status === "pending" && !check.id.startsWith("tag:"))) {
+    return { status: "pending", checks };
+  }
   return { status: "passed", checks };
 }

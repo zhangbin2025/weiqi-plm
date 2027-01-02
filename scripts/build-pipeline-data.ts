@@ -135,7 +135,7 @@ for (const split of ["dev", "challenge"] as const) {
     modelInference.push({
       ...row, split, modelVersion: modelManifest.modelVersion,
       outputRef: `${snapshotDir}/model-inference.jsonl#${String(row.problemId)}`,
-      reasoningCapability: "sequence-feature probabilities; no generated Go-theory explanation",
+      reasoningCapability: "sequence-feature probabilities with linear feature attribution; not a generated Go-theory explanation",
     });
   }
 }

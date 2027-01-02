@@ -46,6 +46,12 @@ def read_rows(directory: Path):
                 item["concept"] for item in row["targets"]
             }:
                 raise ValueError(f"{problem_id}: primary target is absent from role targets")
+            explicit_tags = {item["concept"] for item in row["targets"]}
+            untyped_tags = row.get("untypedTargets", [])
+            if len(untyped_tags) != len(set(untyped_tags)) or explicit_tags.intersection(untyped_tags):
+                raise ValueError(f"{problem_id}/{row['variationId']}: duplicate or conflicting untyped tag targets")
+            if row.get("evidenceScope") == "problem-shared" and not untyped_tags:
+                raise ValueError(f"{problem_id}/{row['variationId']}: problem-shared sample has no untyped targets")
         result[split] = rows
     if not result["train"] or not result["dev"] or not result["challenge"]:
         raise ValueError("V4 PLM training requires non-empty train, dev, and challenge splits")

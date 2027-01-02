@@ -379,7 +379,7 @@ def calibrate_thresholds(dev_predictions, concepts):
     }
 
 
-def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_sha: str, model_version: str, thresholds):
+def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_sha: str, model_version: str, thresholds, supervised_concepts, primary_concepts, negative_concepts):
     import onnx
     import onnxruntime as ort
 
@@ -425,6 +425,10 @@ def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_
         "preprocessingVersion": "counterfactual-rule-features-v5",
         "inputFeatureCount": INPUT_FEATURE_COUNT,
         "conceptNames": concepts,
+        "supervisedConceptNames": sorted(supervised_concepts),
+        "primarySupportedConceptNames": sorted(primary_concepts),
+        "explicitlyNegativeConceptNames": sorted(negative_concepts),
+        "unsupportedConceptNames": sorted(set(concepts) - set(supervised_concepts) - set(negative_concepts)),
         "roleNames": list(PURPOSE_ROLE_NAMES),
         "variationOutcomeNames": ["works", "fails"],
         "decisionThresholds": thresholds,
@@ -624,8 +628,14 @@ def main():
     challenge_report = metrics(model, rows["challenge"], concepts, device)
     train_report = metrics(model, rows["train"], concepts, device)
     checkpoint_sha = hashlib.sha256(checkpoint_path.read_bytes()).hexdigest()
+    supervised_concepts = {
+        target["concept"] for row in rows["train"] for target in row["targets"]
+    } | {tag for row in rows["train"] for tag in row.get("untypedTargets", [])}
+    primary_concepts = {row["primaryConcept"] for row in rows["train"] if row.get("primaryConcept") is not None}
+    negative_concepts = {tag for row in rows["train"] for tag in row.get("negativeTargets", [])}
     manifest = export_onnx(
         model, concepts, output_dir, dataset_sha, checkpoint_sha, model_version, thresholds,
+        supervised_concepts, primary_concepts, negative_concepts,
     )
     report = {
         "schemaVersion": 1,

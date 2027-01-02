@@ -238,7 +238,7 @@
 {"problemId":"plm-wqbot-01133be49390e3243e72d8ad85109523","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"7 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-01133be49390e3243e72d8ad85109523","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-01133be49390e3243e72d8ad85109523","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
-{"problemId":"plm-wqbot-01133be49390e3243e72d8ad85109523","revision":1,"checkId":"tag:破眼","tag":"破眼","status":"pending","evidence":"no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"}
+{"problemId":"plm-wqbot-01133be49390e3243e72d8ad85109523","revision":1,"checkId":"tag:破眼","tag":"破眼","status":"pending","evidence":"no directly verified single-point true-eye break; multi-point eye destruction remains unverified"}
 {"problemId":"plm-wqbot-01133be49390e3243e72d8ad85109523","revision":1,"checkId":"tag:紧气","tag":"紧气","status":"passed","evidence":"5 answer moves reduced liberties of adjacent enemy groups"}
 {"problemId":"plm-wqbot-01133be49390e3243e72d8ad85109523","revision":1,"checkId":"tag:角部死活","tag":"角部死活","status":"pending","evidence":"no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"}
 {"problemId":"plm-wqbot-01133be49390e3243e72d8ad85109523","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"7 moves replayed independently from the root position (correct)"}
@@ -1652,7 +1652,7 @@
 {"problemId":"plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
 {"problemId":"plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"1 adjacent groups were put in atari by the answer"}
-{"problemId":"plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f","revision":1,"checkId":"tag:破眼","tag":"破眼","status":"pending","evidence":"no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"}
+{"problemId":"plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f","revision":1,"checkId":"tag:破眼","tag":"破眼","status":"pending","evidence":"no directly verified single-point true-eye break; multi-point eye destruction remains unverified"}
 {"problemId":"plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (incorrect)"}
 {"problemId":"plm-wqbot-0e50d3cf812455dcd4124af55541a3cb","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}

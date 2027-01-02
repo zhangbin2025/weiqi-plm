@@ -66,7 +66,18 @@ jobs:
           git add models/plm-concepts/current
           if ! git diff --cached --quiet; then
             git commit -m "chore: persist PLM concept model predictions"
-            git push || (git pull --rebase origin main && git push)
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push; then
+                break
+              fi
+              if [ "$attempt" -eq 5 ]; then
+                echo "Could not persist PLM model artifacts after five retries."
+                exit 1
+              fi
+              sleep $((attempt * 2))
+            done
           fi
       - run: npm run build:pipeline-data
       - name: Persist pipeline stage records
@@ -92,7 +103,18 @@ jobs:
           git add pipeline/current pipeline/runs
           if ! git diff --cached --quiet; then
             git commit -m "chore: persist PLM and V4 inference records"
-            git push || (git pull --rebase origin main && git push)
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push; then
+                break
+              fi
+              if [ "$attempt" -eq 5 ]; then
+                echo "Could not persist pipeline records after five retries."
+                exit 1
+              fi
+              sleep $((attempt * 2))
+            done
           fi
       - run: npm run check:miniapp
       - name: Build dashboard data
@@ -124,5 +146,16 @@ jobs:
           git add dashboard/data.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update live dashboard data"
-            git push || (git pull --rebase origin main && git push)
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push; then
+                break
+              fi
+              if [ "$attempt" -eq 5 ]; then
+                echo "Could not persist dashboard data after five retries."
+                exit 1
+              fi
+              sleep $((attempt * 2))
+            done
           fi

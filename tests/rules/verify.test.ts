@@ -109,16 +109,15 @@ describe("rule verification", () => {
     expect(snapback.checks.find((check) => check.id === "tag:倒脱靴")?.status).toBe("passed");
   });
 
-  it("recognizes snapback after an opponent captures a pre-existing atari group", () => {
+  it("does not mistake a smaller recapture of an old atari group for snapback or sacrifice", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ba]AW[ca]AB[bb]AW[cb]AB[db]AB[fb]AB[gb]AW[hb]AW[bc]AW[cc]AW[dc]AB[ec]AW[fc]AW[gc]AW[hc]AW[dd]AB[ed]AW[fd]AW[ee])",
-      answer: { moves: ["ea", "eb", "ec"], explanation: "Black plays a forcing jump; White captures the pre-existing atari group, then Black immediately captures the white capturing stone." },
+      answer: { moves: ["ea", "eb", "ec"], explanation: "White captures two pre-existing black stones; Black recaptures only the single white capturing stone." },
       tags: ["倒脱靴", "弃子"],
-      variations: [{ id: "snapback-preexisting", purpose: "correct", moves: ["ea", "eb", "ec"] }],
+      variations: [{ id: "not-snapback", purpose: "correct", moves: ["ea", "eb", "ec"] }],
     });
-    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
-    expect(result.checks.find((check) => check.id === "tag:倒脱靴")?.status).toBe("passed");
-    expect(result.checks.find((check) => check.id === "tag:弃子")?.status).toBe("passed");
+    expect(result.checks.find((check) => check.id === "tag:倒脱靴")?.status).toBe("failed");
+    expect(result.checks.find((check) => check.id === "tag:弃子")?.status).toBe("failed");
   });
 
   it("verifies repeated atari pressure across a full alternating sequence", () => {

@@ -72,7 +72,7 @@ describe("problem records", () => {
   it("preserves uncertain teacher review and candidate tags without promoting them to ground truth", () => {
     const problem: ProblemRecord = {
       ...baseProblem,
-      tags: [...baseProblem.tags, "挖"],
+      tags: [...baseProblem.tags],
       teacherReview: {
         status: "uncertain",
         reviewedAt: "2027-01-02T00:00:00.000Z",

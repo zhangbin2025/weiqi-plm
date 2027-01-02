@@ -9,6 +9,7 @@
     "source_type_对杀",
     "source_rank_15K",
     "concept_capturing_race",
+    "打吃",
     "紧气"
   ],
   "designGoal": "来源题型：对杀；原题：#85187。请重新核验棋盘事实、正解与全部变化。",
@@ -79,25 +80,57 @@
         "evidence": "1 legal answer moves from the root position"
       },
       {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"
+      },
+      {
         "id": "tag:紧气",
         "status": "passed",
-        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-01T23:59:06.714Z",
+    "reviewedAt": "2027-01-02T09:05:00.000Z",
     "findings": [
-      "主旨棋理：紧气",
-      "B[ie] reduces the liberties of the adjacent upper-right white group from three to two.",
-      "This is not atari and does not capture stones; the label is specifically liberty reduction.",
-      "Reviewed the correct branches ge-if-ie and ie, plus the failed branch if-ig. The supplied lines do not establish the final semeai result, so no result label is added."
+      "主旨棋理：打吃",
+      "次要棋理/效果：紧气",
+      "B[ie] leaves the connected white group at fd/gd/hd/id with exactly one liberty at ge.",
+      "Second-pass tactical review: the first move is an immediate atari on the connected white group; retain the existing liberty-reduction label and add the more specific 打吃 label."
     ],
     "verifiedTags": [
+      "打吃",
       "紧气"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ie"
+        ],
+        "evidence": "After B[ie], the connected white group at fd/gd/hd/id has exactly one liberty at ge."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ie"
+        ],
+        "evidence": "B[ie] reduces the liberties of the adjacent white group at fd/gd/hd/id to one."
+      }
+    ]
   },
   "humanReview": {
     "events": [
@@ -125,6 +158,10 @@
       "assessedAt": "2027-01-02T01:06:00.000Z",
       "assessments": [
         {
+          "tag": "打吃",
+          "status": "unassessed"
+        },
+        {
           "tag": "紧气",
           "status": "bad",
           "evidence": "Held-out challenge output assigned 紧气 probability 0.382 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
@@ -137,6 +174,10 @@
       "assessedAt": "2027-01-02T01:55:31.502Z",
       "assessments": [
         {
+          "tag": "打吃",
+          "status": "unassessed"
+        },
+        {
           "tag": "紧气",
           "status": "bad",
           "evidence": "模型未识别教师确认的棋理标签（概率 0.484，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
@@ -148,6 +189,10 @@
       "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
       "assessedAt": "2027-01-02T02:05:06.285Z",
       "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed"
+        },
         {
           "tag": "紧气",
           "status": "unassessed",
@@ -162,6 +207,10 @@
       "assessedAt": "2027-01-02T02:09:29.746Z",
       "assessments": [
         {
+          "tag": "打吃",
+          "status": "unassessed"
+        },
+        {
           "tag": "紧气",
           "status": "bad",
           "evidence": "模型未识别教师确认的棋理标签（概率 0.484，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
@@ -173,6 +222,10 @@
       "modelVersion": "plm-concepts-2626df61f3bf",
       "assessedAt": "2027-01-02T02:46:58.043Z",
       "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed"
+        },
         {
           "tag": "紧气",
           "status": "bad",

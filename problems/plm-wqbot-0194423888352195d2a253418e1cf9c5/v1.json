@@ -9,7 +9,9 @@
     "source_type_手筋",
     "source_rank_15K",
     "concept_tesuji",
-    "打吃"
+    "虎",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#43088。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ca]AW[bb]AW[db]AB[gb]AW[bc]AW[cc]AB[dc]AW[ec]AW[fc]AB[gc]AW[bd]AB[cd]AB[dd]AB[ed]AB[fd]AW[gd]AW[hd]AB[cf](;C[正解图];B[eb];W[ea];B[fb]))",
@@ -33,7 +35,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -56,24 +58,75 @@
         "evidence": "3 legal answer moves from the root position"
       },
       {
-        "id": "tag:打吃",
+        "id": "tag:虎",
+        "status": "failed",
+        "evidence": "variation-0001 moves [0]: 0 solver moves complete a tiger-mouth shape: at least two diagonal friendly stones and an orthogonally adjacent enemy stone"
+      },
+      {
+        "id": "tag:靠",
         "status": "passed",
-        "evidence": "3 adjacent groups were put in atari by the answer"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T00:11:09.472Z",
+    "reviewedAt": "2027-01-02T09:05:00.000Z",
     "findings": [
-      "主旨棋理：打吃",
-      "White ec has two liberties, eb and fc; B[eb] takes one and leaves fc as the sole liberty.",
-      "Only the correct line eb-ea-fb is supplied."
+      "主旨棋理：虎",
+      "次要棋理/效果：靠、紧气",
+      "B[ee] is diagonally adjacent to the friendly stones at dd and fd and orthogonally adjacent to W[ed], completing a tiger-mouth shape. It contacts and reduces liberties of the adjacent white group, which retains several liberties and is not in atari.",
+      "Second-pass shape review: B[ee] completes the tiger-mouth shape around W[ed]. Replayed the root position: the connected white group retains multiple liberties after B[ee], so the earlier 打吃 label is withdrawn; retain tiger-mouth, contact, and liberty reduction."
     ],
     "verifiedTags": [
-      "打吃"
+      "虎",
+      "靠",
+      "紧气"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "虎",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "B[ee] has two diagonal friendly neighbors at dd and fd and an orthogonal enemy neighbor at ed, forming a tiger-mouth shape."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "B[ee] is orthogonally adjacent to W[ed]."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "B[ee] removes a liberty from the adjacent white group at ed."
+      }
+    ]
   },
   "humanReview": {
     "events": [

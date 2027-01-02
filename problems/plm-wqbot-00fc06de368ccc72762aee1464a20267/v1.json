@@ -9,6 +9,7 @@
     "source_type_手筋",
     "source_rank_15K",
     "concept_tesuji",
+    "打吃",
     "靠",
     "紧气"
   ],
@@ -53,32 +54,75 @@
         "evidence": "1 legal answer moves from the root position"
       },
       {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"
+      },
+      {
         "id": "tag:靠",
         "status": "passed",
-        "evidence": "1 answer moves were played in direct contact with an enemy group"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
       },
       {
         "id": "tag:紧气",
         "status": "passed",
-        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T00:24:06.496Z",
+    "reviewedAt": "2027-01-02T09:05:00.000Z",
     "findings": [
-      "主旨棋理：靠",
-      "次要棋理/效果：紧气",
-      "Correction: B[hc] extends the existing black chain at ic and contacts W[hd], reducing the adjacent white group from five liberties to four.",
-      "It does not join two previously separate friendly groups, so the earlier 连接 label is withdrawn.",
-      "The supplied alternatives remain reviewed as separate branches; only the primary/secondary concept tags are corrected."
+      "主旨棋理：打吃",
+      "次要棋理/效果：靠、紧气",
+      "B[hc] directly contacts the white group at ib/ic and leaves that connected group with one liberty at id.",
+      "Second-pass tactical review: the move is an immediate atari on the connected white group ib/ic, in addition to the already labelled contact and liberty reduction."
     ],
     "verifiedTags": [
+      "打吃",
       "靠",
       "紧气"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "After B[hc], the connected white group at ib/ic has exactly one liberty at id."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "B[hc] is orthogonally adjacent to the white group at ib/ic."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "B[hc] removes liberties from the adjacent white group at ib/ic."
+      }
+    ]
   },
   "humanReview": {
     "events": [
@@ -106,6 +150,10 @@
       "assessedAt": "2027-01-02T01:06:00.000Z",
       "assessments": [
         {
+          "tag": "打吃",
+          "status": "unassessed"
+        },
+        {
           "tag": "靠",
           "status": "bad",
           "evidence": "Held-out challenge output assigned 靠 probability 0.282 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
@@ -124,6 +172,10 @@
       "assessedAt": "2027-01-02T01:55:31.502Z",
       "assessments": [
         {
+          "tag": "打吃",
+          "status": "unassessed"
+        },
+        {
           "tag": "靠",
           "status": "bad",
           "evidence": "模型未识别教师确认的棋理标签（概率 0.182，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
@@ -141,6 +193,10 @@
       "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
       "assessedAt": "2027-01-02T02:05:06.285Z",
       "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed"
+        },
         {
           "tag": "靠",
           "status": "unassessed",
@@ -162,6 +218,10 @@
       "assessedAt": "2027-01-02T02:09:29.746Z",
       "assessments": [
         {
+          "tag": "打吃",
+          "status": "unassessed"
+        },
+        {
           "tag": "靠",
           "status": "bad",
           "evidence": "模型未识别教师确认的棋理标签（概率 0.183，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
@@ -179,6 +239,10 @@
       "modelVersion": "plm-concepts-2626df61f3bf",
       "assessedAt": "2027-01-02T02:46:58.043Z",
       "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed"
+        },
         {
           "tag": "靠",
           "status": "bad",

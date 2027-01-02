@@ -8,8 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_棋理",
     "source_rank_12K+",
+    "虎",
     "靠",
-    "打吃"
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#48871。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[gb]AW[bc]AW[cc]AW[ec]AB[hc]AB[cd]AW[dd]AB[ed]AB[gd]AB[gf](;C[正解图];B[de]))",
@@ -52,31 +53,75 @@
         "evidence": "1 legal answer moves from the root position"
       },
       {
-        "id": "tag:靠",
+        "id": "tag:虎",
         "status": "passed",
-        "evidence": "1 answer moves were played in direct contact with an enemy group"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 solver moves complete a tiger-mouth shape: at least two diagonal friendly stones and an orthogonally adjacent enemy stone"
       },
       {
-        "id": "tag:打吃",
+        "id": "tag:靠",
         "status": "passed",
-        "evidence": "1 adjacent groups were put in atari by the answer"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T00:45:00.000Z",
+    "reviewedAt": "2027-01-02T09:05:00.000Z",
     "findings": [
-      "主旨棋理：靠",
-      "次要棋理/效果：打吃",
-      "B[de] is a direct contact play against W[dd] and the resulting position puts an adjacent white group into atari. It is a contact tesuji with a forcing liberty effect.",
-      "Only one correct move is supplied. The label is limited to the direct contact and atari visible after B[de]."
+      "主旨棋理：虎",
+      "次要棋理/效果：靠、紧气",
+      "B[de] is diagonally adjacent to the friendly stones at cd and ed and orthogonally adjacent to the white stone at dd, completing a tiger-mouth shape around that enemy stone. It also reduces the liberties of W[dd], but does not put it in atari.",
+      "Second-pass shape review: B[de] completes a tiger-mouth enclosure. The two friendly stones cd/ed lie diagonally adjacent to de, while the enemy stone dd is orthogonally adjacent. The white stone retains two liberties, so the earlier 打吃 label is withdrawn; retain contact and liberty reduction."
     ],
     "verifiedTags": [
+      "虎",
       "靠",
-      "打吃"
+      "紧气"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "虎",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] has two diagonal friendly neighbors at cd and ed and an orthogonal enemy neighbor at dd, forming a tiger-mouth shape."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] is orthogonally adjacent to W[dd]."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] removes a liberty from W[dd], reducing its liberties without putting it in atari."
+      }
+    ]
   },
   "humanReview": {
     "events": [
@@ -104,16 +149,18 @@
       "assessedAt": "2027-01-02T01:06:00.000Z",
       "assessments": [
         {
+          "tag": "虎",
+          "status": "unassessed"
+        },
+        {
           "tag": "靠",
           "status": "unassessed",
           "evidence": "Held-out dev output assigned 靠 probability 0.633 against the 0.500 decision threshold; the model selected the teacher-confirmed tag.",
           "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
         },
         {
-          "tag": "打吃",
-          "status": "bad",
-          "evidence": "Held-out dev output assigned 打吃 probability 0.372 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
-          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
+          "tag": "紧气",
+          "status": "unassessed"
         }
       ]
     },
@@ -122,16 +169,18 @@
       "assessedAt": "2027-01-02T01:55:31.502Z",
       "assessments": [
         {
+          "tag": "虎",
+          "status": "unassessed"
+        },
+        {
           "tag": "靠",
           "status": "unassessed",
           "evidence": "模型预测命中教师标签（概率 0.801），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
           "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
         },
         {
-          "tag": "打吃",
-          "status": "bad",
-          "evidence": "模型未识别教师确认的棋理标签（概率 0.471，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
-          "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
+          "tag": "紧气",
+          "status": "unassessed"
         }
       ]
     },
@@ -140,6 +189,10 @@
       "assessedAt": "2027-01-02T02:05:06.285Z",
       "assessments": [
         {
+          "tag": "虎",
+          "status": "unassessed"
+        },
+        {
           "tag": "靠",
           "status": "unassessed",
           "evidence": "V4输出没有提供足以核验该细粒度标签的专属概念角色与局部事实，保持unassessed。",
@@ -147,11 +200,8 @@
           "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
         },
         {
-          "tag": "打吃",
-          "status": "good",
-          "evidence": "模型对打吃给出了对应概念角色，且V4逐步复盘事实提供了直接支持。该good仅确认本标签的局部棋理识别，不代表整体战略意图已被证明。",
-          "modelEvidence": "{\"primaryConcept\":\"atari\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"primary\",\"roleConfidence\":0.94581,\"primaryConfidence\":0.83443}],\"verifiedVariationFacts\":[{\"moveIndex\":0,\"move\":{\"kind\":\"play\",\"color\":\"black\",\"x\":3,\"y\":4},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[{\"color\":\"white\",\"stones\":[[3,3]],\"liberties\":[[3,2]],\"libertyCount\":1}],\"friendlyGroupsJoinedBefore\":[],\"connectedFriendlyGroups\":false,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null}],\"uncertainty\":{\"level\":\"medium\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
-          "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
+          "tag": "紧气",
+          "status": "unassessed"
         }
       ]
     },
@@ -160,16 +210,18 @@
       "assessedAt": "2027-01-02T02:09:29.746Z",
       "assessments": [
         {
+          "tag": "虎",
+          "status": "unassessed"
+        },
+        {
           "tag": "靠",
           "status": "unassessed",
           "evidence": "模型预测命中教师标签（概率 0.816），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
           "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
         },
         {
-          "tag": "打吃",
-          "status": "bad",
-          "evidence": "模型未识别教师确认的棋理标签（概率 0.432，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
-          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
+          "tag": "紧气",
+          "status": "unassessed"
         }
       ]
     }

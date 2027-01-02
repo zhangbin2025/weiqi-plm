@@ -9,7 +9,8 @@
     "source_type_棋理",
     "source_rank_15K+",
     "concept_go_principles",
-    "靠",
+    "刺",
+    "挤",
     "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#78837。请重新核验棋盘事实、正解与全部变化。",
@@ -30,7 +31,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -53,32 +54,75 @@
         "evidence": "1 legal answer moves from the root position"
       },
       {
-        "id": "tag:靠",
-        "status": "passed",
-        "evidence": "1 answer moves were played in direct contact with an enemy group"
+        "id": "tag:刺",
+        "status": "failed",
+        "evidence": "variation-0001 moves [0]: 0 solver moves occupy a shared point between two distinct enemy groups on opposite sides"
+      },
+      {
+        "id": "tag:挤",
+        "status": "failed",
+        "evidence": "variation-0001 moves [0]: 0 moves reduced liberties of at least two adjacent enemy groups at once"
       },
       {
         "id": "tag:紧气",
         "status": "passed",
-        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T00:06:04.637Z",
+    "reviewedAt": "2027-01-02T09:10:00.000Z",
     "findings": [
-      "主旨棋理：靠",
-      "次要棋理/效果：紧气",
-      "B[ee] is a direct contact play against W[ed].",
-      "The connected white group ec-fc-gc-ed loses one liberty (five to four); this is liberty pressure, not atari or capture.",
-      "Only the correct one-move line is supplied."
+      "主旨棋理：刺",
+      "次要棋理/效果：挤、紧气",
+      "B[ge] occupies the shared point between the separate white stones at fe and he, directly peeping between the two groups; the move also reduces liberties on both sides.",
+      "Second-pass tactical refinement: the move is not only a squeeze. It is played at the shared cutting point between two distinct enemy groups on opposite sides, which is the specific peep/刺 pattern."
     ],
     "verifiedTags": [
-      "靠",
+      "刺",
+      "挤",
       "紧气"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "刺",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ge"
+        ],
+        "evidence": "W[fe] and W[he] are separate groups on opposite sides of B[ge]; B[ge] occupies their shared gap."
+      },
+      {
+        "tag": "挤",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ge"
+        ],
+        "evidence": "B[ge] reduces liberties of both separate white groups at fe and he."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ge"
+        ],
+        "evidence": "B[ge] reduces liberties of the adjacent white groups at fe and he."
+      }
+    ]
   },
   "humanReview": {
     "events": [

@@ -5,7 +5,7 @@ import type { SgfPosition } from "./sgf.js";
 
 type RuleConcept = "atari" | "doubleAtari" | "capture" | "connection" | "extension" | "escape"
   | "cutting" | "pressure" | "squeeze" | "contact" | "ko" | "snapback" | "jump" | "captureOrPressure" | "eyeMaking"
-  | "sacrifice" | "sacrificeCapture" | "sacrificeConnection" | "sacrificeAtari" | "sequentialAtari" | "smallKnight" | "threeSpaceJump";
+  | "sacrifice" | "sacrificeCapture" | "sacrificeConnection" | "sacrificeAtari" | "sequentialAtari" | "smallKnight" | "threeSpaceJump" | "tigerMouth";
 const ruleConceptByTag = new Map<string, RuleConcept>([
   ["atari", "atari"], ["打吃", "atari"],
   ["双打", "doubleAtari"],
@@ -20,6 +20,7 @@ const ruleConceptByTag = new Map<string, RuleConcept>([
   ["弃子换取连接", "sacrificeConnection"], ["弃子引征", "sacrificeAtari"],
   ["连环打吃", "sequentialAtari"], ["小飞", "smallKnight"], ["三间跳", "threeSpaceJump"],
   ["做眼", "eyeMaking"], ["eye_making", "eyeMaking"],
+  ["虎", "tigerMouth"], ["虎口", "tigerMouth"],
 ]);
 const isSourceMetadata = (tag: string): boolean =>
   tag === "imported_from_weiqi_bot" || tag.startsWith("source_type_")
@@ -145,6 +146,17 @@ function isThreeSpaceJump(board: GoBoard, move: Move): boolean {
   }));
 }
 
+function isTigerMouthMove(board: GoBoard, move: Move): boolean {
+  const enemy: StoneColor = move.color === "B" ? "W" : "B";
+  const diagonalFriendly = [[-1, -1], [1, -1], [-1, 1], [1, 1]]
+    .map(([dx, dy]) => ({ x: move.x + dx!, y: move.y + dy! }))
+    .filter((point) => board.isOnBoard(point) && board.get(point) === move.color).length;
+  const orthogonalEnemy = [[-1, 0], [1, 0], [0, -1], [0, 1]]
+    .map(([dx, dy]) => ({ x: move.x + dx!, y: move.y + dy! }))
+    .filter((point) => board.isOnBoard(point) && board.get(point) === enemy).length;
+  return diagonalFriendly >= 2 && orthogonalEnemy >= 1;
+}
+
 type VerifiableProblem = Pick<ProblemRecord, "sgf" | "answer" | "tags">
   & Partial<Pick<ProblemRecord, "variations">>
   & { teacherReview?: Pick<ProblemRecord["teacherReview"], "tagEvidence"> };
@@ -232,6 +244,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
   let jumpFacts = 0;
   let smallKnightFacts = 0;
   let threeSpaceJumpFacts = 0;
+  let tigerMouthFacts = 0;
   const eyeMakingFacts: { moveIndex: number; move: Move; createdPoints: Point[] }[] = [];
   const vulnerableSolverGroups: { moveIndex: number; stones: Point[]; forcingKinds: string[] }[] = [];
   const sacrificeEvents: {
@@ -262,6 +275,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       const jumpBefore = isTwoSpaceJump(board, move);
       const smallKnightBefore = isSmallKnightMove(board, move);
       const threeSpaceJumpBefore = isThreeSpaceJump(board, move);
+      const tigerMouthBefore = isTigerMouthMove(board, move);
       const eyesBefore = toPlay === solverColor ? singlePointEyeMap(board, solverColor) : undefined;
       const beforeMove = board;
       const result = board.play(move);
@@ -299,6 +313,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       if (move.color === solverColor && jumpBefore) jumpFacts++;
       if (move.color === solverColor && smallKnightBefore) smallKnightFacts++;
       if (move.color === solverColor && threeSpaceJumpBefore) threeSpaceJumpFacts++;
+      if (move.color === solverColor && tigerMouthBefore) tigerMouthFacts++;
       if (isSimpleKo(board, move, result.board, result.captured)) koFacts++;
       if (move.color === solverColor && previousOpponentCapture
           && previousOpponentCapture.moveIndex === moveIndex - 1
@@ -431,6 +446,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       case "jump": passed = jumpFacts > 0; evidence = `${jumpFacts} answer moves make a two-space jump from an existing friendly stone`; break;
       case "smallKnight": passed = smallKnightFacts > 0; evidence = `${smallKnightFacts} answer moves use a 2-by-1 knight-move offset from an existing friendly stone`; break;
       case "threeSpaceJump": passed = threeSpaceJumpFacts > 0; evidence = `${threeSpaceJumpFacts} solver moves make a straight three-space jump with two empty intermediate points from an existing friendly stone`; break;
+      case "tigerMouth": passed = tigerMouthFacts > 0; evidence = `${tigerMouthFacts} solver moves complete a tiger-mouth shape: at least two diagonal friendly stones and an orthogonally adjacent enemy stone`; break;
       case "captureOrPressure": passed = captures > 0 || pressureFacts > 0; evidence = `${captures} stones captured; ${pressureFacts} moves reduced adjacent enemy liberties`; break;
       case "eyeMaking": {
         passed = eyeMakingFacts.length > 0;

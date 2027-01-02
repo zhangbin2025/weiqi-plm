@@ -37,7 +37,7 @@ describe("separated model inference and teacher references", () => {
     const [inference] = toModelInferenceRecords(rows, "challenge", "plm-test");
     expect(inference).toEqual({
       problemId: "p1", revision: 2, split: "challenge", modelVersion: "plm-test",
-      predictions: [{ concept: "做眼", probability: 0.81, predicted: true }],
+      predictions: [{ concept: "做眼", probability: 0.81, predicted: true, trainingProblemCount: 3 }],
     });
     expect(inference).not.toHaveProperty("trueTags");
     expect(inference).not.toHaveProperty("teacherEvidence");

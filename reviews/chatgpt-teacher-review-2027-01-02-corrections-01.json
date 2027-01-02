@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "reviewId": "chatgpt-plm-2027-01-02-corrections-02",
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-01",
   "reviewer": "ChatGPT",
-  "workflow": "Correction batch: preserve prior tag corrections and add locally verifiable candidate concepts for previously reviewed uncertain/needs_revision records. No verdict is promoted to approved.",
-  "reviewedAt": "2027-01-02T01:45:00.000Z",
+  "workflow": "Correction to earlier teacher review tags after cross-checking rule-verifier evidence; only the affected tags are superseded.",
+  "reviewedAt": "2027-01-02T00:24:06.496Z",
   "sourceRepository": "zhangbin2025/weiqi-plm",
-  "sourceRevision": "9131e0be5c9f05ef240699f84a5e7471d749e79a",
-  "reviewedCount": 13,
+  "sourceRevision": "a38c33408b538d3087750cfb55e68d15fe6c9c13",
+  "reviewedCount": 2,
   "problems": [
     {
       "problemId": "plm-wqbot-00fc06de368ccc72762aee1464a20267",
@@ -41,152 +41,6 @@
         "It is not adjacent to two separate black groups, so the earlier 连接 label is withdrawn."
       ],
       "variationReview": "Only the correct one-move line is supplied; only the incorrect 连接 tag is removed."
-    },
-    {
-      "problemId": "plm-wqbot-04bdf901f2e40c3fca85bc62e19a15c9",
-      "verdict": "needs_revision",
-      "primaryConcept": "边上手筋（局部候选）",
-      "secondaryConcepts": [],
-      "tags": [
-        "边上手筋"
-      ],
-      "evidence": [
-        "局部变化集中在边上不同落点，确有边上手筋这一候选棋理；但 variation-0003 重复落在已占点，题目整体仍不合格，不能把候选标签当作已核实正解。"
-      ],
-      "variationReview": "保留 needs_revision。边上手筋只作为局部候选标签，必须先修正非法分支并复核完整变化后才能决定是否批准。"
-    },
-    {
-      "problemId": "plm-wqbot-0724317c8efa3b35f77ffc1262030c48",
-      "verdict": "needs_revision",
-      "primaryConcept": "打吃",
-      "secondaryConcepts": [],
-      "tags": [
-        "打吃"
-      ],
-      "evidence": [
-        "B[ei] 占据白方三子棋块的两口气之一，使其只剩一口气，构成明确打吃事实。"
-      ],
-      "variationReview": "保留 needs_revision。variation-0002 重复落在已占点；打吃仅作为局部候选标签，不得因局部事实明确而批准整题。"
-    },
-    {
-      "problemId": "plm-wqbot-011f52264874dafc7cb0f5dbb9f8cb21",
-      "verdict": "uncertain",
-      "primaryConcept": "靠",
-      "secondaryConcepts": [],
-      "tags": [
-        "靠"
-      ],
-      "evidence": [
-        "B[me] 与 W[mf] 直接相邻，同时与己方 B[le] 相邻，属于可确认的局部靠接形状；这只描述落子局部事实，不证明整体战略目的。"
-      ],
-      "variationReview": "保留 uncertain。靠作为候选局部标签；挖眼、做眼或具体弃子手段仍不能从当前短变化中确认。"
-    },
-    {
-      "problemId": "plm-wqbot-1281044a1cb754f17e929bf5dd4c720a",
-      "verdict": "uncertain",
-      "primaryConcept": "提子",
-      "secondaryConcepts": [
-        "打吃"
-      ],
-      "tags": [
-        "提子",
-        "打吃"
-      ],
-      "evidence": [
-        "正解变化中 B[fa] 后出现白方四子被提的明确结果；后续 B[hc] 又使相邻棋块进入打吃。两个局部棋理事实可作为候选标签。"
-      ],
-      "variationReview": "保留 uncertain。提子和打吃仅记录可见局部事实；整题究竟以弃子、破眼还是强制打入为主旨仍未确认。"
-    },
-    {
-      "problemId": "plm-wqbot-01f75df3aabb0fa74abeede3294e05bb",
-      "verdict": "uncertain",
-      "primaryConcept": "靠",
-      "secondaryConcepts": [],
-      "tags": [
-        "靠"
-      ],
-      "evidence": [
-        "B[hd] 与一个白方棋块及一个黑方棋块直接相邻，局部接触形状明确，因此靠可作为候选标签。"
-      ],
-      "variationReview": "保留 uncertain。现有变化不足以在夹、切断、连接之间确定整体目的；靠只记录首手局部事实。"
-    },
-    {
-      "problemId": "plm-wqbot-0313c15f476bcc97c4e7440f71555393",
-      "verdict": "uncertain",
-      "primaryConcept": "靠",
-      "secondaryConcepts": [],
-      "tags": [
-        "靠"
-      ],
-      "evidence": [
-        "W[jc] 落在黑方 ic 与白方 kc 之间，形成直接接触并贴靠己方白棋的边上局部形状；后续 W[jd] 延续该局部形状。"
-      ],
-      "variationReview": "保留 uncertain。靠只描述可见的接触形状；当前短变化不足以证明做眼、无条件活或劫争结果。"
-    },
-    {
-      "problemId": "plm-wqbot-05d876be715b4c039ab97fce61c7e694",
-      "verdict": "uncertain",
-      "primaryConcept": "打吃",
-      "secondaryConcepts": [],
-      "tags": [
-        "打吃"
-      ],
-      "evidence": [
-        "审核变化明确记录 B[fd] 产生打吃威胁；W[dd] 的连接是对方应手，不将其误作黑方正解的主旨。"
-      ],
-      "variationReview": "保留 uncertain。打吃作为局部候选事实；后续 B[gf] 未证明提子或死活结果，不能据此批准整体棋理。"
-    },
-    {
-      "problemId": "plm-wqbot-199f637fd0529c57efd9b6f84031521f",
-      "verdict": "uncertain",
-      "primaryConcept": "连接",
-      "secondaryConcepts": [],
-      "tags": [
-        "连接"
-      ],
-      "evidence": [
-        "B[kb] 与附近黑棋形成连接/延伸关系，这是当前单手变化能确认的局部棋形事实。"
-      ],
-      "variationReview": "保留 uncertain。连接作为候选标签；缺少后续变化与实地比较，不能确认其整体官子价值或先手目的。"
-    },
-    {
-      "problemId": "plm-wqbot-0326b1c8ba395dfe21d610f9eac529ee",
-      "verdict": "uncertain",
-      "primaryConcept": "紧气",
-      "secondaryConcepts": [],
-      "tags": [
-        "紧气"
-      ],
-      "evidence": [
-        "B[fc]-W[ea]-B[fa]-W[da]-B[ec] 的局部变化涉及双方棋块气数压力，可将紧气列为待复核候选；当前证据不足以判断最终是否形成打吃或提子。"
-      ],
-      "variationReview": "保留 uncertain。紧气仅作为候选局部标签，不能推断为已完成的死活或提子棋理。"
-    },
-    {
-      "problemId": "plm-wqbot-0ceb8eac8910222f8f4fd55019c4c0f4",
-      "verdict": "uncertain",
-      "primaryConcept": "打入",
-      "secondaryConcepts": [],
-      "tags": [
-        "打入"
-      ],
-      "evidence": [
-        "B[ib] 是在局部空白区域内的合法侵入落点，属于打入候选；该手没有立即接触、提子或打吃，不能进一步推断破眼目的。"
-      ],
-      "variationReview": "保留 uncertain。打入作为局部落子性质标签；单手变化不足以证明其后续做活、破眼或连接目的。"
-    },
-    {
-      "problemId": "plm-wqbot-1156fb9c6230a930d8436869f3ca1c9d",
-      "verdict": "uncertain",
-      "primaryConcept": "长",
-      "secondaryConcepts": [],
-      "tags": [
-        "长"
-      ],
-      "evidence": [
-        "W[ba] 是沿边向外延伸的合法一手，局部形成两口气；长作为棋形/手法候选标签，不代表已经证明做眼或官子价值。"
-      ],
-      "variationReview": "保留 uncertain。长只描述首手局部棋形；十三条短应手没有给出完整死活或实地结果。"
     }
   ]
 }

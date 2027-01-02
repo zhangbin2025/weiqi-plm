@@ -1,41 +1,80 @@
-import { readFile } from "node:fs/promises";
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { CONCEPT_FEATURE_NAMES } from "../src/training/concept-classifier.js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { webcrypto } from "node:crypto";
 import { createPlm } from "../inference/src/index.mjs";
 
-afterEach(() => vi.unstubAllGlobals());
+const { sessionRun, createSession } = vi.hoisted(() => ({
+  sessionRun: vi.fn(),
+  createSession: vi.fn(),
+}));
 
-function fixtures() {
-  const concepts = Array.from({ length: 34 }, (_, index) => "concept-" + index);
+vi.mock("onnxruntime-web", () => ({
+  env: { wasm: {} },
+  Tensor: class Tensor {
+    type: string;
+    data: Float32Array;
+    dims: number[];
+    constructor(type: string, data: Float32Array, dims: number[]) {
+      this.type = type;
+      this.data = data;
+      this.dims = dims;
+    }
+  },
+  InferenceSession: { create: createSession },
+}));
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.clearAllMocks();
+});
+
+const concepts = [
+  "做眼", "破眼", "征子", "枷吃", "双打", "打吃", "提子", "连接", "切断",
+  "小尖", "小飞", "刺", "扳", "虎", "挖", "挤", "靠", "长气",
+  "逃出", "收气", "紧气", "直接提子", "连环打吃", "补断", "弃子",
+  "弃子引征", "弃子换取提子", "弃子换取连接", "打劫", "先手官子",
+  "二间跳", "三间跳", "倒脱靴", "防止连接",
+];
+const modelBytes = new Uint8Array([0x08, 0x01, 0x12, 0x03, 0x76, 0x34, 0x21]);
+
+async function fixtures() {
+  const digest = await webcrypto.subtle.digest("SHA-256", modelBytes);
+  const modelSha256 = [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, "0")).join("");
   const manifest = {
-    schemaVersion: 2,
-    modelSchemaVersion: 2,
-    modelVersion: "plm-test",
-    modelType: "multilabel-go-concept-sequence-classifier",
-    trainingProblemCount: 1,
-    conceptCount: concepts.length,
-    featureCount: CONCEPT_FEATURE_NAMES.length,
+    schemaVersion: "4.0.0",
+    modelId: "weiqi-plm-v4-purpose",
+    version: "plm-v4-purpose-test",
+    modelType: "rule-conditioned-bidirectional-gru-purpose-classifier",
+    preprocessingVersion: "counterfactual-rule-features-v5",
+    inputFeatureCount: 191,
+    conceptNames: concepts,
+    roleNames: ["primary", "supporting", "incidental"],
+    modelFile: "purpose-v4.onnx",
+    modelSha256,
+    runtime: "onnxruntime-web",
+    experimental: true,
   };
-  const model = {
-    schemaVersion: 2,
-    modelType: "multilabel-go-concept-sequence-classifier",
-    modelVersion: manifest.modelVersion,
-    featureNames: [...CONCEPT_FEATURE_NAMES],
-    concepts,
-    conceptSupport: Object.fromEntries(concepts.map(concept => [concept, 1])),
-    weights: concepts.map(() => Array(CONCEPT_FEATURE_NAMES.length).fill(0)),
-    biases: concepts.map(() => -2),
-    trainingProblemCount: 1,
-    epochs: 1,
-    learningRate: 0.08,
-    l2: 0.001,
-    trainedAt: "2027-01-02T00:00:00.000Z",
-  };
-  vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(
-    JSON.stringify(String(url).endsWith("manifest.json") ? manifest : model),
-    { status: 200, headers: { "content-type": "application/json" } },
-  )));
-  return { manifest, model };
+  vi.stubGlobal("crypto", webcrypto);
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    if (String(url).endsWith("manifest.json")) {
+      return new Response(JSON.stringify(manifest), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    }
+    return new Response(modelBytes, { status: 200 });
+  }));
+  const roles = new Float32Array(concepts.length * 3);
+  const primary = new Float32Array(concepts.length);
+  primary[0] = 4;
+  sessionRun.mockResolvedValue({
+    concept_roles: { data: roles },
+    primary_concept: { data: primary },
+  });
+  createSession.mockResolvedValue({
+    run: sessionRun,
+    release: vi.fn(async () => {}),
+  });
+  return { manifest };
 }
 
 const problem = {
@@ -50,48 +89,42 @@ const problem = {
   ],
 };
 
-describe("PLM browser inference", () => {
-  it("loads the current model and returns structured concept predictions", async () => {
-    const { manifest } = fixtures();
-    const plm = createPlm({ assetBaseUrl: "https://example.test/model/" });
+describe("PLM V4 Purpose browser inference", () => {
+  beforeEach(() => {
+    sessionRun.mockReset();
+    createSession.mockReset();
+  });
+
+  it("loads the published 191-feature ONNX model and returns purpose roles plus replay facts", async () => {
+    const { manifest } = await fixtures();
+    const plm = createPlm({ assetBaseUrl: "https://example.test/models/plm-v4-purpose/current/" });
+    const status = await plm.initialize();
+    expect(status).toMatchObject({
+      modelId: "weiqi-plm-v4-purpose",
+      version: manifest.version,
+      conceptCount: 34,
+      featureCount: 191,
+    });
     const result = await plm.infer(problem);
     expect(result.model).toMatchObject({
-      modelId: "weiqi-plm",
-      version: manifest.modelVersion,
-      trainingProblemCount: 1,
-      conceptCount: 34,
-      featureCount: 41,
+      modelId: "weiqi-plm-v4-purpose",
+      version: manifest.version,
+      artifactSha256: manifest.modelSha256,
     });
     expect(result.understanding).toMatchObject({
-      schemaVersion: "plm-1.0.0",
-      task: "go-concept-understanding",
-      concepts: [],
+      schemaVersion: "4.0.0",
+      primaryConcept: "做眼",
+      purpose: { primaryConcept: "做眼" },
     });
-    expect((result.understanding["rankedConcepts"] as unknown[])).toHaveLength(10);
+    expect(result.understanding["conceptRoles"]).toHaveLength(10);
+    expect(result.understanding["verifiedVariationFacts"]).toHaveLength(2);
+    expect(createSession).toHaveBeenCalledWith(expect.any(Uint8Array), { executionProviders: ["wasm"] });
+    expect(sessionRun).toHaveBeenCalledTimes(1);
     await plm.dispose();
   });
 
-
-  it("runs inference with the published current PLM weights", async () => {
-    const manifest = JSON.parse(await readFile("models/plm-concepts/current/manifest.json", "utf8"));
-    const model = JSON.parse(await readFile("models/plm-concepts/current/model.json", "utf8"));
-    vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(
-      JSON.stringify(String(url).endsWith("manifest.json") ? manifest : model),
-      { status: 200, headers: { "content-type": "application/json" } },
-    )));
-    const plm = createPlm({ assetBaseUrl: "https://example.test/current/" });
-    expect(manifest.featureCount).toBe(CONCEPT_FEATURE_NAMES.length);
-    const result = await plm.infer(problem);
-    expect(result.model.version).toBe(manifest.modelVersion);
-    const ranked = result.understanding["rankedConcepts"] as Array<{ probability: number }>;
-    expect(ranked).toHaveLength(10);
-    expect(ranked.every(item => Number.isFinite(item.probability))).toBe(true);
-    await plm.dispose();
-  });
-
-
-  it("preserves pass turns when building PLM sequence features", async () => {
-    fixtures();
+  it("preserves pass turns when building the V4 sequence features", async () => {
+    await fixtures();
     const plm = createPlm({ assetBaseUrl: "https://example.test/model/" });
     const withPass = {
       ...problem,
@@ -106,13 +139,13 @@ describe("PLM browser inference", () => {
       }],
     };
     await expect(plm.infer(withPass)).resolves.toMatchObject({
-      understanding: { schemaVersion: "plm-1.0.0" },
+      understanding: { schemaVersion: "4.0.0" },
     });
     await plm.dispose();
   });
 
-  it("rejects variations whose move colors do not alternate from the player to move", async () => {
-    fixtures();
+  it("rejects variations whose move colors do not alternate", async () => {
+    await fixtures();
     const plm = createPlm({ assetBaseUrl: "https://example.test/model/" });
     await expect(plm.infer({
       ...problem,
@@ -124,7 +157,18 @@ describe("PLM browser inference", () => {
           { color: "black", kind: "play", x: 5, y: 4 },
         ],
       }],
-    })).rejects.toThrow("黑白手顺");
+    })).rejects.toThrow("move turn order is invalid");
+    await plm.dispose();
+  });
+
+  it("rejects a manifest that points to a different model family", async () => {
+    const { manifest } = await fixtures();
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(
+      JSON.stringify(String(url).endsWith("manifest.json") ? { ...manifest, modelId: "weiqi-plm" } : modelBytes),
+      { status: 200 },
+    )));
+    const plm = createPlm({ assetBaseUrl: "https://example.test/model/" });
+    await expect(plm.initialize()).rejects.toThrow("Unsupported or incomplete V4 purpose manifest");
     await plm.dispose();
   });
 });

@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_11K"
+    "source_rank_11K",
+    "靠"
   ],
   "designGoal": "来源题型：死活；原题：#39545。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[W]AW[fb]AW[gb]AW[hb]AW[ib]AW[ec]AB[fc]AB[gc]AB[hc]AB[ic]AW[kc]AW[ed]AB[fd]AB[hd]AB[kd]AW[ld]AW[ee]AB[fe]AB[ge]AB[ie]AB[je]AB[ke]AW[le]AW[ef]AW[ff]AW[gf]AW[hf]AW[if]AW[jf]AW[kf](;C[正解图];W[jc];B[he];W[jd])(;C[变化图];W[jd];B[jc])(;C[变化图];W[he];B[jc]))",
@@ -78,21 +79,39 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
       }
     ]
   },
   "teacherReview": {
-    "status": "uncertain",
-    "reviewedAt": "2027-01-02T00:53:30.000Z",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T10:10:00.000Z",
     "findings": [
       "主旨棋理：靠",
-      "White to play: W[jc]-B[he]-W[jd]. The line changes the edge group's shape and liberties but the supplied alternatives are too short to establish whether the intended result is unconditional life, eye-making, or a ko. No specific life-and-death tag is assigned without that proof.",
-      "W[jc] is directly adjacent to the black stone B[ic], establishing a local contact/靠 fact. The supplied short continuations do not establish the final life/death result.",
-      "Reviewed the correct line and both alternative continuations separately. The alternatives do not establish a complete life/death outcome."
+      "正解首手 W[jc] 与根局面黑棋 B[ic] 正交相邻，靠的局部事实成立。后续死活结果不影响该局部棋形标签。",
+      "Approve the local contact tag only; do not infer unconditional life/death from the short line."
     ],
-    "verifiedTags": [],
-    "candidateTags": [
+    "verifiedTags": [
       "靠"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "jc"
+        ],
+        "evidence": "W[jc] is orthogonally adjacent to the pre-existing black stone B[ic]."
+      }
     ]
   },
   "humanReview": {

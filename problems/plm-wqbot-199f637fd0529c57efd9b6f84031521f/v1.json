@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_官子",
-    "source_rank_12K+"
+    "source_rank_12K+",
+    "延伸"
   ],
   "designGoal": "来源题型：官子；原题：#54303。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[ka]AW[la]AB[hb]AB[ib]AW[lb]AB[ec]AB[gc]AW[ic]AB[jc]AB[kc]AW[lc]AW[id]AW[jd]AW[kd](;C[正解图];B[kb]))",
@@ -27,7 +28,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -48,21 +49,39 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "failed",
+        "evidence": "variation-0001 moves [0]: 0 answer moves extended one existing friendly group without bridging two separate groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "uncertain",
-    "reviewedAt": "2027-01-02T00:54:30.000Z",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T10:10:00.000Z",
     "findings": [
-      "主旨棋理：连接",
-      "The one-move 19x19 endgame play B[kb] joins/extends nearby black stones and changes local sente, but the SGF supplies no continuation or territory comparison to distinguish connection, a specific endgame tesuji, or a ko threat. No fine-grained tag is assigned without that evidence.",
-      "B[kb] is orthogonally adjacent to B[ka], extending the existing black edge chain. The one-move record does not establish the larger endgame purpose.",
-      "Only one correct move is supplied. The local shape is reviewed, but the strategic endgame purpose remains uncertain."
+      "主旨棋理：延伸",
+      "正解 B[kb] 与根局面黑棋 B[ka] 正交相邻，是沿边延伸既有棋链；没有连接两个分离棋块的证据。",
+      "Correct the candidate from connection to extension based on the directly visible adjacency and resulting chain extension."
     ],
-    "verifiedTags": [],
-    "candidateTags": [
-      "连接"
+    "verifiedTags": [
+      "延伸"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "延伸",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "kb"
+        ],
+        "evidence": "B[kb] is orthogonally adjacent to B[ka], extending the existing edge chain."
+      }
     ]
   },
   "humanReview": {

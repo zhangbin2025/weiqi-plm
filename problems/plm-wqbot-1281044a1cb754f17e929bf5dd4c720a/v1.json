@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_11K"
+    "source_rank_11K",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#80857。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ea]AW[ga]AW[ha]AB[db]AB[fb]AB[gb]AW[hb]AB[dc]AB[ec]AW[fc]AW[gc]AB[hc]AB[ic]AW[fd]AB[hd]AW[id]AB[ce]AB[ee]AW[fe]AW[ge]AW[he]AW[ie]AW[ff]AB[gf]AB[hf]AB[eg]AB[eh]AB[gh](;C[正解图];B[ib];W[gd];B[fa];W[ia];B[hc])(;C[正解图];B[fa];W[gd];B[ib];W[ia];B[hc]))",
@@ -72,22 +73,41 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [4]: 4 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "uncertain",
-    "reviewedAt": "2027-01-02T00:52:00.000Z",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T10:10:00.000Z",
     "findings": [
-      "主旨棋理：提子",
-      "The supplied five-move line includes a four-stone white capture after B[fa]-W[ia], followed by B[hc] putting a group in atari. The precise intended concept (sacrifice, eye destruction, or a forcing throw-in) cannot be safely distinguished from the supplied short line, so no fine-grained label is assigned.",
-      "The reviewed line contains a four-stone white capture after B[fa]-W[ia], followed by B[hc] putting a group in atari. These local tactical facts are established; the broader strategic purpose remains uncertain.",
-      "Reviewed the correct line and the two alternative first moves separately. The alternatives do not provide enough continuation to establish the exact strategic idea."
+      "主旨棋理：打吃",
+      "正解 variation-0001 中，白棋 W[ia] 提掉四颗黑棋后，黑棋 B[hc] 将相邻白棋群压至一气，打吃事实成立。此前审核把被提棋子的颜色说反，提子不能作为黑方本题的已确认目标标签；保留为候选供后续重新判断弃子/交换目的。",
+      "Approve the later atari at B[hc]. The intervening white move W[ia] captures four black stones, so the capture itself must not be mislabeled as a black solver capture."
     ],
-    "verifiedTags": [],
-    "candidateTags": [
-      "提子",
+    "verifiedTags": [
       "打吃"
+    ],
+    "candidateTags": [
+      "提子"
+    ],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          4
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "After W[ia] captures four black stones, B[hc] leaves the adjacent white group with one liberty."
+      }
     ]
   },
   "humanReview": {

@@ -3,7 +3,10 @@ import { parseSgfPosition, replaySgf } from "../rules/sgf.js";
 
 const ROLES = new Set(["correct", "incorrect", "alternative"]);
 
-export function toEvolutionV4Problem(problem: ProblemRecord) {
+export function toEvolutionV4Problem(
+  problem: ProblemRecord,
+  options: { includeAlternative?: boolean } = {},
+) {
   const position = parseSgfPosition(problem.sgf);
   const replayed = replaySgf(position);
   const stones: Array<{ x: number; y: number; color: "black" | "white" }> = [];
@@ -19,7 +22,9 @@ export function toEvolutionV4Problem(problem: ProblemRecord) {
     boardSize: position.size,
     nextPlayer: replayed.toPlay === "B" ? "black" as const : "white" as const,
     stones,
-    variations: problem.variations.filter((variation) => variation.purpose === "correct").map((variation) => {
+    variations: problem.variations.filter((variation) =>
+      variation.purpose === "correct" || (options.includeAlternative && variation.purpose === "alternative"),
+    ).map((variation) => {
       let color: "black" | "white" = replayed.toPlay === "B" ? "black" : "white";
       const moves = variation.moves.map((coordinate) => {
         if (coordinate === "" || coordinate === "tt") {

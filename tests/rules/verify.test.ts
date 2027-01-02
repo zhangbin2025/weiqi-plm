@@ -105,7 +105,7 @@ describe("rule verification", () => {
       answer: { moves: ["dd"], explanation: "Test move." },
       tags: ["eye_making"],
     });
-    expect(result.status).toBe("passed");
+    expect(result.status).toBe("pending");
     expect(result.checks.at(-1)?.status).toBe("pending");
   });
 

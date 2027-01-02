@@ -112,8 +112,13 @@ describe("PLM V4 Purpose browser inference", () => {
     });
     expect(result.understanding["conceptRoles"]).toHaveLength(10);
     expect(result.understanding["verifiedVariationFacts"]).toHaveLength(2);
+    expect(result.understanding["variationAnalyses"]).toHaveLength(2);
+    expect(result.understanding["variationAnalyses"][0]).toMatchObject({
+      assessment: "unresolved",
+      modelHypothesis: { primaryConcept: "做眼", variationOutcome: "works" },
+    });
     expect(createSession).toHaveBeenCalledWith(expect.any(Uint8Array), { executionProviders: ["wasm"] });
-    expect(sessionRun).toHaveBeenCalledTimes(1);
+    expect(sessionRun).toHaveBeenCalledTimes(2);
     await plm.dispose();
   });
 

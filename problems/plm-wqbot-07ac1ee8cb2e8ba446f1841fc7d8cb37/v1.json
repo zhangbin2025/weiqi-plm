@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_11K"
+    "source_rank_11K",
+    "打吃",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#50026。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ee]AW[ge]AW[he]AW[ff]AB[gf]AW[eg]AB[fg]AB[gg]AB[eh](;C[正解图];B[dg]))",
@@ -48,15 +51,77 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "1 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:34:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：靠、紧气",
+      "B[dg] directly contacts W[eg] and reduces that white stone's liberties from two to one, putting it in atari.",
+      "Reviewed the only supplied correct move. The atari, contact, and liberty reduction are concrete; no opponent reply is supplied."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "dg"
+        ],
+        "evidence": "B[dg] leaves the adjacent white stone at eg with exactly one liberty."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "dg"
+        ],
+        "evidence": "B[dg] is directly adjacent to the white stone at eg."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "dg"
+        ],
+        "evidence": "B[dg] removes one of the two liberties of W[eg]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

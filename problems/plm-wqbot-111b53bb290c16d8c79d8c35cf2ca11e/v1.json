@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_14K+"
+    "source_rank_14K+",
+    "小飞"
   ],
   "designGoal": "来源题型：棋理；原题：#62935。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ec]AB[fc]AB[bd]AW[ed]AB[gd]AB[ff]AB[gg]AW[fh]AW[gh](;C[正解图];B[de]))",
@@ -48,15 +49,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:小飞",
+        "status": "passed",
+        "evidence": "1 answer moves use a 2-by-1 knight-move offset from an existing friendly stone"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:34:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：小飞",
+      "B[de] is a small-knight 2-by-1 offset from the existing black stone at bd.",
+      "Reviewed the only supplied correct move. The 2-by-1 small-knight geometry is directly verifiable; no continuation is supplied."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "小飞"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "小飞",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] is at a 2-by-1 small-knight offset from B[bd]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

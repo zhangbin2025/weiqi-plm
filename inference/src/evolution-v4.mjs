@@ -52,7 +52,9 @@ async function sha256(bytes) {
 
 async function fetchBytes(url) {
   if (url.startsWith('file://')) {
-    const [{ readFile }, { fileURLToPath }] = await Promise.all([import('node:fs/promises'), import('node:url')]);
+    const fsModule = 'node:fs/promises';
+    const urlModule = 'node:url';
+    const [{ readFile }, { fileURLToPath }] = await Promise.all([import(fsModule), import(urlModule)]);
     const path = fileURLToPath(url);
     if (path.endsWith('.onnx')) {
       try {

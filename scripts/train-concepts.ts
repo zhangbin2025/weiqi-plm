@@ -21,6 +21,7 @@ await writeFile(`${output}/manifest.json`, JSON.stringify({
   conceptCount: model.concepts.length,
   featureCount: model.featureNames.length,
   concepts: model.concepts,
+  conceptSupport: model.conceptSupport,
   datasetSha256,
   trainedAt: model.trainedAt,
   qualification: "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",

@@ -95,15 +95,22 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
   for (const [index, variation] of (problem.variations ?? []).entries()) {
     let branchBoard = baseBoard;
     let branchToPlay = baseToPlay;
+    let previousBoard: GoBoard | undefined;
     try {
       if (!variation.moves.length) throw new Error("variation has no moves");
       for (const coordinate of variation.moves) {
         if (!/^[a-s]{2}$/.test(coordinate)) throw new Error("invalid variation coordinate: " + coordinate);
-        branchBoard = branchBoard.play({
+        const before = branchBoard;
+        const result = branchBoard.play({
           x: coordinate.charCodeAt(0) - 97,
           y: coordinate.charCodeAt(1) - 97,
           color: branchToPlay,
-        }).board;
+        });
+        if (previousBoard && sameBoard(result.board, previousBoard)) {
+          throw new Error("illegal immediate ko recapture");
+        }
+        previousBoard = before;
+        branchBoard = result.board;
         branchToPlay = branchToPlay === "B" ? "W" : "B";
       }
       checks.push({
@@ -140,6 +147,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
   let jumpFacts = 0;
   let firstMove: Move | undefined;
   let firstMoveWasCaptured = false;
+  let previousAnswerBoard: GoBoard | undefined;
   try {
     for (const [moveIndex, coordinate] of problem.answer.moves.entries()) {
       if (!/^[a-s]{2}$/.test(coordinate)) throw new Error("invalid answer coordinate: " + coordinate);
@@ -163,7 +171,12 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       const endangeredFriendly = board.groups(toPlay).filter((group) =>
         group.liberties.length === 1 && samePoint(group.liberties[0]!, move));
       const jumpBefore = isTwoSpaceJump(board, move);
+      const beforeMove = board;
       const result = board.play(move);
+      if (previousAnswerBoard && sameBoard(result.board, previousAnswerBoard)) {
+        throw new Error("illegal immediate ko recapture");
+      }
+      previousAnswerBoard = beforeMove;
       captures += result.captured.length;
       if (endangeredFriendly.length > 0 && result.captured.length === 0
           && result.board.groupAt(move).liberties.length > 1) escapeFacts++;
@@ -171,7 +184,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
         group.stones.some((stone) => adjacent(stone, move)));
       const newAtariGroups = adjacentEnemyAfter.filter((group) => group.liberties.length === 1
         && enemyGroupsBefore.some((previous) => previous.liberties.length > 1
-          && previous.stones.some((stone) => group.stones.includes(stone))));
+          && previous.stones.some((stone) => group.stones.some((afterStone) => samePoint(stone, afterStone)))));
       atariFacts += Math.max(result.atariGroupsBefore.length, newAtariGroups.length);
       if (newAtariGroups.length >= 2) doubleAtariFacts++;
       if (result.captured.length === 0 && adjacentEnemyBefore.length >= 2) cuttingFacts++;

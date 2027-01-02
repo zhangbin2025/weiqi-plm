@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_9K"
+    "source_rank_9K",
+    "三间跳"
   ],
   "designGoal": "来源题型：棋理；原题：#51253。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[hc]AW[jc]AW[kc]AW[hd]AB[id]AB[jd]AB[kd]AW[he]AB[kj](;C[正解图];B[jg]))",
@@ -48,15 +49,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:三间跳",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 solver moves make a straight three-space jump with two empty intermediate points from an existing friendly stone"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T07:20:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：三间跳",
+      "On the 13x13 board, B[jg] is a straight three-point jump from the existing black stone at jd, with je and jf empty.",
+      "Reviewed the only supplied correct move. The point jg is three grid points from the existing black stone jd on the same line, with two intervening empty points je/jf. No enemy group is orthogonally adjacent, so no contact, atari, or capture label is inferred."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "三间跳"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "三间跳",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "jg"
+        ],
+        "evidence": "B[jg] is three grid points from B[jd] on the same line, with je and jf empty."
+      }
+    ]
   },
   "humanReview": {
     "events": []

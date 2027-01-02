@@ -22,6 +22,9 @@ describe("Evolution V4 comparison input", () => {
     expect(input.variations[0]?.id).toBe("answer");
     const trainingInput = toEvolutionV4Problem(problem, { includeAlternative: true });
     expect(trainingInput.variations.map((variation) => variation.id)).toEqual(["answer", "alternative"]);
+    const allReviewedBranches = toEvolutionV4Problem(problem, { includeAlternative: true, includeIncorrect: true });
+    expect(allReviewedBranches.variations.map((variation) => variation.id)).toEqual(["answer", "alternative", "failed"]);
+    expect(allReviewedBranches.variations[2]?.role).toBe("incorrect");
     expect(input.variations[0]?.moves).toEqual([
       { kind: "play", x: 2, y: 2, color: "black" },
       { kind: "play", x: 3, y: 3, color: "white" },

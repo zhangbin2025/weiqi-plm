@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "plm-concepts-2ff2cc09c161",
-  "evaluatedAt": "2027-01-02T05:00:54.627Z",
+  "modelVersion": "plm-concepts-6adc9603da69",
+  "evaluatedAt": "2027-01-02T05:04:55.878Z",
   "dev": {
     "problemCount": 27,
     "perTag": [
@@ -517,11 +517,11 @@
       {
         "tag": "连接",
         "support": 4,
-        "predicted": 3,
+        "predicted": 2,
         "truePositive": 2,
-        "precision": 0.6666666666666666,
+        "precision": 1,
         "recall": 0.5,
-        "f1": 0.5714285714285715
+        "f1": 0.6666666666666666
       },
       {
         "tag": "连环打吃",

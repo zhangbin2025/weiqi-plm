@@ -5,7 +5,7 @@ import type { SgfPosition } from "./sgf.js";
 
 type RuleConcept = "atari" | "doubleAtari" | "capture" | "connection" | "extension" | "escape"
   | "cutting" | "pressure" | "squeeze" | "contact" | "ko" | "snapback" | "jump" | "captureOrPressure" | "eyeMaking"
-  | "sacrifice" | "sacrificeCapture" | "sacrificeConnection" | "sacrificeAtari" | "sequentialAtari" | "smallKnight" | "threeSpaceJump" | "tigerMouth" | "peep" | "smallPoint" | "hane";
+  | "sacrifice" | "sacrificeCapture" | "sacrificeConnection" | "sacrificeAtari" | "sequentialAtari" | "smallKnight" | "threeSpaceJump" | "tigerMouth" | "peep" | "smallPoint" | "hane" | "eyeBreaking";
 const ruleConceptByTag = new Map<string, RuleConcept>([
   ["atari", "atari"], ["打吃", "atari"],
   ["双打", "doubleAtari"],
@@ -19,7 +19,7 @@ const ruleConceptByTag = new Map<string, RuleConcept>([
   ["弃子", "sacrifice"], ["弃子换取提子", "sacrificeCapture"],
   ["弃子换取连接", "sacrificeConnection"], ["弃子引征", "sacrificeAtari"],
   ["连环打吃", "sequentialAtari"], ["小飞", "smallKnight"], ["三间跳", "threeSpaceJump"],
-  ["做眼", "eyeMaking"], ["eye_making", "eyeMaking"],
+  ["做眼", "eyeMaking"], ["eye_making", "eyeMaking"], ["破眼", "eyeBreaking"], ["eye_breaking", "eyeBreaking"],
   ["虎", "tigerMouth"], ["虎口", "tigerMouth"], ["刺", "peep"], ["尖", "smallPoint"], ["小尖", "smallPoint"], ["扳", "hane"],
 ]);
 const isSourceMetadata = (tag: string): boolean =>
@@ -80,6 +80,23 @@ function createdTrueEyes(
     created.push({ x: x ?? 0, y: y ?? 0 });
   }
   return created;
+}
+
+function destroyedTrueEyes(
+  before: Map<string, SinglePointEyeStatus>,
+  after: Map<string, SinglePointEyeStatus>,
+  afterBoard: GoBoard,
+): Point[] {
+  const destroyed: Point[] = [];
+  for (const [key, status] of before) {
+    if (status !== "true_eye" || after.get(key) === "true_eye") continue;
+    const [x, y] = key.split(",").map(Number);
+    const point = { x: x ?? 0, y: y ?? 0 };
+    // A legal invasion cannot occupy a true eye directly; count only empty points
+    // whose eye status was broken by changing the surrounding shape.
+    if (afterBoard.get(point) === null) destroyed.push(point);
+  }
+  return destroyed;
 }
 
 function sameBoard(left: GoBoard, right: GoBoard): boolean {
@@ -296,6 +313,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
   let smallPointFacts = 0;
   let haneFacts = 0;
   const eyeMakingFacts: { moveIndex: number; move: Move; createdPoints: Point[] }[] = [];
+  const eyeBreakingFacts: { moveIndex: number; move: Move; brokenPoints: Point[] }[] = [];
   const vulnerableSolverGroups: { moveIndex: number; stones: Point[]; forcingKinds: string[] }[] = [];
   const sacrificeEvents: {
     solverMoveIndex: number;
@@ -330,12 +348,17 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       const smallPointBefore = isSmallPointMove(board, move);
       const haneBefore = isHaneMove(board, move);
       const eyesBefore = toPlay === solverColor ? singlePointEyeMap(board, solverColor) : undefined;
+      const enemyEyesBefore = toPlay === solverColor ? singlePointEyeMap(board, enemy) : undefined;
       const beforeMove = board;
       const result = board.play(move);
       const createdPoints = eyesBefore
         ? createdTrueEyes(eyesBefore, singlePointEyeMap(result.board, solverColor))
         : [];
       if (createdPoints.length) eyeMakingFacts.push({ moveIndex, move, createdPoints });
+      const brokenPoints = enemyEyesBefore
+        ? destroyedTrueEyes(enemyEyesBefore, singlePointEyeMap(result.board, enemy), result.board)
+        : [];
+      if (brokenPoints.length) eyeBreakingFacts.push({ moveIndex, move, brokenPoints });
       if (previousAnswerBoard && sameBoard(result.board, previousAnswerBoard)) {
         throw new Error("illegal immediate ko recapture");
       }
@@ -512,6 +535,16 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
         const points = eyeMakingFacts.flatMap((fact) => fact.createdPoints)
           .map((point) => String.fromCharCode(97 + point.x) + String.fromCharCode(97 + point.y));
         evidence = `${eyeMakingFacts.length} solver moves created verified single-point true-eye(s): ${points.join(", ") || "none"}; shared eyes are excluded`;
+        break;
+      }
+      case "eyeBreaking": {
+        passed = eyeBreakingFacts.length > 0;
+        pending = !passed;
+        const points = eyeBreakingFacts.flatMap((fact) => fact.brokenPoints)
+          .map((point) => String.fromCharCode(97 + point.x) + String.fromCharCode(97 + point.y));
+        evidence = passed
+          ? `${eyeBreakingFacts.length} solver moves broke opponent single-point true-eye(s): ${points.join(", ")}`
+          : "no directly verified single-point true-eye break; multi-point eye destruction remains unverified";
         break;
       }
       case "sequentialAtari": {

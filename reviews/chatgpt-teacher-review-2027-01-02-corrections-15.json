@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-15",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T10:00:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "cfb4e7a1e55fbeadb5601f6445de6342c3c969d6",
+  "reviewedCount": 4,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-03ec6b07c6e8361e8a390017611c696b",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [],
+      "tags": [
+        "打吃"
+      ],
+      "verifiedTags": [
+        "打吃"
+      ],
+      "candidateTags": [
+        "征子"
+      ],
+      "evidence": [
+        "在正解 variation-0001 的 B[ce] 后，白棋 fc-ed-fd-de-ee-fe-ef 大块从两口气减为一口气，打吃成立。",
+        "重新按 SGF 坐标逐点核对，W[dg] 不等于根局面中的 B[gd]；此前把坐标顺序误读，错误判为占点。该正解变化的五手均通过独立合法性重放。",
+        "征子虽有阶梯追击迹象，但本轮未完成完整征子成立条件核验，保留候选，不进入训练。"
+      ],
+      "variationReview": "Corrected the coordinate-reading error. Approve only the directly verified atari tag; retain 征子 as candidate pending a full ladder verification."
+    },
+    {
+      "problemId": "plm-wqbot-04bdf901f2e40c3fca85bc62e19a15c9",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [],
+      "tags": [
+        "靠"
+      ],
+      "verifiedTags": [
+        "靠"
+      ],
+      "candidateTags": [],
+      "evidence": [
+        "正解 variation-0001 首手 B[em] 与根局面白棋 W[el] 正交相邻，靠的局部棋形事实成立。",
+        "此前指出 variation-0003 末手重复落在 B[dm] 的判断错误：该变化中 W[cm] 已提掉此前 B[dm]，末手重新落子合法。全部四条变化均通过独立合法性重放。",
+        "只确认可直接证明的靠，不对整个边上手筋的战略目的作过度推断。"
+      ],
+      "variationReview": "The repeated B[dm] in variation-0003 is legal because W[cm] captures the earlier stone before the recapture. Approve the directly evidenced contact tag only."
+    },
+    {
+      "problemId": "plm-wqbot-0724317c8efa3b35f77ffc1262030c48",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [],
+      "tags": [
+        "打吃"
+      ],
+      "verifiedTags": [
+        "打吃"
+      ],
+      "candidateTags": [],
+      "evidence": [
+        "正解 variation-0001 首手 B[ei] 占据白棋 dg-dh-eh 三子棋块两口气之一，使其仅余一口气，打吃成立。",
+        "variation-0002 末手 B[di] 并非非法重复落子：此前 W[ei] 提掉了首手 B[di]，该点随后重新空出。全部七条变化均通过独立合法性重放。"
+      ],
+      "variationReview": "Correct the earlier branch legality claim. Approve the directly verified atari label; do not infer further strategic concepts."
+    },
+    {
+      "problemId": "plm-wqbot-0b4a541b8e4a89d6b68fc7b30238930b",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [],
+      "tags": [
+        "打吃"
+      ],
+      "verifiedTags": [
+        "打吃"
+      ],
+      "candidateTags": [
+        "提子威胁"
+      ],
+      "evidence": [
+        "正解 variation-0001 首手 B[ae] 将白棋 be-ce-bf-ag-bg-ah-ai 大块从两口气减为一口气，打吃成立。",
+        "variation-0002 中末手 B[af] 前，W[ae] 已提掉此前的 B[af]，所以末手重新落子合法；此前以重复落子为由拒绝整题审核不成立。",
+        "提子威胁作为后续效果保留候选，本轮只释放有明确棋盘事实支持的打吃标签。"
+      ],
+      "variationReview": "The repeated B[af] is legal after the intervening capture. Approve atari only; keep 提子威胁 as a candidate pending separate tag-level evidence."
+    }
+  ]
+}

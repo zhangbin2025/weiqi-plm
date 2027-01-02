@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewId": "chatgpt-plm-2027-01-02-corrections-13",
   "reviewer": "ChatGPT",
-  "reviewedAt": "2027-01-02T08:55:00.000Z",
+  "reviewedAt": "2027-01-02T09:10:00.000Z",
   "sourceRepository": "zhangbin2025/weiqi-plm",
   "sourceRevision": "00a4eb93977ba94d64f89c6c3bd65f22b28a9c91",
   "reviewedCount": 2,
@@ -36,6 +36,30 @@
             "ge"
           ],
           "evidence": "W[fe] and W[he] are separate groups on opposite sides of B[ge]; B[ge] occupies their shared gap."
+        },
+        {
+          "tag": "挤",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ge"
+          ],
+          "evidence": "B[ge] reduces liberties of both separate white groups at fe and he."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ge"
+          ],
+          "evidence": "B[ge] reduces liberties of the adjacent white groups at fe and he."
         }
       ]
     },
@@ -70,6 +94,42 @@
             "gd"
           ],
           "evidence": "W[gc] and W[ge] are separate groups on opposite sides of B[gd]; B[gd] occupies their shared gap."
+        },
+        {
+          "tag": "挤",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gd"
+          ],
+          "evidence": "B[gd] reduces liberties of both separate white groups at gc and ge."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gd"
+          ],
+          "evidence": "B[gd] is directly adjacent to W[gc] and W[ge]."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gd"
+          ],
+          "evidence": "B[gd] reduces liberties of both adjacent white groups."
         }
       ]
     }

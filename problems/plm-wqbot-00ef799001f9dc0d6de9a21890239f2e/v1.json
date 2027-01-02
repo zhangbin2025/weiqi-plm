@@ -78,18 +78,60 @@
     }
   ],
   "validation": {
-    "status": "pending",
-    "checks": []
+    "status": "failed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF root position; variations kept separate"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:variation-0001:legal",
+        "status": "passed",
+        "evidence": "5 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:variation-0002:legal",
+        "status": "passed",
+        "evidence": "5 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:variation-0003:legal",
+        "status": "failed",
+        "evidence": "move is suicide"
+      },
+      {
+        "id": "variation:variation-0004:legal",
+        "status": "failed",
+        "evidence": "move is suicide"
+      },
+      {
+        "id": "variation:variation-0005:legal",
+        "status": "failed",
+        "evidence": "move is on an occupied point"
+      }
+    ]
   },
   "teacherReview": {
     "status": "pending",
     "findings": [
-      "来源题目已导入，必须重新进行独立教师审核。"
+      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
     ],
     "verifiedTags": []
   },
   "humanReview": {
-    "events": []
+    "events": [
+      {
+        "decision": "retained",
+        "decidedAt": "2027-01-02T00:02:47.645Z",
+        "reason": "用户在 PLM 中明确收录来源题目。"
+      }
+    ]
   },
   "source": {
     "provider": "weiqi-bot-builtin-library",

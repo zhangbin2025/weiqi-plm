@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_15K",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "切断",
+    "防止连接"
   ],
   "designGoal": "来源题型：死活；原题：#46133。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[bc]AB[cc]AW[ad]AW[bd]AB[cd]AW[be]AW[ce]AB[de]AW[af]AB[cf]AB[df]AW[bg]AW[cg]AB[dg]AW[ah]AW[bh]AB[ch]AB[dh]AB[bi](;C[正解图];B[bf])(;C[变化图];B[ac];W[bf]))",
@@ -67,12 +69,17 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-02T00:04:33.807Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋块存在明确的生死对抗，答案围绕局部眼位、活杀急所展开。仅确认基础死活标签；未凭局部形状臆断做眼、破眼、真眼等更细标签。"
+      "主旨棋理：切断",
+      "次要棋理/效果：防止连接",
+      "B[bf] occupies the single-point gap between the two separate white groups around ad-bd-be-ce and bg-cg-ah-bh.",
+      "This prevents the two white groups from connecting through bf and keeps them separated; the move is not a direct capture.",
+      "Reviewed the alternative B[ac]-W[bf] as a separate branch; the supplied line does not change the primary cut/separation lesson."
     ],
     "verifiedTags": [
-      "concept_life_and_death"
+      "切断",
+      "防止连接"
     ]
   },
   "humanReview": {

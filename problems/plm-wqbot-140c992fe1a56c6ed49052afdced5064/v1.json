@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_15K",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "连接"
   ],
   "designGoal": "来源题型：死活；原题：#47593。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ea]AW[fa]AB[ha]AW[bb]AW[db]AB[eb]AB[fb]AB[hb]AB[ib]AW[dc]AW[ec]AW[fc]AW[gc]AW[hc]AB[ic]AW[id]AW[he](;C[正解图];B[gb])(;C[变化图];B[ga];W[gb])(;C[变化图];B[da];W[gb])(;C[变化图];B[ca];W[gb]))",
@@ -93,12 +94,15 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-01T23:59:06.714Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋块存在明确的生死对抗，答案围绕局部眼位、活杀急所展开。仅确认基础死活标签；未凭局部形状臆断做眼、破眼、真眼等更细标签。"
+      "主旨棋理：连接",
+      "B[gb] fills the gap between black fb and hb, connecting the two black sections.",
+      "The white stone at fa retains its liberty ga; this move does not create atari.",
+      "Reviewed alternatives ga, da, and ca followed by W[gb] as separate branches; no unshown continuation is inferred."
     ],
     "verifiedTags": [
-      "concept_life_and_death"
+      "连接"
     ]
   },
   "humanReview": {

@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "连接"
   ],
   "designGoal": "来源题型：手筋；原题：#47420。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[fd]AW[de]AB[fe]AW[ef]AW[gf]AW[hf]AB[fg]AB[fh](;C[正解图];B[ff]))",
@@ -54,12 +55,15 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-01T23:59:06.714Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋形体现基础战术手段与急所选择，答案目标属于手筋范畴。仅确认基础手筋标签；未将其擅自细分为征子、枷吃、倒扑等具体手法。"
+      "主旨棋理：连接",
+      "B[ff] fills the gap between black fe and fg, joining the upper and lower black sections.",
+      "No immediate capture or atari is produced.",
+      "Only the correct one-move line is supplied."
     ],
     "verifiedTags": [
-      "concept_tesuji"
+      "连接"
     ]
   },
   "humanReview": {

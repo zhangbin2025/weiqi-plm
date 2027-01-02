@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_15K",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "直接提子"
   ],
   "designGoal": "来源题型：死活；原题：#76389。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[bc]AB[cc]AB[dc]AB[ec]AB[fc]AB[bd]AW[cd]AW[dd]AW[ed]AW[fd]AB[gd]AB[hd]AB[be]AW[ce]AB[ee]AW[fe]AW[ge]AW[he]AB[ie]AB[cf]AW[df]AB[ef]AB[ff]AB[gf]AW[hf]AB[if]AB[cg]AW[dg]AW[eg]AB[fg]AW[gg]AB[hg]AB[dh]AW[eh]AW[fh]AW[gh]AW[hh](;C[正解图];B[de]))",
@@ -54,12 +55,15 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-02T00:04:33.807Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋块存在明确的生死对抗，答案围绕局部眼位、活杀急所展开。仅确认基础死活标签；未凭局部形状臆断做眼、破眼、真眼等更细标签。"
+      "主旨棋理：直接提子",
+      "The white group cd-dd-ed-fd-ce-fe-ge-he-hf has only one liberty, de, before the answer.",
+      "B[de] occupies that last liberty and captures all nine stones immediately.",
+      "Only the correct one-move line is supplied."
     ],
     "verifiedTags": [
-      "concept_life_and_death"
+      "直接提子"
     ]
   },
   "humanReview": {

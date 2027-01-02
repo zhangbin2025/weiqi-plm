@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "连接"
   ],
   "designGoal": "来源题型：手筋；原题：#47342。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cb]AW[db]AW[eb]AB[bc]AB[cc]AB[ec]AB[fc]AB[gc]AW[cd]AW[ed]AB[gd]AW[ce]AW[ee](;C[正解图];B[dc])(;C[变化图];B[bb];W[dc])(;C[变化图];B[fb];W[dc])(;C[变化图];B[dd];W[dc]))",
@@ -93,12 +94,15 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-01T23:59:06.714Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋形体现基础战术手段与急所选择，答案目标属于手筋范畴。仅确认基础手筋标签；未将其擅自细分为征子、枷吃、倒扑等具体手法。"
+      "主旨棋理：连接",
+      "B[dc] fills the one-point gap between black cc and ec, joining the two black sections.",
+      "No immediate capture or atari is produced.",
+      "Reviewed alternatives bb, fb, and dd with W[dc] as independent branches; no unprovided continuation is inferred."
     ],
     "verifiedTags": [
-      "concept_tesuji"
+      "连接"
     ]
   },
   "humanReview": {

@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_棋理",
     "source_rank_15K",
-    "concept_go_principles"
+    "concept_go_principles",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#51472。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ec]AW[fc]AW[ed]AB[fe](;C[正解图];B[fd]))",
@@ -54,12 +56,17 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-02T00:06:04.637Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋形与着手目标属于基础棋理题。来源分类较宽，因此只确认基础棋理，不臆测更具体的棋理子标签。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[fd] contacts W[fc] while extending from black fe.",
+      "The two adjacent white single-stone groups each lose one liberty (three to two); neither is in atari and no capture occurs.",
+      "Only the correct one-move line is supplied."
     ],
     "verifiedTags": [
-      "concept_go_principles"
+      "靠",
+      "紧气"
     ]
   },
   "humanReview": {

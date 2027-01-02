@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_对杀",
     "source_rank_15K+",
-    "concept_capturing_race"
+    "concept_capturing_race",
+    "打吃",
+    "紧气"
   ],
   "designGoal": "来源题型：对杀；原题：#76159。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ea]AW[fa]AB[ga]AB[ha]AB[ia]AB[db]AW[eb]AB[gb]AW[ib]AB[dc]AW[ec]AB[fc]AB[gc]AB[hc]AW[ic]AB[dd]AB[ed]AW[fd]AW[gd]AW[hd]AW[id]AW[ff](;C[正解图];B[da])(;C[失败图];B[fb];W[hb]))",
@@ -67,12 +69,17 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-02T00:04:33.807Z",
     "findings": [
-      "ChatGPT棋理审核：双方局部棋块相邻，着手目的与气数及先后手次序相关，归类为基础对杀。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：紧气",
+      "The four-stone white group ea-fa-eb-ec has two liberties, da and fb, before the answer.",
+      "B[da] occupies one liberty and leaves fb as the sole liberty, putting the group in atari; no stones are captured on this move.",
+      "The failed line B[fb]-W[hb] is kept separate from the correct one-move B[da] line; no unprovided continuation is inferred."
     ],
     "verifiedTags": [
-      "concept_capturing_race"
+      "打吃",
+      "紧气"
     ]
   },
   "humanReview": {

@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "打吃"
   ],
   "designGoal": "来源题型：手筋；原题：#43917。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[db]AB[eb]AW[fb]AW[gb]AB[cc]AW[ec]AB[fc]AW[hc]AW[bd]AW[cd]AB[dd]AW[ed]AB[fd]AW[de](;C[正解图];B[ee];W[dc];B[dd])(;C[变化图];B[dc];W[ee])(;C[变化图];B[fe];W[dc])(;C[变化图];B[bc];W[fe]))",
@@ -97,12 +98,15 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-02T00:06:04.637Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋形体现基础战术手段与急所选择，答案目标属于手筋范畴。仅确认基础手筋标签；未将其擅自细分为征子、枷吃、倒扑等具体手法。"
+      "主旨棋理：打吃",
+      "The white group ec-ed has two liberties, dc and ee, before the answer.",
+      "B[ee] occupies one of those liberties and leaves dc as the sole liberty, putting both white stones in atari; no capture happens immediately.",
+      "Reviewed the correct line ee-dc-dd and alternatives dc-ee, fe-dc, and bc-fe as separate branches; the supplied short lines do not justify adding a final result."
     ],
     "verifiedTags": [
-      "concept_tesuji"
+      "打吃"
     ]
   },
   "humanReview": {

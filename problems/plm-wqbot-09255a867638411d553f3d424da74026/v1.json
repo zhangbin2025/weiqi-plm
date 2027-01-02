@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_15K",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "连接"
   ],
   "designGoal": "来源题型：死活；原题：#43377。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ec]AW[fc]AW[gc]AW[dd]AB[ed]AB[fd]AW[gd]AW[de]AB[ee]AB[ge]AW[he]AW[df]AB[ef]AB[ff]AB[gf]AW[hf]AW[dg]AB[eg]AB[gg]AW[hg]AW[dh]AW[eh]AB[fh]AW[hh](;C[正解图];B[gh])(;C[变化图];B[ei];W[gh])(;C[变化图];B[fi];W[gh])(;C[变化图];B[gi];W[gh]))",
@@ -93,12 +94,15 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-01T23:59:06.714Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋块存在明确的生死对抗，答案围绕局部眼位、活杀急所展开。仅确认基础死活标签；未凭局部形状臆断做眼、破眼、真眼等更细标签。"
+      "主旨棋理：连接",
+      "B[gh] fills the gap between black stones at fh and gg, joining the separated black groups.",
+      "No stones are captured and no adjacent white group is put in atari by the move.",
+      "Reviewed the three separate alternatives beginning ei, fi, and gi followed by W[gh]. The supplied short lines do not justify inventing later outcomes; source alternative roles are preserved."
     ],
     "verifiedTags": [
-      "concept_life_and_death"
+      "连接"
     ]
   },
   "humanReview": {

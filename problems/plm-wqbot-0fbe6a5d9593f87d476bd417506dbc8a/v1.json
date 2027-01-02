@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_15K+",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "直接提子"
   ],
   "designGoal": "来源题型：死活；原题：#70727。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cb]AW[db]AW[bc]AB[cc]AB[dc]AW[ec]AW[fc]AW[gc]AW[bd]AB[cd]AB[ed]AB[fd]AW[gd]AW[be]AB[ce]AB[de]AW[ee]AW[fe]AB[ge]AW[he]AW[bf]AW[df]AB[ef]AB[gf]AW[hf]AW[dg]AB[fg]AW[hg]AW[eh]AW[fh]AW[gh](;C[正解图];B[ff]))",
@@ -54,12 +55,15 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-01T23:59:06.714Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋块存在明确的生死对抗，答案围绕局部眼位、活杀急所展开。仅确认基础死活标签；未凭局部形状臆断做眼、破眼、真眼等更细标签。"
+      "主旨棋理：直接提子",
+      "B[ff] occupies the final liberties of the white group ee-fe and removes both stones immediately.",
+      "This is direct capture, not merely atari.",
+      "Only the correct one-move line is supplied."
     ],
     "verifiedTags": [
-      "concept_life_and_death"
+      "直接提子"
     ]
   },
   "humanReview": {

@@ -69,8 +69,14 @@
   },
   "teacherReview": {
     "status": "needs_revision",
+    "reviewedAt": "2027-01-02T00:04:33.807Z",
     "findings": [
-      "ChatGPT审核发现：该题来源标记为正确的变化分支在独立回放时出现重复占点，不能作为已确认的正确变化。主答案分支机器核验通过，但在修正并复核该变化前不批准整题进入训练。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：提子威胁",
+      "B[ae] reduces the seven-stone white group be-ce-bf-ag-bg-ah-ai from two liberties (ae, af) to one liberty (af), creating atari.",
+      "In the first supplied line, after W[eh] tenukis, B[af] occupies the last liberty and captures the group.",
+      "The second branch B[af]-W[ae]-B[ad]-W[eh]-B[af] is illegal: Black plays af twice without the first stone being captured or the point becoming empty. The whole problem cannot be approved until this branch is corrected or removed.",
+      "Variation 0001 demonstrates atari followed by a capture threat. Variation 0002 contains a repeated occupied-point move at its final B[af]; verdict needs_revision, no verified training tags are released."
     ],
     "verifiedTags": []
   },

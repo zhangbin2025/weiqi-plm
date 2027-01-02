@@ -141,14 +141,11 @@
     ]
   },
   "teacherReview": {
-    "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "status": "pending",
     "findings": [
-      "ChatGPT棋理审核：局部棋形体现基础战术手段与急所选择，答案目标属于手筋范畴。仅确认基础手筋标签；未将其擅自细分为征子、枷吃、倒扑等具体手法。"
+      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
     ],
-    "verifiedTags": [
-      "concept_tesuji"
-    ]
+    "verifiedTags": []
   },
   "humanReview": {
     "events": [

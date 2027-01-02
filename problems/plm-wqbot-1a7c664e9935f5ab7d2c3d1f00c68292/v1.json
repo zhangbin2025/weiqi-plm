@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "连接",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#43068。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[fb]AW[bc]AW[cc]AB[fc]AB[bd]AW[cd]AB[ce]AB[de]AB[ee]AW[bf]AW[cg]AW[cj](;C[正解图];B[be]))",
@@ -54,12 +56,17 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-01T23:59:06.714Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋形体现基础战术手段与急所选择，答案目标属于手筋范畴。仅确认基础手筋标签；未将其擅自细分为征子、枷吃、倒扑等具体手法。"
+      "主旨棋理：连接",
+      "次要棋理/效果：紧气",
+      "B[be] joins the black group at bd to the black chain ce-de-ee.",
+      "As a secondary effect, the white stone at bf loses liberty be; its liberties decrease from four to three.",
+      "Only the correct one-move line is supplied; no later tactical result is inferred."
     ],
     "verifiedTags": [
-      "concept_tesuji"
+      "连接",
+      "紧气"
     ]
   },
   "humanReview": {

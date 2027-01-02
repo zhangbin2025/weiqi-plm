@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "连接",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#46616。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[da]AW[ea]AW[cb]AB[db]AB[eb]AW[fb]AW[dc]AB[fc](;C[正解图];B[ec])(;C[变化图];B[gb];W[ec])(;C[变化图];B[ed];W[ec])(;C[变化图];B[cc];W[ec])(;C[变化图];B[gc];W[ec])(;C[变化图];B[dd];W[ec]))",
@@ -119,12 +121,17 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-02T00:06:04.637Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋形体现基础战术手段与急所选择，答案目标属于手筋范畴。仅确认基础手筋标签；未将其擅自细分为征子、枷吃、倒扑等具体手法。"
+      "主旨棋理：连接",
+      "次要棋理/效果：紧气",
+      "B[ec] joins black eb and fc through the new stone, connecting the two black sections.",
+      "The white stone at dc loses liberty ec (three to two); it is not in atari.",
+      "Reviewed all five alternatives (gb, ed, cc, gc, dd followed by W[ec]) independently; none changes the verified primary connection effect."
     ],
     "verifiedTags": [
-      "concept_tesuji"
+      "连接",
+      "紧气"
     ]
   },
   "humanReview": {

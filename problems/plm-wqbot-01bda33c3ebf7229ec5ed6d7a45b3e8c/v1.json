@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_15K",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "连接"
   ],
   "designGoal": "来源题型：死活；原题：#2315。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[hd]AW[he]AW[gf]AW[hf]AB[if]AW[fg]AW[gg]AB[hg]AW[fh]AB[gh]AB[ih]AW[fi]AB[hi](;C[正解图];B[gi])(;C[变化图];B[ig];W[gi])(;C[变化图];B[ie];W[gi];B[id];W[ic]))",
@@ -82,12 +83,15 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-02T00:04:33.807Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋块存在明确的生死对抗，答案围绕局部眼位、活杀急所展开。仅确认基础死活标签；未凭局部形状臆断做眼、破眼、真眼等更细标签。"
+      "主旨棋理：连接",
+      "B[gi] fills the gap between black gh and hi, joining the two black groups.",
+      "The nearby white groups remain on the board with multiple liberties; no capture or atari is caused by the move.",
+      "Reviewed B[ig]-W[gi] and B[ie]-W[gi]-B[id]-W[ic] as separate alternatives; the short sequences do not establish any later result beyond the supplied moves."
     ],
     "verifiedTags": [
-      "concept_life_and_death"
+      "连接"
     ]
   },
   "humanReview": {

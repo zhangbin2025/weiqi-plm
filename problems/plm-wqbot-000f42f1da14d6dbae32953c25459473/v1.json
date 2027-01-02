@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_15K",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "直接提子"
   ],
   "designGoal": "来源题型：死活；原题：#77639。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fa]AB[ga]AW[fb]AB[gb]AW[hb]AB[fc]AW[gc]AW[fd]AB[gd]AW[hd](;C[正解图];B[hc])(;C[失败图];B[ec];W[ge])(;C[失败图];B[ge];W[ec]))",
@@ -80,12 +81,15 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-02T00:04:33.807Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋块存在明确的生死对抗，答案围绕局部眼位、活杀急所展开。仅确认基础死活标签；未凭局部形状臆断做眼、破眼、真眼等更细标签。"
+      "主旨棋理：直接提子",
+      "The white stone at gc is in atari with hc as its only liberty.",
+      "B[hc] occupies the last liberty and captures gc immediately; the black move itself remains legal with two liberties.",
+      "Both incorrect alternatives B[ec]-W[ge] and B[ge]-W[ec] were checked as separate short branches; the supplied lines do not justify adding further tactical claims."
     ],
     "verifiedTags": [
-      "concept_life_and_death"
+      "直接提子"
     ]
   },
   "humanReview": {

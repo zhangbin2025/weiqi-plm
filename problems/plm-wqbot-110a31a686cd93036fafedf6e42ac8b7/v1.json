@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "打劫",
+    "提子"
   ],
   "designGoal": "来源题型：手筋；原题：#37706。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ca]AW[ea]AB[fa]AW[db]AB[eb](;C[正解图];B[da]))",
@@ -54,12 +56,17 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-01T23:59:06.714Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋形体现基础战术手段与急所选择，答案目标属于手筋范畴。仅确认基础手筋标签；未将其擅自细分为征子、枷吃、倒扑等具体手法。"
+      "主旨棋理：打劫",
+      "次要棋理/效果：提子",
+      "B[da] captures W[ea] immediately, but the played black stone is left with the single liberty ea.",
+      "W[ea] can recapture B[da], after which an immediate B[da] recapture would recreate the prior position and is prohibited: this is a ko shape, not an ordinary safe capture.",
+      "Only the black first move is supplied. The ko shape is established from the board; ko threats and the eventual ko result are not supplied and are not inferred."
     ],
     "verifiedTags": [
-      "concept_tesuji"
+      "打劫",
+      "提子"
     ]
   },
   "humanReview": {

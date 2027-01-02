@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_对杀",
     "source_rank_15K",
-    "concept_capturing_race"
+    "concept_capturing_race",
+    "紧气"
   ],
   "designGoal": "来源题型：对杀；原题：#85187。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[fc]AB[gc]AB[hc]AB[ic]AB[ed]AW[fd]AW[gd]AW[hd]AW[id]AB[ee]AW[fe]AB[he]AW[ef]AB[ff]AB[gf]AB[hf]AW[eg]AW[fg]AW[gg]AW[hg](;C[正解图];B[ie])(;C[正解图];B[ge];W[if];B[ie])(;C[失败图];B[if];W[ig]))",
@@ -81,12 +82,15 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-01T23:59:06.714Z",
     "findings": [
-      "ChatGPT棋理审核：双方局部棋块相邻，着手目的与气数及先后手次序相关，归类为基础对杀。"
+      "主旨棋理：紧气",
+      "B[ie] reduces the liberties of the adjacent upper-right white group from three to two.",
+      "This is not atari and does not capture stones; the label is specifically liberty reduction.",
+      "Reviewed the correct branches ge-if-ie and ie, plus the failed branch if-ig. The supplied lines do not establish the final semeai result, so no result label is added."
     ],
     "verifiedTags": [
-      "concept_capturing_race"
+      "紧气"
     ]
   },
   "humanReview": {

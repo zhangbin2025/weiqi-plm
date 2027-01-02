@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "打吃",
+    "连接"
   ],
   "designGoal": "来源题型：手筋；原题：#75772。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[fb]AB[dc]AB[fc]AW[gc]AW[hc]AB[dd]AW[ed]AW[fd]AB[gd]AW[hd]AB[ee]AB[ge]AW[he]AB[ff]AW[gf]AW[fg]AW[gg](;C[正解图];B[fe])(;C[失败图];B[ec];W[fe]))",
@@ -67,12 +69,17 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-02T00:06:04.637Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋形体现基础战术手段与急所选择，答案目标属于手筋范畴。仅确认基础手筋标签；未将其擅自细分为征子、枷吃、倒扑等具体手法。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：连接",
+      "The white two-stone group ed-fd has two liberties, ec and fe, before the move.",
+      "B[fe] takes one liberty and leaves ec as the sole liberty, putting the group in atari; the new black stone also joins the nearby black group around ee-ge-ff.",
+      "The correct one-move line and the incorrect branch B[ec]-W[fe] were checked separately; no later capture is claimed."
     ],
     "verifiedTags": [
-      "concept_tesuji"
+      "打吃",
+      "连接"
     ]
   },
   "humanReview": {

@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_15K+",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "直接提子"
   ],
   "designGoal": "来源题型：死活；原题：#80961。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[da]AB[ea]AW[ha]AW[ia]AW[db]AB[eb]AW[fb]AB[gb]AB[hb]AB[ib]AW[dc]AB[ec]AW[fc]AW[gc]AW[hc]AW[ic]AW[dd]AB[ed]AB[fd]AB[gd]AB[hd]AB[id]AW[de]AW[ee]AW[fe]AW[ge]AW[he]AW[ie](;C[正解图];B[fa])(;C[失败图];B[ga];W[fa]))",
@@ -67,12 +68,15 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-02T00:04:33.807Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋块存在明确的生死对抗，答案围绕局部眼位、活杀急所展开。仅确认基础死活标签；未凭局部形状臆断做眼、破眼、真眼等更细标签。"
+      "主旨棋理：直接提子",
+      "Before B[fa], the five-stone white group fb-fc-gc-hc-ic has exactly one liberty, fa.",
+      "B[fa] occupies that final liberty and removes all five stones immediately; this is direct capture, not merely atari.",
+      "The alternative B[ga]-W[fa] is an independently supplied failed line; W[fa] does not capture the same five-stone group as B[fa]."
     ],
     "verifiedTags": [
-      "concept_life_and_death"
+      "直接提子"
     ]
   },
   "humanReview": {

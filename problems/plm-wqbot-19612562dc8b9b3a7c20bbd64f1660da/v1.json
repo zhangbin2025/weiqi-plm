@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_15K",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "逃出",
+    "长气"
   ],
   "designGoal": "来源题型：死活；原题：#44306。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ba]AW[ga]AB[ha]AW[ab]AW[bb]AW[cb]AB[db]AW[eb]AW[fb]AW[gb]AB[hb]AW[ac]AB[bc]AW[cc]AW[dc]AB[ec]AB[fc]AB[gc]AB[ad]AB[bd]AB[cd]AB[dd](;C[正解图];B[da];W[ea];B[fa])(;C[变化图];B[ea];W[da])(;C[变化图];B[ca];W[da]))",
@@ -84,12 +86,17 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:00:00.000Z",
+    "reviewedAt": "2027-01-02T00:04:33.807Z",
     "findings": [
-      "ChatGPT棋理审核：局部棋块存在明确的生死对抗，答案围绕局部眼位、活杀急所展开。仅确认基础死活标签；未凭局部形状臆断做眼、破眼、真眼等更细标签。"
+      "主旨棋理：逃出",
+      "次要棋理/效果：长气",
+      "The black stone at db is in atari before the answer; its only liberty is da.",
+      "B[da] extends from db, leaving the resulting black group with two liberties (ca and ea), so the primary purpose is escaping atari by extending and increasing liberties; it is not a capture.",
+      "The correct line da-ea-fa and alternatives ea-da and ca-da were checked as distinct branches. The teacher label is grounded in the immediate escape from atari; no final life/death claim is added."
     ],
     "verifiedTags": [
-      "concept_life_and_death"
+      "逃出",
+      "长气"
     ]
   },
   "humanReview": {

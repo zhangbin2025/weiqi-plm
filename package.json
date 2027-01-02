@@ -27,9 +27,8 @@
     "@types/node": "^22.20.7",
     "typescript": "^5.4.0",
     "vitest": "^5.1.2",
-    "tsx": "^4.19.2"
-  },
-  "dependencies": {
+    "tsx": "^4.19.2",
     "onnxruntime-web": "1.19.2"
-  }
+  },
+  "dependencies": {}
 }

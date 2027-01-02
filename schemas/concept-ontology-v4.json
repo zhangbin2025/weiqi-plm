@@ -252,7 +252,7 @@
         "net",
         "net_capture"
       ],
-      "relation": "equivalent"
+      "relation": "related"
     }
   }
 }

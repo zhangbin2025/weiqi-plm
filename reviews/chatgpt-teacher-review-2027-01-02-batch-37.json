@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-37",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T06:16:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "5df32da34394c12e351865655177befd9d1861a6",
+  "reviewedCount": 5,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-0478d45bb0002a42426d190d831f0ade",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "延伸"
+      ],
+      "tags": [
+        "打吃",
+        "延伸"
+      ],
+      "evidence": [
+        "B[de] extends the existing black group at dd and leaves the white group at df/ef/ff with only one liberty at ee."
+      ],
+      "variationReview": "Reviewed both correct continuations B[de]-W[ee]-B[ec] and B[de]-W[ec]-B[ee], plus failed B[ee]-W[de] and B[ce]-W[de]. The first move is a friendly extension that creates an atari on the white group at df/ef/ff; the later moves continue the forcing line.",
+      "tagEvidence": [
+        {
+          "tag": "打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "de"
+          ],
+          "evidence": "B[de] leaves the white group at df/ef/ff with only one liberty at ee.",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        },
+        {
+          "tag": "延伸",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "de"
+          ],
+          "evidence": "B[de] is orthogonally adjacent to the existing black group at dd."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-00c253b99c17f9e571321c92677c497f",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[de] directly contacts the white stone at dd and reduces its liberties; W[cd] is the supplied reply."
+      ],
+      "variationReview": "Reviewed the only supplied correct line B[de]-W[cd]. The first move directly contacts W[dd] and reduces its liberties; no capture or atari is claimed.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "de"
+          ],
+          "evidence": "B[de] is orthogonally adjacent to W[dd]."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "de"
+          ],
+          "evidence": "B[de] removes a liberty from the white stone at dd."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01125db57c8bfe5db43a03398d644540",
+      "verdict": "approved",
+      "primaryConcept": "二间跳",
+      "secondaryConcepts": [],
+      "tags": [
+        "二间跳"
+      ],
+      "evidence": [
+        "B[dc] is a straight two-point jump from the existing black stone at fc, with ec empty."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The 2-point jump relation is directly verifiable; no enemy group is orthogonally adjacent and no tactical outcome is inferred.",
+      "tagEvidence": [
+        {
+          "tag": "二间跳",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "dc"
+          ],
+          "evidence": "B[dc] is two grid points from B[fc] on the same line, with ec empty."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-113889e4046b7a6f8ecc1a126cc6b080",
+      "verdict": "approved",
+      "primaryConcept": "挤",
+      "secondaryConcepts": [
+        "靠",
+        "紧气"
+      ],
+      "tags": [
+        "挤",
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[gd] is played between the separate white stones at gc and ge, directly contacts both and reduces their liberties."
+      ],
+      "variationReview": "Reviewed the correct line B[gd]-W[hd]-B[fd]-W[hf] and the longer alternative that adds B[hc]. The first move is a squeeze between two separate white groups; neither group is captured in the supplied answer.",
+      "tagEvidence": [
+        {
+          "tag": "挤",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gd"
+          ],
+          "evidence": "B[gd] is played between the separate white groups at gc and ge, reducing liberties on both sides.",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gd"
+          ],
+          "evidence": "B[gd] directly contacts both white stones at gc and ge.",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gd"
+          ],
+          "evidence": "B[gd] removes a liberty from both adjacent white groups.",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-3bc65646e44eec83fddc43d5bb409daa",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [],
+      "tags": [
+        "延伸"
+      ],
+      "evidence": [
+        "On the 13x13 board, B[hc] extends the existing black group at ic/jc/kc by one adjacent point."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. B[hc] is orthogonally adjacent to the existing black group at ic/jc/kc; no enemy group is adjacent and no tactical outcome is inferred.",
+      "tagEvidence": [
+        {
+          "tag": "延伸",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hc"
+          ],
+          "evidence": "B[hc] is orthogonally adjacent to the existing black group at ic/jc/kc."
+        }
+      ]
+    }
+  ]
+}

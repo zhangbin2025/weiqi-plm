@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "modelVersion": "plm-concepts-e2c84a33f087",
-  "evaluatedAt": "2027-01-02T01:51:20.811Z",
+  "evaluatedAt": "2027-01-02T01:52:59.539Z",
   "dev": {
     "problemCount": 25,
     "perTag": [
@@ -53,7 +53,7 @@
       {
         "tag": "弃子",
         "support": 1,
-        "predicted": 1,
+        "predicted": 2,
         "truePositive": 0,
         "precision": 0,
         "recall": 0,
@@ -116,11 +116,11 @@
       {
         "tag": "打吃",
         "support": 15,
-        "predicted": 17,
-        "truePositive": 15,
-        "precision": 0.8823529411764706,
-        "recall": 1,
-        "f1": 0.9375
+        "predicted": 14,
+        "truePositive": 14,
+        "precision": 1,
+        "recall": 0.9333333333333333,
+        "f1": 0.9655172413793104
       },
       {
         "tag": "扳",
@@ -143,20 +143,20 @@
       {
         "tag": "挤",
         "support": 2,
-        "predicted": 0,
-        "truePositive": 0,
-        "precision": null,
-        "recall": 0,
-        "f1": null
+        "predicted": 1,
+        "truePositive": 1,
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
       },
       {
         "tag": "提子",
         "support": 7,
-        "predicted": 3,
-        "truePositive": 3,
+        "predicted": 4,
+        "truePositive": 4,
         "precision": 1,
-        "recall": 0.42857142857142855,
-        "f1": 0.6
+        "recall": 0.5714285714285714,
+        "f1": 0.7272727272727273
       },
       {
         "tag": "收气",
@@ -283,9 +283,9 @@
       {
         "tag": "双打",
         "support": 0,
-        "predicted": 0,
+        "predicted": 1,
         "truePositive": 0,
-        "precision": null,
+        "precision": 0,
         "recall": null,
         "f1": null
       },
@@ -364,11 +364,11 @@
       {
         "tag": "打吃",
         "support": 9,
-        "predicted": 17,
-        "truePositive": 7,
-        "precision": 0.4117647058823529,
-        "recall": 0.7777777777777778,
-        "f1": 0.5384615384615384
+        "predicted": 15,
+        "truePositive": 6,
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "f1": 0.5
       },
       {
         "tag": "扳",
@@ -400,7 +400,7 @@
       {
         "tag": "提子",
         "support": 1,
-        "predicted": 3,
+        "predicted": 2,
         "truePositive": 0,
         "precision": 0,
         "recall": 0,
@@ -427,11 +427,11 @@
       {
         "tag": "紧气",
         "support": 13,
-        "predicted": 16,
+        "predicted": 14,
         "truePositive": 7,
-        "precision": 0.4375,
+        "precision": 0.5,
         "recall": 0.5384615384615384,
-        "f1": 0.4827586206896552
+        "f1": 0.5185185185185186
       },
       {
         "tag": "补断",
@@ -445,11 +445,11 @@
       {
         "tag": "连接",
         "support": 5,
-        "predicted": 4,
+        "predicted": 3,
         "truePositive": 2,
-        "precision": 0.5,
+        "precision": 0.6666666666666666,
         "recall": 0.4,
-        "f1": 0.4444444444444445
+        "f1": 0.5
       },
       {
         "tag": "连环打吃",
@@ -490,11 +490,11 @@
       {
         "tag": "靠",
         "support": 12,
-        "predicted": 10,
-        "truePositive": 6,
-        "precision": 0.6,
-        "recall": 0.5,
-        "f1": 0.5454545454545454
+        "predicted": 5,
+        "truePositive": 4,
+        "precision": 0.8,
+        "recall": 0.3333333333333333,
+        "f1": 0.47058823529411764
       }
     ]
   },

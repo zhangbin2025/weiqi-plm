@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "modelVersion": "plm-concepts-e2c84a33f087",
-  "modelType": "multilabel-go-concept-classifier",
+  "modelType": "multilabel-go-concept-sequence-classifier",
   "trainingProblemCount": 75,
   "conceptCount": 27,
-  "featureCount": 28,
+  "featureCount": 59,
   "concepts": [
     "倒脱靴",
     "先手官子",
@@ -35,9 +35,9 @@
     "靠"
   ],
   "datasetSha256": "e2c84a33f087d4d3b96bd30011e9da075c554c1116c80a604d7a128a59899f7d",
-  "trainedAt": "2027-01-02T01:51:20.480Z",
+  "trainedAt": "2027-01-02T01:52:59.159Z",
   "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-  "evaluatedAt": "2027-01-02T01:51:20.811Z",
+  "evaluatedAt": "2027-01-02T01:52:59.539Z",
   "devProblemCount": 25,
   "challengeProblemCount": 26
 }

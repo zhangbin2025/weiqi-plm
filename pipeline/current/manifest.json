@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "93cbf0fd350d4ad583d47021963c3606b39000a2",
-  "workflowRunId": "53268880748",
-  "snapshotPath": "pipeline/runs/53268880748",
+  "sourceCommit": "758d733499789269109e7914f839cac13943f4c9",
+  "workflowRunId": "53269061085",
+  "snapshotPath": "pipeline/runs/53269061085",
   "modelVersion": "plm-concepts-6ecaa3cc3620",
   "v4PurposeSupervision": {
     "modelArchitecture": "weiqi-evolution-v4-rule-facts-bidirectional-gru",
@@ -33,8 +33,8 @@
     ],
     "splits": {
       "train": {
-        "sequenceCount": 183,
-        "problemCount": 183,
+        "sequenceCount": 186,
+        "problemCount": 185,
         "conceptSupport": {
           "三间跳": 1,
           "二间跳": 16,
@@ -45,18 +45,18 @@
           "双打": 6,
           "小尖": 1,
           "小飞": 12,
-          "延伸": 51,
+          "延伸": 52,
           "弃子": 3,
           "弃子换取提子": 1,
-          "打吃": 49,
+          "打吃": 51,
           "挤": 12,
-          "提子": 22,
+          "提子": 24,
           "紧气": 91,
           "虎": 2,
           "连接": 28,
           "连环打吃": 7,
           "逃出": 1,
-          "靠": 87
+          "靠": 88
         }
       },
       "dev": {
@@ -87,7 +87,7 @@
         }
       },
       "challenge": {
-        "sequenceCount": 37,
+        "sequenceCount": 38,
         "problemCount": 37,
         "conceptSupport": {
           "三间跳": 0,
@@ -104,7 +104,7 @@
           "弃子换取提子": 0,
           "打吃": 11,
           "挤": 2,
-          "提子": 5,
+          "提子": 6,
           "紧气": 22,
           "虎": 0,
           "连接": 5,
@@ -114,8 +114,8 @@
         }
       }
     },
-    "skippedVariationCount": 4,
-    "primaryTargetMaskedSequenceCount": 0
+    "skippedVariationCount": 0,
+    "primaryTargetMaskedSequenceCount": 2
   },
   "comparisonModels": {
     "evolutionV4": {
@@ -156,20 +156,20 @@
       "sha256": "f546008d2721bb9e5df89e8bf62a79727e05c194d25a66b7436faea42463754b"
     },
     "v4-purpose-supervision-train.jsonl": {
-      "recordCount": 183,
-      "sha256": "7cacfdfacc35a6a8af43b52424640c1827858b474dc2e87ae3f54765e2ebb202"
+      "recordCount": 186,
+      "sha256": "2e2c000e8e069b5e84a3897a973dbffa3aa457a21a0929b21ae31597d01d7b31"
     },
     "v4-purpose-supervision-dev.jsonl": {
       "recordCount": 39,
       "sha256": "851a07abf71dd607d1d95167a73255c467a0508badb62651547111b52875562e"
     },
     "v4-purpose-supervision-challenge.jsonl": {
-      "recordCount": 37,
-      "sha256": "289715eff768e716543772011d214da1a09813f51828e41ed0f80eb1c5a36b06"
+      "recordCount": 38,
+      "sha256": "ab41e3717035292e66b20469984c57e20fd66749e68ba08e06915f768bd7cc35"
     },
     "v4-purpose-supervision-skipped.jsonl": {
-      "recordCount": 4,
-      "sha256": "70235fd8534b296773b7bb24e1b7eedba219bd024d41bc6af8ff7bb89fd8abda"
+      "recordCount": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "rule-checks.jsonl": {
       "recordCount": 2889,
@@ -181,7 +181,7 @@
     },
     "model-inference.jsonl": {
       "recordCount": 115,
-      "sha256": "187977a17016440b05000990cfb556de2a8ff73f4180fd758d9ebaf73b71a79e"
+      "sha256": "26020950f164f7215b2e5ebbf99b0e69a39bdfc4c8a0b907f2a4172e1f29e06a"
     },
     "evaluation-references.jsonl": {
       "recordCount": 115,
@@ -189,7 +189,7 @@
     },
     "evolution-v4-inference.jsonl": {
       "recordCount": 115,
-      "sha256": "d3208a9c7642554519f0818f725edaad7e0185a7cf6db447daa256985b82cdd1"
+      "sha256": "97a3a7031510a6a21adb1823c03d770e0ea0de445195d91ba2f3058d6901c97a"
     },
     "model-assessments.jsonl": {
       "recordCount": 593,

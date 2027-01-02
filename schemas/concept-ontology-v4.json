@@ -246,6 +246,13 @@
         "throw_in"
       ],
       "relation": "related"
+    },
+    "门吃": {
+      "evolutionV4RelatedConcepts": [
+        "net",
+        "net_capture"
+      ],
+      "relation": "equivalent"
     }
   }
 }

@@ -321,6 +321,8 @@ const manifest = {
     splits: v4PurposeManifest.splits ?? {},
     skippedVariationCount: v4PurposeManifest.skippedVariationCount ?? v4PurposeSkipped.length,
     primaryTargetMaskedSequenceCount: v4PurposeManifest.primaryTargetMaskedSequenceCount ?? 0,
+    problemSharedSequenceCount: v4PurposeManifest.problemSharedSequenceCount ?? 0,
+    untypedTagTargetCount: v4PurposeManifest.untypedTagTargetCount ?? 0,
   },
   comparisonModels: {
     evolutionV4: evolutionV4Manifest ? {

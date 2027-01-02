@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-16bd28b71669e368f5cf189e66c6fc5f",
+  "revision": 1,
+  "createdAt": "2027-01-02T00:09:14.226Z",
+  "difficultyKyu": 12,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_官子",
+    "source_rank_12K"
+  ],
+  "designGoal": "来源题型：官子；原题：#5090。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]PL[B]AB[aa]AB[ba]AW[ca]AB[ab]AB[bb]AW[cb]AB[ac]AB[bc]AW[cc]AB[ad]AB[bd]AW[cd]AB[ae]AB[be]AW[ce]AB[af]AB[bf]AW[cf]AB[ag]AB[bg]AW[cg]AB[ah]AB[bh]AW[ch]AB[ai]AB[bi]AW[ci]AB[aj]AB[bj]AW[cj]AB[ak]AB[bk]AW[ck]AB[al]AB[bl]AW[cl]AB[am]AB[bm]AW[cm]AB[an]AB[bn]AW[cn]AB[ao]AB[bo]AW[co]AW[bp]AW[dp]AB[aq]AB[bq]AB[cq]AW[dq]AB[br]AB[cr]AW[dr]AB[as]AB[cs]AW[ds](;C[正解图];B[ap];W[cp])(;C[变化图];B[cp];W[ap];B[bo];W[bn];B[an];W[am];B[ao]))",
+  "answer": {
+    "moves": [
+      "ap",
+      "cp"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "ap",
+        "cp"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "alternative",
+      "moves": [
+        "cp",
+        "ap",
+        "bo",
+        "bn",
+        "an",
+        "am",
+        "ao"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/16bd28b71669e368f5cf189e66c6fc5f",
+    "sourceProblemId": "wqbot-16bd28b71669e368f5cf189e66c6fc5f",
+    "title": "#5090",
+    "puzzleType": "官子",
+    "difficulty": "12K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T00:09:14.226Z",
+    "answerRole": "correct"
+  }
+}

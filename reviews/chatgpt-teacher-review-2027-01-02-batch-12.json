@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-12",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T00:52:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "c378493804b0e78d77565db15c55815ebc78b9b2",
+  "reviewedCount": 10,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-358944eacab599b610f5f860bf69657a",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "打吃"
+      ],
+      "tags": [
+        "靠",
+        "打吃"
+      ],
+      "evidence": [
+        "B[ee] is a direct contact play against W[ed]. The move reduces the adjacent white group's liberties to one; W[fd] is a response that reinforces/connects the local white stones."
+      ],
+      "variationReview": "Reviewed the correct branch B[ee]-W[fd] and the failed branch B[fd]-W[ee] independently. The failed branch reverses the order and does not create the same forcing contact."
+    },
+    {
+      "problemId": "plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f",
+      "verdict": "approved",
+      "primaryConcept": "破眼",
+      "secondaryConcepts": [
+        "打吃"
+      ],
+      "tags": [
+        "破眼",
+        "打吃"
+      ],
+      "evidence": [
+        "B[ie] invades the eye-space of the right-edge white group. The placement is legal with two liberties and puts an adjacent white group into atari; the concept is eye destruction rather than an outside capture."
+      ],
+      "variationReview": "Reviewed the correct one-move invasion and the failed alternative B[ge]-W[ie]. The alternative allows the white reply at ie and does not achieve the same eye-point invasion."
+    },
+    {
+      "problemId": "plm-wqbot-011f52264874dafc7cb0f5dbb9f8cb21",
+      "verdict": "uncertain",
+      "primaryConcept": "待进一步判定",
+      "secondaryConcepts": [],
+      "tags": [],
+      "evidence": [
+        "The three-move edge sequence B[me]-W[mb]-B[mc] changes local liberty pressure, but the strategic objective (eye destruction, eye making, or a specific throw-in) is not sufficiently established by the supplied short branches alone. No fine-grained tag is assigned rather than guessing."
+      ],
+      "variationReview": "Reviewed the supplied correct line and all three moves in order. The source has no incorrect or alternative branch establishing the tactical distinction; retained as teacher-uncertain."
+    },
+    {
+      "problemId": "plm-wqbot-01d1424445b9a44341ecc590548fa3ad",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [
+        "补断"
+      ],
+      "tags": [
+        "连接",
+        "补断"
+      ],
+      "evidence": [
+        "B[eb] fills the one-point gap between the black stones at db and fb and joins the adjacent black groups. The move is a connection/repair of the cut point; it does not capture or put a white group in atari."
+      ],
+      "variationReview": "Only the correct one-move line is supplied. The label is limited to the visible group-connection fact."
+    },
+    {
+      "problemId": "plm-wqbot-0fec86fbbb890b812946c45f47717c54",
+      "verdict": "approved",
+      "primaryConcept": "扑",
+      "secondaryConcepts": [
+        "打吃"
+      ],
+      "tags": [
+        "扑",
+        "打吃"
+      ],
+      "evidence": [
+        "B[ha] is a forcing throw-in on the edge. After W[hb], B[hc] continues the sequence and puts a white group into atari; the key is the sacrificial/forcing placement rather than an immediate capture."
+      ],
+      "variationReview": "Reviewed the correct sequence B[ha]-W[hb]-B[hc] and the incorrect branch B[hb]-W[ha] independently. The wrong branch starts with the opponent's response point and does not reproduce the forcing sequence."
+    },
+    {
+      "problemId": "plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d",
+      "verdict": "approved",
+      "primaryConcept": "双打",
+      "secondaryConcepts": [
+        "提子",
+        "打吃"
+      ],
+      "tags": [
+        "双打",
+        "提子",
+        "打吃"
+      ],
+      "evidence": [
+        "B[ib] simultaneously puts two separate white groups into atari. After W[jb], B[ha] captures one stone; the later B[fa] creates another atari threat. The decisive opening technique is the double-atari in the capturing race."
+      ],
+      "variationReview": "Reviewed all five correct moves in sequence, including W[jb] and W[ea] as independent defensive replies. The final B[fa] is evaluated only in the supplied line; no unprovided continuation is inferred."
+    },
+    {
+      "problemId": "plm-wqbot-03bc9f869956d9a84938a5fd1316cae3",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "紧气",
+        "对杀"
+      ],
+      "tags": [
+        "打吃",
+        "紧气"
+      ],
+      "evidence": [
+        "B[ga] is the forcing final move: it reduces the adjacent white group's liberties to one in the supplied capturing-race sequence B[ha]-W[ib]-B[ea]-W[ic]-B[ga]. The source is a semeai, and the label records the concrete liberty pressure."
+      ],
+      "variationReview": "Reviewed the complete five-move correct sequence. No incorrect branch is supplied; the teacher label is restricted to the final atari/liberty fact."
+    },
+    {
+      "problemId": "plm-wqbot-1281044a1cb754f17e929bf5dd4c720a",
+      "verdict": "uncertain",
+      "primaryConcept": "待进一步判定",
+      "secondaryConcepts": [],
+      "tags": [],
+      "evidence": [
+        "The supplied five-move line includes a four-stone white capture after B[fa]-W[ia], followed by B[hc] putting a group in atari. The precise intended concept (sacrifice, eye destruction, or a forcing throw-in) cannot be safely distinguished from the supplied short line, so no fine-grained label is assigned."
+      ],
+      "variationReview": "Reviewed the correct line and the two alternative first moves separately. The alternatives do not provide enough continuation to establish the exact strategic idea."
+    },
+    {
+      "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
+      "verdict": "approved",
+      "primaryConcept": "弃子",
+      "secondaryConcepts": [
+        "提子",
+        "打吃"
+      ],
+      "tags": [
+        "弃子",
+        "提子",
+        "打吃"
+      ],
+      "evidence": [
+        "B[he] is played with one liberty and is captured by W[hf]. B[id] then captures a white stone and creates a further atari threat. This is a forcing sacrifice followed by a capture/atari sequence; it is not labelled snapback because the recapture is not at the sacrificed point."
+      ],
+      "variationReview": "Reviewed the correct line B[he]-W[hf]-B[id] and the failed alternative B[id]-W[he] independently."
+    },
+    {
+      "problemId": "plm-wqbot-11c4c7942f8a57784af2e290da2f8455",
+      "verdict": "approved",
+      "primaryConcept": "挖",
+      "secondaryConcepts": [
+        "切断"
+      ],
+      "tags": [
+        "挖",
+        "切断"
+      ],
+      "evidence": [
+        "B[ed] is inserted into the gap between the adjacent white groups around dd/de and the surrounding black stones, creating a wedge/cut rather than making a simple contact extension. The key shape technique is 挖."
+      ],
+      "variationReview": "Only the correct one-move line is supplied. The label is restricted to the local wedge/cut shape; no later capture is claimed."
+    }
+  ]
+}

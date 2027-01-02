@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T04:31:05.768Z",
-  "sourceCommit": "e165eeaaf0335281627bc55c7efe006f71125032",
+  "generatedAt": "2027-01-02T04:34:02.261Z",
+  "sourceCommit": "70e8df6de53438ef34f98b1c36e5da49bdcb5c46",
   "sourceProblemCount": 357,
   "readableProblemCount": 357,
   "humanSelection": {
@@ -303,9 +303,9 @@
       "靠": 15
     },
     "datasetSha256": "ecb9b4ca1a1ff511de309ce9285ba4678ef5df5add2175b366e5634e07743405",
-    "trainedAt": "2027-01-02T04:30:06.417Z",
+    "trainedAt": "2027-01-02T04:32:46.926Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T04:30:06.748Z",
+    "evaluatedAt": "2027-01-02T04:32:47.315Z",
     "devProblemCount": 25,
     "challengeProblemCount": 25,
     "evaluationReferenceProblemCount": 50,
@@ -6281,16 +6281,16 @@
       "tag": "尖",
       "problemCount": 1,
       "ruleStats": {
-        "passed": 0,
+        "passed": 1,
         "failed": 0,
-        "pending": 1,
+        "pending": 0,
         "problems": [
           {
             "problemId": "plm-wqbot-07ffb606073c42df86142535f46c9432",
             "title": "#60653",
             "difficulty": "12K+",
-            "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "status": "passed",
+            "evidence": "1 solver moves make a one-point diagonal extension from a friendly stone without an orthogonally adjacent friendly stone",
             "teacherEvidence": [
               "主旨棋理：尖",
               "次要棋理/效果：靠",
@@ -50858,16 +50858,16 @@
           "tag": "尖",
           "problemCount": 1,
           "ruleStats": {
-            "passed": 0,
+            "passed": 1,
             "failed": 0,
-            "pending": 1,
+            "pending": 0,
             "problems": [
               {
                 "problemId": "plm-wqbot-07ffb606073c42df86142535f46c9432",
                 "title": "#60653",
                 "difficulty": "12K+",
-                "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "status": "passed",
+                "evidence": "1 solver moves make a one-point diagonal extension from a friendly stone without an orthogonally adjacent friendly stone",
                 "teacherEvidence": [
                   "主旨棋理：尖",
                   "次要棋理/效果：靠",

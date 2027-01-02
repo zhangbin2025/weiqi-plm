@@ -9,7 +9,12 @@ import {
   trainConceptClassifier,
 } from "../../src/training/concept-classifier.js";
 
-function sample(problemId: string, concept: string): TrainingSample {
+function sample(
+  problemId: string,
+  concept: string,
+  moves: string[] = ["cd"],
+  variations: TrainingSample["input"]["variations"] = [],
+): TrainingSample {
   return {
     schemaVersion: 1,
     sampleId: `${problemId}:${concept}`,
@@ -18,9 +23,9 @@ function sample(problemId: string, concept: string): TrainingSample {
       sgf: "(;GM[1]FF[4]SZ[9]AB[bc][cb][dc]AW[cc]PL[B])",
       difficultyKyu: 15,
       designGoal: "Test a local tactical concept.",
-      variations: [],
+      variations,
     },
-    target: { concept, moves: ["cd"], explanation: "Black captures the white stone.", teacherEvidence: ["Teacher-verified capture evidence."], allVerifiedTags: [concept] },
+    target: { concept, moves, explanation: "Black captures the white stone.", teacherEvidence: ["Teacher-verified capture evidence."], allVerifiedTags: [concept] },
     split: "train",
   };
 }

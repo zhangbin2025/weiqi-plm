@@ -34,6 +34,20 @@ export interface ModelAssessmentRecord {
   assessments: ModelKnowledgeAssessment[];
 }
 
+export interface TeacherTagEvidence {
+  tag: string;
+  role: "primary" | "supporting";
+  variationId: string;
+  /** Zero-based move indices in the referenced variation. */
+  moveIndices: number[];
+  /** Zero-based opponent reply indices that the teacher considered. */
+  opponentResponseMoveIndices?: number[];
+  stateIndices?: number[];
+  points?: string[];
+  evidence: string;
+  counterfactual?: string;
+}
+
 export interface ProblemRecord {
   schemaVersion: 1;
   problemId: string;
@@ -60,6 +74,8 @@ export interface ProblemRecord {
     verifiedTags: string[];
     /** Reviewed but not admitted as ground truth; never enters training. */
     candidateTags?: string[];
+    /** Per-tag links to the exact variation and move evidence; absent on legacy reviews. */
+    tagEvidence?: TeacherTagEvidence[];
   };
   /** Per-model performance on each teacher-verified knowledge point. Missing entries mean unassessed. */
   modelAssessments?: ModelAssessmentRecord[];

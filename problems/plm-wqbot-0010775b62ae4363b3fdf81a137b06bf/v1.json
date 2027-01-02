@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-0010775b62ae4363b3fdf81a137b06bf",
+  "revision": 1,
+  "createdAt": "2027-01-02T02:19:00.846Z",
+  "difficultyKyu": 15,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_死活",
+    "source_rank_15K",
+    "concept_life_and_death"
+  ],
+  "designGoal": "V4 teacher-reviewed eye_making seed; PLM human retention pending. 逐题教师复核V3已审核目标：F2连接两块棋是方法，随后F1提子形成第二眼，整体目标是连接后做活；eye_making作为支持概念，不能把连接或提子误作唯一目的。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ha][eb][gb][hb][ib]AW[da][ga][db][dc][ec][fc][gc][hc][ic])",
+  "answer": {
+    "moves": [
+      "fb",
+      "ea",
+      "fa"
+    ],
+    "explanation": "逐题教师复核V3已审核目标：F2连接两块棋是方法，随后F1提子形成第二眼，整体目标是连接后做活；eye_making作为支持概念，不能把连接或提子误作唯一目的。"
+  },
+  "variations": [
+    {
+      "id": "wqbot-0010775b62ae4363b3fdf81a137b06bf-v0001",
+      "purpose": "correct",
+      "moves": [
+        "fb",
+        "ea",
+        "fa"
+      ]
+    },
+    {
+      "id": "wqbot-0010775b62ae4363b3fdf81a137b06bf-v0002",
+      "purpose": "alternative",
+      "moves": [
+        "ea",
+        "fb"
+      ]
+    },
+    {
+      "id": "wqbot-0010775b62ae4363b3fdf81a137b06bf-v0003",
+      "purpose": "alternative",
+      "moves": [
+        "fa",
+        "fb"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [],
+    "verifiedTags": [],
+    "candidateTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "modelAssessments": [],
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/0010775b62ae4363b3fdf81a137b06bf",
+    "sourceProblemId": "wqbot-0010775b62ae4363b3fdf81a137b06bf",
+    "title": "wqbot-0010775b62ae4363b3fdf81a137b06bf",
+    "puzzleType": "死活",
+    "difficulty": "15K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T02:19:00.846Z",
+    "answerRole": "correct"
+  }
+}

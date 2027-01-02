@@ -111,7 +111,7 @@
       {
         "id": "tag:弃子引征",
         "status": "passed",
-        "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeAtari: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]"
+        "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeAtari: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[atari,pressure] at [2]"
       },
       {
         "id": "tag:打吃",

@@ -98,7 +98,7 @@
       {
         "id": "tag:倒脱靴",
         "status": "passed",
-        "evidence": "1 answer sequences sacrifice a stone and immediately recapture a larger group"
+        "evidence": "1 sequences immediately recapture the opponent's capturing stone after it captures a solver group"
       },
       {
         "id": "tag:弃子换取提子",

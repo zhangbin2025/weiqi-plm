@@ -53,7 +53,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -87,13 +87,13 @@
       },
       {
         "id": "tag:倒脱靴",
-        "status": "failed",
-        "evidence": "0 answer sequences sacrifice a stone and immediately recapture a larger group"
+        "status": "passed",
+        "evidence": "1 sequences immediately recapture the opponent's capturing stone after it captures a solver group"
       },
       {
         "id": "tag:弃子",
-        "status": "pending",
-        "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven"
+        "status": "passed",
+        "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: root position lost 2 stone(s) to opponent move 1; initial=[]; compensation=[pressure,capture] at [2]"
       },
       {
         "id": "tag:提子",

@@ -82,7 +82,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "pending",
     "checks": [
       {
         "id": "sgf_parse",
@@ -133,6 +133,16 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet"
       }
     ]
   },

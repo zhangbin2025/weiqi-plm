@@ -7,7 +7,11 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_9K"
+    "source_rank_9K",
+    "打吃",
+    "靠",
+    "紧气",
+    "延伸"
   ],
   "designGoal": "来源题型：棋理；原题：#82843。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cc]AW[ec]AW[fc]AW[cd]AB[dd]AB[ed]AW[fd]AW[be]AB[ce]AW[de]AW[ee]AB[fe]AB[ge]AB[bf]AB[cf](;C[正解图];B[ef];W[dc];B[df]))",
@@ -31,7 +35,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -52,15 +56,102 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 2 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2]: 3 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2]: 2 answer moves reduced liberties of adjacent enemy groups"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "failed",
+        "evidence": "variation-0001 moves [2]: 0 answer moves extended one existing friendly group without bridging two separate groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T08:18:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：靠、紧气、延伸",
+      "B[ef] directly contacts W[ee] and leaves the white group at de/ee with one liberty. After W[dc] captures the separate black group at dd/ed, B[df] extends the black group at cf and directly contacts W[de].",
+      "Reviewed the full line B[ef]-W[dc]-B[df]. The first move creates an atari on the white group at de/ee; White's reply captures a separate black group that was already in atari; the final black move is an extension/contact against W[de]. No Black capture is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "靠",
+      "紧气",
+      "延伸"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ef"
+        ],
+        "evidence": "B[ef] leaves the white group at de/ee with exactly one liberty at ef.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "ef",
+          "df"
+        ],
+        "evidence": "B[ef] directly contacts W[ee], and B[df] directly contacts W[de]."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "ef",
+          "df"
+        ],
+        "evidence": "Both black moves reduce liberties of the adjacent white groups."
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "df"
+        ],
+        "evidence": "B[df] extends the existing black group at cf."
+      }
+    ]
   },
   "humanReview": {
     "events": []

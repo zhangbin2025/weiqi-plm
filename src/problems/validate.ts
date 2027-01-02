@@ -54,6 +54,32 @@ export function validateProblem(problem: ProblemRecord): string[] {
       && candidateTags.size === 0) {
     errors.push("non-approved completed teacher review requires candidateTags");
   }
+  for (const item of problem.teacherReview.tagEvidence ?? []) {
+    if (!verifiedTags.has(item.tag) && !candidateTags.has(item.tag)) {
+      errors.push(`tag evidence references an unreviewed tag: ${item.tag}`);
+    }
+    if (!["primary", "supporting"].includes(item.role)) errors.push(`invalid tag evidence role: ${item.tag}`);
+    if (!item.evidence.trim()) errors.push(`tag evidence requires an explanation: ${item.tag}`);
+    const variation = problem.variations.find((candidate) => candidate.id === item.variationId);
+    if (!variation) errors.push(`tag evidence references an unknown variation: ${item.variationId}`);
+    if (!item.moveIndices.length || item.moveIndices.some((index) =>
+      !Number.isInteger(index) || index < 0 || !variation || index >= variation.moves.length)) {
+      errors.push(`tag evidence has invalid move indices: ${item.tag}`);
+    }
+    if ((item.opponentResponseMoveIndices ?? []).some((index) =>
+      !Number.isInteger(index) || index < 0 || !variation || index >= variation.moves.length)) {
+      errors.push(`tag evidence has invalid opponent response indices: ${item.tag}`);
+    }
+    if ((item.points ?? []).some((point) => !/^[a-s]{2}$/.test(point))) {
+      errors.push(`tag evidence has invalid board points: ${item.tag}`);
+    }
+  }
+  const tagEvidenceTags = (problem.teacherReview.tagEvidence ?? []).map((item) => item.tag);
+  if (new Set(tagEvidenceTags).size !== tagEvidenceTags.length) errors.push("duplicate per-tag teacher evidence");
+  if (problem.teacherReview.tagEvidence && problem.teacherReview.status === "approved"
+      && verifiedTags.size !== tagEvidenceTags.length) {
+    errors.push("approved tag evidence must cover every verified tag");
+  }
   const modelAssessmentKeys = new Set<string>();
   for (const record of problem.modelAssessments ?? []) {
     if (!record.modelVersion.trim()) errors.push("model assessment requires modelVersion");

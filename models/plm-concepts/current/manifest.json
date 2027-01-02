@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "plm-concepts-e2c84a33f087",
+  "modelVersion": "plm-concepts-760c56da0505",
   "modelType": "multilabel-go-concept-sequence-classifier",
   "trainingProblemCount": 75,
-  "conceptCount": 27,
+  "conceptCount": 28,
   "featureCount": 59,
   "concepts": [
     "倒脱靴",
@@ -11,6 +11,7 @@
     "切断",
     "双打",
     "尖",
+    "延伸",
     "弃子",
     "弃子引征",
     "弃子换取提子",
@@ -34,10 +35,10 @@
     "防止连接",
     "靠"
   ],
-  "datasetSha256": "e2c84a33f087d4d3b96bd30011e9da075c554c1116c80a604d7a128a59899f7d",
-  "trainedAt": "2027-01-02T01:54:31.439Z",
+  "datasetSha256": "760c56da05050f9286ed8279a6becaacebb9b0034f6659b23c3625160cf87574",
+  "trainedAt": "2027-01-02T01:58:02.394Z",
   "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-  "evaluatedAt": "2027-01-02T01:54:31.904Z",
+  "evaluatedAt": "2027-01-02T01:58:02.955Z",
   "devProblemCount": 25,
-  "challengeProblemCount": 26
+  "challengeProblemCount": 25
 }

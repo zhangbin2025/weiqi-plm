@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "plm-concepts-e2c84a33f087",
-  "evaluatedAt": "2027-01-02T01:54:31.903Z",
+  "modelVersion": "plm-concepts-760c56da0505",
+  "evaluatedAt": "2027-01-02T01:58:02.928Z",
   "dev": {
     "problemCount": 25,
     "perTag": [
@@ -16,11 +16,11 @@
       },
       {
         "tag": "先手官子",
-        "support": 1,
+        "support": 0,
         "predicted": 0,
         "truePositive": 0,
         "precision": null,
-        "recall": 0,
+        "recall": null,
         "f1": null
       },
       {
@@ -43,6 +43,15 @@
       },
       {
         "tag": "尖",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "延伸",
         "support": 0,
         "predicted": 0,
         "truePositive": 0,
@@ -115,12 +124,12 @@
       },
       {
         "tag": "打吃",
-        "support": 15,
-        "predicted": 14,
-        "truePositive": 14,
+        "support": 14,
+        "predicted": 13,
+        "truePositive": 13,
         "precision": 1,
-        "recall": 0.9333333333333333,
-        "f1": 0.9655172413793104
+        "recall": 0.9285714285714286,
+        "f1": 0.962962962962963
       },
       {
         "tag": "扳",
@@ -178,12 +187,12 @@
       },
       {
         "tag": "紧气",
-        "support": 13,
-        "predicted": 8,
-        "truePositive": 6,
-        "precision": 0.75,
-        "recall": 0.46153846153846156,
-        "f1": 0.5714285714285714
+        "support": 14,
+        "predicted": 9,
+        "truePositive": 7,
+        "precision": 0.7777777777777778,
+        "recall": 0.5,
+        "f1": 0.6086956521739131
       },
       {
         "tag": "补断",
@@ -197,11 +206,11 @@
       {
         "tag": "连接",
         "support": 3,
-        "predicted": 7,
+        "predicted": 6,
         "truePositive": 3,
-        "precision": 0.42857142857142855,
+        "precision": 0.5,
         "recall": 1,
-        "f1": 0.6
+        "f1": 0.6666666666666666
       },
       {
         "tag": "连环打吃",
@@ -241,17 +250,17 @@
       },
       {
         "tag": "靠",
-        "support": 5,
+        "support": 6,
         "predicted": 7,
         "truePositive": 5,
         "precision": 0.7142857142857143,
-        "recall": 1,
-        "f1": 0.8333333333333333
+        "recall": 0.8333333333333334,
+        "f1": 0.7692307692307692
       }
     ]
   },
   "challenge": {
-    "problemCount": 26,
+    "problemCount": 25,
     "perTag": [
       {
         "tag": "倒脱靴",
@@ -299,13 +308,22 @@
         "f1": null
       },
       {
-        "tag": "弃子",
+        "tag": "延伸",
         "support": 1,
         "predicted": 0,
         "truePositive": 0,
         "precision": null,
         "recall": 0,
         "f1": null
+      },
+      {
+        "tag": "弃子",
+        "support": 1,
+        "predicted": 1,
+        "truePositive": 1,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
       },
       {
         "tag": "弃子引征",
@@ -364,11 +382,11 @@
       {
         "tag": "打吃",
         "support": 9,
-        "predicted": 15,
+        "predicted": 14,
         "truePositive": 6,
-        "precision": 0.4,
+        "precision": 0.42857142857142855,
         "recall": 0.6666666666666666,
-        "f1": 0.5
+        "f1": 0.5217391304347826
       },
       {
         "tag": "扳",
@@ -426,12 +444,12 @@
       },
       {
         "tag": "紧气",
-        "support": 13,
-        "predicted": 14,
-        "truePositive": 7,
+        "support": 12,
+        "predicted": 12,
+        "truePositive": 6,
         "precision": 0.5,
-        "recall": 0.5384615384615384,
-        "f1": 0.5185185185185186
+        "recall": 0.5,
+        "f1": 0.5
       },
       {
         "tag": "补断",
@@ -444,12 +462,12 @@
       },
       {
         "tag": "连接",
-        "support": 5,
+        "support": 4,
         "predicted": 3,
         "truePositive": 2,
         "precision": 0.6666666666666666,
-        "recall": 0.4,
-        "f1": 0.5
+        "recall": 0.5,
+        "f1": 0.5714285714285715
       },
       {
         "tag": "连环打吃",
@@ -489,12 +507,12 @@
       },
       {
         "tag": "靠",
-        "support": 12,
-        "predicted": 5,
+        "support": 11,
+        "predicted": 7,
         "truePositive": 4,
-        "precision": 0.8,
-        "recall": 0.3333333333333333,
-        "f1": 0.47058823529411764
+        "precision": 0.5714285714285714,
+        "recall": 0.36363636363636365,
+        "f1": 0.4444444444444444
       }
     ]
   },

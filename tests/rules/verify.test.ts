@@ -95,6 +95,16 @@ describe("rule verification", () => {
     expect(result.checks.find((check) => check.id === "tag:弃子换取提子")?.status).toBe("passed");
   });
 
+  it("tracks a pre-existing friendly group captured after a forcing move", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[eb]AB[fb]AB[gb]AB[ec]AW[fc]AB[gc]AW[fd]AB[gd]AW[fe]AB[ge]AW[ef]AB[ff]AW[gf]AW[gg]AW[fh])",
+      answer: { moves: ["ee", "fg", "ed"], explanation: "Black creates forcing pressure; White captures a pre-existing vulnerable black stone; Black continues the attack." },
+      tags: ["弃子"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:弃子")?.status).toBe("passed");
+    expect(result.checks.find((check) => check.id === "tag:弃子")?.evidence).toContain("solver move 0");
+  });
+
   it("keeps an unproven sacrifice pending when no solver stone is captured", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]PL[B]AW[bc][dc][cd][gf]AB[ff][gg][ge])",

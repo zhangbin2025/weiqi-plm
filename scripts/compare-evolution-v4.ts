@@ -1,5 +1,4 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { createExplainerV4 } from "../inference/src/v4.mjs";
 import { parseSgfPosition, replaySgf } from "../src/rules/sgf.js";
 
 type Color = "black" | "white";

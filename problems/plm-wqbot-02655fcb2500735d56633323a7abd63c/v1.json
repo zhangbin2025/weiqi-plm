@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-02655fcb2500735d56633323a7abd63c",
+  "revision": 1,
+  "createdAt": "2027-01-02T05:16:07.969Z",
+  "difficultyKyu": 7,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_手筋",
+    "source_rank_7K"
+  ],
+  "designGoal": "来源题型：手筋；原题：#80340。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[da]AB[ea]AW[fa]AW[db]AB[eb]AW[fb]AB[bc]AB[cc]AW[dc]AB[ec]AW[fc]AB[bd]AW[cd]AB[dd]AB[ed]AB[fd]AW[gd]AW[ce]AB[ee]AB[fe]AW[ge]AW[df]AB[ff]AW[eg]AW[fg]AW[gg](;C[正解图];B[gc];W[gb];B[hc];W[hb];B[gf])(;C[正解图];B[gc];W[gb];B[gf];W[hf];B[he];W[hd];B[hc];W[ie];B[hb])(;C[变化图];B[gc];W[gb];B[hc];W[hb];B[gf];W[hd];B[he];W[ic];B[hg])(;C[失败图];B[gf];W[hf];B[gc];W[ef])(;C[失败图];B[gc];W[gb];B[gf];W[hf];B[hc];W[ef]))",
+  "answer": {
+    "moves": [
+      "gc",
+      "gb",
+      "hc",
+      "hb",
+      "gf"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "gc",
+        "gb",
+        "hc",
+        "hb",
+        "gf"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "correct",
+      "moves": [
+        "gc",
+        "gb",
+        "gf",
+        "hf",
+        "he",
+        "hd",
+        "hc",
+        "ie",
+        "hb"
+      ]
+    },
+    {
+      "id": "variation-0003",
+      "purpose": "alternative",
+      "moves": [
+        "gc",
+        "gb",
+        "hc",
+        "hb",
+        "gf",
+        "hd",
+        "he",
+        "ic",
+        "hg"
+      ]
+    },
+    {
+      "id": "variation-0004",
+      "purpose": "incorrect",
+      "moves": [
+        "gf",
+        "hf",
+        "gc",
+        "ef"
+      ]
+    },
+    {
+      "id": "variation-0005",
+      "purpose": "incorrect",
+      "moves": [
+        "gc",
+        "gb",
+        "gf",
+        "hf",
+        "hc",
+        "ef"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/02655fcb2500735d56633323a7abd63c",
+    "sourceProblemId": "wqbot-02655fcb2500735d56633323a7abd63c",
+    "title": "#80340",
+    "puzzleType": "手筋",
+    "difficulty": "7K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T05:16:07.969Z",
+    "answerRole": "correct"
+  }
+}

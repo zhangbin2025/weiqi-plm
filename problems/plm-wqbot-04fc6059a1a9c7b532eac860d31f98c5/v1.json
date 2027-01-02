@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-04fc6059a1a9c7b532eac860d31f98c5",
+  "revision": 1,
+  "createdAt": "2027-01-02T02:19:00.846Z",
+  "difficultyKyu": 10,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_死活",
+    "source_rank_10K",
+    "concept_life_and_death"
+  ],
+  "designGoal": "V4 teacher-reviewed eye_making seed; PLM human retention pending. V4多标签补充：黑M6是做眼的先手准备点；后续K5、M5按次序接通黑棋，最终J6的四个正交邻点均属于同一黑棋块，形成真眼。该目标已由原V3教师审核确认；此补充只增加eye_making标签，不改写V3原有make_eyes/real_eye/eye_shape标签。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[ie][kd][if][kf][ig][le][je][jg][lg]AW[hh][mi][he][jd][hg][li][jh][kh][ih][kg][ld][lc][kb][hf][jc][hd])",
+  "answer": {
+    "moves": [
+      "mf",
+      "kc",
+      "ke",
+      "md",
+      "me"
+    ],
+    "explanation": "V4多标签补充：黑M6是做眼的先手准备点；后续K5、M5按次序接通黑棋，最终J6的四个正交邻点均属于同一黑棋块，形成真眼。该目标已由原V3教师审核确认；此补充只增加eye_making标签，不改写V3原有make_eyes/real_eye/eye_shape标签。"
+  },
+  "variations": [
+    {
+      "id": "wqbot-04fc6059a1a9c7b532eac860d31f98c5-v0001",
+      "purpose": "correct",
+      "moves": [
+        "mf",
+        "kc",
+        "ke",
+        "md",
+        "me"
+      ]
+    },
+    {
+      "id": "wqbot-04fc6059a1a9c7b532eac860d31f98c5-v0002",
+      "purpose": "incorrect",
+      "moves": [
+        "me",
+        "mg",
+        "mf",
+        "mh"
+      ]
+    },
+    {
+      "id": "wqbot-04fc6059a1a9c7b532eac860d31f98c5-v0003",
+      "purpose": "incorrect",
+      "moves": [
+        "mg",
+        "me",
+        "mf",
+        "md"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [],
+    "verifiedTags": [],
+    "candidateTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "modelAssessments": [],
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/04fc6059a1a9c7b532eac860d31f98c5",
+    "sourceProblemId": "wqbot-04fc6059a1a9c7b532eac860d31f98c5",
+    "title": "wqbot-04fc6059a1a9c7b532eac860d31f98c5",
+    "puzzleType": "死活",
+    "difficulty": "10K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T02:19:00.846Z",
+    "answerRole": "correct"
+  }
+}

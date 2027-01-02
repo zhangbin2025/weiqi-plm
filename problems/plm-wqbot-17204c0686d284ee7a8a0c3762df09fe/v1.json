@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_13K"
+    "source_rank_13K",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#50916。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ec]AW[fc]AB[bd]AB[ed]AW[fd]AW[ee]AW[ge](;C[正解图];B[de];W[ef]))",
@@ -50,15 +52,65 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "2 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:12:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[de] directly contacts the white group at ee and reduces that group's liberties. W[ef] is the only supplied opponent reply.",
+      "Reviewed the complete supplied line B[de]-W[ef]. The first move is a contact play that reduces liberties; the supplied continuation does not show a capture or final tactical resolution."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] is directly adjacent to the white group at ee.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] removes a liberty from the adjacent white group at ee.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

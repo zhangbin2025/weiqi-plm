@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_14K+"
+    "source_rank_14K+",
+    "挤",
+    "连接"
   ],
   "designGoal": "来源题型：棋理；原题：#65804。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[dc]AW[ec]AW[bd]AW[ed]AB[gd]AB[de]AB[fe]AW[ef]AW[gh](;C[正解图];B[ee];W[dd])(;C[变化图];B[ee];W[dd];B[cd];W[cc];B[ce];W[bc]))",
@@ -67,15 +69,65 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "2 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:挤",
+        "status": "passed",
+        "evidence": "2 moves reduced liberties of at least two adjacent enemy groups at once"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:12:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：连接",
+      "B[ee] is played between the two separate white groups at ed and ef, reducing liberties of both, while simultaneously joining the separate black groups at de and fe.",
+      "Reviewed the correct line B[ee]-W[dd] and the supplied longer alternative continuation. The initial move's squeeze and connection facts are present in both branches; the supplied lines do not justify claiming a final capture."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "连接"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "挤",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "B[ee] reduces liberties of both adjacent, previously separate white groups at ed and ef.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "连接",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "B[ee] joins the previously separate black groups at de and fe.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

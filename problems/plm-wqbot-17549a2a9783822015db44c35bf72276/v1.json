@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_13K"
+    "source_rank_13K",
+    "靠",
+    "延伸",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#69060。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[gc]AW[ed]AB[ge]AW[df]AW[ff]AB[gh](;C[正解图];B[gf]))",
@@ -48,15 +51,77 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:12:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：延伸、紧气",
+      "B[gf] extends the existing black group at ge, directly contacts W[ff], and reduces the adjacent white group's liberties.",
+      "Reviewed the only supplied correct move. The local extension, contact, and liberty reduction are verifiable; no continuation is supplied."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "延伸",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gf"
+        ],
+        "evidence": "B[gf] is directly adjacent to the white group at ff."
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gf"
+        ],
+        "evidence": "B[gf] extends the existing friendly group at ge."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gf"
+        ],
+        "evidence": "The adjacent white group loses a liberty after B[gf]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

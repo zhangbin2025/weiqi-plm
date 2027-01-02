@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "连接"
   ],
   "designGoal": "来源题型：棋理；原题：#54685。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ec]AB[fc]AW[ed]AW[fd]AB[gd]AB[fe](;C[正解图];B[gc]))",
@@ -48,15 +49,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:12:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "B[gc] joins the previously separate black groups at fc and gd into one connected group.",
+      "Reviewed the only supplied correct move. The connection is directly verifiable; no opponent reply is supplied."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连接",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gc"
+        ],
+        "evidence": "B[gc] bridges the previously separate friendly groups at fc and gd."
+      }
+    ]
   },
   "humanReview": {
     "events": []

@@ -57,6 +57,31 @@ describe("rule verification", () => {
     expect(result.status, JSON.stringify(result.checks)).toBe("passed");
   });
 
+  it("verifies a small-knight move from either 2-by-1 orientation", () => {
+    const horizontal = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]AB[dc][gf]PL[B])",
+      answer: { moves: ["ee"], explanation: "Black plays a small-knight move relative to both friendly stones." },
+      tags: ["小飞"],
+    });
+    expect(horizontal.checks.find((check) => check.id === "tag:小飞")?.status).toBe("passed");
+
+    const vertical = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]AB[cc]PL[B])",
+      answer: { moves: ["de"], explanation: "Black makes the rotated 2-by-1 small-knight move." },
+      tags: ["小飞"],
+    });
+    expect(vertical.checks.find((check) => check.id === "tag:小飞")?.status).toBe("passed");
+  });
+
+  it("does not classify a diagonal or straight extension as a small-knight move", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]AB[cc]PL[B])",
+      answer: { moves: ["dd"], explanation: "Black plays adjacent diagonally, not a small-knight move." },
+      tags: ["小飞"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:小飞")?.status).toBe("failed");
+  });
+
   it("verifies a two-space jump concept from board facts", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]AB[ed]PL[B])",

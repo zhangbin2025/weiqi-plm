@@ -29,7 +29,7 @@
     }
   ],
   "validation": {
-    "status": "pending",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -53,8 +53,8 @@
       },
       {
         "id": "tag:尖",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+        "status": "passed",
+        "evidence": "1 solver moves make a one-point diagonal extension from a friendly stone without an orthogonally adjacent friendly stone"
       },
       {
         "id": "tag:靠",

@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "modelVersion": "plm-concepts-729c56c835c8",
+  "evaluatedAt": "2027-01-02T01:03:39.411Z",
+  "dev": {
+    "problemCount": 24,
+    "perTag": [
+      {
+        "tag": "先手官子",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "切断",
+        "support": 1,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      {
+        "tag": "双打",
+        "support": 2,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      {
+        "tag": "尖",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "弃子",
+        "support": 1,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      {
+        "tag": "弃子引征",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "弃子换取连接",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "征子",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "打入",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "打劫",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "打吃",
+        "support": 13,
+        "predicted": 15,
+        "truePositive": 10,
+        "precision": 0.6666666666666666,
+        "recall": 0.7692307692307693,
+        "f1": 0.7142857142857142
+      },
+      {
+        "tag": "扳",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "挖",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "挤",
+        "support": 2,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      {
+        "tag": "提子",
+        "support": 6,
+        "predicted": 3,
+        "truePositive": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.16666666666666666,
+        "f1": 0.2222222222222222
+      },
+      {
+        "tag": "收气",
+        "support": 1,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      {
+        "tag": "直接提子",
+        "support": 1,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      {
+        "tag": "紧气",
+        "support": 14,
+        "predicted": 7,
+        "truePositive": 4,
+        "precision": 0.5714285714285714,
+        "recall": 0.2857142857142857,
+        "f1": 0.38095238095238093
+      },
+      {
+        "tag": "补断",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "连接",
+        "support": 3,
+        "predicted": 3,
+        "truePositive": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "f1": 0.3333333333333333
+      },
+      {
+        "tag": "连环打吃",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "逃出",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "长气",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "防止连接",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "靠",
+        "support": 6,
+        "predicted": 7,
+        "truePositive": 4,
+        "precision": 0.5714285714285714,
+        "recall": 0.6666666666666666,
+        "f1": 0.6153846153846153
+      }
+    ]
+  },
+  "challenge": {
+    "problemCount": 25,
+    "perTag": [
+      {
+        "tag": "先手官子",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "切断",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "双打",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "尖",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "弃子",
+        "support": 1,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      {
+        "tag": "弃子引征",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "弃子换取连接",
+        "support": 2,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      {
+        "tag": "征子",
+        "support": 1,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      {
+        "tag": "打入",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "打劫",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "打吃",
+        "support": 9,
+        "predicted": 15,
+        "truePositive": 4,
+        "precision": 0.26666666666666666,
+        "recall": 0.4444444444444444,
+        "f1": 0.33333333333333337
+      },
+      {
+        "tag": "扳",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "挖",
+        "support": 1,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      {
+        "tag": "挤",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "提子",
+        "support": 1,
+        "predicted": 5,
+        "truePositive": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": null
+      },
+      {
+        "tag": "收气",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "直接提子",
+        "support": 1,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      {
+        "tag": "紧气",
+        "support": 12,
+        "predicted": 7,
+        "truePositive": 1,
+        "precision": 0.14285714285714285,
+        "recall": 0.08333333333333333,
+        "f1": 0.10526315789473685
+      },
+      {
+        "tag": "补断",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "连接",
+        "support": 5,
+        "predicted": 4,
+        "truePositive": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": null
+      },
+      {
+        "tag": "连环打吃",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "逃出",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "长气",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "防止连接",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "tag": "靠",
+        "support": 11,
+        "predicted": 8,
+        "truePositive": 5,
+        "precision": 0.625,
+        "recall": 0.45454545454545453,
+        "f1": 0.5263157894736842
+      }
+    ]
+  },
+  "qualification": "metrics are internal diagnostics only; ChatGPT must review actual per-problem outputs before good/bad assessment"
+}

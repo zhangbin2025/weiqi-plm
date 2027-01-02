@@ -1,112 +1,101 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T00:01:40.575Z",
-  "sourceCommit": "f33791ae5e84bef85042d43eeef6c9d396c1bf70",
-  "sourceProblemCount": 100,
-  "readableProblemCount": 100,
+  "generatedAt": "2027-01-02T00:08:09.649Z",
+  "sourceCommit": "5365c3d301b20059933091626932c3f005c6e3f5",
+  "sourceProblemCount": 113,
+  "readableProblemCount": 113,
   "teacherReview": {
-    "approved": 81,
-    "needs_revision": 4,
-    "pending": 15
+    "approved": 27,
+    "needs_revision": 3,
+    "pending": 83
   },
   "knowledgePointTags": [
-    "concept_capturing_race",
-    "concept_go_principles",
-    "concept_life_and_death",
-    "concept_tesuji"
+    "切断",
+    "打劫",
+    "打吃",
+    "提子",
+    "直接提子",
+    "紧气",
+    "连接",
+    "逃出",
+    "长气",
+    "防止连接",
+    "靠"
   ],
   "modelVersions": [],
   "selectedModelVersion": null,
   "globalKnowledgePoints": [
     {
-      "tag": "concept_capturing_race",
-      "problemCount": 2,
+      "tag": "切断",
+      "problemCount": 1,
       "modelStats": {}
     },
     {
-      "tag": "concept_go_principles",
-      "problemCount": 15,
+      "tag": "打劫",
+      "problemCount": 1,
       "modelStats": {}
     },
     {
-      "tag": "concept_life_and_death",
-      "problemCount": 18,
+      "tag": "打吃",
+      "problemCount": 4,
       "modelStats": {}
     },
     {
-      "tag": "concept_tesuji",
-      "problemCount": 46,
+      "tag": "提子",
+      "problemCount": 1,
+      "modelStats": {}
+    },
+    {
+      "tag": "直接提子",
+      "problemCount": 4,
+      "modelStats": {}
+    },
+    {
+      "tag": "紧气",
+      "problemCount": 11,
+      "modelStats": {}
+    },
+    {
+      "tag": "连接",
+      "problemCount": 12,
+      "modelStats": {}
+    },
+    {
+      "tag": "逃出",
+      "problemCount": 1,
+      "modelStats": {}
+    },
+    {
+      "tag": "长气",
+      "problemCount": 1,
+      "modelStats": {}
+    },
+    {
+      "tag": "防止连接",
+      "problemCount": 1,
+      "modelStats": {}
+    },
+    {
+      "tag": "靠",
+      "problemCount": 6,
       "modelStats": {}
     }
   ],
   "datasets": [
     {
       "id": "train",
-      "problemCount": 48,
-      "knowledgePoints": [
-        {
-          "tag": "concept_go_principles",
-          "problemCount": 5,
-          "modelStats": {}
-        },
-        {
-          "tag": "concept_life_and_death",
-          "problemCount": 11,
-          "modelStats": {}
-        },
-        {
-          "tag": "concept_tesuji",
-          "problemCount": 32,
-          "modelStats": {}
-        }
-      ]
+      "problemCount": 0,
+      "knowledgePoints": []
     },
     {
       "id": "dev",
-      "problemCount": 16,
-      "knowledgePoints": [
-        {
-          "tag": "concept_go_principles",
-          "problemCount": 5,
-          "modelStats": {}
-        },
-        {
-          "tag": "concept_life_and_death",
-          "problemCount": 3,
-          "modelStats": {}
-        },
-        {
-          "tag": "concept_tesuji",
-          "problemCount": 8,
-          "modelStats": {}
-        }
-      ]
+      "problemCount": 0,
+      "knowledgePoints": []
     },
     {
       "id": "challenge",
-      "problemCount": 17,
-      "knowledgePoints": [
-        {
-          "tag": "concept_capturing_race",
-          "problemCount": 2,
-          "modelStats": {}
-        },
-        {
-          "tag": "concept_go_principles",
-          "problemCount": 5,
-          "modelStats": {}
-        },
-        {
-          "tag": "concept_life_and_death",
-          "problemCount": 4,
-          "modelStats": {}
-        },
-        {
-          "tag": "concept_tesuji",
-          "problemCount": 6,
-          "modelStats": {}
-        }
-      ]
+      "problemCount": 0,
+      "knowledgePoints": []
     }
   ]
 }

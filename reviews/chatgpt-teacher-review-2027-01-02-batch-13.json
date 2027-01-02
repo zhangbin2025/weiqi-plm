@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-13",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T00:53:30.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "4f1e311fb95ae043f61ed348f4c062f0f9b7dac5",
+  "reviewedCount": 10,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-01f75df3aabb0fa74abeede3294e05bb",
+      "verdict": "uncertain",
+      "primaryConcept": "待进一步判定",
+      "secondaryConcepts": [],
+      "tags": [],
+      "evidence": [
+        "B[hd] is a local contact/shape move adjacent to one white and one black group, but the supplied one-move line does not establish whether the intended tesuji is a clamp, cut, or connection. No fine-grained tag is assigned by guess."
+      ],
+      "variationReview": "Reviewed the correct one-move line and both supplied incorrect branches independently; the short alternatives do not establish the strategic distinction."
+    },
+    {
+      "problemId": "plm-wqbot-00ef799001f9dc0d6de9a21890239f2e",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "紧气",
+        "对杀"
+      ],
+      "tags": [
+        "打吃",
+        "紧气"
+      ],
+      "evidence": [
+        "B[id] puts a white group in atari. After W[ic] captures one black stone, B[ie] and later B[ha] continue to create atari pressure in the capturing race. The concrete technique is repeated liberty forcing, not an immediate capture."
+      ],
+      "variationReview": "Reviewed both correct orderings B[id]-W[ic]-B[ie]-W[hc]-B[ha] and B[ie]-W[ic]-B[id]-W[hc]-B[ha], plus all three failed branches separately."
+    },
+    {
+      "problemId": "plm-wqbot-08d4a4fcafb6f385527dc57253dc083b",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [
+        "靠"
+      ],
+      "tags": [
+        "连接",
+        "靠"
+      ],
+      "evidence": [
+        "B[ed] is played in contact with the adjacent white group while joining two previously separate black groups around the local gap. It is a connection/shape-repair move, not a capture."
+      ],
+      "variationReview": "Reviewed the correct one-move line and the failed B[ee]-W[ed] branch independently. The failed move does not make the same connection."
+    },
+    {
+      "problemId": "plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d",
+      "verdict": "approved",
+      "primaryConcept": "先手官子",
+      "secondaryConcepts": [
+        "打吃",
+        "弃子"
+      ],
+      "tags": [
+        "先手官子",
+        "打吃",
+        "弃子"
+      ],
+      "evidence": [
+        "B[fh] is a forcing endgame play that puts an adjacent white group in atari, although the black stone itself is vulnerable and is captured by W[gh]. B[ei] then creates a second forcing atari before W[ii]. The key is preserving sente through a forcing endgame exchange."
+      ],
+      "variationReview": "Reviewed the correct four-move line and the supplied alternative and failed branches separately. The label is limited to the forcing atari exchange; no territory count is inferred."
+    },
+    {
+      "problemId": "plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f",
+      "verdict": "approved",
+      "primaryConcept": "弃子",
+      "secondaryConcepts": [
+        "打吃"
+      ],
+      "tags": [
+        "弃子",
+        "打吃"
+      ],
+      "evidence": [
+        "B[fb] puts the adjacent white group in atari; W[fa] captures the offered black stone. The correct branch is a forcing sacrifice in a capturing race, not a direct capture by Black."
+      ],
+      "variationReview": "Reviewed the correct B[fb]-W[fa] line and both failed alternatives independently. The failed first moves do not reproduce the same atari/sacrifice sequence."
+    },
+    {
+      "problemId": "plm-wqbot-0313c15f476bcc97c4e7440f71555393",
+      "verdict": "uncertain",
+      "primaryConcept": "待进一步判定",
+      "secondaryConcepts": [],
+      "tags": [],
+      "evidence": [
+        "White to play: W[jc]-B[he]-W[jd]. The line changes the edge group's shape and liberties but the supplied alternatives are too short to establish whether the intended result is unconditional life, eye-making, or a ko. No specific life-and-death tag is assigned without that proof."
+      ],
+      "variationReview": "Reviewed the correct line and both alternative continuations separately. The alternatives do not establish a complete life/death outcome."
+    },
+    {
+      "problemId": "plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07",
+      "verdict": "approved",
+      "primaryConcept": "挖",
+      "secondaryConcepts": [
+        "靠"
+      ],
+      "tags": [
+        "挖",
+        "靠"
+      ],
+      "evidence": [
+        "B[ef] wedges into the white formation around ed/ee and creates a forcing local sequence. W[de], B[dg], W[eg], B[ff] are evaluated as one sequence; the move is a shape-breaking wedge (挖), not an unsupported capture claim."
+      ],
+      "variationReview": "Reviewed the correct five-move sequence and all three supplied alternative branches independently. The alternatives begin at different candidate points and do not establish the same wedge sequence."
+    },
+    {
+      "problemId": "plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b",
+      "verdict": "approved",
+      "primaryConcept": "弃子引征",
+      "secondaryConcepts": [
+        "打吃"
+      ],
+      "tags": [
+        "弃子引征",
+        "打吃"
+      ],
+      "evidence": [
+        "B[ha] is a vulnerable forcing placement; W[if] captures one black stone, after which B[ic] puts a white group into atari. The sequence uses the sacrifice to create a subsequent forcing liberty threat."
+      ],
+      "variationReview": "Reviewed the correct line B[ha]-W[if]-B[ic] and both failed alternatives independently."
+    },
+    {
+      "problemId": "plm-wqbot-05d876be715b4c039ab97fce61c7e694",
+      "verdict": "uncertain",
+      "primaryConcept": "待进一步判定",
+      "secondaryConcepts": [],
+      "tags": [],
+      "evidence": [
+        "B[fd] creates an atari threat and W[dd] responds by connecting several white groups, but the final B[gf] does not establish a clear capture or life/death result in the supplied line. The precise intended concept cannot be separated from generic liberty pressure with the available continuation."
+      ],
+      "variationReview": "Reviewed the correct three-move line and both supplied alternative branches. No specific fine-grained tag is assigned."
+    },
+    {
+      "problemId": "plm-wqbot-2806e239d59310b351cd7b837416c28a",
+      "verdict": "approved",
+      "primaryConcept": "弃子换取连接",
+      "secondaryConcepts": [
+        "连接"
+      ],
+      "tags": [
+        "弃子换取连接",
+        "连接"
+      ],
+      "evidence": [
+        "B[gd] is a forcing local placement; W[fc] captures one black stone, then B[gc] joins two previously separate black groups. The key is the exchange of a local stone for a strategic connection."
+      ],
+      "variationReview": "Reviewed the correct line B[gd]-W[fc]-B[gc], the longer alternative continuation, and the failed B[fc]-W[gd] branch separately."
+    }
+  ]
+}

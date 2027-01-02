@@ -22,7 +22,7 @@ from training.v4_purpose_model import (
 )
 
 SPLITS = ("train", "dev", "challenge")
-TRAINING_ALGORITHM_VERSION = "plm-v4-purpose-partial-role-v2-default-thresholds"
+TRAINING_ALGORITHM_VERSION = "plm-v4-purpose-regularized-v3-default-thresholds"
 
 
 def read_rows(directory: Path):
@@ -396,6 +396,10 @@ def main():
     parser.add_argument("--epochs", type=int, default=200)
     parser.add_argument("--patience", type=int, default=25)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--hidden", type=int, default=16)
+    parser.add_argument("--dropout", type=float, default=0.4)
+    parser.add_argument("--learning-rate", type=float, default=0.001)
+    parser.add_argument("--weight-decay", type=float, default=0.05)
     args = parser.parse_args()
     rows = read_rows(args.dataset_dir)
     concepts = sorted({
@@ -418,10 +422,10 @@ def main():
         "seed": args.seed,
         "epochs": args.epochs,
         "patience": args.patience,
-        "hidden": 32,
-        "dropout": 0.25,
-        "learningRate": 0.003,
-        "weightDecay": 0.01,
+        "hidden": args.hidden,
+        "dropout": args.dropout,
+        "learningRate": args.learning_rate,
+        "weightDecay": args.weight_decay,
         "batchSize": 8,
         "decisionThresholds": {"conceptRole": 0.5, "conceptPresence": 0.5},
     }
@@ -441,8 +445,8 @@ def main():
         torch.backends.mkldnn.deterministic = True
         torch.backends.mkldnn.enabled = False
     device = torch.device("cpu")
-    model = GoPurposeUnderstandingV4(len(concepts)).to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=0.003, weight_decay=0.01)
+    model = GoPurposeUnderstandingV4(len(concepts), hidden=args.hidden, dropout=args.dropout).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate, weight_decay=args.weight_decay)
 
     branch_counts = Counter(row["problemId"] for row in rows["train"])
     sample_weights = torch.tensor([1.0 / branch_counts[row["problemId"]] for row in rows["train"]], dtype=torch.float32, device=device)

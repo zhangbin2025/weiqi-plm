@@ -203,6 +203,24 @@ describe("rule verification", () => {
     expect(result.checks.find((check) => check.id === "tag:小尖")?.status).toBe("failed");
   });
 
+  it("verifies a hane that turns around an enemy group while connected to a friendly chain", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AW[cd][dd][ed][cg][dg]AB[ce][cf][ef])",
+      answer: { moves: ["ee"], explanation: "Black turns around the connected white group while remaining connected to its own chain." },
+      tags: ["扳"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:扳")?.status).toBe("passed");
+  });
+
+  it("does not classify a plain contact as a hane without a diagonal enemy stone", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AW[ed]AB[ef])",
+      answer: { moves: ["ee"], explanation: "This is a contact move without a turning shape." },
+      tags: ["扳"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:扳")?.status).toBe("failed");
+  });
+
   it("verifies a teacher-tagged capture in a cited variation beyond the primary answer", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AW[fb]AW[gb]AB[dc]AB[fc]AW[gc]AB[fd]AW[gd]AW[hd]AW[fe]AB[ge]AW[he]AB[gf]AB[hf]AB[gg](;C[正解图];B[ee])(;C[变化图];B[ee];W[ff];B[eg])(;C[变化图];B[ee];W[ff];B[eg];W[ed];B[ec];W[ef];B[df];W[de];B[fg])(;C[失败图];B[ef];W[ce]))",

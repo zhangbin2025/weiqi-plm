@@ -120,6 +120,32 @@ describe("rule verification", () => {
     expect(result.checks.find((check) => check.id === "tag:弃子")?.status).toBe("failed");
   });
 
+  it("verifies a teacher-tagged capture in a cited variation beyond the primary answer", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AW[fb]AW[gb]AB[dc]AB[fc]AW[gc]AB[fd]AW[gd]AW[hd]AW[fe]AB[ge]AW[he]AB[gf]AB[hf]AB[gg](;C[正解图];B[ee])(;C[变化图];B[ee];W[ff];B[eg])(;C[变化图];B[ee];W[ff];B[eg];W[ed];B[ec];W[ef];B[df];W[de];B[fg])(;C[失败图];B[ef];W[ce]))",
+      answer: { moves: ["ee"], explanation: "The primary answer is one move; the cited continuation contains the verified capture." },
+      tags: ["提子"],
+      variations: [
+        { id: "variation-0001", purpose: "correct", moves: ["ee"] },
+        { id: "variation-0002", purpose: "alternative", moves: ["ee", "ff", "eg"] },
+        { id: "variation-0003", purpose: "alternative", moves: ["ee", "ff", "eg", "ed", "ec", "ef", "df", "de", "fg"] },
+        { id: "variation-0004", purpose: "incorrect", moves: ["ef", "ce"] },
+      ],
+      teacherReview: {
+        tagEvidence: [{
+          tag: "提子",
+          role: "supporting",
+          variationId: "variation-0003",
+          moveIndices: [8],
+          points: ["fg"],
+          evidence: "B[fg] captures the surrounding white group in the cited long branch.",
+        }],
+      },
+    });
+    expect(result.checks.find((check) => check.id === "tag:提子")?.status).toBe("passed");
+    expect(result.checks.find((check) => check.id === "tag:提子")?.evidence).toContain("variation-0003");
+  });
+
   it("verifies repeated atari pressure across a full alternating sequence", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cc]AW[bd]AW[be]AB[ce]AB[de]AB[af]AB[bf]AW[cf]AW[df]AW[ef]AW[bg]AB[cg]AB[dg]AB[eg]AB[fg]AW[bh]AW[ch]AW[dh]AW[eh])",

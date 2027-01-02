@@ -31,6 +31,11 @@ describe("published PLM V4 Purpose artifact", () => {
         problemId: "plm-v4-runtime-smoke",
       });
       expect(result.understanding["verifiedVariationFacts"]).toHaveLength(1);
+      const analyses = result.understanding["variationAnalyses"] as Array<Record<string, unknown>>;
+      expect(analyses).toHaveLength(1);
+      expect(analyses[0]?.["modelHypothesis"]).toMatchObject({
+        variationOutcome: expect.stringMatching(/^(works|fails)$/),
+      });
     } finally {
       await plm.dispose();
     }

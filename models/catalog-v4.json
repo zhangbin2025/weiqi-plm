@@ -24,7 +24,8 @@
       "challengeStatus": "evaluated",
       "generalizationQualified": false,
       "promotionStatus": "experimental-not-qualified",
-      "modelSha256": "340fff58383ea87bbe08d326f52bd0c278de150a3d42a1f920a4fc4c4d772f26"
+      "modelSha256": "340fff58383ea87bbe08d326f52bd0c278de150a3d42a1f920a4fc4c4d772f26",
+      "usagePolicy": "comparison-only; never use as a teacher-label source or PLM training input"
     }
   ]
 }

@@ -111,14 +111,61 @@ describe("rule verification", () => {
     expect(result.checks.find((check) => check.id === "tag:escape")?.evidence).toContain("extended a friendly group");
   });
 
-  it("does not claim a rule concept is verified when no verifier exists", () => {
+  it("keeps unsupported dynamic concepts pending without blocking legal dataset eligibility", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]PL[B])",
       answer: { moves: ["dd"], explanation: "Test move." },
       tags: ["eye_making"],
     });
-    expect(result.status).toBe("pending");
+    expect(result.status).toBe("passed");
     expect(result.checks.at(-1)?.status).toBe("pending");
+  });
+
+  it("verifies Chinese teacher labels for atari, pressure, contact and connection", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]AB[dc][de]AW[dd]PL[B])",
+      answer: { moves: ["dd"], explanation: "Black connects two friendly groups and puts the white stone in atari." },
+      tags: ["连接", "打吃", "靠", "紧气"],
+    });
+    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
+    expect(result.checks.filter((check) => check.id.startsWith("tag:")).every((check) => check.status === "passed")).toBe(true);
+  });
+
+  it("verifies a two-space jump concept from board facts", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]AB[ed]PL[B])",
+      answer: { moves: ["eb"], explanation: "Black makes a two-space jump." },
+      tags: ["二间跳"],
+    });
+    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
+  });
+
+  it("verifies simple ko and snapback sequences", () => {
+    const ko = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[fa][eb]AW[ca][ea][db])",
+      answer: { moves: ["da"], explanation: "Black takes a stone and creates a ko." },
+      tags: ["打劫"],
+    });
+    expect(ko.status, JSON.stringify(ko.checks)).toBe("passed");
+    const snapback = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[de][ee][cf][ff][fg][eh][fh]AW[fe][ge][ef][gf][cg][eg][gg][dh][gh])",
+      answer: { moves: ["dg", "df", "dg"], explanation: "Black sacrifices one stone and recaptures three white stones." },
+      tags: ["倒脱靴"],
+      variations: [{ id: "snapback", purpose: "correct", moves: ["dg", "df", "dg"] }],
+    });
+    expect(snapback.status, JSON.stringify(snapback.checks)).toBe("passed");
+    expect(snapback.checks.find((check) => check.id === "tag:倒脱靴")?.status).toBe("passed");
+  });
+
+  it("rejects a branch that plays on a root setup stone", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[dg])",
+      answer: { moves: ["aa"], explanation: "A legal answer move." },
+      tags: ["imported_from_weiqi_bot"],
+      variations: [{ id: "occupied", purpose: "incorrect", moves: ["ce", "df", "cf", "dg", "cg"] }],
+    });
+    expect(result.status).toBe("failed");
+    expect(result.checks.find((check) => check.id === "variation:occupied:legal")?.evidence).toContain("occupied point");
   });
 
   it("rejects an illegal suicide answer", () => {

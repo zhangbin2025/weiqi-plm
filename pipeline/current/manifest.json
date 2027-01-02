@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "6080d2ea65bc2fbb82fc14c380bdeea060aa51e9",
-  "workflowRunId": "53266944892",
-  "snapshotPath": "pipeline/runs/53266944892",
+  "sourceCommit": "727e8c7d48afe404b20d9b16e20d97bd856cb117",
+  "workflowRunId": "53267368550",
+  "snapshotPath": "pipeline/runs/53267368550",
   "modelVersion": "plm-concepts-6ecaa3cc3620",
   "comparisonModels": {
     "evolutionV4": {
@@ -45,7 +45,7 @@
     },
     "model-inference.jsonl": {
       "recordCount": 115,
-      "sha256": "c3d85e66503ce29f818c966fc4bc635ce8f7c2f571c3f213441bc41fb98c8e26"
+      "sha256": "633207d3b7bb6dac13a6cf9496db595a82094638f6ecbb50c646a3d288c672c2"
     },
     "evaluation-references.jsonl": {
       "recordCount": 115,

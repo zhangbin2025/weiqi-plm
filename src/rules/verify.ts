@@ -225,9 +225,15 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
     compensationMoveIndices: number[];
   }[] = [];
   const solverColor = baseToPlay;
-  let firstMove: Move | undefined;
-  let firstMoveWasCaptured = false;
+  let previousOpponentCapture: { moveIndex: number; move: Move } | undefined;
   let previousAnswerBoard: GoBoard | undefined;
+  for (const group of board.groups(solverColor).filter((candidate) => candidate.liberties.length === 1)) {
+    vulnerableSolverGroups.push({
+      moveIndex: -1,
+      stones: group.stones.map((stone) => ({ ...stone })),
+      forcingKinds: [],
+    });
+  }
   try {
     for (const [moveIndex, coordinate] of problem.answer.moves.entries()) {
       if (!/^[a-s]{2}$/.test(coordinate)) throw new Error("invalid answer coordinate: " + coordinate);
@@ -281,11 +287,14 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       if (jumpBefore) jumpFacts++;
       if (move.color === solverColor && smallKnightBefore) smallKnightFacts++;
       if (isSimpleKo(board, move, result.board, result.captured)) koFacts++;
-      if (moveIndex === 1 && firstMove) {
-        firstMoveWasCaptured = result.captured.some((point) => samePoint(point, firstMove!));
+      if (move.color === solverColor && previousOpponentCapture
+          && previousOpponentCapture.moveIndex === moveIndex - 1
+          && result.captured.some((point) => samePoint(point, previousOpponentCapture!.move))) {
+        snapbackFacts++;
       }
-      if (moveIndex === 2 && firstMoveWasCaptured && firstMove
-          && samePoint(move, firstMove) && result.captured.length > 1) snapbackFacts++;
+      previousOpponentCapture = move.color !== solverColor && result.captured.length > 0
+        ? { moveIndex, move }
+        : undefined;
       const forcingKinds = new Set<string>();
       if (newAtariGroups.length > 0) forcingKinds.add("atari");
       if (reducedEnemyGroups.length > 0) forcingKinds.add("pressure");
@@ -336,7 +345,6 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
           if (capturedCandidates.includes(vulnerableSolverGroups[index]!)) vulnerableSolverGroups.splice(index, 1);
         }
       }
-      if (moveIndex === 0) firstMove = move;
       board = result.board;
       toPlay = toPlay === "B" ? "W" : "B";
     }
@@ -368,7 +376,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       case "squeeze": passed = squeezeFacts > 0; evidence = `${squeezeFacts} moves reduced liberties of at least two adjacent enemy groups at once`; break;
       case "contact": passed = contactFacts > 0; evidence = `${contactFacts} answer moves were played in direct contact with an enemy group`; break;
       case "ko": passed = koFacts > 0; evidence = `${koFacts} answer moves create a simple ko recapture shape`; break;
-      case "snapback": passed = snapbackFacts > 0; evidence = `${snapbackFacts} answer sequences sacrifice a stone and immediately recapture a larger group`; break;
+      case "snapback": passed = snapbackFacts > 0; evidence = `${snapbackFacts} sequences immediately recapture the opponent's capturing stone after it captures a solver group`; break;
       case "jump": passed = jumpFacts > 0; evidence = `${jumpFacts} answer moves make a two-space jump from an existing friendly stone`; break;
       case "smallKnight": passed = smallKnightFacts > 0; evidence = `${smallKnightFacts} answer moves use a 2-by-1 knight-move offset from an existing friendly stone`; break;
       case "captureOrPressure": passed = captures > 0 || pressureFacts > 0; evidence = `${captures} stones captured; ${pressureFacts} moves reduced adjacent enemy liberties`; break;
@@ -404,7 +412,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
         passed = qualified.length > 0;
         pending = !passed;
         const details = sacrificeEvents.map((event) =>
-          `solver move ${event.solverMoveIndex} lost ${event.groupSize} stone(s) to opponent move ${event.captureMoveIndex}; initial=[${[...event.initialForcingKinds].join(",")}]; compensation=[${[...event.compensationKinds].join(",")}] at [${event.compensationMoveIndices.join(",")}]`);
+          `${event.solverMoveIndex < 0 ? "root position" : `solver move ${event.solverMoveIndex}`} lost ${event.groupSize} stone(s) to opponent move ${event.captureMoveIndex}; initial=[${[...event.initialForcingKinds].join(",")}]; compensation=[${[...event.compensationKinds].join(",")}] at [${event.compensationMoveIndices.join(",")}]`);
         evidence = hasCapturedSolverGroup
           ? `${sacrificeEvents.length} vulnerable solver group(s) were captured; ${qualified.length} had compensation matching ${concept}: ${details.join("; ")}`
           : `no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=${vulnerableSolverGroups.length}; intentional sacrifice remains unproven`;

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "f0af64a0e3f71f3907899006d5d77f8498deb862",
-  "workflowRunId": "53254087894",
-  "snapshotPath": "pipeline/runs/53254087894",
-  "modelVersion": "plm-concepts-6adc9603da69",
+  "sourceCommit": "f874699de5aca6590449a49c69110a027715385b",
+  "workflowRunId": "53254159374",
+  "snapshotPath": "pipeline/runs/53254159374",
+  "modelVersion": "plm-concepts-ce2e289db872",
   "comparisonModels": {
     "evolutionV4": {
       "available": false,
@@ -11,11 +11,11 @@
       "errorCount": 0
     }
   },
-  "sourceProblemCount": 380,
+  "sourceProblemCount": 381,
   "reviewedProblemCount": 358,
   "orphanedReviewRecordCount": 0,
   "orphanedReviewProblemIds": [],
-  "evaluationReferenceProblemCount": 56,
+  "evaluationReferenceProblemCount": 42,
   "ruleTestCaseCount": 787,
   "inferenceContainsTeacherLabels": false,
   "artifacts": {
@@ -33,23 +33,23 @@
     },
     "training-samples.jsonl": {
       "recordCount": 268,
-      "sha256": "5358c675c06a2ba0ea01c37351af9aca61e1764df09594b26b6edae2f0abab37"
+      "sha256": "3d6bb28897ea98b88719729286ef284470835413843ddc8adfdd813e97f7c786"
     },
     "rule-checks.jsonl": {
-      "recordCount": 2824,
-      "sha256": "25d6b04b0888de98c596d668a41efbc59f08296ad09eba26352b893ed0d60aca"
+      "recordCount": 2831,
+      "sha256": "15bb6c9647bd3facec9d49a9a6a8807c63b869224e8c6ac0c87cabc196f6acee"
     },
     "rule-test-cases.jsonl": {
       "recordCount": 787,
       "sha256": "4cd7ed922d4e6fc702c578cb0eea962f9278499a72a448244c4b66839adb67a4"
     },
     "model-inference.jsonl": {
-      "recordCount": 56,
-      "sha256": "285c9c27748db2cffeab3fea24181ee0d90c5764539c7e8bf18bbe807e08e2e2"
+      "recordCount": 42,
+      "sha256": "535100ad23259d302effc4ab682b3e2fa8f94cb0b6ab693b04cd1e1c2047f52e"
     },
     "evaluation-references.jsonl": {
-      "recordCount": 56,
-      "sha256": "8e3f58fc3d440fbecf656d5a01c2f5b69d743cc47658fc355d9ce73259775d9b"
+      "recordCount": 42,
+      "sha256": "c256a6dea3e13849129aca12d621d628c4eb3efdaa9ba8f9cbfd103aaf23df35"
     },
     "evolution-v4-inference.jsonl": {
       "recordCount": 0,

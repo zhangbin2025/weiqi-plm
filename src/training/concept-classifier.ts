@@ -11,6 +11,22 @@ export const CONCEPT_FEATURE_NAMES = [
   "adjacent_empty_points", "adjacent_friendly_groups", "adjacent_enemy_groups",
   "captured_stones", "resulting_liberties", "resulting_group_size",
   "new_atari_groups", "connected_friendly_groups",
+  "sequence_answer_move_count", "sequence_answer_capture_count",
+  "sequence_answer_atari_events", "sequence_answer_connection_events",
+  "sequence_answer_pressure_events", "sequence_answer_squeeze_events",
+  "sequence_answer_contact_events", "sequence_answer_escape_events",
+  "sequence_answer_jump_events", "sequence_answer_mean_own_liberties",
+  "sequence_answer_min_own_liberties", "sequence_answer_mean_own_group_size",
+  "sequence_answer_opponent_response_moves", "correct_branch_count",
+  "incorrect_branch_count", "alternative_branch_count",
+  "correct_mean_capture_count", "incorrect_mean_capture_count",
+  "correct_mean_atari_events", "incorrect_mean_atari_events",
+  "correct_mean_pressure_events", "incorrect_mean_pressure_events",
+  "correct_mean_connection_events", "incorrect_mean_connection_events",
+  "correct_minus_incorrect_captures", "correct_minus_incorrect_atari",
+  "correct_minus_incorrect_pressure", "correct_minus_incorrect_connection",
+  "answer_matches_correct_branch", "distinct_correct_first_moves",
+  "distinct_incorrect_first_moves",
 ] as const;
 
 export interface ConceptExample {
@@ -22,7 +38,7 @@ export interface ConceptExample {
 
 export interface ConceptClassifierModel {
   schemaVersion: 1;
-  modelType: "multilabel-go-concept-classifier";
+  modelType: "multilabel-go-concept-sequence-classifier";
   modelVersion: string;
   featureNames: string[];
   concepts: string[];
@@ -87,6 +103,166 @@ function mean(values: number[]): number {
   return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 0;
 }
 
+interface SequenceSummary {
+  moveCount: number;
+  captures: number;
+  atariEvents: number;
+  connectionEvents: number;
+  pressureEvents: number;
+  squeezeEvents: number;
+  contactEvents: number;
+  escapeEvents: number;
+  jumpEvents: number;
+  meanOwnLiberties: number;
+  minOwnLiberties: number;
+  meanOwnGroupSize: number;
+  opponentResponseMoves: number;
+}
+
+function samePoint(left: Point, right: Point): boolean {
+  return left.x === right.x && left.y === right.y;
+}
+
+function summarizeSequence(
+  startBoard: GoBoard,
+  firstPlayer: StoneColor,
+  moves: string[],
+): SequenceSummary {
+  let board = startBoard;
+  let toPlay = firstPlayer;
+  let captures = 0, atariEvents = 0, connectionEvents = 0;
+  let pressureEvents = 0, squeezeEvents = 0, contactEvents = 0;
+  let escapeEvents = 0, jumpEvents = 0, opponentResponseMoves = 0;
+  const ownLiberties: number[] = [];
+  const ownGroupSizes: number[] = [];
+  for (const [moveIndex, raw] of moves.entries()) {
+    if (!/^[a-s]{2}$/.test(raw)) throw new Error("variation has an invalid move coordinate");
+    const point = { x: raw.charCodeAt(0) - 97, y: raw.charCodeAt(1) - 97 };
+    if (!board.isOnBoard(point) || board.get(point) !== null) throw new Error("variation contains an occupied or off-board move");
+    const enemy: StoneColor = toPlay === "B" ? "W" : "B";
+    const enemyBefore = board.groups(enemy);
+    const adjacentEnemyBefore = enemyBefore.filter((group) =>
+      group.stones.some((stone) => Math.abs(stone.x - point.x) + Math.abs(stone.y - point.y) === 1));
+    const endangeredFriendly = board.groups(toPlay).filter((group) =>
+      group.liberties.length === 1 && samePoint(group.liberties[0]!, point));
+    const jumpBefore = isTwoSpaceJump(board, point);
+    const result = board.play({ ...point, color: toPlay });
+    const enemyAfter = result.board.groups(enemy);
+    const newAtari = enemyAfter.filter((group) => group.liberties.length === 1
+      && enemyBefore.some((previous) => previous.liberties.length > 1
+        && previous.stones.some((stone) => group.stones.some((after) => samePoint(stone, after)))));
+    const reducedEnemy = adjacentEnemyBefore.filter((group) => {
+      const surviving = group.stones.find((stone) => result.board.get(stone) === enemy);
+      return surviving ? result.board.groupAt(surviving).liberties.length < group.liberties.length : false;
+    });
+    captures += result.captured.length;
+    atariEvents += newAtari.length;
+    if (result.connectedGroupsBefore.length >= 2) connectionEvents++;
+    if (reducedEnemy.length > 0) pressureEvents++;
+    if (reducedEnemy.length >= 2) squeezeEvents++;
+    if (adjacentEnemyBefore.length > 0) contactEvents++;
+    if (endangeredFriendly.length > 0 && result.captured.length === 0
+        && result.board.groupAt(point).liberties.length > 1) escapeEvents++;
+    if (jumpBefore) jumpEvents++;
+    const ownAfter = result.board.groupAt(point);
+    ownLiberties.push(ownAfter.liberties.length);
+    ownGroupSizes.push(ownAfter.stones.length);
+    if (moveIndex % 2 === 1) opponentResponseMoves++;
+    board = result.board;
+    toPlay = toPlay === "B" ? "W" : "B";
+  }
+  return {
+    moveCount: moves.length,
+    captures,
+    atariEvents,
+    connectionEvents,
+    pressureEvents,
+    squeezeEvents,
+    contactEvents,
+    escapeEvents,
+    jumpEvents,
+    meanOwnLiberties: mean(ownLiberties),
+    minOwnLiberties: ownLiberties.length ? Math.min(...ownLiberties) : 0,
+    meanOwnGroupSize: mean(ownGroupSizes),
+    opponentResponseMoves,
+  };
+}
+
+function meanMetric(rows: SequenceSummary[], key: keyof SequenceSummary): number {
+  return rows.length ? mean(rows.map((row) => Number(row[key]))) : 0;
+}
+
+function extractSequenceFeatures(sample: TrainingSample, board: GoBoard, toPlay: StoneColor): number[] {
+  const answer = summarizeSequence(board, toPlay, sample.target.moves);
+  const byPurpose = (purpose: string) => {
+    const seen = new Set<string>();
+    return sample.input.variations
+      .filter((variation) => variation.purpose === purpose && variation.moves.length > 0)
+      .filter((variation) => {
+        const key = variation.moves.join(",");
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .map((variation) => summarizeSequence(board, toPlay, variation.moves));
+  };
+  const correct = byPurpose("correct");
+  const incorrect = byPurpose("incorrect");
+  const alternative = byPurpose("alternative");
+  const correctWithAnswer = correct.some((row) => row.moveCount === answer.moveCount)
+    ? correct : [answer, ...correct];
+  const area = board.size * board.size;
+  const countScale = 1 / Math.max(1, area);
+  const correctFirstMoves = new Set(sample.input.variations
+    .filter((variation) => variation.purpose === "correct" && variation.moves[0])
+    .map((variation) => variation.moves[0]));
+  const incorrectFirstMoves = new Set(sample.input.variations
+    .filter((variation) => variation.purpose === "incorrect" && variation.moves[0])
+    .map((variation) => variation.moves[0]));
+  const correctCaptures = meanMetric(correctWithAnswer, "captures") * countScale;
+  const incorrectCaptures = meanMetric(incorrect, "captures") * countScale;
+  const correctAtari = meanMetric(correctWithAnswer, "atariEvents") * countScale;
+  const incorrectAtari = meanMetric(incorrect, "atariEvents") * countScale;
+  const correctPressure = meanMetric(correctWithAnswer, "pressureEvents") * countScale;
+  const incorrectPressure = meanMetric(incorrect, "pressureEvents") * countScale;
+  const correctConnection = meanMetric(correctWithAnswer, "connectionEvents") * countScale;
+  const incorrectConnection = meanMetric(incorrect, "connectionEvents") * countScale;
+  return [
+    answer.moveCount / Math.max(1, board.size),
+    answer.captures * countScale,
+    answer.atariEvents * countScale,
+    answer.connectionEvents / Math.max(1, answer.moveCount),
+    answer.pressureEvents / Math.max(1, answer.moveCount),
+    answer.squeezeEvents / Math.max(1, answer.moveCount),
+    answer.contactEvents / Math.max(1, answer.moveCount),
+    answer.escapeEvents * countScale,
+    answer.jumpEvents * countScale,
+    answer.meanOwnLiberties / board.size,
+    answer.minOwnLiberties / board.size,
+    answer.meanOwnGroupSize * countScale,
+    answer.opponentResponseMoves / Math.max(1, answer.moveCount),
+    correctWithAnswer.length / 10,
+    incorrect.length / 10,
+    alternative.length / 10,
+    correctCaptures,
+    incorrectCaptures,
+    correctAtari,
+    incorrectAtari,
+    correctPressure,
+    incorrectPressure,
+    correctConnection,
+    incorrectConnection,
+    correctCaptures - incorrectCaptures,
+    correctAtari - incorrectAtari,
+    correctPressure - incorrectPressure,
+    correctConnection - incorrectConnection,
+    sample.input.variations.some((variation) => variation.purpose === "correct"
+      && variation.moves.join(",") === sample.target.moves.join(",")) ? 1 : 0,
+    correctFirstMoves.size / 10,
+    incorrectFirstMoves.size / 10,
+  ];
+}
+
 export function extractConceptFeatures(sample: TrainingSample): number[] {
   const position = parseSgfPosition(sample.input.sgf);
   const { board, toPlay } = replaySgf(position);
@@ -148,8 +324,11 @@ export function extractConceptFeatures(sample: TrainingSample): number[] {
     newAtariGroups / Math.max(1, enemyGroups.length),
     result.connectedGroupsBefore.length / 4,
   ];
-  if (features.some((value) => !Number.isFinite(value))) throw new Error("concept feature extraction produced a non-finite value");
-  return features;
+  const sequenceFeatures = extractSequenceFeatures(sample, board, toPlay);
+  const combined = [...features, ...sequenceFeatures];
+  if (combined.length !== CONCEPT_FEATURE_NAMES.length) throw new Error("concept feature schema length mismatch");
+  if (combined.some((value) => !Number.isFinite(value))) throw new Error("concept feature extraction produced a non-finite value");
+  return combined;
 }
 
 export function createConceptExamples(samples: TrainingSample[]): ConceptExample[] {
@@ -225,7 +404,7 @@ export function trainConceptClassifier(
   });
   return {
     schemaVersion: 1,
-    modelType: "multilabel-go-concept-classifier",
+    modelType: "multilabel-go-concept-sequence-classifier",
     modelVersion: options.modelVersion,
     featureNames: [...CONCEPT_FEATURE_NAMES],
     concepts,

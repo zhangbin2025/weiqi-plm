@@ -16,6 +16,22 @@ async function readJsonl(path: string): Promise<JsonObject[]> {
   const raw = await readFile(path, "utf8");
   return raw.split("\n").filter(Boolean).map((line) => JSON.parse(line) as JsonObject);
 }
+async function readOptionalJsonl(path: string): Promise<JsonObject[]> {
+  try {
+    return await readJsonl(path);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+}
+async function readOptionalJson(path: string): Promise<JsonObject | null> {
+  try {
+    return JSON.parse(await readFile(path, "utf8")) as JsonObject;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
+}
 
 const index = JSON.parse(await readFile("problems/index.json", "utf8")) as {
   problems: Array<{ problemId: string; revision: number; path: string }>;
@@ -116,6 +132,13 @@ for (const split of ["dev", "challenge"] as const) {
 modelInference.sort((a, b) => String(a.split).localeCompare(String(b.split))
   || String(a.problemId).localeCompare(String(b.problemId)));
 
+// V4 is a separately trained comparison model, not a PLM training input.
+// Preserve its richer per-problem understanding output so ChatGPT can review
+// the two models against the same teacher-reviewed positions.
+const evolutionV4Manifest = await readOptionalJson("dist/comparison/weiqi-evolution-v4/manifest.json");
+const evolutionV4Inference = await readOptionalJsonl("dist/comparison/weiqi-evolution-v4/predictions.jsonl");
+evolutionV4Inference.sort((a, b) => String(a.problemId).localeCompare(String(b.problemId)));
+
 const artifacts: Record<string, { recordCount: number; sha256: string }> = {};
 const outputs: Array<[string, JsonObject[]]> = [
   ["teacher-reviews.jsonl", teacherReviews],
@@ -123,6 +146,7 @@ const outputs: Array<[string, JsonObject[]]> = [
   ["training-samples.jsonl", trainingSamples],
   ["rule-checks.jsonl", ruleChecks],
   ["model-inference.jsonl", modelInference],
+  ["evolution-v4-inference.jsonl", evolutionV4Inference],
   ["model-assessments.jsonl", modelAssessments],
 ];
 await mkdir(outputDir, { recursive: true });
@@ -136,6 +160,14 @@ const manifest = {
   sourceCommit: process.env.GITHUB_SHA ?? "local",
   workflowRunId: process.env.GITHUB_RUN_ID ?? null,
   modelVersion: modelManifest.modelVersion,
+  comparisonModels: {
+    evolutionV4: evolutionV4Manifest ? {
+      available: true,
+      model: evolutionV4Manifest.model ?? null,
+      successfulPredictionCount: evolutionV4Inference.filter((row) => row.status === "ok").length,
+      errorCount: evolutionV4Inference.filter((row) => row.status === "error").length,
+    } : { available: false, successfulPredictionCount: 0, errorCount: 0 },
+  },
   sourceProblemCount: problems.length,
   reviewedProblemCount: teacherReviews.length,
   artifacts,

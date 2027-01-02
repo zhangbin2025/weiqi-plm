@@ -141,6 +141,18 @@
           "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0fbe6a5d9593f87d476bd417506dbc8a"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-56c9628f17af",
+      "assessedAt": "2027-01-02T10:05:00.000Z",
+      "assessments": [
+        {
+          "tag": "直接提子",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“直接提子”；模型概率=0.062257，predicted=false，未识别该棋理。训练题支持数=3。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0fbe6a5d9593f87d476bd417506dbc8a"
+        }
+      ]
     }
   ]
 }

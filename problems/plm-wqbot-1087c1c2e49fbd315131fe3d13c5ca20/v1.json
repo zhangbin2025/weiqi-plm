@@ -230,6 +230,24 @@
           "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1087c1c2e49fbd315131fe3d13c5ca20"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-56c9628f17af",
+      "assessedAt": "2027-01-02T10:05:00.000Z",
+      "assessments": [
+        {
+          "tag": "挤",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.558839，训练题支持数=4），但只提供线性特征贡献：sequence_answer_squeeze_events(2.348503)、answer_matches_correct_branch(-0.524525)、first_move_y(0.373288)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-1087c1c2e49fbd315131fe3d13c5ca20"
+        },
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.642125，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、first_move_edge_distance(0.451895)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-1087c1c2e49fbd315131fe3d13c5ca20"
+        }
+      ]
     }
   ]
 }

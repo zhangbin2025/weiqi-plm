@@ -207,6 +207,24 @@
           "outputRef": "pipeline/runs/53237506746/model-inference.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-56c9628f17af",
+      "assessedAt": "2027-01-02T10:05:00.000Z",
+      "assessments": [
+        {
+          "tag": "二间跳",
+          "status": "bad",
+          "evidence": "教师审核确认该题包含“二间跳”，但当前模型词表没有该标签，模型无法输出该概念。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
+        },
+        {
+          "tag": "棋形补强",
+          "status": "bad",
+          "evidence": "教师审核确认该题包含“棋形补强”，但当前模型词表没有该标签，模型无法输出该概念。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
+        }
+      ]
     }
   ]
 }

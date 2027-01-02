@@ -205,6 +205,24 @@
           "outputRef": "pipeline/runs/53237506746/model-inference.jsonl#plm-wqbot-09a0d397fbb467bcdb255b6ad523d45f"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-56c9628f17af",
+      "assessedAt": "2027-01-02T10:05:00.000Z",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“打吃”；模型概率=0.400436，predicted=false，未识别该棋理。训练题支持数=33。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-09a0d397fbb467bcdb255b6ad523d45f"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.413128，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-09a0d397fbb467bcdb255b6ad523d45f"
+        }
+      ]
     }
   ]
 }

@@ -203,6 +203,24 @@
           "outputRef": "pipeline/runs/53237506746/model-inference.jsonl#plm-wqbot-08d4a4fcafb6f385527dc57253dc083b"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-56c9628f17af",
+      "assessedAt": "2027-01-02T10:05:00.000Z",
+      "assessments": [
+        {
+          "tag": "连接",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.908879，训练题支持数=17），但只提供线性特征贡献：sequence_answer_connection_events(2.730085)、adjacent_friendly_groups(0.598657)、adjacent_friendly_stones(0.598657)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-08d4a4fcafb6f385527dc57253dc083b"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“靠”；模型概率=0.250453，predicted=false，未识别该棋理。训练题支持数=15。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-08d4a4fcafb6f385527dc57253dc083b"
+        }
+      ]
     }
   ]
 }

@@ -202,6 +202,24 @@
           "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-56c9628f17af",
+      "assessedAt": "2027-01-02T10:05:00.000Z",
+      "assessments": [
+        {
+          "tag": "弃子",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“弃子”；模型概率=0.248185，predicted=false，未识别该棋理。训练题支持数=7。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f"
+        },
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.85843，训练题支持数=33），但只提供线性特征贡献：new_atari_groups(0.96388)、sequence_answer_contact_events(0.504012)、sequence_answer_opponent_response_moves(0.457758)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f"
+        }
+      ]
     }
   ]
 }

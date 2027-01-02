@@ -237,6 +237,24 @@
           "outputRef": "pipeline/runs/53237506746/model-inference.jsonl#plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-56c9628f17af",
+      "assessedAt": "2027-01-02T10:05:00.000Z",
+      "assessments": [
+        {
+          "tag": "挖",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“挖”；模型概率=0.080149，predicted=false，未识别该棋理。训练题支持数=1。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“靠”；模型概率=0.338139，predicted=false，未识别该棋理。训练题支持数=15。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07"
+        }
+      ]
     }
   ]
 }

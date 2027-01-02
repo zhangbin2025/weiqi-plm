@@ -225,6 +225,24 @@
           "outputRef": "pipeline/runs/53237506746/model-inference.jsonl#plm-wqbot-2806e239d59310b351cd7b837416c28a"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-56c9628f17af",
+      "assessedAt": "2027-01-02T10:05:00.000Z",
+      "assessments": [
+        {
+          "tag": "弃子换取连接",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“弃子换取连接”；模型概率=0.054279，predicted=false，未识别该棋理。训练题支持数=1。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-2806e239d59310b351cd7b837416c28a"
+        },
+        {
+          "tag": "连接",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“连接”；模型概率=0.131772，predicted=false，未识别该棋理。训练题支持数=17。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-2806e239d59310b351cd7b837416c28a"
+        }
+      ]
     }
   ]
 }

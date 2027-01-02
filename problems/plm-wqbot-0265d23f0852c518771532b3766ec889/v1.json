@@ -176,6 +176,24 @@
           "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0265d23f0852c518771532b3766ec889"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-56c9628f17af",
+      "assessedAt": "2027-01-02T10:05:00.000Z",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.679563，训练题支持数=33），但只提供线性特征贡献：new_atari_groups(0.48194)、sequence_answer_opponent_response_moves(0.457758)、resulting_liberties(-0.417621)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0265d23f0852c518771532b3766ec889"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.297483，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0265d23f0852c518771532b3766ec889"
+        }
+      ]
     }
   ]
 }

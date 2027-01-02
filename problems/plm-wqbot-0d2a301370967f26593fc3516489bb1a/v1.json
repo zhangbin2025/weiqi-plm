@@ -189,6 +189,24 @@
           "outputRef": "pipeline/runs/53237506746/model-inference.jsonl#plm-wqbot-0d2a301370967f26593fc3516489bb1a"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-56c9628f17af",
+      "assessedAt": "2027-01-02T10:05:00.000Z",
+      "assessments": [
+        {
+          "tag": "延伸",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“延伸”；模型概率=0.068043，predicted=false，未识别该棋理。训练题支持数=1。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0d2a301370967f26593fc3516489bb1a"
+        },
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.551088，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、first_move_center_distance(-0.333898)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0d2a301370967f26593fc3516489bb1a"
+        }
+      ]
     }
   ]
 }

@@ -27,6 +27,7 @@ interface SupervisionRow {
   targets: { concept: string; role: "primary" | "supporting" }[];
   primaryConcept: string | null;
   untypedTargets: string[];
+  reviewedConcepts: string[];
   evidenceScope: "move-specific" | "problem-shared";
   evidenceMoveIndices: number[];
   variationOutcome: "works" | "fails" | "unresolved";
@@ -169,6 +170,7 @@ for (const [problemId, groups] of evidenceByProblem) {
           .sort((a, b) => a.concept.localeCompare(b.concept)),
         primaryConcept: primary[0] ?? null,
         untypedTargets: [...group.untypedTargets].sort((a, b) => a.localeCompare(b)),
+        reviewedConcepts: [...new Set(problem.teacherReview.verifiedTags)].sort((a, b) => a.localeCompare(b)),
         evidenceScope: group.untypedTargets.size > 0 ? "problem-shared" : "move-specific",
         evidenceMoveIndices: [...group.moveIndices].sort((a, b) => a - b),
         variationOutcome: group.variationOutcome,
@@ -185,13 +187,16 @@ for (const split of ["train", "dev", "challenge"] as const) {
   outputs[split].sort((a, b) => a.problemId.localeCompare(b.problemId) || a.variationId.localeCompare(b.variationId));
 }
 const ontology = JSON.parse(await readFile("schemas/concept-ontology-v4.json", "utf8")) as {
-  referenceVocabulary: { repository: string; modelVersion: string; conceptCount: number };
+  referenceVocabulary: { repository: string; modelVersion: string; conceptCount: number; conceptIds: string[] };
   mappings: Record<string, { evolutionV4RelatedConcepts: string[]; relation: string }>;
   dynamicConceptPolicy: { fixedMaximum: number | null; unknownTeacherTags: string; mapping: string };
 };
-const concepts = [...new Set(outputs.train.flatMap((row) => [
-  ...row.targets.map((target) => target.concept), ...row.untypedTargets,
-]))].sort((a, b) => a.localeCompare(b));
+const concepts = [...new Set([
+  ...ontology.referenceVocabulary.conceptIds,
+  ...[...outputs.train, ...outputs.dev, ...outputs.challenge].flatMap((row) => [
+    ...row.targets.map((target) => target.concept), ...row.untypedTargets, ...row.reviewedConcepts,
+  ]),
+])].sort((a, b) => a.localeCompare(b));
 const outputDir = "dist/dataset/v4-purpose-supervision";
 await mkdir(outputDir, { recursive: true });
 for (const split of ["train", "dev", "challenge"] as const) {
@@ -205,6 +210,7 @@ const manifest = {
   preprocessingVersion: "counterfactual-rule-features-v5",
   featureCount: 191,
   concepts,
+  conceptVocabularySource: "reference ontology plus every approved PLM teacher tag in train/dev/challenge; unsupported concepts remain explicitly untrained",
   source: "retained PLM problems with approved teacher tagEvidence and reviewed variation outcomes",
   conceptOntology: {
     referenceRepository: ontology.referenceVocabulary.repository,

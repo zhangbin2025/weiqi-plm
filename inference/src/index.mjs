@@ -34,7 +34,7 @@ function buildSample(problem) {
   });
   const target = variations.find(variation => variation.purpose === "correct" && variation.moves.length > 0);
   if (!target) throw new Error("题目没有可供PLM分析的正解变化");
-  const difficulty = String(problem.difficulty || "").match(/(\d+)\\s*([KD])/i);
+  const difficulty = String(problem.difficulty || "").match(/(\d+)\s*([KD])/i);
   return {
     schemaVersion: 1, sampleId: String(problem.problemId || "live-inference"),
     source: { problemId: String(problem.problemId || "live-inference"), revision: 1 },

@@ -7,21 +7,6 @@ const { sessionRun, createSession } = vi.hoisted(() => ({
   createSession: vi.fn(),
 }));
 
-vi.mock("onnxruntime-web", () => ({
-  env: { wasm: {} },
-  Tensor: class Tensor {
-    type: string;
-    data: Float32Array;
-    dims: number[];
-    constructor(type: string, data: Float32Array, dims: number[]) {
-      this.type = type;
-      this.data = data;
-      this.dims = dims;
-    }
-  },
-  InferenceSession: { create: createSession },
-}));
-
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.clearAllMocks();
@@ -53,6 +38,15 @@ async function fixtures() {
     runtime: "onnxruntime-web",
     experimental: true,
   };
+  vi.stubGlobal("ort", {
+    env: { wasm: {} },
+    Tensor: class Tensor {
+      constructor(type: string, data: Float32Array, dims: number[]) {
+        Object.assign(this, { type, data, dims });
+      }
+    },
+    InferenceSession: { create: createSession },
+  });
   vi.stubGlobal("crypto", webcrypto);
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
     if (String(url).endsWith("manifest.json")) {

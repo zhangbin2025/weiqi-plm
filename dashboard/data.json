@@ -1,23 +1,23 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T03:34:37.412Z",
-  "sourceCommit": "98e00f51fd724c82075e0d50e0bdc640b72c5bbd",
-  "sourceProblemCount": 325,
-  "readableProblemCount": 325,
+  "generatedAt": "2027-01-02T03:36:06.655Z",
+  "sourceCommit": "e4a391266a3b2ecab0a5e7a5f5bb91842398972c",
+  "sourceProblemCount": 327,
+  "readableProblemCount": 327,
   "humanSelection": {
     "retained": 139,
-    "pending": 186
+    "pending": 188
   },
   "teacherReview": {
-    "approved": 233,
-    "pending": 78,
+    "approved": 245,
+    "pending": 68,
     "uncertain": 10,
     "needs_revision": 4
   },
   "reviewCoverage": {
-    "reviewed": 247,
-    "approved": 233,
-    "approvedWithTags": 233,
+    "reviewed": 259,
+    "approved": 245,
+    "approvedWithTags": 245,
     "reviewedWithoutTags": 14,
     "missingTagProblems": [
       {
@@ -296,9 +296,9 @@
       "靠": 14
     },
     "datasetSha256": "2626df61f3bf3eb429fb0750d40d5d6f149851c0623aea008d80e5ada31fa7b5",
-    "trainedAt": "2027-01-02T03:32:53.812Z",
+    "trainedAt": "2027-01-02T03:35:29.135Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T03:32:54.268Z",
+    "evaluatedAt": "2027-01-02T03:35:29.742Z",
     "devProblemCount": 25,
     "challengeProblemCount": 25,
     "evaluationReferenceProblemCount": 50,
@@ -990,10 +990,10 @@
     },
     {
       "tag": "倒脱靴",
-      "problemCount": 2,
+      "problemCount": 3,
       "ruleStats": {
         "passed": 2,
-        "failed": 0,
+        "failed": 1,
         "pending": 0,
         "problems": [
           {
@@ -1009,6 +1009,19 @@
               "W[df] captures the black stone at dg, but that white move leaves the connected white group df-ef-eg with dg as its sole liberty.",
               "B[dg] then captures the three white stones df-ef-eg. This is a snapback/倒脱靴, not an illegal repeated move.",
               "Variation 0001 B[dg]-W[df]-B[dg] is a legal snapback: the first black stone is captured by W[df], making dg empty before Black recaptures. The machine verifier reports 'occupied point', which is a false positive caused by incorrect capture/suicide ordering; the rule engine needs a regression fix. Other three alternatives are separate legal branches."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+            "title": "#91243",
+            "difficulty": "13K",
+            "status": "failed",
+            "evidence": "0 answer sequences sacrifice a stone and immediately recapture a larger group",
+            "teacherEvidence": [
+              "主旨棋理：倒脱靴",
+              "次要棋理/效果：弃子、提子",
+              "In B[ea]-W[eb]-B[ec], White captures two black stones at ec/ed after the throw-in, then Black immediately recaptures the white stone at eb with B[ec].",
+              "Reviewed the correct line and the longer alternative B[ea]-W[eb]-B[ec]-W[ed]-B[eb]. The first three moves show the snapback/倒脱靴 pattern: White takes the offered two-stone group, and Black recaptures the capturing white stone at the vacated point. The failed B[eb]-W[ea] branch does not reproduce this sequence."
             ]
           },
           {
@@ -1030,7 +1043,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 0,
           "bad": 0,
-          "unassessed": 2,
+          "unassessed": 3,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -1038,6 +1051,14 @@
               "revision": 1,
               "title": "#43564",
               "difficulty": "15K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -1054,7 +1075,7 @@
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 0,
-          "unassessed": 2,
+          "unassessed": 3,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -1062,6 +1083,14 @@
               "revision": 1,
               "title": "#43564",
               "difficulty": "15K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -1078,7 +1107,7 @@
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 0,
-          "unassessed": 2,
+          "unassessed": 3,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -1086,6 +1115,14 @@
               "revision": 1,
               "title": "#43564",
               "difficulty": "15K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -1102,7 +1139,7 @@
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 0,
-          "unassessed": 2,
+          "unassessed": 3,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -1110,6 +1147,14 @@
               "revision": 1,
               "title": "#43564",
               "difficulty": "15K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -1126,7 +1171,7 @@
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 0,
-          "unassessed": 2,
+          "unassessed": 3,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -1134,6 +1179,14 @@
               "revision": 1,
               "title": "#43564",
               "difficulty": "15K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -2543,9 +2596,9 @@
     },
     {
       "tag": "双打",
-      "problemCount": 8,
+      "problemCount": 10,
       "ruleStats": {
-        "passed": 8,
+        "passed": 10,
         "failed": 0,
         "pending": 0,
         "problems": [
@@ -2616,6 +2669,32 @@
             ]
           },
           {
+            "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+            "title": "#66844",
+            "difficulty": "13K",
+            "status": "passed",
+            "evidence": "1 answer moves put at least two distinct enemy groups in atari simultaneously",
+            "teacherEvidence": [
+              "主旨棋理：双打",
+              "次要棋理/效果：打吃、提子",
+              "B[fe] simultaneously puts the white stone at ee and the separate white group at fd/gd into atari. After W[ef], B[gc] captures two white stones.",
+              "Reviewed all three supplied correct continuations. Each begins with B[fe], which creates two simultaneous atari threats; the main line W[ef]-B[gc] then captures two stones. The alternative branches are retained as distinct continuations and are not merged into one move sequence."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-2822db498aa8f33fbf63c42122aabcf8",
+            "title": "#74178",
+            "difficulty": "13K",
+            "status": "passed",
+            "evidence": "1 answer moves put at least two distinct enemy groups in atari simultaneously",
+            "teacherEvidence": [
+              "主旨棋理：双打",
+              "次要棋理/效果：打吃",
+              "B[dd] simultaneously leaves the separate white stones at cd and de with one liberty each.",
+              "Reviewed the only supplied correct move. B[dd] attacks two separate white groups at once; no opponent reply is supplied, so no capture is inferred."
+            ]
+          },
+          {
             "problemId": "plm-wqbot-38478dbe4fc9028b55697d9f5ede1eec",
             "title": "#47675",
             "difficulty": "13K",
@@ -2661,7 +2740,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 0,
           "bad": 2,
-          "unassessed": 6,
+          "unassessed": 8,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -2705,6 +2784,22 @@
               "assessedAt": "2027-01-02T02:05:06.285Z"
             },
             {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-2822db498aa8f33fbf63c42122aabcf8",
+              "revision": 1,
+              "title": "#74178",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-38478dbe4fc9028b55697d9f5ede1eec",
               "revision": 1,
               "title": "#47675",
@@ -2733,7 +2828,7 @@
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 0,
-          "unassessed": 8,
+          "unassessed": 10,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -2777,6 +2872,22 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-2822db498aa8f33fbf63c42122aabcf8",
+              "revision": 1,
+              "title": "#74178",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-38478dbe4fc9028b55697d9f5ede1eec",
               "revision": 1,
               "title": "#47675",
@@ -2805,7 +2916,7 @@
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 2,
-          "unassessed": 6,
+          "unassessed": 8,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -2847,6 +2958,22 @@
               "difficulty": "11K",
               "status": "bad",
               "assessedAt": "2027-01-02T01:06:00.000Z"
+            },
+            {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-2822db498aa8f33fbf63c42122aabcf8",
+              "revision": 1,
+              "title": "#74178",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
             },
             {
               "problemId": "plm-wqbot-38478dbe4fc9028b55697d9f5ede1eec",
@@ -2877,7 +3004,7 @@
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 2,
-          "unassessed": 6,
+          "unassessed": 8,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -2919,6 +3046,22 @@
               "difficulty": "11K",
               "status": "bad",
               "assessedAt": "2027-01-02T02:09:29.746Z"
+            },
+            {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-2822db498aa8f33fbf63c42122aabcf8",
+              "revision": 1,
+              "title": "#74178",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
             },
             {
               "problemId": "plm-wqbot-38478dbe4fc9028b55697d9f5ede1eec",
@@ -2949,7 +3092,7 @@
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 2,
-          "unassessed": 6,
+          "unassessed": 8,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -2991,6 +3134,22 @@
               "difficulty": "11K",
               "status": "bad",
               "assessedAt": "2027-01-02T01:55:31.502Z"
+            },
+            {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-2822db498aa8f33fbf63c42122aabcf8",
+              "revision": 1,
+              "title": "#74178",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
             },
             {
               "problemId": "plm-wqbot-38478dbe4fc9028b55697d9f5ede1eec",
@@ -4130,9 +4289,9 @@
     },
     {
       "tag": "延伸",
-      "problemCount": 36,
+      "problemCount": 37,
       "ruleStats": {
-        "passed": 36,
+        "passed": 37,
         "failed": 0,
         "pending": 0,
         "problems": [
@@ -4164,6 +4323,19 @@
               "B[hc] does not join two previously separate friendly groups; the earlier 连接 label is replaced by 延伸.",
               "The white group hd-he-hf loses one liberty (from five to four); no capture or atari is established.",
               "Only the correct one-move line is supplied. The review is restricted to the visible chain extension and liberty reduction."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+            "title": "#86456",
+            "difficulty": "12K+",
+            "status": "passed",
+            "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups",
+            "teacherEvidence": [
+              "主旨棋理：提子",
+              "次要棋理/效果：靠、延伸、紧气",
+              "B[hb] extends the black group at ib and contacts W[ha]. After W[gb], B[ga] captures seven white stones; the supplied failed alternatives do not achieve the same capture.",
+              "Reviewed the correct line B[hb]-W[gb]-B[ga] and both failed alternatives B[gb]-W[hb] and B[ga]-W[hb]. B[hb] is a contact/extension move; W[gb] leaves the white group with one liberty at ga; B[ga] then captures seven white stones."
             ]
           },
           {
@@ -4602,7 +4774,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 0,
           "bad": 0,
-          "unassessed": 36,
+          "unassessed": 37,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -4620,6 +4792,14 @@
               "difficulty": "15K+",
               "status": "unassessed",
               "assessedAt": "2027-01-02T02:05:06.285Z"
+            },
+            {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
             },
             {
               "problemId": "plm-wqbot-589703ed3688c3a5e91ca19bb2a9fd35",
@@ -4898,7 +5078,7 @@
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 1,
-          "unassessed": 35,
+          "unassessed": 36,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -4916,6 +5096,14 @@
               "difficulty": "15K+",
               "status": "bad",
               "assessedAt": "2027-01-02T02:46:58.043Z"
+            },
+            {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
             },
             {
               "problemId": "plm-wqbot-589703ed3688c3a5e91ca19bb2a9fd35",
@@ -5194,7 +5382,7 @@
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 0,
-          "unassessed": 36,
+          "unassessed": 37,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -5212,6 +5400,14 @@
               "difficulty": "15K+",
               "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
+            },
+            {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
             },
             {
               "problemId": "plm-wqbot-589703ed3688c3a5e91ca19bb2a9fd35",
@@ -5490,7 +5686,7 @@
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 1,
-          "unassessed": 35,
+          "unassessed": 36,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -5508,6 +5704,14 @@
               "difficulty": "15K+",
               "status": "bad",
               "assessedAt": "2027-01-02T02:09:29.746Z"
+            },
+            {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
             },
             {
               "problemId": "plm-wqbot-589703ed3688c3a5e91ca19bb2a9fd35",
@@ -5786,7 +5990,7 @@
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 0,
-          "unassessed": 36,
+          "unassessed": 37,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -5804,6 +6008,14 @@
               "difficulty": "15K+",
               "status": "unassessed",
               "assessedAt": "2027-01-02T01:55:31.502Z"
+            },
+            {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
             },
             {
               "problemId": "plm-wqbot-589703ed3688c3a5e91ca19bb2a9fd35",
@@ -6083,11 +6295,11 @@
     },
     {
       "tag": "弃子",
-      "problemCount": 10,
+      "problemCount": 13,
       "ruleStats": {
-        "passed": 9,
+        "passed": 11,
         "failed": 0,
-        "pending": 1,
+        "pending": 2,
         "problems": [
           {
             "problemId": "plm-wqbot-00171ed9259a831491676241959541a6",
@@ -6195,6 +6407,45 @@
             ]
           },
           {
+            "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+            "title": "#91243",
+            "difficulty": "13K",
+            "status": "pending",
+            "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
+            "teacherEvidence": [
+              "主旨棋理：倒脱靴",
+              "次要棋理/效果：弃子、提子",
+              "In B[ea]-W[eb]-B[ec], White captures two black stones at ec/ed after the throw-in, then Black immediately recaptures the white stone at eb with B[ec].",
+              "Reviewed the correct line and the longer alternative B[ea]-W[eb]-B[ec]-W[ed]-B[eb]. The first three moves show the snapback/倒脱靴 pattern: White takes the offered two-stone group, and Black recaptures the capturing white stone at the vacated point. The failed B[eb]-W[ea] branch does not reproduce this sequence."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-1e868decc63dc6ceb858e176fa6de345",
+            "title": "#91358",
+            "difficulty": "13K",
+            "status": "passed",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 2 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
+            "teacherEvidence": [
+              "主旨棋理：打吃",
+              "次要棋理/效果：弃子",
+              "In B[ee]-W[fe]-B[de], B[ee] puts the large connected white group in atari at fe while the black stones at de/ee are offered and captured by W[fe]. B[de] then re-establishes the atari with the white group's only liberty at ee.",
+              "Reviewed the correct line and failed alternative B[fe]-W[ee]. The correct sequence is a sacrifice-and-atari continuation: White captures the offered black stones at de/ee, but B[de] again leaves the large white group with one liberty. The continuation ends before any final capture, so no提子 tag is assigned to Black's line."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+            "title": "#66675",
+            "difficulty": "13K",
+            "status": "passed",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure,connection,capture] at [2,4]",
+            "teacherEvidence": [
+              "主旨棋理：弃子",
+              "次要棋理/效果：打吃、提子",
+              "In the correct line B[db]-W[fa]-B[dc]-W[ea]-B[ga], the first black move creates an atari on the large white group around ca/cb/cc/cd/da while the black stone at db is sacrificed; Black later captures ten white stones with B[ga].",
+              "Reviewed all three supplied correct continuations and the failed B[dc]-W[db]-B[ha]-W[gd] branch. In the main line, B[db] offers a black stone while putting the white group in atari; W[fa] captures one black stone, B[dc] renews the atari, and B[ga] captures ten white stones. The alternate correct line also ends in a large capture; the failed branch does not."
+            ]
+          },
+          {
             "problemId": "plm-wqbot-4cac7892c933a24fb4532fadcb0d1010",
             "title": "#81939",
             "difficulty": "12K+",
@@ -6226,7 +6477,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 0,
           "bad": 0,
-          "unassessed": 10,
+          "unassessed": 13,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -6294,6 +6545,30 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1e868decc63dc6ceb858e176fa6de345",
+              "revision": 1,
+              "title": "#91358",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-4cac7892c933a24fb4532fadcb0d1010",
               "revision": 1,
               "title": "#81939",
@@ -6314,7 +6589,7 @@
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 0,
-          "unassessed": 10,
+          "unassessed": 13,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -6382,6 +6657,30 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1e868decc63dc6ceb858e176fa6de345",
+              "revision": 1,
+              "title": "#91358",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-4cac7892c933a24fb4532fadcb0d1010",
               "revision": 1,
               "title": "#81939",
@@ -6402,7 +6701,7 @@
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 2,
-          "unassessed": 8,
+          "unassessed": 11,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -6466,6 +6765,30 @@
               "revision": 1,
               "title": "#97335",
               "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1e868decc63dc6ceb858e176fa6de345",
+              "revision": 1,
+              "title": "#91358",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -6490,7 +6813,7 @@
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 1,
-          "unassessed": 9,
+          "unassessed": 12,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -6554,6 +6877,30 @@
               "revision": 1,
               "title": "#97335",
               "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1e868decc63dc6ceb858e176fa6de345",
+              "revision": 1,
+              "title": "#91358",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -6578,7 +6925,7 @@
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 2,
-          "unassessed": 8,
+          "unassessed": 11,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -6642,6 +6989,30 @@
               "revision": 1,
               "title": "#97335",
               "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1e868decc63dc6ceb858e176fa6de345",
+              "revision": 1,
+              "title": "#91358",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -7788,9 +8159,9 @@
     },
     {
       "tag": "打吃",
-      "problemCount": 70,
+      "problemCount": 79,
       "ruleStats": {
-        "passed": 70,
+        "passed": 79,
         "failed": 0,
         "pending": 0,
         "problems": [
@@ -8361,6 +8732,18 @@
             ]
           },
           {
+            "problemId": "plm-wqbot-15fde70cfcfc14e2965fd4cde8fb344c",
+            "title": "#82682",
+            "difficulty": "14K+",
+            "status": "passed",
+            "evidence": "1 adjacent groups were put in atari by the answer",
+            "teacherEvidence": [
+              "主旨棋理：打吃",
+              "In the correct line B[ga]-W[ed]-B[ia], the final B[ia] leaves the connected white group around gd/hb/hc/hd/ib/id/ie with exactly one liberty at ic.",
+              "Reviewed the correct three-move line and the failed alternative B[ia]-W[ga]. The correct continuation at ia puts the large connected white group in atari; the failed branch allows White to capture two black stones at ga. No capture is claimed in the correct line because it ends at the atari."
+            ]
+          },
+          {
             "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
             "title": "#33741",
             "difficulty": "11K+",
@@ -8400,6 +8783,19 @@
             ]
           },
           {
+            "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+            "title": "#66844",
+            "difficulty": "13K",
+            "status": "passed",
+            "evidence": "3 adjacent groups were put in atari by the answer",
+            "teacherEvidence": [
+              "主旨棋理：双打",
+              "次要棋理/效果：打吃、提子",
+              "B[fe] simultaneously puts the white stone at ee and the separate white group at fd/gd into atari. After W[ef], B[gc] captures two white stones.",
+              "Reviewed all three supplied correct continuations. Each begins with B[fe], which creates two simultaneous atari threats; the main line W[ef]-B[gc] then captures two stones. The alternative branches are retained as distinct continuations and are not merged into one move sequence."
+            ]
+          },
+          {
             "problemId": "plm-wqbot-1bf61a7e54aeaf1bfbca5a7ff9aab1c1",
             "title": "#73151",
             "difficulty": "12K",
@@ -8410,6 +8806,18 @@
               "次要棋理/效果：打吃",
               "B[eg] puts the adjacent white group into atari; after W[ch], B[ei] captures four white stones. The decisive result is the capture set up by the forcing atari sequence.",
               "Reviewed both supplied correct continuations, including the longer alternative with B[di]-W[ci], and confirmed that both lead to the final forcing B[ei]."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-1d03ed8c1113124212f384d93b3f2a76",
+            "title": "#78384",
+            "difficulty": "13K",
+            "status": "passed",
+            "evidence": "1 adjacent groups were put in atari by the answer",
+            "teacherEvidence": [
+              "主旨棋理：打吃",
+              "In the correct line B[df]-W[ef]-B[eg], the final B[eg] leaves the connected white group at ee/ef with exactly one liberty at de.",
+              "Reviewed both supplied correct continuations B[df]-W[ef]-B[eg] and B[df]-W[de]-B[ce]. In the main line, B[eg] creates the atari on the white group at ee/ef; the alternative branch creates a separate atari at ce. Neither branch is treated as proof of a capture."
             ]
           },
           {
@@ -8441,6 +8849,19 @@
             ]
           },
           {
+            "problemId": "plm-wqbot-1e868decc63dc6ceb858e176fa6de345",
+            "title": "#91358",
+            "difficulty": "13K",
+            "status": "passed",
+            "evidence": "3 adjacent groups were put in atari by the answer",
+            "teacherEvidence": [
+              "主旨棋理：打吃",
+              "次要棋理/效果：弃子",
+              "In B[ee]-W[fe]-B[de], B[ee] puts the large connected white group in atari at fe while the black stones at de/ee are offered and captured by W[fe]. B[de] then re-establishes the atari with the white group's only liberty at ee.",
+              "Reviewed the correct line and failed alternative B[fe]-W[ee]. The correct sequence is a sacrifice-and-atari continuation: White captures the offered black stones at de/ee, but B[de] again leaves the large white group with one liberty. The continuation ends before any final capture, so no提子 tag is assigned to Black's line."
+            ]
+          },
+          {
             "problemId": "plm-wqbot-20197bbea079330ab5e20bdc03259a3c",
             "title": "#72400",
             "difficulty": "15K+",
@@ -8456,6 +8877,18 @@
             ]
           },
           {
+            "problemId": "plm-wqbot-20fcd2814805df1bbe4997083352dd92",
+            "title": "#91363",
+            "difficulty": "13K+",
+            "status": "passed",
+            "evidence": "1 adjacent groups were put in atari by the answer",
+            "teacherEvidence": [
+              "主旨棋理：打吃",
+              "B[ha] directly contacts the white stone at hb and leaves it with exactly one liberty at gb.",
+              "Reviewed both supplied correct continuations beginning B[ha], the failed B[ic]-W[gb]-B[ha]-W[ia] branch, and the failed B[gb]-W[ha] branch. The supported fact for the correct move is the immediate atari on W[hb]; no capture is claimed."
+            ]
+          },
+          {
             "problemId": "plm-wqbot-21e93239520e547bf61697b83d0199ec",
             "title": "#68482",
             "difficulty": "14K+",
@@ -8467,6 +8900,45 @@
               "White plays W[ij] at the only liberty of the black stone jj, leaving that stone in atari.",
               "The same move also removes one liberty from the larger central black group (four to three); the immediate, specific tactical effect is atari on jj.",
               "Reviewed the correct W[ij] and incorrect W[kj]-B[ij] branches as separate lines."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-25f8b6832bf755da13452e2da8a4c1fa",
+            "title": "#98526",
+            "difficulty": "13K+",
+            "status": "passed",
+            "evidence": "3 adjacent groups were put in atari by the answer",
+            "teacherEvidence": [
+              "主旨棋理：打吃",
+              "次要棋理/效果：提子",
+              "In B[ci]-W[dh]-B[ch], B[ci] puts the white group at di/eh/ei/fi into atari with sole liberty dh; after W[dh], B[ch] captures seven white stones.",
+              "Reviewed both supplied correct lines B[ci]-W[dh]-B[ch] and B[ch]-W[ag]-B[ci]. The main line shows the atari at ci followed by a seven-stone capture at ch; the alternative line is a separate valid sequence and is not merged into the main variation."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+            "title": "#66675",
+            "difficulty": "13K",
+            "status": "passed",
+            "evidence": "5 adjacent groups were put in atari by the answer",
+            "teacherEvidence": [
+              "主旨棋理：弃子",
+              "次要棋理/效果：打吃、提子",
+              "In the correct line B[db]-W[fa]-B[dc]-W[ea]-B[ga], the first black move creates an atari on the large white group around ca/cb/cc/cd/da while the black stone at db is sacrificed; Black later captures ten white stones with B[ga].",
+              "Reviewed all three supplied correct continuations and the failed B[dc]-W[db]-B[ha]-W[gd] branch. In the main line, B[db] offers a black stone while putting the white group in atari; W[fa] captures one black stone, B[dc] renews the atari, and B[ga] captures ten white stones. The alternate correct line also ends in a large capture; the failed branch does not."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-2822db498aa8f33fbf63c42122aabcf8",
+            "title": "#74178",
+            "difficulty": "13K",
+            "status": "passed",
+            "evidence": "2 adjacent groups were put in atari by the answer",
+            "teacherEvidence": [
+              "主旨棋理：双打",
+              "次要棋理/效果：打吃",
+              "B[dd] simultaneously leaves the separate white stones at cd and de with one liberty each.",
+              "Reviewed the only supplied correct move. B[dd] attacks two separate white groups at once; no opponent reply is supplied, so no capture is inferred."
             ]
           },
           {
@@ -8716,6 +9188,18 @@
               "B[ed] is played between the separate white groups at dd and fd, reducing liberties of both and putting W[dd] into atari. After W[de], B[ee] extends the black group at ed.",
               "Reviewed the full line B[ed]-W[de]-B[ee]. The first move creates a squeeze/cutting point and an atari; the final move at ee extends the black group from ed. No capture is claimed."
             ]
+          },
+          {
+            "problemId": "plm-wqbot-11b20faba8cf7b3456979866dbb7bd66",
+            "title": "#62863",
+            "difficulty": "10K",
+            "status": "passed",
+            "evidence": "1 adjacent groups were put in atari by the answer",
+            "teacherEvidence": [
+              "主旨棋理：打吃",
+              "B[fa] leaves the large connected white group around ea/eb/ec/fc/gc/hb/hc/ic with exactly one liberty at fb. The failed B[fb]-W[ia] line does not achieve the same result.",
+              "Reviewed the correct one-move solution B[fa] and the failed alternative B[fb]-W[ia]. The correct move creates an immediate atari on the large white group; the failed alternative allows White to capture a black stone at ia."
+            ]
           }
         ]
       },
@@ -8723,7 +9207,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 20,
           "bad": 3,
-          "unassessed": 47,
+          "unassessed": 56,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -9071,6 +9555,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-15fde70cfcfc14e2965fd4cde8fb344c",
+              "revision": 1,
+              "title": "#82682",
+              "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
               "revision": 1,
               "title": "#33741",
@@ -9095,10 +9587,26 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-1bf61a7e54aeaf1bfbca5a7ff9aab1c1",
               "revision": 1,
               "title": "#73151",
               "difficulty": "12K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1d03ed8c1113124212f384d93b3f2a76",
+              "revision": 1,
+              "title": "#78384",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -9119,6 +9627,14 @@
               "assessedAt": "2027-01-02T02:05:06.285Z"
             },
             {
+              "problemId": "plm-wqbot-1e868decc63dc6ceb858e176fa6de345",
+              "revision": 1,
+              "title": "#91358",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-20197bbea079330ab5e20bdc03259a3c",
               "revision": 1,
               "title": "#72400",
@@ -9127,10 +9643,42 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-20fcd2814805df1bbe4997083352dd92",
+              "revision": 1,
+              "title": "#91363",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-21e93239520e547bf61697b83d0199ec",
               "revision": 1,
               "title": "#68482",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-25f8b6832bf755da13452e2da8a4c1fa",
+              "revision": 1,
+              "title": "#98526",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-2822db498aa8f33fbf63c42122aabcf8",
+              "revision": 1,
+              "title": "#74178",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -9282,6 +9830,14 @@
               "problemId": "plm-wqbot-1d75686eea979d9b9a410e83f8b59f30",
               "revision": 1,
               "title": "#64331",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-11b20faba8cf7b3456979866dbb7bd66",
+              "revision": 1,
+              "title": "#62863",
               "difficulty": "10K",
               "status": "unassessed",
               "assessedAt": null
@@ -9291,7 +9847,7 @@
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 3,
-          "unassessed": 67,
+          "unassessed": 76,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -9639,6 +10195,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-15fde70cfcfc14e2965fd4cde8fb344c",
+              "revision": 1,
+              "title": "#82682",
+              "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
               "revision": 1,
               "title": "#33741",
@@ -9663,10 +10227,26 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-1bf61a7e54aeaf1bfbca5a7ff9aab1c1",
               "revision": 1,
               "title": "#73151",
               "difficulty": "12K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1d03ed8c1113124212f384d93b3f2a76",
+              "revision": 1,
+              "title": "#78384",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -9687,6 +10267,14 @@
               "assessedAt": "2027-01-02T02:46:58.043Z"
             },
             {
+              "problemId": "plm-wqbot-1e868decc63dc6ceb858e176fa6de345",
+              "revision": 1,
+              "title": "#91358",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-20197bbea079330ab5e20bdc03259a3c",
               "revision": 1,
               "title": "#72400",
@@ -9695,10 +10283,42 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-20fcd2814805df1bbe4997083352dd92",
+              "revision": 1,
+              "title": "#91363",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-21e93239520e547bf61697b83d0199ec",
               "revision": 1,
               "title": "#68482",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-25f8b6832bf755da13452e2da8a4c1fa",
+              "revision": 1,
+              "title": "#98526",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-2822db498aa8f33fbf63c42122aabcf8",
+              "revision": 1,
+              "title": "#74178",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -9850,6 +10470,14 @@
               "problemId": "plm-wqbot-1d75686eea979d9b9a410e83f8b59f30",
               "revision": 1,
               "title": "#64331",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-11b20faba8cf7b3456979866dbb7bd66",
+              "revision": 1,
+              "title": "#62863",
               "difficulty": "10K",
               "status": "unassessed",
               "assessedAt": null
@@ -9859,7 +10487,7 @@
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 8,
-          "unassessed": 62,
+          "unassessed": 71,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -10207,6 +10835,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-15fde70cfcfc14e2965fd4cde8fb344c",
+              "revision": 1,
+              "title": "#82682",
+              "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
               "revision": 1,
               "title": "#33741",
@@ -10231,10 +10867,26 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-1bf61a7e54aeaf1bfbca5a7ff9aab1c1",
               "revision": 1,
               "title": "#73151",
               "difficulty": "12K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1d03ed8c1113124212f384d93b3f2a76",
+              "revision": 1,
+              "title": "#78384",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -10255,6 +10907,14 @@
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
+              "problemId": "plm-wqbot-1e868decc63dc6ceb858e176fa6de345",
+              "revision": 1,
+              "title": "#91358",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-20197bbea079330ab5e20bdc03259a3c",
               "revision": 1,
               "title": "#72400",
@@ -10263,10 +10923,42 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-20fcd2814805df1bbe4997083352dd92",
+              "revision": 1,
+              "title": "#91363",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-21e93239520e547bf61697b83d0199ec",
               "revision": 1,
               "title": "#68482",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-25f8b6832bf755da13452e2da8a4c1fa",
+              "revision": 1,
+              "title": "#98526",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-2822db498aa8f33fbf63c42122aabcf8",
+              "revision": 1,
+              "title": "#74178",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -10418,6 +11110,14 @@
               "problemId": "plm-wqbot-1d75686eea979d9b9a410e83f8b59f30",
               "revision": 1,
               "title": "#64331",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-11b20faba8cf7b3456979866dbb7bd66",
+              "revision": 1,
+              "title": "#62863",
               "difficulty": "10K",
               "status": "unassessed",
               "assessedAt": null
@@ -10427,7 +11127,7 @@
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 4,
-          "unassessed": 66,
+          "unassessed": 75,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -10775,6 +11475,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-15fde70cfcfc14e2965fd4cde8fb344c",
+              "revision": 1,
+              "title": "#82682",
+              "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
               "revision": 1,
               "title": "#33741",
@@ -10799,10 +11507,26 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-1bf61a7e54aeaf1bfbca5a7ff9aab1c1",
               "revision": 1,
               "title": "#73151",
               "difficulty": "12K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1d03ed8c1113124212f384d93b3f2a76",
+              "revision": 1,
+              "title": "#78384",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -10823,6 +11547,14 @@
               "assessedAt": "2027-01-02T02:09:29.746Z"
             },
             {
+              "problemId": "plm-wqbot-1e868decc63dc6ceb858e176fa6de345",
+              "revision": 1,
+              "title": "#91358",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-20197bbea079330ab5e20bdc03259a3c",
               "revision": 1,
               "title": "#72400",
@@ -10831,10 +11563,42 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-20fcd2814805df1bbe4997083352dd92",
+              "revision": 1,
+              "title": "#91363",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-21e93239520e547bf61697b83d0199ec",
               "revision": 1,
               "title": "#68482",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-25f8b6832bf755da13452e2da8a4c1fa",
+              "revision": 1,
+              "title": "#98526",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-2822db498aa8f33fbf63c42122aabcf8",
+              "revision": 1,
+              "title": "#74178",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -10989,13 +11753,21 @@
               "difficulty": "10K",
               "status": "unassessed",
               "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-11b20faba8cf7b3456979866dbb7bd66",
+              "revision": 1,
+              "title": "#62863",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
             }
           ]
         },
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 4,
-          "unassessed": 66,
+          "unassessed": 75,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -11343,6 +12115,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-15fde70cfcfc14e2965fd4cde8fb344c",
+              "revision": 1,
+              "title": "#82682",
+              "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
               "revision": 1,
               "title": "#33741",
@@ -11367,10 +12147,26 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-1bf61a7e54aeaf1bfbca5a7ff9aab1c1",
               "revision": 1,
               "title": "#73151",
               "difficulty": "12K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1d03ed8c1113124212f384d93b3f2a76",
+              "revision": 1,
+              "title": "#78384",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -11391,6 +12187,14 @@
               "assessedAt": "2027-01-02T01:55:31.502Z"
             },
             {
+              "problemId": "plm-wqbot-1e868decc63dc6ceb858e176fa6de345",
+              "revision": 1,
+              "title": "#91358",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-20197bbea079330ab5e20bdc03259a3c",
               "revision": 1,
               "title": "#72400",
@@ -11399,10 +12203,42 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-20fcd2814805df1bbe4997083352dd92",
+              "revision": 1,
+              "title": "#91363",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-21e93239520e547bf61697b83d0199ec",
               "revision": 1,
               "title": "#68482",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-25f8b6832bf755da13452e2da8a4c1fa",
+              "revision": 1,
+              "title": "#98526",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-2822db498aa8f33fbf63c42122aabcf8",
+              "revision": 1,
+              "title": "#74178",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -11554,6 +12390,14 @@
               "problemId": "plm-wqbot-1d75686eea979d9b9a410e83f8b59f30",
               "revision": 1,
               "title": "#64331",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-11b20faba8cf7b3456979866dbb7bd66",
+              "revision": 1,
+              "title": "#62863",
               "difficulty": "10K",
               "status": "unassessed",
               "assessedAt": null
@@ -12789,9 +13633,9 @@
     },
     {
       "tag": "提子",
-      "problemCount": 26,
+      "problemCount": 31,
       "ruleStats": {
-        "passed": 26,
+        "passed": 31,
         "failed": 0,
         "pending": 0,
         "problems": [
@@ -12972,6 +13816,19 @@
             ]
           },
           {
+            "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+            "title": "#86456",
+            "difficulty": "12K+",
+            "status": "passed",
+            "evidence": "14 stones captured by the answer",
+            "teacherEvidence": [
+              "主旨棋理：提子",
+              "次要棋理/效果：靠、延伸、紧气",
+              "B[hb] extends the black group at ib and contacts W[ha]. After W[gb], B[ga] captures seven white stones; the supplied failed alternatives do not achieve the same capture.",
+              "Reviewed the correct line B[hb]-W[gb]-B[ga] and both failed alternatives B[gb]-W[hb] and B[ga]-W[hb]. B[hb] is a contact/extension move; W[gb] leaves the white group with one liberty at ga; B[ga] then captures seven white stones."
+            ]
+          },
+          {
             "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
             "title": "#33741",
             "difficulty": "11K+",
@@ -12982,6 +13839,32 @@
               "次要棋理/效果：提子、打吃",
               "B[he] is played with one liberty and is captured by W[hf]. B[id] then captures a white stone and creates a further atari threat. This is a forcing sacrifice followed by a capture/atari sequence; it is not labelled snapback because the recapture is not at the sacrificed point.",
               "Reviewed the correct line B[he]-W[hf]-B[id] and the failed alternative B[id]-W[he] independently."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+            "title": "#66844",
+            "difficulty": "13K",
+            "status": "passed",
+            "evidence": "2 stones captured by the answer",
+            "teacherEvidence": [
+              "主旨棋理：双打",
+              "次要棋理/效果：打吃、提子",
+              "B[fe] simultaneously puts the white stone at ee and the separate white group at fd/gd into atari. After W[ef], B[gc] captures two white stones.",
+              "Reviewed all three supplied correct continuations. Each begins with B[fe], which creates two simultaneous atari threats; the main line W[ef]-B[gc] then captures two stones. The alternative branches are retained as distinct continuations and are not merged into one move sequence."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+            "title": "#91243",
+            "difficulty": "13K",
+            "status": "passed",
+            "evidence": "3 stones captured by the answer",
+            "teacherEvidence": [
+              "主旨棋理：倒脱靴",
+              "次要棋理/效果：弃子、提子",
+              "In B[ea]-W[eb]-B[ec], White captures two black stones at ec/ed after the throw-in, then Black immediately recaptures the white stone at eb with B[ec].",
+              "Reviewed the correct line and the longer alternative B[ea]-W[eb]-B[ec]-W[ed]-B[eb]. The first three moves show the snapback/倒脱靴 pattern: White takes the offered two-stone group, and Black recaptures the capturing white stone at the vacated point. The failed B[eb]-W[ea] branch does not reproduce this sequence."
             ]
           },
           {
@@ -13010,6 +13893,32 @@
               "The capturing black stone at ea is itself left with one liberty at eb; an immediate W[eb] recapture would recreate the prior position, so this is a ko capture.",
               "At the same time, the five-stone white group fa-ga-gb-hb-ib loses liberty ea and is left with only ia, creating a secondary atari.",
               "Only the correct one-move line is supplied; ko threats and the eventual ko result are not invented."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-25f8b6832bf755da13452e2da8a4c1fa",
+            "title": "#98526",
+            "difficulty": "13K+",
+            "status": "passed",
+            "evidence": "14 stones captured by the answer",
+            "teacherEvidence": [
+              "主旨棋理：打吃",
+              "次要棋理/效果：提子",
+              "In B[ci]-W[dh]-B[ch], B[ci] puts the white group at di/eh/ei/fi into atari with sole liberty dh; after W[dh], B[ch] captures seven white stones.",
+              "Reviewed both supplied correct lines B[ci]-W[dh]-B[ch] and B[ch]-W[ag]-B[ci]. The main line shows the atari at ci followed by a seven-stone capture at ch; the alternative line is a separate valid sequence and is not merged into the main variation."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+            "title": "#66675",
+            "difficulty": "13K",
+            "status": "passed",
+            "evidence": "21 stones captured by the answer",
+            "teacherEvidence": [
+              "主旨棋理：弃子",
+              "次要棋理/效果：打吃、提子",
+              "In the correct line B[db]-W[fa]-B[dc]-W[ea]-B[ga], the first black move creates an atari on the large white group around ca/cb/cc/cd/da while the black stone at db is sacrificed; Black later captures ten white stones with B[ga].",
+              "Reviewed all three supplied correct continuations and the failed B[dc]-W[db]-B[ha]-W[gd] branch. In the main line, B[db] offers a black stone while putting the white group in atari; W[fa] captures one black stone, B[dc] renews the atari, and B[ga] captures ten white stones. The alternate correct line also ends in a large capture; the failed branch does not."
             ]
           },
           {
@@ -13162,7 +14071,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 7,
           "bad": 1,
-          "unassessed": 18,
+          "unassessed": 23,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -13262,10 +14171,34 @@
               "assessedAt": "2027-01-02T02:05:06.285Z"
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
               "revision": 1,
               "title": "#33741",
               "difficulty": "11K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -13282,6 +14215,22 @@
               "revision": 1,
               "title": "#72400",
               "difficulty": "15K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-25f8b6832bf755da13452e2da8a4c1fa",
+              "revision": 1,
+              "title": "#98526",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -13378,7 +14327,7 @@
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 1,
-          "unassessed": 25,
+          "unassessed": 30,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -13478,10 +14427,34 @@
               "assessedAt": "2027-01-02T02:46:58.043Z"
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
               "revision": 1,
               "title": "#33741",
               "difficulty": "11K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -13498,6 +14471,22 @@
               "revision": 1,
               "title": "#72400",
               "difficulty": "15K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-25f8b6832bf755da13452e2da8a4c1fa",
+              "revision": 1,
+              "title": "#98526",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -13594,7 +14583,7 @@
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 6,
-          "unassessed": 20,
+          "unassessed": 25,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -13694,10 +14683,34 @@
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
               "revision": 1,
               "title": "#33741",
               "difficulty": "11K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -13714,6 +14727,22 @@
               "revision": 1,
               "title": "#72400",
               "difficulty": "15K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-25f8b6832bf755da13452e2da8a4c1fa",
+              "revision": 1,
+              "title": "#98526",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -13810,7 +14839,7 @@
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 4,
-          "unassessed": 22,
+          "unassessed": 27,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -13910,10 +14939,34 @@
               "assessedAt": "2027-01-02T02:09:29.746Z"
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
               "revision": 1,
               "title": "#33741",
               "difficulty": "11K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -13930,6 +14983,22 @@
               "revision": 1,
               "title": "#72400",
               "difficulty": "15K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-25f8b6832bf755da13452e2da8a4c1fa",
+              "revision": 1,
+              "title": "#98526",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -14026,7 +15095,7 @@
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 4,
-          "unassessed": 22,
+          "unassessed": 27,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -14126,10 +15195,34 @@
               "assessedAt": "2027-01-02T01:55:31.502Z"
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
               "revision": 1,
               "title": "#33741",
               "difficulty": "11K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-198daa97931b246c8297a967115b5133",
+              "revision": 1,
+              "title": "#66844",
+              "difficulty": "13K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+              "revision": 1,
+              "title": "#91243",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -14146,6 +15239,22 @@
               "revision": 1,
               "title": "#72400",
               "difficulty": "15K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-25f8b6832bf755da13452e2da8a4c1fa",
+              "revision": 1,
+              "title": "#98526",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-260b489a239c3f15c87bc557736fb16c",
+              "revision": 1,
+              "title": "#66675",
+              "difficulty": "13K",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -14989,9 +16098,9 @@
     },
     {
       "tag": "紧气",
-      "problemCount": 119,
+      "problemCount": 121,
       "ruleStats": {
-        "passed": 119,
+        "passed": 121,
         "failed": 0,
         "pending": 0,
         "problems": [
@@ -15602,6 +16711,19 @@
             ]
           },
           {
+            "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+            "title": "#86456",
+            "difficulty": "12K+",
+            "status": "passed",
+            "evidence": "3 answer moves reduced liberties of adjacent enemy groups",
+            "teacherEvidence": [
+              "主旨棋理：提子",
+              "次要棋理/效果：靠、延伸、紧气",
+              "B[hb] extends the black group at ib and contacts W[ha]. After W[gb], B[ga] captures seven white stones; the supplied failed alternatives do not achieve the same capture.",
+              "Reviewed the correct line B[hb]-W[gb]-B[ga] and both failed alternatives B[gb]-W[hb] and B[ga]-W[hb]. B[hb] is a contact/extension move; W[gb] leaves the white group with one liberty at ga; B[ga] then captures seven white stones."
+            ]
+          },
+          {
             "problemId": "plm-wqbot-16e8deb45bf390c5b7d2047515df4e73",
             "title": "#55993",
             "difficulty": "14K+",
@@ -15697,6 +16819,19 @@
               "White plays W[ij] at the only liberty of the black stone jj, leaving that stone in atari.",
               "The same move also removes one liberty from the larger central black group (four to three); the immediate, specific tactical effect is atari on jj.",
               "Reviewed the correct W[ij] and incorrect W[kj]-B[ij] branches as separate lines."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+            "title": "#95953",
+            "difficulty": "13K+",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups",
+            "teacherEvidence": [
+              "主旨棋理：连接",
+              "次要棋理/效果：靠、紧气",
+              "B[fc] joins the previously separate black stones at ec and gc, while directly contacting W[fd] and reducing that white group's liberties.",
+              "Reviewed the only supplied correct move. The connection between the black groups at ec and gc and the direct contact/liberty reduction against W[fd] are locally verifiable; no capture or forced continuation is supplied."
             ]
           },
           {
@@ -16594,7 +17729,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 0,
           "bad": 0,
-          "unassessed": 119,
+          "unassessed": 121,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -16950,6 +18085,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16e8deb45bf390c5b7d2047515df4e73",
               "revision": 1,
               "title": "#55993",
@@ -17002,6 +18145,14 @@
               "revision": 1,
               "title": "#68482",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -17554,7 +18705,7 @@
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 6,
-          "unassessed": 113,
+          "unassessed": 115,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -17910,6 +19061,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16e8deb45bf390c5b7d2047515df4e73",
               "revision": 1,
               "title": "#55993",
@@ -17962,6 +19121,14 @@
               "revision": 1,
               "title": "#68482",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -18514,7 +19681,7 @@
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 21,
-          "unassessed": 98,
+          "unassessed": 100,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -18870,6 +20037,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16e8deb45bf390c5b7d2047515df4e73",
               "revision": 1,
               "title": "#55993",
@@ -18922,6 +20097,14 @@
               "revision": 1,
               "title": "#68482",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -19474,7 +20657,7 @@
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 13,
-          "unassessed": 106,
+          "unassessed": 108,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -19830,6 +21013,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16e8deb45bf390c5b7d2047515df4e73",
               "revision": 1,
               "title": "#55993",
@@ -19882,6 +21073,14 @@
               "revision": 1,
               "title": "#68482",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -20434,7 +21633,7 @@
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 13,
-          "unassessed": 106,
+          "unassessed": 108,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -20790,6 +21989,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-16e8deb45bf390c5b7d2047515df4e73",
               "revision": 1,
               "title": "#55993",
@@ -20842,6 +22049,14 @@
               "revision": 1,
               "title": "#68482",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -21608,9 +22823,9 @@
     },
     {
       "tag": "连接",
-      "problemCount": 40,
+      "problemCount": 41,
       "ruleStats": {
-        "passed": 40,
+        "passed": 41,
         "failed": 0,
         "pending": 0,
         "problems": [
@@ -21959,6 +23174,19 @@
             ]
           },
           {
+            "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+            "title": "#95953",
+            "difficulty": "13K+",
+            "status": "passed",
+            "evidence": "1 answer moves joined at least two previously separate friendly groups",
+            "teacherEvidence": [
+              "主旨棋理：连接",
+              "次要棋理/效果：靠、紧气",
+              "B[fc] joins the previously separate black stones at ec and gc, while directly contacting W[fd] and reducing that white group's liberties.",
+              "Reviewed the only supplied correct move. The connection between the black groups at ec and gc and the direct contact/liberty reduction against W[fd] are locally verifiable; no capture or forced continuation is supplied."
+            ]
+          },
+          {
             "problemId": "plm-wqbot-2806e239d59310b351cd7b837416c28a",
             "title": "#63400",
             "difficulty": "12K+",
@@ -22183,7 +23411,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 7,
           "bad": 0,
-          "unassessed": 33,
+          "unassessed": 34,
           "masteryStatus": "good",
           "problems": [
             {
@@ -22371,6 +23599,14 @@
               "assessedAt": "2027-01-02T02:05:06.285Z"
             },
             {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-2806e239d59310b351cd7b837416c28a",
               "revision": 1,
               "title": "#63400",
@@ -22511,7 +23747,7 @@
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 2,
-          "unassessed": 38,
+          "unassessed": 39,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -22697,6 +23933,14 @@
               "difficulty": "15K",
               "status": "unassessed",
               "assessedAt": "2027-01-02T02:46:58.043Z"
+            },
+            {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
             },
             {
               "problemId": "plm-wqbot-2806e239d59310b351cd7b837416c28a",
@@ -22839,7 +24083,7 @@
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 6,
-          "unassessed": 34,
+          "unassessed": 35,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -23025,6 +24269,14 @@
               "difficulty": "15K",
               "status": "bad",
               "assessedAt": "2027-01-02T01:06:00.000Z"
+            },
+            {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
             },
             {
               "problemId": "plm-wqbot-2806e239d59310b351cd7b837416c28a",
@@ -23167,7 +24419,7 @@
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 2,
-          "unassessed": 38,
+          "unassessed": 39,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -23353,6 +24605,14 @@
               "difficulty": "15K",
               "status": "unassessed",
               "assessedAt": "2027-01-02T02:09:29.746Z"
+            },
+            {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
             },
             {
               "problemId": "plm-wqbot-2806e239d59310b351cd7b837416c28a",
@@ -23495,7 +24755,7 @@
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 2,
-          "unassessed": 38,
+          "unassessed": 39,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -23681,6 +24941,14 @@
               "difficulty": "15K",
               "status": "unassessed",
               "assessedAt": "2027-01-02T01:55:31.502Z"
+            },
+            {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
+              "status": "unassessed",
+              "assessedAt": null
             },
             {
               "problemId": "plm-wqbot-2806e239d59310b351cd7b837416c28a",
@@ -24410,9 +25678,9 @@
     },
     {
       "tag": "靠",
-      "problemCount": 97,
+      "problemCount": 99,
       "ruleStats": {
-        "passed": 97,
+        "passed": 99,
         "failed": 0,
         "pending": 0,
         "problems": [
@@ -24762,6 +26030,19 @@
             ]
           },
           {
+            "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+            "title": "#86456",
+            "difficulty": "12K+",
+            "status": "passed",
+            "evidence": "3 answer moves were played in direct contact with an enemy group",
+            "teacherEvidence": [
+              "主旨棋理：提子",
+              "次要棋理/效果：靠、延伸、紧气",
+              "B[hb] extends the black group at ib and contacts W[ha]. After W[gb], B[ga] captures seven white stones; the supplied failed alternatives do not achieve the same capture.",
+              "Reviewed the correct line B[hb]-W[gb]-B[ga] and both failed alternatives B[gb]-W[hb] and B[ga]-W[hb]. B[hb] is a contact/extension move; W[gb] leaves the white group with one liberty at ga; B[ga] then captures seven white stones."
+            ]
+          },
+          {
             "problemId": "plm-wqbot-19ce80ce823d77983082621b331167f5",
             "title": "#43085",
             "difficulty": "15K",
@@ -24815,6 +26096,19 @@
               "B[ge] contacts the white group around gc-hc-gd while extending from the black group at he-hf-hd.",
               "The white three-stone group loses liberty ge (six to five); no atari or capture occurs.",
               "Only the correct ge-fe-fd line is supplied."
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+            "title": "#95953",
+            "difficulty": "13K+",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group",
+            "teacherEvidence": [
+              "主旨棋理：连接",
+              "次要棋理/效果：靠、紧气",
+              "B[fc] joins the previously separate black stones at ec and gc, while directly contacting W[fd] and reducing that white group's liberties.",
+              "Reviewed the only supplied correct move. The connection between the black groups at ec and gc and the direct contact/liberty reduction against W[fd] are locally verifiable; no capture or forced continuation is supplied."
             ]
           },
           {
@@ -25708,7 +27002,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 0,
           "bad": 0,
-          "unassessed": 97,
+          "unassessed": 99,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -25912,6 +27206,14 @@
               "assessedAt": "2027-01-02T02:05:06.285Z"
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-19ce80ce823d77983082621b331167f5",
               "revision": 1,
               "title": "#43085",
@@ -25940,6 +27242,14 @@
               "revision": 1,
               "title": "#78381",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -26492,7 +27802,7 @@
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 7,
-          "unassessed": 90,
+          "unassessed": 92,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -26696,6 +28006,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-19ce80ce823d77983082621b331167f5",
               "revision": 1,
               "title": "#43085",
@@ -26724,6 +28042,14 @@
               "revision": 1,
               "title": "#78381",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -27276,7 +28602,7 @@
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 8,
-          "unassessed": 89,
+          "unassessed": 91,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -27480,6 +28806,14 @@
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-19ce80ce823d77983082621b331167f5",
               "revision": 1,
               "title": "#43085",
@@ -27508,6 +28842,14 @@
               "revision": 1,
               "title": "#78381",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -28060,7 +29402,7 @@
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 8,
-          "unassessed": 89,
+          "unassessed": 91,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -28264,6 +29606,14 @@
               "assessedAt": "2027-01-02T02:09:29.746Z"
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-19ce80ce823d77983082621b331167f5",
               "revision": 1,
               "title": "#43085",
@@ -28292,6 +29642,14 @@
               "revision": 1,
               "title": "#78381",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
               "status": "unassessed",
               "assessedAt": null
             },
@@ -28844,7 +30202,7 @@
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 8,
-          "unassessed": 89,
+          "unassessed": 91,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -29048,6 +30406,14 @@
               "assessedAt": "2027-01-02T01:55:31.502Z"
             },
             {
+              "problemId": "plm-wqbot-16347d1e40359b4fe7b63f311ca495a7",
+              "revision": 1,
+              "title": "#86456",
+              "difficulty": "12K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-19ce80ce823d77983082621b331167f5",
               "revision": 1,
               "title": "#43085",
@@ -29076,6 +30442,14 @@
               "revision": 1,
               "title": "#78381",
               "difficulty": "14K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-24db4e819881bc5a02653ae0fa930f74",
+              "revision": 1,
+              "title": "#95953",
+              "difficulty": "13K+",
               "status": "unassessed",
               "assessedAt": null
             },

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-13",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T08:55:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "00a4eb93977ba94d64f89c6c3bd65f22b28a9c91",
+  "reviewedCount": 2,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-019b8132ce84a99f310ea6d9a4699841",
+      "verdict": "approved",
+      "primaryConcept": "刺",
+      "secondaryConcepts": [
+        "挤",
+        "紧气"
+      ],
+      "tags": [
+        "刺",
+        "挤",
+        "紧气"
+      ],
+      "evidence": [
+        "B[ge] occupies the shared point between the separate white stones at fe and he, directly peeping between the two groups; the move also reduces liberties on both sides."
+      ],
+      "variationReview": "Second-pass tactical refinement: the move is not only a squeeze. It is played at the shared cutting point between two distinct enemy groups on opposite sides, which is the specific peep/刺 pattern.",
+      "tagEvidence": [
+        {
+          "tag": "刺",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ge"
+          ],
+          "evidence": "W[fe] and W[he] are separate groups on opposite sides of B[ge]; B[ge] occupies their shared gap."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-113889e4046b7a6f8ecc1a126cc6b080",
+      "verdict": "approved",
+      "primaryConcept": "刺",
+      "secondaryConcepts": [
+        "挤",
+        "靠",
+        "紧气"
+      ],
+      "tags": [
+        "刺",
+        "挤",
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[gd] occupies the shared point between the separate white stones at gc and ge, directly peeping between the two groups and reducing their liberties."
+      ],
+      "variationReview": "Second-pass tactical refinement: the first move is a peep/刺 at the shared cutting point between the separate white stones at gc and ge, in addition to the broader squeeze/contact effects.",
+      "tagEvidence": [
+        {
+          "tag": "刺",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gd"
+          ],
+          "evidence": "W[gc] and W[ge] are separate groups on opposite sides of B[gd]; B[gd] occupies their shared gap."
+        }
+      ]
+    }
+  ]
+}

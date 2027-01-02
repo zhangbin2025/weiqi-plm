@@ -145,7 +145,9 @@ const v4PurposeSupervision: Record<"train" | "dev" | "challenge", JsonObject[]> 
   dev: await readJsonl("dist/dataset/v4-purpose-supervision/dev.jsonl"),
   challenge: await readJsonl("dist/dataset/v4-purpose-supervision/challenge.jsonl"),
 };
-const v4PurposeSkipped = await readJsonl("dist/dataset/v4-purpose-supervision/skipped.jsonl");
+const v4PurposeSkipped = JSON.parse(await readFile(
+  "dist/dataset/v4-purpose-supervision/skipped.json", "utf8",
+)) as JsonObject[];
 
 const modelManifest = JSON.parse(await readFile("models/plm-concepts/current/manifest.json", "utf8")) as JsonObject;
 const modelInference: JsonObject[] = [];

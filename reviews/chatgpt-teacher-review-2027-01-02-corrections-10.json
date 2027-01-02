@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-10",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T07:31:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "d075e47520996ed51dab34d7c93f6ffb7df079b0",
+  "reviewedCount": 1,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-083682e70c68bf7930a84a26f336366a",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "靠",
+        "紧气",
+        "连接"
+      ],
+      "tags": [
+        "打吃",
+        "靠",
+        "紧气",
+        "连接"
+      ],
+      "evidence": [
+        "B[ef] directly contacts W[ee] and leaves the white group at de/ee with one liberty. After W[dc] captures the separate black group at dd/ed, B[df] bridges the previously separate black groups at cf and ef."
+      ],
+      "variationReview": "Corrected the final-move label. B[df] is not a simple extension of one black group: before it is played, the black group at cf and the separate black stone at ef are disconnected; B[df] joins them. Replace 延伸 with 连接. The atari, contact, and liberty-reduction evidence remains valid; no Black capture is claimed.",
+      "tagEvidence": [
+        {
+          "tag": "打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ef"
+          ],
+          "evidence": "B[ef] leaves the white group at de/ee with exactly one liberty at df."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            2
+          ],
+          "points": [
+            "ef",
+            "df"
+          ],
+          "evidence": "B[ef] directly contacts W[ee], and B[df] directly contacts W[de]."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            2
+          ],
+          "points": [
+            "ef",
+            "df"
+          ],
+          "evidence": "Both black moves reduce liberties of adjacent white groups."
+        },
+        {
+          "tag": "连接",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            2
+          ],
+          "points": [
+            "df"
+          ],
+          "evidence": "B[df] joins the previously separate black groups at cf and ef."
+        }
+      ]
+    }
+  ]
+}

@@ -1224,6 +1224,11 @@
 {"problemId":"plm-wqbot-151d8ae45a445a07342ae5f471b49335","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-151d8ae45a445a07342ae5f471b49335","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-151d8ae45a445a07342ae5f471b49335","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
+{"problemId":"plm-wqbot-152bbe2baf727e48d7dfa416fd1c3718","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
+{"problemId":"plm-wqbot-152bbe2baf727e48d7dfa416fd1c3718","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
+{"problemId":"plm-wqbot-152bbe2baf727e48d7dfa416fd1c3718","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-152bbe2baf727e48d7dfa416fd1c3718","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
+{"problemId":"plm-wqbot-152bbe2baf727e48d7dfa416fd1c3718","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-1550b4e416fcdf4de0f4edbfbe2c61e0","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"5 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-1550b4e416fcdf4de0f4edbfbe2c61e0","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-1550b4e416fcdf4de0f4edbfbe2c61e0","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
@@ -1391,6 +1396,12 @@
 {"problemId":"plm-wqbot-2032dfe85477f32dc3cbbd377040aea6","revision":1,"checkId":"tag:紧气","tag":"紧气","status":"passed","evidence":"3 answer moves reduced liberties of adjacent enemy groups"}
 {"problemId":"plm-wqbot-2032dfe85477f32dc3cbbd377040aea6","revision":1,"checkId":"tag:靠","tag":"靠","status":"passed","evidence":"3 answer moves were played in direct contact with an enemy group"}
 {"problemId":"plm-wqbot-2032dfe85477f32dc3cbbd377040aea6","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
+{"problemId":"plm-wqbot-2069a23c397cfbd5d8161674da0c2fa3","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
+{"problemId":"plm-wqbot-2069a23c397cfbd5d8161674da0c2fa3","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 13x13 SGF root position; variations kept separate"}
+{"problemId":"plm-wqbot-2069a23c397cfbd5d8161674da0c2fa3","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-2069a23c397cfbd5d8161674da0c2fa3","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
+{"problemId":"plm-wqbot-2069a23c397cfbd5d8161674da0c2fa3","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (alternative)"}
+{"problemId":"plm-wqbot-2069a23c397cfbd5d8161674da0c2fa3","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (incorrect)"}
 {"problemId":"plm-wqbot-20fcd2814805df1bbe4997083352dd92","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-20fcd2814805df1bbe4997083352dd92","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-20fcd2814805df1bbe4997083352dd92","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}

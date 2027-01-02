@@ -5,7 +5,7 @@ import type { SgfPosition } from "./sgf.js";
 
 type RuleConcept = "atari" | "doubleAtari" | "capture" | "connection" | "extension" | "escape"
   | "cutting" | "pressure" | "squeeze" | "contact" | "ko" | "snapback" | "jump" | "captureOrPressure" | "eyeMaking"
-  | "sacrifice" | "sacrificeCapture" | "sacrificeConnection" | "sacrificeAtari";
+  | "sacrifice" | "sacrificeCapture" | "sacrificeConnection" | "sacrificeAtari" | "sequentialAtari";
 const ruleConceptByTag = new Map<string, RuleConcept>([
   ["atari", "atari"], ["打吃", "atari"],
   ["双打", "doubleAtari"],
@@ -18,6 +18,7 @@ const ruleConceptByTag = new Map<string, RuleConcept>([
   ["收气", "captureOrPressure"],
   ["弃子", "sacrifice"], ["弃子换取提子", "sacrificeCapture"],
   ["弃子换取连接", "sacrificeConnection"], ["弃子引征", "sacrificeAtari"],
+  ["连环打吃", "sequentialAtari"],
   ["做眼", "eyeMaking"], ["eye_making", "eyeMaking"],
 ]);
 const isSourceMetadata = (tag: string): boolean =>
@@ -193,6 +194,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
   let captures = 0;
   let atariFacts = 0;
   let doubleAtariFacts = 0;
+  const sequentialAtariMoveIndices: number[] = [];
   let connectionFacts = 0;
   let extensionFacts = 0;
   let escapeFacts = 0;
@@ -258,6 +260,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
         && enemyGroupsBefore.some((previous) => previous.liberties.length > 1
           && previous.stones.some((stone) => group.stones.some((afterStone) => samePoint(stone, afterStone)))));
       atariFacts += Math.max(result.atariGroupsBefore.length, newAtariGroups.length);
+      if (move.color === solverColor && newAtariGroups.length > 0) sequentialAtariMoveIndices.push(moveIndex);
       if (newAtariGroups.length >= 2) doubleAtariFacts++;
       if (result.captured.length === 0 && adjacentEnemyBefore.length >= 2) cuttingFacts++;
       if (result.connectedGroupsBefore.length >= 2) connectionFacts++;
@@ -362,6 +365,13 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
         const points = eyeMakingFacts.flatMap((fact) => fact.createdPoints)
           .map((point) => String.fromCharCode(97 + point.x) + String.fromCharCode(97 + point.y));
         evidence = `${eyeMakingFacts.length} solver moves created verified single-point true-eye(s): ${points.join(", ") || "none"}; shared eyes are excluded`;
+        break;
+      }
+      case "sequentialAtari": {
+        const sequences = sequentialAtariMoveIndices.filter((moveIndex, index, values) =>
+          index === 0 || moveIndex - (values[index - 1] ?? moveIndex) >= 2);
+        passed = sequences.length >= 2;
+        evidence = `${sequentialAtariMoveIndices.length} solver moves created new atari pressure at indices [${sequentialAtariMoveIndices.join(",")}]; repeated forcing sequence=${passed}`;
         break;
       }
       case "sacrifice":

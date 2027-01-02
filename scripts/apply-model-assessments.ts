@@ -43,10 +43,19 @@ for (const item of index.problems) {
     const original = await readFile(item.path, "utf8");
     const problem = JSON.parse(original) as ProblemRecord;
     for (const entry of entries) {
+      // A predicted tag crossing a probability threshold is not proof of Go
+      // understanding. Require the model's own concept-specific reasoning and
+      // a traceable output before accepting a ChatGPT "good" assessment.
+      const assessments = entry.assessments.map((assessment) => {
+        if (assessment.status === "good" && (!assessment.modelEvidence?.trim() || !assessment.outputRef?.trim())) {
+          return { ...assessment, status: "unassessed" as const };
+        }
+        return assessment;
+      });
       const record: ModelAssessmentRecord = {
         modelVersion: entry.modelVersion,
         assessedAt: entry.assessedAt,
-        assessments: entry.assessments,
+        assessments,
       };
       const previous = (problem.modelAssessments ?? []).filter((row) =>
         row.modelVersion !== record.modelVersion || row.assessedAt !== record.assessedAt,

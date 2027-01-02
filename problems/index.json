@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T03:41:51.315Z",
+  "updatedAt": "2027-01-02T03:44:35.069Z",
   "problems": [
     {
       "problemId": "plm-wqbot-000f42f1da14d6dbae32953c25459473",
@@ -1233,7 +1233,7 @@
       "humanReviewDecision": "pending",
       "sourceReference": "lib://life-and-death/0d9363768315f29c01581ee4af466933",
       "machineValidationStatus": "passed",
-      "teacherReviewStatus": "pending"
+      "teacherReviewStatus": "approved"
     },
     {
       "problemId": "plm-wqbot-0ddd4c301e960d2ed6290ff918a093b3",
@@ -1242,7 +1242,7 @@
       "humanReviewDecision": "pending",
       "sourceReference": "lib://life-and-death/0ddd4c301e960d2ed6290ff918a093b3",
       "machineValidationStatus": "passed",
-      "teacherReviewStatus": "pending"
+      "teacherReviewStatus": "approved"
     },
     {
       "problemId": "plm-wqbot-0e06659fcc717a84de9879a4aa3f35db",
@@ -1251,7 +1251,7 @@
       "humanReviewDecision": "pending",
       "sourceReference": "lib://life-and-death/0e06659fcc717a84de9879a4aa3f35db",
       "machineValidationStatus": "passed",
-      "teacherReviewStatus": "pending"
+      "teacherReviewStatus": "approved"
     },
     {
       "problemId": "plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f",
@@ -1287,7 +1287,7 @@
       "humanReviewDecision": "pending",
       "sourceReference": "lib://life-and-death/0ec895a5e2c0283158cf8a8e0e7a44a7",
       "machineValidationStatus": "passed",
-      "teacherReviewStatus": "pending"
+      "teacherReviewStatus": "approved"
     },
     {
       "problemId": "plm-wqbot-0ef0b44adb1eabd5240056449cec29cf",
@@ -1350,7 +1350,7 @@
       "humanReviewDecision": "pending",
       "sourceReference": "lib://life-and-death/100af91c86c41cd68eba375381cfce76",
       "machineValidationStatus": "passed",
-      "teacherReviewStatus": "pending"
+      "teacherReviewStatus": "approved"
     },
     {
       "problemId": "plm-wqbot-101220e0283843df783e8fd04c3fb3dd",
@@ -1359,7 +1359,7 @@
       "humanReviewDecision": "pending",
       "sourceReference": "lib://life-and-death/101220e0283843df783e8fd04c3fb3dd",
       "machineValidationStatus": "passed",
-      "teacherReviewStatus": "pending"
+      "teacherReviewStatus": "approved"
     },
     {
       "problemId": "plm-wqbot-105d17e71ae3753ac300a6361e1fa5d0",
@@ -1386,7 +1386,7 @@
       "humanReviewDecision": "pending",
       "sourceReference": "lib://life-and-death/1072b7d0c1c89c9366545d1a7979a419",
       "machineValidationStatus": "passed",
-      "teacherReviewStatus": "pending"
+      "teacherReviewStatus": "approved"
     },
     {
       "problemId": "plm-wqbot-1087c1c2e49fbd315131fe3d13c5ca20",
@@ -1467,7 +1467,7 @@
       "humanReviewDecision": "pending",
       "sourceReference": "lib://life-and-death/120525f61cff2eaf3c1fe8fb6c78bf04",
       "machineValidationStatus": "passed",
-      "teacherReviewStatus": "pending"
+      "teacherReviewStatus": "approved"
     },
     {
       "problemId": "plm-wqbot-121f9a60cedb1e04bd8f916025530b84",
@@ -1718,7 +1718,7 @@
       "path": "problems/plm-wqbot-1e868decc63dc6ceb858e176fa6de345/v1.json",
       "humanReviewDecision": "pending",
       "sourceReference": "lib://life-and-death/1e868decc63dc6ceb858e176fa6de345",
-      "machineValidationStatus": "passed",
+      "machineValidationStatus": "pending",
       "teacherReviewStatus": "approved"
     },
     {
@@ -2942,7 +2942,7 @@
       "path": "problems/plm-wqbot-0ff9176a2fe59fd20c78bcf220e40322/v1.json",
       "humanReviewDecision": "pending",
       "sourceReference": "lib://life-and-death/0ff9176a2fe59fd20c78bcf220e40322",
-      "machineValidationStatus": "failed",
+      "machineValidationStatus": "passed",
       "teacherReviewStatus": "approved"
     },
     {
@@ -3013,7 +3013,9 @@
       "revision": 1,
       "path": "problems/plm-wqbot-04dd559e12bc1597f1c3d651e8030c2e/v1.json",
       "humanReviewDecision": "pending",
-      "sourceReference": "lib://life-and-death/04dd559e12bc1597f1c3d651e8030c2e"
+      "sourceReference": "lib://life-and-death/04dd559e12bc1597f1c3d651e8030c2e",
+      "machineValidationStatus": "passed",
+      "teacherReviewStatus": "pending"
     }
   ]
 }

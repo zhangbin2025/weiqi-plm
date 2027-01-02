@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_14K"
+    "source_rank_14K",
+    "打吃",
+    "提子",
+    "靠"
   ],
   "designGoal": "来源题型：死活；原题：#92783。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AB[fb]AW[cc]AW[fc]AB[gc]AW[dd]AW[fd]AB[gd]AB[fe]AW[ge]AW[gf]AW[fg](;C[正解图];B[ed])(;C[变化图];B[ed];W[ec];B[dc])(;C[失败图];B[ec];W[ed]))",
@@ -75,15 +78,83 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0002 moves [0,1]: 2 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0002 moves [2]: 3 stones captured by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0002 moves [0,1]: 2 answer moves were played in direct contact with an enemy group"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:10:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：提子、靠",
+      "B[ed] puts the white group at fc/fd into atari with sole liberty ec; after W[ec], B[dc] captures three white stones.",
+      "Reviewed B[ed]-W[ec]-B[dc] and failed B[ec]-W[ed]. The correct first move creates the atari; B[dc] then captures three stones."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "提子",
+      "靠"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0002",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ed"
+        ],
+        "evidence": "B[ed] leaves the white group at fc/fd with only one liberty at ec.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0002",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "dc"
+        ],
+        "evidence": "B[dc] captures the three white stones at ec/fc/fd after W[ec]."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0002",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ed"
+        ],
+        "evidence": "B[ed] is directly adjacent to the white group at fd.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

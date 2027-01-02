@@ -75,27 +75,27 @@
       {
         "id": "tag:挤",
         "status": "passed",
-        "evidence": "2 moves reduced liberties of at least two adjacent enemy groups at once"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 1 moves reduced liberties of at least two adjacent enemy groups at once"
       },
       {
         "id": "tag:切断",
         "status": "passed",
-        "evidence": "2 moves were played adjacent to at least two distinct enemy groups without capturing"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 1 moves were played adjacent to at least two distinct enemy groups without capturing"
       },
       {
         "id": "tag:靠",
         "status": "passed",
-        "evidence": "3 answer moves were played in direct contact with an enemy group"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 2 answer moves were played in direct contact with an enemy group"
       },
       {
         "id": "tag:延伸",
         "status": "passed",
-        "evidence": "2 answer moves extended one existing friendly group without bridging two separate groups"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 2 answer moves extended one existing friendly group without bridging two separate groups"
       },
       {
         "id": "tag:紧气",
         "status": "passed",
-        "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 2 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },

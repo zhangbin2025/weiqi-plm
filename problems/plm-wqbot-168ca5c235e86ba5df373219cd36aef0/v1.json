@@ -54,12 +54,12 @@
       {
         "id": "tag:二间跳",
         "status": "passed",
-        "evidence": "1 answer moves make a two-space jump from an existing friendly stone"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves make a two-space jump from an existing friendly stone"
       },
       {
         "id": "tag:小飞",
         "status": "passed",
-        "evidence": "1 answer moves use a 2-by-1 knight-move offset from an existing friendly stone"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves use a 2-by-1 knight-move offset from an existing friendly stone"
       }
     ]
   },

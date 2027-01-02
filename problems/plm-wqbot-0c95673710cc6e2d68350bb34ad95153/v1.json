@@ -54,12 +54,12 @@
       {
         "id": "tag:延伸",
         "status": "passed",
-        "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves extended one existing friendly group without bridging two separate groups"
       },
       {
         "id": "tag:小飞",
         "status": "passed",
-        "evidence": "1 answer moves use a 2-by-1 knight-move offset from an existing friendly stone"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves use a 2-by-1 knight-move offset from an existing friendly stone"
       }
     ]
   },

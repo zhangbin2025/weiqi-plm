@@ -113,7 +113,7 @@
       {
         "id": "tag:做眼",
         "status": "passed",
-        "evidence": "1 solver moves created verified single-point true-eye(s): eo; shared eyes are excluded"
+        "evidence": "verified on teacher-cited variation evidence: wqbot-018da13ec6071b87c71e6983cef3f406-v0001 moves [0,1]: 1 solver moves created verified single-point true-eye(s): eo; shared eyes are excluded"
       }
     ]
   },

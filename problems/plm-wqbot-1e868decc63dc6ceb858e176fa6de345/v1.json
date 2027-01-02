@@ -41,7 +41,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "pending",
     "checks": [
       {
         "id": "sgf_parse",
@@ -71,12 +71,12 @@
       {
         "id": "tag:打吃",
         "status": "passed",
-        "evidence": "3 adjacent groups were put in atari by the answer"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,1]: 3 adjacent groups were put in atari by the answer"
       },
       {
         "id": "tag:弃子",
-        "status": "passed",
-        "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 2 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]"
+        "status": "pending",
+        "evidence": "variation-0001 moves [0]: no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=1; intentional sacrifice remains unproven"
       }
     ]
   },

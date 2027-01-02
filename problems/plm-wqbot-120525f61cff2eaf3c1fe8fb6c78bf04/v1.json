@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K"
+    "source_rank_13K",
+    "打吃",
+    "连环打吃"
   ],
   "designGoal": "来源题型：死活；原题：#61729。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[fa]AW[eb]AB[fb]AW[gb]AW[ib]AB[jb]AB[kb]AW[lb]AB[fc]AB[gc]AW[hc]AW[ic]AW[jc]AB[kc]AW[lc]AW[gd]AB[hd]AB[id]AB[jd]AW[kd]AW[ld]AW[ge]AW[if](;C[正解图];B[ia];W[hb];B[ga])(;C[正解图];B[ia];W[hb];B[ha]))",
@@ -66,15 +68,66 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 1 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:连环打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,1]: 2 solver moves created new atari pressure at indices [0,2]; repeated forcing sequence=true"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:10:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：连环打吃",
+      "Both correct continuations B[ia]-W[hb]-B[ga] and B[ia]-W[hb]-B[ha] begin with an atari at ia and continue with a second atari threat.",
+      "Reviewed both correct continuations independently. B[ia] leaves the connected white group at hc/ib/ic/jc with one liberty at hb; after W[hb], Black's next move creates a further atari threat. No capture is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "连环打吃"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ia"
+        ],
+        "evidence": "B[ia] leaves the connected white group at hc/ib/ic/jc with only one liberty at hb.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "连环打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "ga"
+        ],
+        "evidence": "After the first atari and W[hb], Black's next move creates a second atari threat.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

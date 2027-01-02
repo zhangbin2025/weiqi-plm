@@ -73,12 +73,12 @@
       {
         "id": "tag:挤",
         "status": "passed",
-        "evidence": "2 moves reduced liberties of at least two adjacent enemy groups at once"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 2 moves reduced liberties of at least two adjacent enemy groups at once"
       },
       {
         "id": "tag:连接",
         "status": "passed",
-        "evidence": "1 answer moves joined at least two previously separate friendly groups"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 1 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },

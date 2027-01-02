@@ -72,12 +72,12 @@
       {
         "id": "tag:打吃",
         "status": "passed",
-        "evidence": "3 adjacent groups were put in atari by the answer"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 1 adjacent groups were put in atari by the answer"
       },
       {
         "id": "tag:提子",
         "status": "passed",
-        "evidence": "14 stones captured by the answer"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [2]: 14 stones captured by the answer"
       }
     ]
   },

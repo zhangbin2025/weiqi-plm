@@ -98,17 +98,17 @@
       {
         "id": "tag:打吃",
         "status": "passed",
-        "evidence": "1 adjacent groups were put in atari by the answer"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"
       },
       {
         "id": "tag:靠",
         "status": "passed",
-        "evidence": "1 answer moves were played in direct contact with an enemy group"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
       },
       {
         "id": "tag:紧气",
         "status": "passed",
-        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },

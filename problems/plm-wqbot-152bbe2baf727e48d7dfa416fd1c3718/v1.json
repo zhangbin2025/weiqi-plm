@@ -74,22 +74,22 @@
       {
         "id": "tag:倒脱靴",
         "status": "passed",
-        "evidence": "1 sequences immediately recapture the opponent's capturing stone after it captures a solver group"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,1]: 1 sequences immediately recapture the opponent's capturing stone after it captures a solver group"
       },
       {
         "id": "tag:提子",
         "status": "passed",
-        "evidence": "7 stones captured by the answer"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [2]: 7 stones captured by the answer"
       },
       {
         "id": "tag:打吃",
         "status": "passed",
-        "evidence": "4 adjacent groups were put in atari by the answer"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 2 adjacent groups were put in atari by the answer"
       },
       {
         "id": "tag:靠",
         "status": "passed",
-        "evidence": "3 answer moves were played in direct contact with an enemy group"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 2 answer moves were played in direct contact with an enemy group"
       }
     ]
   },

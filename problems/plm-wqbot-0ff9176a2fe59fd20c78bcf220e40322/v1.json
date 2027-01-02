@@ -8,8 +8,7 @@
     "imported_from_weiqi_bot",
     "source_type_棋理",
     "source_rank_10K+",
-    "打吃",
-    "提子"
+    "打吃"
   ],
   "designGoal": "来源题型：棋理；原题：#73784。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AW[fb]AW[gb]AB[dc]AB[fc]AW[gc]AB[fd]AW[gd]AW[hd]AW[fe]AB[ge]AW[he]AB[gf]AB[hf]AB[gg](;C[正解图];B[ee])(;C[变化图];B[ee];W[ff];B[eg])(;C[变化图];B[ee];W[ff];B[eg];W[ed];B[ec];W[ef];B[df];W[de];B[fg])(;C[失败图];B[ef];W[ce]))",
@@ -61,7 +60,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -101,56 +100,34 @@
       {
         "id": "tag:打吃",
         "status": "passed",
-        "evidence": "1 adjacent groups were put in atari by the answer"
-      },
-      {
-        "id": "tag:提子",
-        "status": "failed",
-        "evidence": "0 stones captured by the answer"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T04:49:00.000Z",
+    "reviewedAt": "2027-01-02T04:56:00.000Z",
     "findings": [
       "主旨棋理：打吃",
-      "次要棋理/效果：提子",
-      "In the supplied continuation B[ee]-W[ff]-B[eg], B[eg] puts the white group around fe/ff in atari; the longer branch continues the forcing sequence and eventually captures the surrounding white group.",
-      "Reviewed all three correct continuations and the failed B[ef]-W[ce] branch. The supported immediate fact is the atari after B[eg]; the long correct branch continues the forcing sequence through B[fg]. The failed B[ef] branch does not reproduce it."
+      "The retained answer is the single move B[ee], which puts the adjacent white stone at fe into atari. Captures appear only in longer alternative continuations and are not part of the retained answer, so 提子 is not an answer-level label.",
+      "Corrected the over-assigned 提子 tag. The answer field contains only B[ee]; it creates an atari but captures no stones. The longer correct/alternative continuations are reviewed as supporting variation evidence, not used to assign an answer-level capture tag."
     ],
     "verifiedTags": [
-      "打吃",
-      "提子"
+      "打吃"
     ],
     "candidateTags": [],
     "tagEvidence": [
       {
         "tag": "打吃",
         "role": "primary",
-        "variationId": "variation-0002",
+        "variationId": "variation-0001",
         "moveIndices": [
-          2
+          0
         ],
         "points": [
-          "eg"
+          "ee"
         ],
-        "evidence": "After B[eg], the connected white group around fe/ff is left with one liberty.",
-        "opponentResponseMoveIndices": [
-          1
-        ]
-      },
-      {
-        "tag": "提子",
-        "role": "supporting",
-        "variationId": "variation-0003",
-        "moveIndices": [
-          8
-        ],
-        "points": [
-          "fg"
-        ],
-        "evidence": "The final B[fg] in the long correct branch captures the surrounding white group."
+        "evidence": "B[ee] leaves the adjacent white stone at fe with exactly one liberty."
       }
     ]
   },

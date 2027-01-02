@@ -7,7 +7,11 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_14K+"
+    "source_rank_14K+",
+    "连接",
+    "打吃",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#67726。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ga]AB[fb]AB[hb]AB[fc]AW[gc]AW[ic]AB[fd]AW[gd]AB[hd]AW[id]AB[fe]AW[ge]AW[he]AB[ie]AB[ff]AW[gf]AW[hf]AB[gg]AW[hg]AW[ig]AB[gh]AB[hh]AB[ih](;C[正解图];B[hc]))",
@@ -48,15 +52,95 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves joined at least two previously separate friendly groups"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:10:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "次要棋理/效果：打吃、靠、紧气",
+      "B[hc] joins the existing black stones at hb and hd, directly contacts W[ic], and leaves the connected white group at ic/id with one liberty at ib.",
+      "Reviewed the only supplied correct move. The move bridges two friendly stones and puts the adjacent white group in atari."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接",
+      "打吃",
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连接",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "B[hc] is orthogonally adjacent to both B[hb] and B[hd], joining them."
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "B[hc] leaves the adjacent white group at ic/id with one liberty at ib."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "B[hc] directly contacts the white group at ic/id."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "B[hc] removes liberties from the adjacent white group at ic/id."
+      }
+    ]
   },
   "humanReview": {
     "events": []

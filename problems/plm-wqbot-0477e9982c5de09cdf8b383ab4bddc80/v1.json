@@ -120,12 +120,12 @@
       {
         "id": "tag:连接",
         "status": "passed",
-        "evidence": "1 answer moves joined at least two previously separate friendly groups"
+        "evidence": "verified on teacher-cited variation evidence: wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0001 moves [0]: 1 answer moves joined at least two previously separate friendly groups"
       },
       {
         "id": "tag:做眼",
         "status": "passed",
-        "evidence": "1 solver moves created verified single-point true-eye(s): js; shared eyes are excluded"
+        "evidence": "verified on teacher-cited variation evidence: wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0001 moves [0]: 1 solver moves created verified single-point true-eye(s): js; shared eyes are excluded"
       }
     ]
   },

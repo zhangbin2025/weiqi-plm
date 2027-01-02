@@ -71,12 +71,12 @@
       {
         "id": "tag:做眼",
         "status": "passed",
-        "evidence": "2 solver moves created verified single-point true-eye(s): fc, fg; shared eyes are excluded"
+        "evidence": "verified on teacher-cited variation evidence: wqbot-03dfe74e9b381d3edc399b65558b694a-v0001 moves [0,2,1]: 2 solver moves created verified single-point true-eye(s): fc, fg; shared eyes are excluded"
       },
       {
         "id": "tag:提子",
         "status": "passed",
-        "evidence": "2 stones captured by the answer"
+        "evidence": "verified on teacher-cited variation evidence: wqbot-03dfe74e9b381d3edc399b65558b694a-v0001 moves [0,2,1]: 2 stones captured by the answer"
       }
     ]
   },

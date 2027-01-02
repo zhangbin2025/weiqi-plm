@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "连环打吃",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#66976。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[fb]AW[gb]AW[kb]AW[lb]AW[ec]AB[gc]AW[hc]AW[kc]AB[lc]AB[gd]AB[hd]AW[id]AW[jd]AB[kd]AB[ld]AB[je]AB[hf]AB[jf](;C[正解图];B[ic];W[hb];B[jc])(;C[变化图];B[ic];W[jc];B[hb])(;C[失败图];B[hb];W[ic])(;C[失败图];B[jc];W[ic]))",
@@ -92,15 +94,67 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连环打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,1]: 2 solver moves created new atari pressure at indices [0,2]; repeated forcing sequence=true"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,1]: 2 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:10:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连环打吃",
+      "次要棋理/效果：打吃",
+      "In B[ic]-W[hb]-B[jc], B[ic] puts W[hc] in atari; after W[hb], B[jc] puts the separate white group at id/jd into atari.",
+      "Reviewed both correct continuations B[ic]-W[hb]-B[jc] and B[ic]-W[jc]-B[hb], plus failed B[hb]-W[ic] and B[jc]-W[ic]. The correct lines create successive atari threats on different white groups."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连环打吃",
+      "打吃"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连环打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "ic"
+        ],
+        "evidence": "B[ic] puts W[hc] in atari; after W[hb], B[jc] puts the separate white group at id/jd into atari.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "jc"
+        ],
+        "evidence": "Both B[ic] and B[jc] create atari threats against adjacent white groups.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

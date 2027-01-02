@@ -1,17 +1,13 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "0f2a5835929add164b1a47175439473821ecd217",
-  "workflowRunId": "53246284693",
-  "snapshotPath": "pipeline/runs/53246284693",
+  "sourceCommit": "1dd9ebc2b05728da2e2afc5d8274ba1b42d191a6",
+  "workflowRunId": "53246569313",
+  "snapshotPath": "pipeline/runs/53246569313",
   "modelVersion": "plm-concepts-2626df61f3bf",
   "comparisonModels": {
     "evolutionV4": {
-      "available": true,
-      "model": {
-        "modelId": "weiqi-explainer-v4-purpose",
-        "version": "0.5.23-purpose-eye-focused-loss-r53069506453"
-      },
-      "successfulPredictionCount": 125,
+      "available": false,
+      "successfulPredictionCount": 0,
       "errorCount": 0
     }
   },
@@ -22,7 +18,7 @@
     "plm-wqbot-09e2a209597579c70116bce2bdaf89c4"
   ],
   "evaluationReferenceProblemCount": 50,
-  "ruleTestCaseCount": 246,
+  "ruleTestCaseCount": 761,
   "inferenceContainsTeacherLabels": false,
   "artifacts": {
     "teacher-reviews.jsonl": {
@@ -46,20 +42,20 @@
       "sha256": "8e7e7694857927e671757c9bdd0e246bad425966ca192be56ab75007269c0aea"
     },
     "rule-test-cases.jsonl": {
-      "recordCount": 246,
-      "sha256": "66de9c9723335799707e3639aed061369ab1ac8a05a1a95a77ae1ddab1f242c6"
+      "recordCount": 761,
+      "sha256": "40f618cf0e41b1db4b010f90523feaaca6cbbc46d5226397805bc35384406e8c"
     },
     "model-inference.jsonl": {
       "recordCount": 50,
-      "sha256": "a824ae48c902f4ea06a9216d409b3c06e1c555fc1d9085ec1991e01f42bf2ba2"
+      "sha256": "babf0d2873c1249577de09d544a56d74b3ffa9a11a5c8bc83725533dee208549"
     },
     "evaluation-references.jsonl": {
       "recordCount": 50,
       "sha256": "d69b2d98b9e257e34c1a50a57fc625121c1e27683911b1d411905d161c37d9a6"
     },
     "evolution-v4-inference.jsonl": {
-      "recordCount": 125,
-      "sha256": "0b4263d0998ac49cce7f4adab0198cb242c65f1748815ca42af3ae87857620e8"
+      "recordCount": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "model-assessments.jsonl": {
       "recordCount": 461,

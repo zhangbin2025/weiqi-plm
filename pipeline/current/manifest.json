@@ -1,13 +1,20 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "727e8c7d48afe404b20d9b16e20d97bd856cb117",
-  "workflowRunId": "53267368550",
-  "snapshotPath": "pipeline/runs/53267368550",
+  "sourceCommit": "fd9860c1f78f938d0a5bdd5d9e29b2dbb5af4544",
+  "workflowRunId": "53267801333",
+  "snapshotPath": "pipeline/runs/53267801333",
   "modelVersion": "plm-concepts-6ecaa3cc3620",
   "comparisonModels": {
     "evolutionV4": {
-      "available": false,
-      "successfulPredictionCount": 0,
+      "available": true,
+      "model": {
+        "modelId": "weiqi-explainer-v4-purpose",
+        "version": "0.5.23-purpose-eye-focused-loss-r53069506453",
+        "sourceRepository": "zhangbin2025/weiqi-evolution",
+        "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+        "modelBaseUrl": "file:///home/runner/work/weiqi-plm/weiqi-plm/models/evolution-v4/onnx/"
+      },
+      "successfulPredictionCount": 115,
       "errorCount": 0
     }
   },
@@ -45,23 +52,23 @@
     },
     "model-inference.jsonl": {
       "recordCount": 115,
-      "sha256": "633207d3b7bb6dac13a6cf9496db595a82094638f6ecbb50c646a3d288c672c2"
+      "sha256": "e6a9ae0d59f8e6f6667e2257dfda741326b716cc4999ee5894aa9e3a3a455037"
     },
     "evaluation-references.jsonl": {
       "recordCount": 115,
       "sha256": "61833bfc17bc0da6f58b88556860e1576e3b1578ac7fcd4e226d103e095ce396"
     },
     "evolution-v4-inference.jsonl": {
-      "recordCount": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "recordCount": 115,
+      "sha256": "65ae3ed06c34e1fcb1ba5de542f3ef4634dca2c63e45bae06baaf9388da9f359"
     },
     "model-assessments.jsonl": {
       "recordCount": 593,
       "sha256": "42d84189e61ad1930ebf1306dde714b715bc5af8845b840ed3a36d0b9a4f1a1f"
     },
     "model-comparison.jsonl": {
-      "recordCount": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "recordCount": 115,
+      "sha256": "d77bb7ebc0ecc8d759b34693fbb2bb4adf180950225271ed39bd4a176bf2359a"
     }
   }
 }

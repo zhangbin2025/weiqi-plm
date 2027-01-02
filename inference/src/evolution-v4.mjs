@@ -15,7 +15,9 @@ async function sha256(bytes) {
 }
 
 async function fetchBytes(url) {
-  const response = await fetch(url);
+  const headers = { Accept: 'application/vnd.github.raw' };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
+  const response = await fetch(url, { headers });
   if (!response.ok) throw new Error('V4 model asset request failed (' + response.status + '): ' + url);
   return new Uint8Array(await response.arrayBuffer());
 }

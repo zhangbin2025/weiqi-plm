@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-002c7464e9104d7b6b4448724f930e03",
+  "revision": 1,
+  "createdAt": "2027-01-02T02:29:11.368Z",
+  "difficultyKyu": 15,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_官子",
+    "source_rank_15K"
+  ],
+  "designGoal": "来源题型：官子；原题：#14623。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ae]AB[be]AB[ce]AW[af]AW[bf]AB[cf]AB[cg]AB[dg]AB[eg]AW[ah]AW[ch]AW[dh]AB[eh]AW[bi]AW[di]AB[ei](;C[正解图];B[bg];W[bh];B[ag])(;C[变化图];B[ag];W[bg])(;C[变化图];B[bh];W[bg]))",
+  "answer": {
+    "moves": [
+      "bg",
+      "bh",
+      "ag"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "bg",
+        "bh",
+        "ag"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "alternative",
+      "moves": [
+        "ag",
+        "bg"
+      ]
+    },
+    {
+      "id": "variation-0003",
+      "purpose": "alternative",
+      "moves": [
+        "bh",
+        "bg"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/002c7464e9104d7b6b4448724f930e03",
+    "sourceProblemId": "wqbot-002c7464e9104d7b6b4448724f930e03",
+    "title": "#14623",
+    "puzzleType": "官子",
+    "difficulty": "15K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T02:29:11.368Z",
+    "answerRole": "correct"
+  }
+}

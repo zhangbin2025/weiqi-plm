@@ -71,6 +71,8 @@ describe("dynamic Go-concept classifier", () => {
     expect(output).toHaveLength(4);
     expect(output.every((row) => Number.isFinite(row.probability))).toBe(true);
     expect(output.every((row) => row.trainingProblemCount >= 1)).toBe(true);
+    expect(output.every((row) => row.decisionTrace.topFeatureContributions.length <= 5)).toBe(true);
+    expect(output.every((row) => Number.isFinite(row.decisionTrace.logit))).toBe(true);
     const report = evaluateConceptClassifier(model, examples);
     expect(report.predictions).toHaveLength(5);
     expect(report.perTag.map((row) => row.tag)).toEqual(model.concepts);

@@ -225,15 +225,8 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
     compensationMoveIndices: number[];
   }[] = [];
   const solverColor = baseToPlay;
-  let previousOpponentCapture: { moveIndex: number; move: Move } | undefined;
+  let previousOpponentCapture: { moveIndex: number; move: Move; capturedCount: number } | undefined;
   let previousAnswerBoard: GoBoard | undefined;
-  for (const group of board.groups(solverColor).filter((candidate) => candidate.liberties.length === 1)) {
-    vulnerableSolverGroups.push({
-      moveIndex: -1,
-      stones: group.stones.map((stone) => ({ ...stone })),
-      forcingKinds: [],
-    });
-  }
   try {
     for (const [moveIndex, coordinate] of problem.answer.moves.entries()) {
       if (!/^[a-s]{2}$/.test(coordinate)) throw new Error("invalid answer coordinate: " + coordinate);
@@ -289,11 +282,12 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       if (isSimpleKo(board, move, result.board, result.captured)) koFacts++;
       if (move.color === solverColor && previousOpponentCapture
           && previousOpponentCapture.moveIndex === moveIndex - 1
+          && result.captured.length > previousOpponentCapture.capturedCount
           && result.captured.some((point) => samePoint(point, previousOpponentCapture!.move))) {
         snapbackFacts++;
       }
       previousOpponentCapture = move.color !== solverColor && result.captured.length > 0
-        ? { moveIndex, move }
+        ? { moveIndex, move, capturedCount: result.captured.length }
         : undefined;
       const forcingKinds = new Set<string>();
       if (newAtariGroups.length > 0) forcingKinds.add("atari");

@@ -27,7 +27,7 @@ interface SupervisionRow {
   targets: { concept: string; role: "primary" | "supporting" }[];
   primaryConcept: string | null;
   untypedTargets: string[];
-  reviewedConcepts: string[];
+  negativeTargets: string[];
   evidenceScope: "move-specific" | "problem-shared";
   evidenceMoveIndices: number[];
   variationOutcome: "works" | "fails" | "unresolved";
@@ -170,7 +170,7 @@ for (const [problemId, groups] of evidenceByProblem) {
           .sort((a, b) => a.concept.localeCompare(b.concept)),
         primaryConcept: primary[0] ?? null,
         untypedTargets: [...group.untypedTargets].sort((a, b) => a.localeCompare(b)),
-        reviewedConcepts: [...new Set(problem.teacherReview.verifiedTags)].sort((a, b) => a.localeCompare(b)),
+        negativeTargets: [...new Set(problem.teacherReview.excludedTags ?? [])].sort((a, b) => a.localeCompare(b)),
         evidenceScope: group.untypedTargets.size > 0 ? "problem-shared" : "move-specific",
         evidenceMoveIndices: [...group.moveIndices].sort((a, b) => a - b),
         variationOutcome: group.variationOutcome,
@@ -194,7 +194,7 @@ const ontology = JSON.parse(await readFile("schemas/concept-ontology-v4.json", "
 const concepts = [...new Set([
   ...ontology.referenceVocabulary.conceptIds,
   ...[...outputs.train, ...outputs.dev, ...outputs.challenge].flatMap((row) => [
-    ...row.targets.map((target) => target.concept), ...row.untypedTargets, ...row.reviewedConcepts,
+    ...row.targets.map((target) => target.concept), ...row.untypedTargets, ...row.negativeTargets,
   ]),
 ])].sort((a, b) => a.localeCompare(b));
 const outputDir = "dist/dataset/v4-purpose-supervision";

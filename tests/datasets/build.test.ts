@@ -68,13 +68,13 @@ describe("dataset builder", () => {
 
   it("trains teacher-approved samples while a dynamic concept rule remains pending", () => {
     const a = makeProblem("a");
-    a.tags.push("双打");
-    a.teacherReview.verifiedTags.push("双打");
+    a.tags.push("eye_making");
+    a.teacherReview.verifiedTags.push("eye_making");
     a.validation.status = "pending";
-    a.validation.checks.push({ id: "tag:双打", status: "pending" });
+    a.validation.checks.push({ id: "tag:eye_making", status: "pending" });
     const dataset = buildDataset([a, makeProblem("b"), makeProblem("c"), makeProblem("d")]);
     expect(dataset.manifest.eligibleProblemCount).toBe(4);
-    expect(Object.values(dataset.samples).flat().some((sample) => sample.target.concept === "双打")).toBe(true);
+    expect(Object.values(dataset.samples).flat().some((sample) => sample.target.concept === "eye_making")).toBe(true);
   });
 
   it("keeps teacher-approved samples trainable when a concept rule check is bad", () => {

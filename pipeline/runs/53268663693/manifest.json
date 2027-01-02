@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1891fa55037bd42392a1dc8755ba395462d084b5",
+  "workflowRunId": "53268663693",
+  "snapshotPath": "pipeline/runs/53268663693",
+  "modelVersion": "plm-concepts-6ecaa3cc3620",
+  "v4PurposeSupervision": {
+    "modelArchitecture": "weiqi-evolution-v4-rule-facts-bidirectional-gru",
+    "preprocessingVersion": "counterfactual-rule-features-v5",
+    "featureCount": 191,
+    "concepts": [
+      "三间跳",
+      "二间跳",
+      "倒脱靴",
+      "做眼",
+      "切断",
+      "刺",
+      "双打",
+      "小尖",
+      "小飞",
+      "延伸",
+      "弃子",
+      "弃子换取提子",
+      "打吃",
+      "挤",
+      "提子",
+      "紧气",
+      "虎",
+      "连接",
+      "连环打吃",
+      "逃出",
+      "靠"
+    ],
+    "splits": {
+      "train": {
+        "sequenceCount": 183,
+        "problemCount": 183,
+        "conceptSupport": {
+          "三间跳": 1,
+          "二间跳": 16,
+          "倒脱靴": 1,
+          "做眼": 5,
+          "切断": 9,
+          "刺": 2,
+          "双打": 6,
+          "小尖": 1,
+          "小飞": 12,
+          "延伸": 51,
+          "弃子": 3,
+          "弃子换取提子": 1,
+          "打吃": 49,
+          "挤": 12,
+          "提子": 22,
+          "紧气": 91,
+          "虎": 2,
+          "连接": 28,
+          "连环打吃": 7,
+          "逃出": 1,
+          "靠": 87
+        }
+      },
+      "dev": {
+        "sequenceCount": 39,
+        "problemCount": 39,
+        "conceptSupport": {
+          "三间跳": 0,
+          "二间跳": 5,
+          "倒脱靴": 0,
+          "做眼": 2,
+          "切断": 2,
+          "刺": 0,
+          "双打": 2,
+          "小尖": 0,
+          "小飞": 7,
+          "延伸": 9,
+          "弃子": 0,
+          "弃子换取提子": 0,
+          "打吃": 9,
+          "挤": 3,
+          "提子": 2,
+          "紧气": 19,
+          "虎": 0,
+          "连接": 5,
+          "连环打吃": 3,
+          "逃出": 0,
+          "靠": 20
+        }
+      },
+      "challenge": {
+        "sequenceCount": 37,
+        "problemCount": 37,
+        "conceptSupport": {
+          "三间跳": 0,
+          "二间跳": 2,
+          "倒脱靴": 0,
+          "做眼": 1,
+          "切断": 1,
+          "刺": 1,
+          "双打": 1,
+          "小尖": 0,
+          "小飞": 3,
+          "延伸": 8,
+          "弃子": 1,
+          "弃子换取提子": 0,
+          "打吃": 11,
+          "挤": 2,
+          "提子": 5,
+          "紧气": 22,
+          "虎": 0,
+          "连接": 5,
+          "连环打吃": 3,
+          "逃出": 2,
+          "靠": 20
+        }
+      }
+    },
+    "skippedVariationCount": 4
+  },
+  "comparisonModels": {
+    "evolutionV4": {
+      "available": true,
+      "model": {
+        "modelId": "weiqi-explainer-v4-purpose",
+        "version": "0.5.23-purpose-eye-focused-loss-r53069506453",
+        "sourceRepository": "zhangbin2025/weiqi-evolution",
+        "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+        "modelAssetPath": "models/evolution-v4/onnx/"
+      },
+      "successfulPredictionCount": 115,
+      "errorCount": 0
+    }
+  },
+  "sourceProblemCount": 383,
+  "reviewedProblemCount": 383,
+  "orphanedReviewRecordCount": 0,
+  "orphanedReviewProblemIds": [],
+  "evaluationReferenceProblemCount": 115,
+  "ruleTestCaseCount": 827,
+  "inferenceContainsTeacherLabels": false,
+  "artifacts": {
+    "teacher-reviews.jsonl": {
+      "recordCount": 383,
+      "sha256": "657f805d266bd19ba66da7fb769bf4df3b6e248b9d808c68c18cafbff849aa13"
+    },
+    "orphaned-review-records.jsonl": {
+      "recordCount": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "concept-tags.jsonl": {
+      "recordCount": 831,
+      "sha256": "70c201f7eb4d65b2f1a27c468b7c13077befdb3b87292ca1a4ea87942695f847"
+    },
+    "training-samples.jsonl": {
+      "recordCount": 827,
+      "sha256": "f546008d2721bb9e5df89e8bf62a79727e05c194d25a66b7436faea42463754b"
+    },
+    "v4-purpose-supervision-train.jsonl": {
+      "recordCount": 183,
+      "sha256": "7cacfdfacc35a6a8af43b52424640c1827858b474dc2e87ae3f54765e2ebb202"
+    },
+    "v4-purpose-supervision-dev.jsonl": {
+      "recordCount": 39,
+      "sha256": "851a07abf71dd607d1d95167a73255c467a0508badb62651547111b52875562e"
+    },
+    "v4-purpose-supervision-challenge.jsonl": {
+      "recordCount": 37,
+      "sha256": "289715eff768e716543772011d214da1a09813f51828e41ed0f80eb1c5a36b06"
+    },
+    "v4-purpose-supervision-skipped.jsonl": {
+      "recordCount": 4,
+      "sha256": "70235fd8534b296773b7bb24e1b7eedba219bd024d41bc6af8ff7bb89fd8abda"
+    },
+    "rule-checks.jsonl": {
+      "recordCount": 2889,
+      "sha256": "147199409e5199fb095babba9513b2ee964d2bfc15f88f81a78eb998a4465663"
+    },
+    "rule-test-cases.jsonl": {
+      "recordCount": 827,
+      "sha256": "00d8bacb2e6bda821ba3ba198498dd11ec967b39de3f6b98258115ec11ba5785"
+    },
+    "model-inference.jsonl": {
+      "recordCount": 115,
+      "sha256": "0720d64a3a09b769f3afc890b275f852ec2b6706b32572928edde20b80d1c16d"
+    },
+    "evaluation-references.jsonl": {
+      "recordCount": 115,
+      "sha256": "61833bfc17bc0da6f58b88556860e1576e3b1578ac7fcd4e226d103e095ce396"
+    },
+    "evolution-v4-inference.jsonl": {
+      "recordCount": 115,
+      "sha256": "aaebfb1989cf83cf47110d0f0bf889ae084d76fb88596bbb4897ac0aa0dd1be6"
+    },
+    "model-assessments.jsonl": {
+      "recordCount": 593,
+      "sha256": "42d84189e61ad1930ebf1306dde714b715bc5af8845b840ed3a36d0b9a4f1a1f"
+    },
+    "model-comparison.jsonl": {
+      "recordCount": 115,
+      "sha256": "d77bb7ebc0ecc8d759b34693fbb2bb4adf180950225271ed39bd4a176bf2359a"
+    }
+  }
+}

@@ -137,5 +137,25 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T00:11:58.024Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": [
+    {
+      "modelVersion": "plm-concepts-729c56c835c8",
+      "assessedAt": "2027-01-02T01:06:00.000Z",
+      "assessments": [
+        {
+          "tag": "切断",
+          "status": "bad",
+          "evidence": "Held-out dev output assigned 切断 probability 0.098 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261"
+        },
+        {
+          "tag": "连接",
+          "status": "bad",
+          "evidence": "Held-out dev output assigned 连接 probability 0.395 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261"
+        }
+      ]
+    }
+  ]
 }

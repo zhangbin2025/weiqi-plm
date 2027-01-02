@@ -109,5 +109,25 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T23:59:16.741Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": [
+    {
+      "modelVersion": "plm-concepts-729c56c835c8",
+      "assessedAt": "2027-01-02T01:06:00.000Z",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "good",
+          "evidence": "Held-out challenge output assigned 打吃 probability 0.642 against the 0.500 decision threshold; the model selected the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f"
+        },
+        {
+          "tag": "破眼",
+          "status": "unassessed",
+          "evidence": "The tag is not a class in plm-concepts-729c56c835c8; the model emitted no prediction for it.",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f"
+        }
+      ]
+    }
+  ]
 }

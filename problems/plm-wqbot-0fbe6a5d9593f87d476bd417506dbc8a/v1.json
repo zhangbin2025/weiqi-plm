@@ -90,5 +90,19 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:06:43.193Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": [
+    {
+      "modelVersion": "plm-concepts-729c56c835c8",
+      "assessedAt": "2027-01-02T01:06:00.000Z",
+      "assessments": [
+        {
+          "tag": "直接提子",
+          "status": "bad",
+          "evidence": "Held-out dev output assigned 直接提子 probability 0.082 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0fbe6a5d9593f87d476bd417506dbc8a"
+        }
+      ]
+    }
+  ]
 }

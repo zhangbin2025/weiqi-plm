@@ -98,5 +98,25 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:13:12.501Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": [
+    {
+      "modelVersion": "plm-concepts-729c56c835c8",
+      "assessedAt": "2027-01-02T01:06:00.000Z",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "good",
+          "evidence": "Held-out challenge output assigned 紧气 probability 0.623 against the 0.500 decision threshold; the model selected the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0eb85688c9016b9a99f324ae616c9c22"
+        },
+        {
+          "tag": "靠",
+          "status": "good",
+          "evidence": "Held-out challenge output assigned 靠 probability 0.626 against the 0.500 decision threshold; the model selected the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0eb85688c9016b9a99f324ae616c9c22"
+        }
+      ]
+    }
+  ]
 }

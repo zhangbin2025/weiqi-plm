@@ -107,5 +107,19 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:27:05.816Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": [
+    {
+      "modelVersion": "plm-concepts-729c56c835c8",
+      "assessedAt": "2027-01-02T01:06:00.000Z",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "bad",
+          "evidence": "Held-out dev output assigned 打吃 probability 0.472 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-026fd95d575f37fd195e371a425a6879"
+        }
+      ]
+    }
+  ]
 }

@@ -111,5 +111,25 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:34:14.815Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": [
+    {
+      "modelVersion": "plm-concepts-729c56c835c8",
+      "assessedAt": "2027-01-02T01:06:00.000Z",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "Held-out challenge output assigned 紧气 probability 0.449 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-064534e58c27a8e6660aad606159dd2d"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "Held-out challenge output assigned 靠 probability 0.296 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-064534e58c27a8e6660aad606159dd2d"
+        }
+      ]
+    }
+  ]
 }

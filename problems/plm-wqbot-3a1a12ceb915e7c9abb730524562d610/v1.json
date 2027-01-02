@@ -115,5 +115,25 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T23:56:14.180Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": [
+    {
+      "modelVersion": "plm-concepts-729c56c835c8",
+      "assessedAt": "2027-01-02T01:06:00.000Z",
+      "assessments": [
+        {
+          "tag": "弃子换取连接",
+          "status": "bad",
+          "evidence": "Held-out challenge output assigned 弃子换取连接 probability 0.076 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-3a1a12ceb915e7c9abb730524562d610"
+        },
+        {
+          "tag": "连接",
+          "status": "bad",
+          "evidence": "Held-out challenge output assigned 连接 probability 0.457 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-3a1a12ceb915e7c9abb730524562d610"
+        }
+      ]
+    }
+  ]
 }

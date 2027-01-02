@@ -126,5 +126,31 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T00:01:00.558Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": [
+    {
+      "modelVersion": "plm-concepts-729c56c835c8",
+      "assessedAt": "2027-01-02T01:06:00.000Z",
+      "assessments": [
+        {
+          "tag": "双打",
+          "status": "bad",
+          "evidence": "Held-out dev output assigned 双打 probability 0.356 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
+        },
+        {
+          "tag": "打吃",
+          "status": "good",
+          "evidence": "Held-out dev output assigned 打吃 probability 0.607 against the 0.500 decision threshold; the model selected the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
+        },
+        {
+          "tag": "提子",
+          "status": "bad",
+          "evidence": "Held-out dev output assigned 提子 probability 0.449 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
+        }
+      ]
+    }
+  ]
 }

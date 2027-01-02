@@ -113,5 +113,25 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:35:45.320Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": [
+    {
+      "modelVersion": "plm-concepts-729c56c835c8",
+      "assessedAt": "2027-01-02T01:06:00.000Z",
+      "assessments": [
+        {
+          "tag": "二间跳",
+          "status": "unassessed",
+          "evidence": "The tag is not a class in plm-concepts-729c56c835c8; the model emitted no prediction for it.",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
+        },
+        {
+          "tag": "棋形补强",
+          "status": "unassessed",
+          "evidence": "The tag is not a class in plm-concepts-729c56c835c8; the model emitted no prediction for it.",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
+        }
+      ]
+    }
+  ]
 }

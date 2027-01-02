@@ -109,5 +109,25 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T00:03:05.291Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": [
+    {
+      "modelVersion": "plm-concepts-729c56c835c8",
+      "assessedAt": "2027-01-02T01:06:00.000Z",
+      "assessments": [
+        {
+          "tag": "连接",
+          "status": "bad",
+          "evidence": "Held-out challenge output assigned 连接 probability 0.410 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-08d4a4fcafb6f385527dc57253dc083b"
+        },
+        {
+          "tag": "靠",
+          "status": "good",
+          "evidence": "Held-out challenge output assigned 靠 probability 0.665 against the 0.500 decision threshold; the model selected the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-08d4a4fcafb6f385527dc57253dc083b"
+        }
+      ]
+    }
+  ]
 }

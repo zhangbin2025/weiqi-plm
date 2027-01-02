@@ -76,7 +76,14 @@ for (const item of index.problems) {
       if (status === "approved" && (!entry.primaryConcept.trim() || !verifiedTags.length)) {
         throw new Error("approved teacher review requires a primary concept and tags");
       }
-      problem.tags = [...new Set([...problem.tags.filter((tag) => !candidateTags.includes(tag) || verifiedTags.includes(tag)), ...verifiedTags])];
+      const previousTeacherTags = new Set([
+        ...problem.teacherReview.verifiedTags,
+        ...(problem.teacherReview.candidateTags ?? []),
+      ]);
+      problem.tags = [...new Set([
+        ...problem.tags.filter((tag) => !previousTeacherTags.has(tag)),
+        ...verifiedTags,
+      ])];
       problem.teacherReview = {
         status, reviewedAt,
         findings: [

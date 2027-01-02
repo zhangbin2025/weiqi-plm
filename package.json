@@ -1,6 +1,6 @@
 {
   "name": "weiqi-plm",
-  "version": "0.1.113",
+  "version": "0.1.114",
   "private": true,
   "type": "module",
   "engines": {
@@ -20,7 +20,8 @@
     "evaluate:concepts": "tsx scripts/evaluate-concepts.ts",
     "build:pipeline-data": "tsx scripts/build-pipeline-data.ts",
     "apply:model-assessments": "tsx scripts/apply-model-assessments.ts",
-    "infer:evolution-v4": "tsx scripts/infer-evolution-v4.ts"
+    "infer:evolution-v4": "tsx scripts/infer-evolution-v4.ts",
+    "build:v4-supervision": "tsx scripts/build-v4-supervision.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

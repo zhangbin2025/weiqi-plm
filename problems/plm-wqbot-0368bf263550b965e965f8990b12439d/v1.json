@@ -9,8 +9,8 @@
     "source_type_手筋",
     "source_rank_14K",
     "concept_tesuji",
-    "挤",
     "连接",
+    "挤",
     "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#82707。请重新核验棋盘事实、正解与全部变化。",
@@ -54,14 +54,14 @@
         "evidence": "1 legal answer moves from the root position"
       },
       {
-        "id": "tag:挤",
-        "status": "passed",
-        "evidence": "1 moves reduced liberties of at least two adjacent enemy groups at once"
-      },
-      {
         "id": "tag:连接",
         "status": "failed",
         "evidence": "0 answer moves joined at least two previously separate friendly groups"
+      },
+      {
+        "id": "tag:挤",
+        "status": "passed",
+        "evidence": "1 moves reduced liberties of at least two adjacent enemy groups at once"
       },
       {
         "id": "tag:紧气",

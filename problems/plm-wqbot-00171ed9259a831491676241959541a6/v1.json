@@ -10,8 +10,8 @@
     "source_rank_13K",
     "弃子换取连接",
     "连接",
-    "靠",
     "弃子",
+    "靠",
     "打吃"
   ],
   "designGoal": "来源题型：棋理；原题：#60827。请重新核验棋盘事实、正解与全部变化。",
@@ -83,14 +83,14 @@
         "evidence": "2 answer moves joined at least two previously separate friendly groups"
       },
       {
-        "id": "tag:靠",
-        "status": "passed",
-        "evidence": "3 answer moves were played in direct contact with an enemy group"
-      },
-      {
         "id": "tag:弃子",
         "status": "pending",
         "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "3 answer moves were played in direct contact with an enemy group"
       },
       {
         "id": "tag:打吃",

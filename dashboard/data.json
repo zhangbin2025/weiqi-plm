@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T03:40:54.690Z",
-  "sourceCommit": "6cd47eb9e33ddc0744823cec53ba40a9f30ef4f4",
+  "generatedAt": "2027-01-02T03:41:45.015Z",
+  "sourceCommit": "788ebebbddfadd80db74845bc00240b1ae9dc37d",
   "sourceProblemCount": 334,
   "readableProblemCount": 334,
   "humanSelection": {
@@ -9,15 +9,15 @@
     "pending": 195
   },
   "teacherReview": {
-    "approved": 261,
-    "pending": 59,
+    "approved": 266,
+    "pending": 54,
     "uncertain": 10,
     "needs_revision": 4
   },
   "reviewCoverage": {
-    "reviewed": 275,
-    "approved": 261,
-    "approvedWithTags": 261,
+    "reviewed": 280,
+    "approved": 266,
+    "approvedWithTags": 266,
     "reviewedWithoutTags": 14,
     "missingTagProblems": [
       {
@@ -296,9 +296,9 @@
       "靠": 14
     },
     "datasetSha256": "2626df61f3bf3eb429fb0750d40d5d6f149851c0623aea008d80e5ada31fa7b5",
-    "trainedAt": "2027-01-02T03:40:04.527Z",
+    "trainedAt": "2027-01-02T03:41:24.322Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T03:40:05.070Z",
+    "evaluatedAt": "2027-01-02T03:41:25.036Z",
     "devProblemCount": 25,
     "challengeProblemCount": 25,
     "evaluationReferenceProblemCount": 50,
@@ -4340,9 +4340,9 @@
     },
     {
       "tag": "延伸",
-      "problemCount": 43,
+      "problemCount": 46,
       "ruleStats": {
-        "passed": 43,
+        "passed": 46,
         "failed": 0,
         "pending": 0,
         "problems": [
@@ -4894,6 +4894,43 @@
               "B[gf] extends the existing black group at ge, directly contacts the white group at ff, and reduces its liberties.",
               "Reviewed the only supplied correct move. B[gf] is adjacent to both the black group at ge and the white group at ff; the extension, contact, and liberty reduction are locally verifiable."
             ]
+          },
+          {
+            "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+            "title": "#49876",
+            "difficulty": "10K",
+            "status": "passed",
+            "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups",
+            "teacherEvidence": [
+              "主旨棋理：靠",
+              "次要棋理/效果：延伸、紧气",
+              "B[dd]与白棋群W[cc]/W[cd]/W[ce]/W[dc]/W[ec]相邻接触，同时与己方B[ed]正交相邻；该手减少白棋群气，但白棋仍有多口气。",
+              "仅提供正解B[dd]，没有后续变化。审核只记录棋盘上可直接确认的接触、己方延伸和紧气；不把该点进一步解释为断、刺或杀棋，因为没有变化证明这些战术目的。"
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-12468c1d93063bc9b55f88312c9d79f3",
+            "title": "#64477",
+            "difficulty": "10K",
+            "status": "passed",
+            "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups",
+            "teacherEvidence": [
+              "主旨棋理：延伸",
+              "B[df]与己方B[de]正交相邻，是沿同一纵线向外延伸的一手；该着没有正交接触白棋，也没有直接提子。",
+              "仅提供正解B[df]，没有后续变化。审核只确认与B[de]的正交连接及延伸，不推断征子、枷吃或其他后续战术。"
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-09b0f296d32bb800961b66b341aaa27b",
+            "title": "#63106",
+            "difficulty": "10K+",
+            "status": "passed",
+            "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups",
+            "teacherEvidence": [
+              "主旨棋理：延伸",
+              "19路棋盘上，B[nc]与己方B[oc]正交相邻，向左延伸该黑棋群；该手没有直接接触白棋。",
+              "仅提供正解B[nc]，没有后续变化。审核只确认黑棋群的正交延伸，不将其推断为打入、靠或对W[pc]的直接紧气。"
+            ]
           }
         ]
       },
@@ -4901,7 +4938,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 0,
           "bad": 0,
-          "unassessed": 43,
+          "unassessed": 46,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -5247,13 +5284,37 @@
               "difficulty": "10K+",
               "status": "unassessed",
               "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-12468c1d93063bc9b55f88312c9d79f3",
+              "revision": 1,
+              "title": "#64477",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-09b0f296d32bb800961b66b341aaa27b",
+              "revision": 1,
+              "title": "#63106",
+              "difficulty": "10K+",
+              "status": "unassessed",
+              "assessedAt": null
             }
           ]
         },
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 1,
-          "unassessed": 42,
+          "unassessed": 45,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -5599,13 +5660,37 @@
               "difficulty": "10K+",
               "status": "unassessed",
               "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-12468c1d93063bc9b55f88312c9d79f3",
+              "revision": 1,
+              "title": "#64477",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-09b0f296d32bb800961b66b341aaa27b",
+              "revision": 1,
+              "title": "#63106",
+              "difficulty": "10K+",
+              "status": "unassessed",
+              "assessedAt": null
             }
           ]
         },
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 0,
-          "unassessed": 43,
+          "unassessed": 46,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -5951,13 +6036,37 @@
               "difficulty": "10K+",
               "status": "unassessed",
               "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-12468c1d93063bc9b55f88312c9d79f3",
+              "revision": 1,
+              "title": "#64477",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-09b0f296d32bb800961b66b341aaa27b",
+              "revision": 1,
+              "title": "#63106",
+              "difficulty": "10K+",
+              "status": "unassessed",
+              "assessedAt": null
             }
           ]
         },
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 1,
-          "unassessed": 42,
+          "unassessed": 45,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -6303,13 +6412,37 @@
               "difficulty": "10K+",
               "status": "unassessed",
               "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-12468c1d93063bc9b55f88312c9d79f3",
+              "revision": 1,
+              "title": "#64477",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-09b0f296d32bb800961b66b341aaa27b",
+              "revision": 1,
+              "title": "#63106",
+              "difficulty": "10K+",
+              "status": "unassessed",
+              "assessedAt": null
             }
           ]
         },
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 0,
-          "unassessed": 43,
+          "unassessed": 46,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -6655,6 +6788,30 @@
               "difficulty": "10K+",
               "status": "unassessed",
               "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-12468c1d93063bc9b55f88312c9d79f3",
+              "revision": 1,
+              "title": "#64477",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-09b0f296d32bb800961b66b341aaa27b",
+              "revision": 1,
+              "title": "#63106",
+              "difficulty": "10K+",
+              "status": "unassessed",
+              "assessedAt": null
             }
           ]
         }
@@ -6664,16 +6821,16 @@
       "tag": "弃子",
       "problemCount": 13,
       "ruleStats": {
-        "passed": 11,
+        "passed": 12,
         "failed": 0,
-        "pending": 2,
+        "pending": 1,
         "problems": [
           {
             "problemId": "plm-wqbot-00171ed9259a831491676241959541a6",
             "title": "#60827",
             "difficulty": "13K",
             "status": "passed",
-            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[atari,pressure,connection] at [2]",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure,connection] at [2]",
             "teacherEvidence": [
               "主旨棋理：弃子",
               "次要棋理/效果：靠、打吃",
@@ -6698,8 +6855,8 @@
             "problemId": "plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f",
             "title": "#25564",
             "difficulty": "11K",
-            "status": "pending",
-            "evidence": "1 vulnerable solver group(s) were captured; 0 had compensation matching sacrifice: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[] at []",
+            "status": "passed",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[] at []",
             "teacherEvidence": [
               "主旨棋理：弃子",
               "次要棋理/效果：打吃",
@@ -6712,7 +6869,7 @@
             "title": "#89506",
             "difficulty": "12K+",
             "status": "passed",
-            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[atari,pressure] at [2]",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
             "teacherEvidence": [
               "主旨棋理：打吃",
               "次要棋理/效果：弃子",
@@ -6739,7 +6896,7 @@
             "title": "#65914",
             "difficulty": "11K",
             "status": "passed",
-            "evidence": "2 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]; root position lost 1 stone(s) to opponent move 3; initial=[]; compensation=[] at []",
+            "evidence": "2 vulnerable solver group(s) were captured; 2 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]; solver move 0 lost 1 stone(s) to opponent move 3; initial=[atari,pressure]; compensation=[] at []",
             "teacherEvidence": [
               "主旨棋理：先手官子",
               "次要棋理/效果：打吃、弃子",
@@ -6791,7 +6948,7 @@
             "title": "#91358",
             "difficulty": "13K",
             "status": "passed",
-            "evidence": "2 vulnerable solver group(s) were captured; 2 had compensation matching sacrifice: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[atari,pressure] at [2]; solver move 0 lost 2 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 2 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
             "teacherEvidence": [
               "主旨棋理：打吃",
               "次要棋理/效果：弃子",
@@ -6804,7 +6961,7 @@
             "title": "#66675",
             "difficulty": "13K",
             "status": "passed",
-            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[atari,pressure,connection,capture] at [2,4]",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure,connection,capture] at [2,4]",
             "teacherEvidence": [
               "主旨棋理：弃子",
               "次要棋理/效果：打吃、提子",
@@ -6817,7 +6974,7 @@
             "title": "#81939",
             "difficulty": "12K+",
             "status": "passed",
-            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[atari,pressure] at [2]",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
             "teacherEvidence": [
               "主旨棋理：打吃",
               "次要棋理/效果：弃子",
@@ -7416,7 +7573,7 @@
             "title": "#68210",
             "difficulty": "11K",
             "status": "passed",
-            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeAtari: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[atari,pressure] at [2]",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeAtari: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
             "teacherEvidence": [
               "主旨棋理：弃子引征",
               "次要棋理/效果：打吃",
@@ -7736,7 +7893,7 @@
             "title": "#63400",
             "difficulty": "12K+",
             "status": "passed",
-            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[pressure,connection] at [2]",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: solver move 0 lost 1 stone(s) to opponent move 1; initial=[pressure]; compensation=[pressure,connection] at [2]",
             "teacherEvidence": [
               "主旨棋理：弃子换取连接",
               "次要棋理/效果：连接",
@@ -7749,7 +7906,7 @@
             "title": "#85506",
             "difficulty": "12K",
             "status": "passed",
-            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[pressure,connection] at [2]",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[pressure,connection] at [2]",
             "teacherEvidence": [
               "主旨棋理：弃子换取连接",
               "次要棋理/效果：打吃、连接",
@@ -7762,7 +7919,7 @@
             "title": "#86628",
             "difficulty": "12K",
             "status": "passed",
-            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[connection] at [2]",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: solver move 0 lost 1 stone(s) to opponent move 1; initial=[pressure]; compensation=[connection] at [2]",
             "teacherEvidence": [
               "主旨棋理：弃子换取连接",
               "次要棋理/效果：连接",
@@ -16729,9 +16886,9 @@
     },
     {
       "tag": "紧气",
-      "problemCount": 131,
+      "problemCount": 134,
       "ruleStats": {
-        "passed": 131,
+        "passed": 134,
         "failed": 0,
         "pending": 0,
         "problems": [
@@ -18483,6 +18640,45 @@
               "B[gf] extends the existing black group at ge, directly contacts the white group at ff, and reduces its liberties.",
               "Reviewed the only supplied correct move. B[gf] is adjacent to both the black group at ge and the white group at ff; the extension, contact, and liberty reduction are locally verifiable."
             ]
+          },
+          {
+            "problemId": "plm-wqbot-0c9e2e7a4d57c38e18e1f2a492c7d26f",
+            "title": "#49456",
+            "difficulty": "10K",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups",
+            "teacherEvidence": [
+              "主旨棋理：靠",
+              "次要棋理/效果：紧气",
+              "9路棋盘上，B[fc]与W[ec]正交相邻；该白棋原有四口气，落子后减少为三口气。没有证据支持打吃、提子或连接。",
+              "仅提供一个正解着手B[fc]，没有后续变化或失败分支。审核仅确认直接接触与紧气效果，不推断未提供的战术结果。"
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+            "title": "#49876",
+            "difficulty": "10K",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups",
+            "teacherEvidence": [
+              "主旨棋理：靠",
+              "次要棋理/效果：延伸、紧气",
+              "B[dd]与白棋群W[cc]/W[cd]/W[ce]/W[dc]/W[ec]相邻接触，同时与己方B[ed]正交相邻；该手减少白棋群气，但白棋仍有多口气。",
+              "仅提供正解B[dd]，没有后续变化。审核只记录棋盘上可直接确认的接触、己方延伸和紧气；不把该点进一步解释为断、刺或杀棋，因为没有变化证明这些战术目的。"
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-017b047e0867ea0674784e56db8c9765",
+            "title": "#79779",
+            "difficulty": "10K",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups",
+            "teacherEvidence": [
+              "主旨棋理：靠",
+              "次要棋理/效果：紧气",
+              "B[cc]与W[dc]正交相邻，直接贴靠并占据该白棋的一口气；该白棋仍有多口气，不构成打吃。",
+              "仅提供正解B[cc]，没有后续变化。审核只确认直接接触和紧气，不推断提子或后续攻击结果。"
+            ]
           }
         ]
       },
@@ -18490,7 +18686,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 0,
           "bad": 0,
-          "unassessed": 131,
+          "unassessed": 134,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -19540,13 +19736,37 @@
               "difficulty": "10K+",
               "status": "unassessed",
               "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-0c9e2e7a4d57c38e18e1f2a492c7d26f",
+              "revision": 1,
+              "title": "#49456",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-017b047e0867ea0674784e56db8c9765",
+              "revision": 1,
+              "title": "#79779",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
             }
           ]
         },
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 6,
-          "unassessed": 125,
+          "unassessed": 128,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -20594,6 +20814,30 @@
               "revision": 1,
               "title": "#88182",
               "difficulty": "10K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-0c9e2e7a4d57c38e18e1f2a492c7d26f",
+              "revision": 1,
+              "title": "#49456",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-017b047e0867ea0674784e56db8c9765",
+              "revision": 1,
+              "title": "#79779",
+              "difficulty": "10K",
               "status": "unassessed",
               "assessedAt": null
             }
@@ -20602,7 +20846,7 @@
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 21,
-          "unassessed": 110,
+          "unassessed": 113,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -21650,6 +21894,30 @@
               "revision": 1,
               "title": "#88182",
               "difficulty": "10K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-0c9e2e7a4d57c38e18e1f2a492c7d26f",
+              "revision": 1,
+              "title": "#49456",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-017b047e0867ea0674784e56db8c9765",
+              "revision": 1,
+              "title": "#79779",
+              "difficulty": "10K",
               "status": "unassessed",
               "assessedAt": null
             }
@@ -21658,7 +21926,7 @@
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 13,
-          "unassessed": 118,
+          "unassessed": 121,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -22706,6 +22974,30 @@
               "revision": 1,
               "title": "#88182",
               "difficulty": "10K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-0c9e2e7a4d57c38e18e1f2a492c7d26f",
+              "revision": 1,
+              "title": "#49456",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-017b047e0867ea0674784e56db8c9765",
+              "revision": 1,
+              "title": "#79779",
+              "difficulty": "10K",
               "status": "unassessed",
               "assessedAt": null
             }
@@ -22714,7 +23006,7 @@
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 13,
-          "unassessed": 118,
+          "unassessed": 121,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -23762,6 +24054,30 @@
               "revision": 1,
               "title": "#88182",
               "difficulty": "10K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-0c9e2e7a4d57c38e18e1f2a492c7d26f",
+              "revision": 1,
+              "title": "#49456",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-017b047e0867ea0674784e56db8c9765",
+              "revision": 1,
+              "title": "#79779",
+              "difficulty": "10K",
               "status": "unassessed",
               "assessedAt": null
             }
@@ -26892,9 +27208,9 @@
     },
     {
       "tag": "靠",
-      "problemCount": 109,
+      "problemCount": 112,
       "ruleStats": {
-        "passed": 109,
+        "passed": 112,
         "failed": 0,
         "pending": 0,
         "problems": [
@@ -28339,6 +28655,45 @@
               "B[gf] extends the existing black group at ge, directly contacts the white group at ff, and reduces its liberties.",
               "Reviewed the only supplied correct move. B[gf] is adjacent to both the black group at ge and the white group at ff; the extension, contact, and liberty reduction are locally verifiable."
             ]
+          },
+          {
+            "problemId": "plm-wqbot-0c9e2e7a4d57c38e18e1f2a492c7d26f",
+            "title": "#49456",
+            "difficulty": "10K",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group",
+            "teacherEvidence": [
+              "主旨棋理：靠",
+              "次要棋理/效果：紧气",
+              "9路棋盘上，B[fc]与W[ec]正交相邻；该白棋原有四口气，落子后减少为三口气。没有证据支持打吃、提子或连接。",
+              "仅提供一个正解着手B[fc]，没有后续变化或失败分支。审核仅确认直接接触与紧气效果，不推断未提供的战术结果。"
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+            "title": "#49876",
+            "difficulty": "10K",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group",
+            "teacherEvidence": [
+              "主旨棋理：靠",
+              "次要棋理/效果：延伸、紧气",
+              "B[dd]与白棋群W[cc]/W[cd]/W[ce]/W[dc]/W[ec]相邻接触，同时与己方B[ed]正交相邻；该手减少白棋群气，但白棋仍有多口气。",
+              "仅提供正解B[dd]，没有后续变化。审核只记录棋盘上可直接确认的接触、己方延伸和紧气；不把该点进一步解释为断、刺或杀棋，因为没有变化证明这些战术目的。"
+            ]
+          },
+          {
+            "problemId": "plm-wqbot-017b047e0867ea0674784e56db8c9765",
+            "title": "#79779",
+            "difficulty": "10K",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group",
+            "teacherEvidence": [
+              "主旨棋理：靠",
+              "次要棋理/效果：紧气",
+              "B[cc]与W[dc]正交相邻，直接贴靠并占据该白棋的一口气；该白棋仍有多口气，不构成打吃。",
+              "仅提供正解B[cc]，没有后续变化。审核只确认直接接触和紧气，不推断提子或后续攻击结果。"
+            ]
           }
         ]
       },
@@ -28346,7 +28701,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 0,
           "bad": 0,
-          "unassessed": 109,
+          "unassessed": 112,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -29220,13 +29575,37 @@
               "difficulty": "10K+",
               "status": "unassessed",
               "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-0c9e2e7a4d57c38e18e1f2a492c7d26f",
+              "revision": 1,
+              "title": "#49456",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-017b047e0867ea0674784e56db8c9765",
+              "revision": 1,
+              "title": "#79779",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
             }
           ]
         },
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 7,
-          "unassessed": 102,
+          "unassessed": 105,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -30098,6 +30477,30 @@
               "revision": 1,
               "title": "#88182",
               "difficulty": "10K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-0c9e2e7a4d57c38e18e1f2a492c7d26f",
+              "revision": 1,
+              "title": "#49456",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-017b047e0867ea0674784e56db8c9765",
+              "revision": 1,
+              "title": "#79779",
+              "difficulty": "10K",
               "status": "unassessed",
               "assessedAt": null
             }
@@ -30106,7 +30509,7 @@
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 8,
-          "unassessed": 101,
+          "unassessed": 104,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -30978,6 +31381,30 @@
               "revision": 1,
               "title": "#88182",
               "difficulty": "10K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-0c9e2e7a4d57c38e18e1f2a492c7d26f",
+              "revision": 1,
+              "title": "#49456",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-017b047e0867ea0674784e56db8c9765",
+              "revision": 1,
+              "title": "#79779",
+              "difficulty": "10K",
               "status": "unassessed",
               "assessedAt": null
             }
@@ -30986,7 +31413,7 @@
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 8,
-          "unassessed": 101,
+          "unassessed": 104,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -31858,6 +32285,30 @@
               "revision": 1,
               "title": "#88182",
               "difficulty": "10K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-0c9e2e7a4d57c38e18e1f2a492c7d26f",
+              "revision": 1,
+              "title": "#49456",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-017b047e0867ea0674784e56db8c9765",
+              "revision": 1,
+              "title": "#79779",
+              "difficulty": "10K",
               "status": "unassessed",
               "assessedAt": null
             }
@@ -31866,7 +32317,7 @@
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 8,
-          "unassessed": 101,
+          "unassessed": 104,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -32738,6 +33189,30 @@
               "revision": 1,
               "title": "#88182",
               "difficulty": "10K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-0c9e2e7a4d57c38e18e1f2a492c7d26f",
+              "revision": 1,
+              "title": "#49456",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-098fda3ec625c9125b21eda8dfbba688",
+              "revision": 1,
+              "title": "#49876",
+              "difficulty": "10K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-017b047e0867ea0674784e56db8c9765",
+              "revision": 1,
+              "title": "#79779",
+              "difficulty": "10K",
               "status": "unassessed",
               "assessedAt": null
             }
@@ -33685,7 +34160,7 @@
                 "title": "#89506",
                 "difficulty": "12K+",
                 "status": "passed",
-                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[atari,pressure] at [2]",
+                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
                 "teacherEvidence": [
                   "主旨棋理：打吃",
                   "次要棋理/效果：弃子",
@@ -33712,7 +34187,7 @@
                 "title": "#65914",
                 "difficulty": "11K",
                 "status": "passed",
-                "evidence": "2 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]; root position lost 1 stone(s) to opponent move 3; initial=[]; compensation=[] at []",
+                "evidence": "2 vulnerable solver group(s) were captured; 2 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]; solver move 0 lost 1 stone(s) to opponent move 3; initial=[atari,pressure]; compensation=[] at []",
                 "teacherEvidence": [
                   "主旨棋理：先手官子",
                   "次要棋理/效果：打吃、弃子",
@@ -33751,7 +34226,7 @@
                 "title": "#81939",
                 "difficulty": "12K+",
                 "status": "passed",
-                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[atari,pressure] at [2]",
+                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
                 "teacherEvidence": [
                   "主旨棋理：打吃",
                   "次要棋理/效果：弃子",
@@ -34097,7 +34572,7 @@
                 "title": "#68210",
                 "difficulty": "11K",
                 "status": "passed",
-                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeAtari: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[atari,pressure] at [2]",
+                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeAtari: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
                 "teacherEvidence": [
                   "主旨棋理：弃子引征",
                   "次要棋理/效果：打吃",
@@ -34364,7 +34839,7 @@
                 "title": "#85506",
                 "difficulty": "12K",
                 "status": "passed",
-                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[pressure,connection] at [2]",
+                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[pressure,connection] at [2]",
                 "teacherEvidence": [
                   "主旨棋理：弃子换取连接",
                   "次要棋理/效果：打吃、连接",
@@ -42171,16 +42646,16 @@
           "tag": "弃子",
           "problemCount": 1,
           "ruleStats": {
-            "passed": 0,
+            "passed": 1,
             "failed": 0,
-            "pending": 1,
+            "pending": 0,
             "problems": [
               {
                 "problemId": "plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f",
                 "title": "#25564",
                 "difficulty": "11K",
-                "status": "pending",
-                "evidence": "1 vulnerable solver group(s) were captured; 0 had compensation matching sacrifice: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[] at []",
+                "status": "passed",
+                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[] at []",
                 "teacherEvidence": [
                   "主旨棋理：弃子",
                   "次要棋理/效果：打吃",
@@ -45601,7 +46076,7 @@
                 "title": "#60827",
                 "difficulty": "13K",
                 "status": "passed",
-                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[atari,pressure,connection] at [2]",
+                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure,connection] at [2]",
                 "teacherEvidence": [
                   "主旨棋理：弃子",
                   "次要棋理/效果：靠、打吃",
@@ -45707,7 +46182,7 @@
                 "title": "#63400",
                 "difficulty": "12K+",
                 "status": "passed",
-                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[pressure,connection] at [2]",
+                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: solver move 0 lost 1 stone(s) to opponent move 1; initial=[pressure]; compensation=[pressure,connection] at [2]",
                 "teacherEvidence": [
                   "主旨棋理：弃子换取连接",
                   "次要棋理/效果：连接",
@@ -45720,7 +46195,7 @@
                 "title": "#86628",
                 "difficulty": "12K",
                 "status": "passed",
-                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[connection] at [2]",
+                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: solver move 0 lost 1 stone(s) to opponent move 1; initial=[pressure]; compensation=[connection] at [2]",
                 "teacherEvidence": [
                   "主旨棋理：弃子换取连接",
                   "次要棋理/效果：连接",

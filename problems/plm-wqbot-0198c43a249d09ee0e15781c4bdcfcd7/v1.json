@@ -8,8 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_棋理",
     "source_rank_12K",
+    "连接",
     "靠",
-    "延伸",
     "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#51101。请重新核验棋盘事实、正解与全部变化。",
@@ -38,7 +38,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -66,14 +66,14 @@
         "evidence": "1 legal answer moves from the root position"
       },
       {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
+      },
+      {
         "id": "tag:靠",
         "status": "passed",
         "evidence": "1 answer moves were played in direct contact with an enemy group"
-      },
-      {
-        "id": "tag:延伸",
-        "status": "failed",
-        "evidence": "0 answer moves extended one existing friendly group without bridging two separate groups"
       },
       {
         "id": "tag:紧气",
@@ -84,22 +84,22 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T03:16:00.000Z",
+    "reviewedAt": "2027-01-02T03:25:00.000Z",
     "findings": [
-      "主旨棋理：靠",
-      "次要棋理/效果：延伸、紧气",
-      "B[ee] extends the existing black group at ef, directly contacts W[ed], and reduces the liberties of the adjacent white group.",
-      "Reviewed the correct move B[ee] and the failed alternative B[eg]-W[ee]. The alternative begins at a different point and does not create the same direct contact at ee."
+      "主旨棋理：连接",
+      "次要棋理/效果：靠、紧气",
+      "B[ee] bridges the two previously separate black groups at ef and fe. The same move directly contacts W[ed] and reduces the liberties of the adjacent white group.",
+      "Rechecked the correct move B[ee] against the failed alternative B[eg]-W[ee]. The correct point joins both friendly groups at ef and fe; the failed branch does not make that same connection at ee."
     ],
     "verifiedTags": [
+      "连接",
       "靠",
-      "延伸",
       "紧气"
     ],
     "candidateTags": [],
     "tagEvidence": [
       {
-        "tag": "靠",
+        "tag": "连接",
         "role": "primary",
         "variationId": "variation-0001",
         "moveIndices": [
@@ -108,10 +108,10 @@
         "points": [
           "ee"
         ],
-        "evidence": "B[ee] is directly adjacent to the white group at ed."
+        "evidence": "B[ee] joins the previously separate friendly groups at ef and fe."
       },
       {
-        "tag": "延伸",
+        "tag": "靠",
         "role": "supporting",
         "variationId": "variation-0001",
         "moveIndices": [
@@ -120,7 +120,7 @@
         "points": [
           "ee"
         ],
-        "evidence": "B[ee] extends the existing black group at ef."
+        "evidence": "B[ee] is directly adjacent to the white group at ed."
       },
       {
         "tag": "紧气",
@@ -132,7 +132,7 @@
         "points": [
           "ee"
         ],
-        "evidence": "The adjacent white group at ed loses a liberty after B[ee]."
+        "evidence": "B[ee] reduces the liberties of the adjacent white group at ed."
       }
     ]
   },

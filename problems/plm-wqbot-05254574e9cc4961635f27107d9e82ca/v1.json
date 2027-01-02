@@ -9,7 +9,6 @@
     "source_type_棋理",
     "source_rank_11K",
     "靠",
-    "延伸",
     "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#77832。请重新核验棋盘事实、正解与全部变化。",
@@ -30,7 +29,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -58,11 +57,6 @@
         "evidence": "1 answer moves were played in direct contact with an enemy group"
       },
       {
-        "id": "tag:延伸",
-        "status": "failed",
-        "evidence": "0 answer moves extended one existing friendly group without bridging two separate groups"
-      },
-      {
         "id": "tag:紧气",
         "status": "passed",
         "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
@@ -71,16 +65,15 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T03:22:00.000Z",
+    "reviewedAt": "2027-01-02T03:27:00.000Z",
     "findings": [
       "主旨棋理：靠",
-      "次要棋理/效果：延伸、紧气",
-      "B[gf] extends the existing black group at ge, directly contacts W[ff], and reduces that white group's liberties.",
-      "Reviewed the only supplied correct move. The extension, contact, and liberty reduction are concrete; no opponent reply is supplied."
+      "次要棋理/效果：紧气",
+      "B[gf] directly contacts W[ff] and reduces that white group's liberties. The nearby black stone at fe is diagonal to gf, not orthogonally adjacent, so the earlier 延伸 label is withdrawn.",
+      "Reviewed the only supplied correct move. The supported local facts are contact and liberty reduction; gf does not extend an orthogonally adjacent friendly group in this position."
     ],
     "verifiedTags": [
       "靠",
-      "延伸",
       "紧气"
     ],
     "candidateTags": [],
@@ -98,18 +91,6 @@
         "evidence": "B[gf] is directly adjacent to the white group at ff."
       },
       {
-        "tag": "延伸",
-        "role": "supporting",
-        "variationId": "variation-0001",
-        "moveIndices": [
-          0
-        ],
-        "points": [
-          "gf"
-        ],
-        "evidence": "B[gf] extends the existing friendly group at ge."
-      },
-      {
         "tag": "紧气",
         "role": "supporting",
         "variationId": "variation-0001",
@@ -119,7 +100,7 @@
         "points": [
           "gf"
         ],
-        "evidence": "The adjacent white group at ff loses a liberty after B[gf]."
+        "evidence": "B[gf] removes a liberty from the adjacent white group at ff."
       }
     ]
   },

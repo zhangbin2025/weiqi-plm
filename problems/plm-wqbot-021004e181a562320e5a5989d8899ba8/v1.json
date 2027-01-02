@@ -8,7 +8,6 @@
     "imported_from_weiqi_bot",
     "source_type_棋理",
     "source_rank_13K",
-    "打吃",
     "靠",
     "紧气"
   ],
@@ -54,7 +53,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -87,11 +86,6 @@
         "evidence": "1 legal answer moves from the root position"
       },
       {
-        "id": "tag:打吃",
-        "status": "failed",
-        "evidence": "0 adjacent groups were put in atari by the answer"
-      },
-      {
         "id": "tag:靠",
         "status": "passed",
         "evidence": "1 answer moves were played in direct contact with an enemy group"
@@ -105,35 +99,22 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T03:22:00.000Z",
+    "reviewedAt": "2027-01-02T03:27:00.000Z",
     "findings": [
-      "主旨棋理：打吃",
-      "次要棋理/效果：靠、紧气",
-      "B[hb] directly contacts W[ib] and reduces the white stone's liberties from two to one, putting it in atari.",
-      "Reviewed the correct move B[hb], the supplied longer alternative continuation after W[id], and the failed B[hc] branch separately. B[hb] creates the immediate atari; the later branches are not used to claim a capture."
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[hb] directly contacts W[ib] and removes one liberty from that white stone. Rechecking the 13x13 board shows the stone is not in atari after the move; the earlier 打吃 label was too strong and is withdrawn.",
+      "Reviewed the one-move correct branch B[hb], the longer alternative continuation, and the failed B[hc] branch. The supported facts are contact and liberty reduction only; no atari or capture is claimed."
     ],
     "verifiedTags": [
-      "打吃",
       "靠",
       "紧气"
     ],
     "candidateTags": [],
     "tagEvidence": [
       {
-        "tag": "打吃",
-        "role": "primary",
-        "variationId": "variation-0001",
-        "moveIndices": [
-          0
-        ],
-        "points": [
-          "hb"
-        ],
-        "evidence": "B[hb] leaves the adjacent white stone at ib with exactly one liberty."
-      },
-      {
         "tag": "靠",
-        "role": "supporting",
+        "role": "primary",
         "variationId": "variation-0001",
         "moveIndices": [
           0
@@ -153,7 +134,7 @@
         "points": [
           "hb"
         ],
-        "evidence": "B[hb] removes one of the two liberties of W[ib]."
+        "evidence": "B[hb] removes one liberty from the adjacent white group at ib; the remaining liberties do not reduce to one."
       }
     ]
   },

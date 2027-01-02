@@ -113,11 +113,14 @@
     {
       "problemId": "plm-wqbot-199f637fd0529c57efd9b6f84031521f",
       "verdict": "uncertain",
-      "primaryConcept": "待进一步判定",
+      "primaryConcept": "连接",
       "secondaryConcepts": [],
-      "tags": [],
+      "tags": [
+        "连接"
+      ],
       "evidence": [
-        "The one-move 19x19 endgame play B[kb] joins/extends nearby black stones and changes local sente, but the SGF supplies no continuation or territory comparison to distinguish connection, a specific endgame tesuji, or a ko threat. No fine-grained tag is assigned without that evidence."
+        "The one-move 19x19 endgame play B[kb] joins/extends nearby black stones and changes local sente, but the SGF supplies no continuation or territory comparison to distinguish connection, a specific endgame tesuji, or a ko threat. No fine-grained tag is assigned without that evidence.",
+        "B[kb] is orthogonally adjacent to B[ka], extending the existing black edge chain. The one-move record does not establish the larger endgame purpose."
       ],
       "variationReview": "Only one correct move is supplied. The local shape is reviewed, but the strategic endgame purpose remains uncertain."
     },
@@ -140,11 +143,14 @@
     {
       "problemId": "plm-wqbot-0326b1c8ba395dfe21d610f9eac529ee",
       "verdict": "uncertain",
-      "primaryConcept": "待进一步判定",
+      "primaryConcept": "连接",
       "secondaryConcepts": [],
-      "tags": [],
+      "tags": [
+        "连接"
+      ],
       "evidence": [
-        "The supplied sequence B[fc]-W[ea]-B[fa]-W[da]-B[ec] creates changing local liberties, but the final move does not establish a capture or unconditional life/death result. The exact intended concept cannot be safely distinguished from general shape and liberty pressure."
+        "The supplied sequence B[fc]-W[ea]-B[fa]-W[da]-B[ec] creates changing local liberties, but the final move does not establish a capture or unconditional life/death result. The exact intended concept cannot be safely distinguished from general shape and liberty pressure.",
+        "B[fc] connects the pre-existing black stones at B[ec] and B[fd] by occupying their shared orthogonal bridge point. The broader tactical objective remains uncertain."
       ],
       "variationReview": "Reviewed the complete correct sequence and the failed alternative B[ec]-W[fc]. No unsupported fine-grained label is added."
     },

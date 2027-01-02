@@ -77,24 +77,11 @@ def collate(rows, concepts, device):
 
 def metrics(model, rows, concepts, device):
     model.eval()
-    grouped = defaultdict(list)
-    with torch.inference_mode():
-        for offset in range(0, len(rows), 8):
-            batch = rows[offset:offset + 8]
-            sequences, lengths, roles, primary = collate(batch, concepts, device)
-            output = model(sequences, lengths)
-            for i, row in enumerate(batch):
-                grouped[row["problemId"]].append({
-                    "roleProbability": output["concept_roles"][i].sigmoid().cpu().numpy(),
-                    "roles": roles[i].cpu().numpy(),
-                    "primaryLogits": output["primary_concept"][i].cpu().numpy(),
-                    "primary": int(primary[i].item()),
-                })
-    tp = fp = fn = 0
-    primary_correct = primary_total = 0
-    predictions = []
-    role_totals = np.zeros((len(concepts), len(PURPOSE_ROLE_NAMES), 4), dtype=np.int64)
-    primary_totals = np.zeros((len(concepts), 2), dtype=np.int64)
+    problem_branch_counts = Counter(row["problemId"] for row in rows)
+    concept_index = {name: index for index, name in enumerate(concepts)}
+    grouped_predictions = []
+    role_totals = np.zeros((len(concepts), len(PURPOSE_ROLE_NAMES), 4), dtype=np.float64)
+    primary_totals = np.zeros((len(concepts), 2), dtype=np.float64)
     unseen_role_targets = set()
     unseen_primary_targets = set()
     known_concepts = set(concepts)
@@ -104,58 +91,66 @@ def metrics(model, rows, concepts, device):
                 unseen_role_targets.add((row["problemId"], target["concept"], target["role"]))
         if row.get("primaryConcept") is not None and row["primaryConcept"] not in known_concepts:
             unseen_primary_targets.add((row["problemId"], row["primaryConcept"]))
-    for problem_id, branches in sorted(grouped.items()):
-        role_targets = [item["roles"] for item in branches]
-        if any(not np.array_equal(role_targets[0], target) for target in role_targets[1:]):
-            raise ValueError(f"{problem_id}: teacher role targets differ between variations")
-        probability = np.mean([item["roleProbability"] for item in branches], axis=0)
-        predicted = probability >= 0.5
-        actual = role_targets[0] >= 0.5
-        tp += int(np.logical_and(predicted, actual).sum())
-        fp += int(np.logical_and(predicted, np.logical_not(actual)).sum())
-        fn += int(np.logical_and(np.logical_not(predicted), actual).sum())
-        for concept_index in range(len(concepts)):
-            for role in range(len(PURPOSE_ROLE_NAMES)):
-                role_totals[concept_index, role, 0] += int(predicted[concept_index, role] and actual[concept_index, role])
-                role_totals[concept_index, role, 1] += int(predicted[concept_index, role] and not actual[concept_index, role])
-                role_totals[concept_index, role, 2] += int(not predicted[concept_index, role] and actual[concept_index, role])
-                role_totals[concept_index, role, 3] += int(actual[concept_index, role])
-        primary_targets = {item["primary"] for item in branches}
-        if len(primary_targets) != 1:
-            raise ValueError(f"{problem_id}: primary targets differ between variations")
-        primary_target = next(iter(primary_targets))
-        primary_logits = np.mean([item["primaryLogits"] for item in branches], axis=0)
-        primary_prediction = int(np.argmax(primary_logits))
-        if primary_target >= 0:
-            primary_total += 1
-            primary_correct += int(primary_prediction == primary_target)
-            primary_totals[primary_target, 0] += 1
-            primary_totals[primary_target, 1] += int(primary_prediction == primary_target)
-        predictions.append({
-            "problemId": problem_id,
-            "variationCount": len(branches),
-            "predictedPrimaryConcept": concepts[primary_prediction],
-            "teacherPrimaryConcept": concepts[primary_target] if primary_target >= 0 else None,
-            "primaryCorrect": (primary_prediction == primary_target) if primary_target >= 0 else None,
-            "predictedConceptRoles": [
-                {"concept": concepts[c], "role": PURPOSE_ROLE_NAMES[r], "probability": float(probability[c, r])}
-                for c in range(len(concepts)) for r in range(len(PURPOSE_ROLE_NAMES))
-                if probability[c, r] >= 0.5
-            ],
-            "teacherConceptRoles": [
-                {"concept": concepts[c], "role": PURPOSE_ROLE_NAMES[r]}
-                for c in range(len(concepts)) for r in range(len(PURPOSE_ROLE_NAMES))
-                if actual[c, r]
-            ],
-        })
-    precision = tp / max(1, tp + fp)
-    recall = tp / max(1, tp + fn)
+
+    tp = fp = fn = 0.0
+    primary_correct = primary_total = 0.0
+    with torch.inference_mode():
+        for offset in range(0, len(rows), 8):
+            batch = rows[offset:offset + 8]
+            sequences, lengths, roles, primary = collate(batch, concepts, device)
+            output = model(sequences, lengths)
+            probabilities = output["concept_roles"].sigmoid().cpu().numpy()
+            primary_logits = output["primary_concept"].cpu().numpy()
+            role_targets = roles.cpu().numpy()
+            primary_targets = primary.cpu().numpy()
+            for index, row in enumerate(batch):
+                weight = 1.0 / problem_branch_counts[row["problemId"]]
+                predicted = probabilities[index] >= 0.5
+                actual = role_targets[index] >= 0.5
+                tp += weight * int(np.logical_and(predicted, actual).sum())
+                fp += weight * int(np.logical_and(predicted, np.logical_not(actual)).sum())
+                fn += weight * int(np.logical_and(np.logical_not(predicted), actual).sum())
+                for concept_position in range(len(concepts)):
+                    for role_position in range(len(PURPOSE_ROLE_NAMES)):
+                        role_totals[concept_position, role_position, 0] += weight * int(predicted[concept_position, role_position] and actual[concept_position, role_position])
+                        role_totals[concept_position, role_position, 1] += weight * int(predicted[concept_position, role_position] and not actual[concept_position, role_position])
+                        role_totals[concept_position, role_position, 2] += weight * int(not predicted[concept_position, role_position] and actual[concept_position, role_position])
+                        role_totals[concept_position, role_position, 3] += weight * int(actual[concept_position, role_position])
+                primary_target = int(primary_targets[index])
+                primary_prediction = int(np.argmax(primary_logits[index]))
+                if primary_target >= 0:
+                    primary_total += weight
+                    primary_correct += weight * int(primary_prediction == primary_target)
+                    primary_totals[primary_target, 0] += weight
+                    primary_totals[primary_target, 1] += weight * int(primary_prediction == primary_target)
+                grouped_predictions.append({
+                    "problemId": row["problemId"],
+                    "variationId": row["variationId"],
+                    "predictedPrimaryConcept": concepts[primary_prediction],
+                    "teacherPrimaryConcept": concepts[primary_target] if primary_target >= 0 else None,
+                    "primaryCorrect": (primary_prediction == primary_target) if primary_target >= 0 else None,
+                    "predictedConceptRoles": [
+                        {"concept": concepts[concept_position], "role": PURPOSE_ROLE_NAMES[role_position],
+                         "probability": float(probabilities[index, concept_position, role_position])}
+                        for concept_position in range(len(concepts))
+                        for role_position in range(len(PURPOSE_ROLE_NAMES))
+                        if probabilities[index, concept_position, role_position] >= 0.5
+                    ],
+                    "teacherConceptRoles": [
+                        {"concept": concepts[concept_position], "role": PURPOSE_ROLE_NAMES[role_position]}
+                        for concept_position in range(len(concepts))
+                        for role_position in range(len(PURPOSE_ROLE_NAMES))
+                        if actual[concept_position, role_position]
+                    ],
+                })
+    precision = tp / max(1e-12, tp + fp)
+    recall = tp / max(1e-12, tp + fn)
     per_concept_roles = []
-    for concept_index, concept in enumerate(concepts):
-        for role_index, role in enumerate(PURPOSE_ROLE_NAMES):
-            role_tp, role_fp, role_fn, support = role_totals[concept_index, role_index].tolist()
-            role_precision = role_tp / max(1, role_tp + role_fp)
-            role_recall = role_tp / max(1, role_tp + role_fn)
+    for concept_position, concept in enumerate(concepts):
+        for role_position, role in enumerate(PURPOSE_ROLE_NAMES):
+            role_tp, role_fp, role_fn, support = role_totals[concept_position, role_position].tolist()
+            role_precision = role_tp / max(1e-12, role_tp + role_fp)
+            role_recall = role_tp / max(1e-12, role_tp + role_fn)
             per_concept_roles.append({
                 "concept": concept, "role": role, "support": support,
                 "predictedPositive": role_tp + role_fp,
@@ -165,19 +160,19 @@ def metrics(model, rows, concepts, device):
     primary_by_concept = [
         {
             "concept": concept,
-            "support": int(primary_totals[index, 0]),
-            "correct": int(primary_totals[index, 1]),
-            "accuracy": float(primary_totals[index, 1] / max(1, primary_totals[index, 0])),
+            "support": float(primary_totals[index, 0]),
+            "correct": float(primary_totals[index, 1]),
+            "accuracy": float(primary_totals[index, 1] / max(1e-12, primary_totals[index, 0])),
         }
         for index, concept in enumerate(concepts)
     ]
     return {
-        "problemCount": len(grouped),
+        "problemCount": len(problem_branch_counts),
         "conceptRolePrecision": precision,
         "conceptRoleRecall": recall,
         "conceptRoleMicroF1": 2 * precision * recall / max(1e-12, precision + recall),
         "conceptRoleMetrics": per_concept_roles,
-        "primaryConceptAccuracy": primary_correct / max(1, primary_total),
+        "primaryConceptAccuracy": primary_correct / max(1e-12, primary_total),
         "primaryConceptMetrics": primary_by_concept,
         "primaryEvaluatedProblemCount": primary_total,
         "unseenTeacherRoleTargetCount": len(unseen_role_targets),
@@ -191,7 +186,7 @@ def metrics(model, rows, concepts, device):
             for problem_id, concept in sorted(unseen_primary_targets)
         ],
         "variationSequenceCount": len(rows),
-        "predictions": predictions,
+        "predictions": grouped_predictions,
     }
 
 

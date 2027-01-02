@@ -2,7 +2,7 @@
   "schemaVersion": "4.0.0",
   "modelId": "weiqi-plm-v4-purpose",
   "version": "plm-v4-purpose-749d60f191cb",
-  "modelType": "rule-conditioned-branch-consistent-bidirectional-gru",
+  "modelType": "rule-conditioned-bidirectional-gru-purpose-classifier",
   "sourceRepository": "zhangbin2025/weiqi-evolution",
   "architecture": "GoPurposeUnderstandingV4",
   "preprocessingVersion": "counterfactual-rule-features-v5",

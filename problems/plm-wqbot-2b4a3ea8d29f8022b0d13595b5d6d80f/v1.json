@@ -49,7 +49,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -78,18 +78,18 @@
       },
       {
         "id": "tag:提子",
-        "status": "failed",
-        "evidence": "0 stones captured by the answer"
+        "status": "passed",
+        "evidence": "6 stones captured by the answer"
       },
       {
         "id": "tag:打吃",
-        "status": "failed",
-        "evidence": "0 adjacent groups were put in atari by the answer"
+        "status": "passed",
+        "evidence": "4 adjacent groups were put in atari by the answer"
       },
       {
         "id": "tag:紧气",
         "status": "passed",
-        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+        "evidence": "4 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },

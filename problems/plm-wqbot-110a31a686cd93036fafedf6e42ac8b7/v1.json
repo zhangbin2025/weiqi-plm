@@ -30,7 +30,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -54,13 +54,13 @@
       },
       {
         "id": "tag:打劫",
-        "status": "failed",
-        "evidence": "0 answer moves create a simple ko recapture shape"
+        "status": "passed",
+        "evidence": "1 answer moves create a simple ko recapture shape"
       },
       {
         "id": "tag:提子",
-        "status": "failed",
-        "evidence": "0 stones captured by the answer"
+        "status": "passed",
+        "evidence": "1 stones captured by the answer"
       }
     ]
   },

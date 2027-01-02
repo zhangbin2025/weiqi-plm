@@ -85,7 +85,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -104,8 +104,8 @@
       },
       {
         "id": "variation:variation-0002:legal",
-        "status": "failed",
-        "evidence": "move is on an occupied point"
+        "status": "passed",
+        "evidence": "5 moves replayed independently from the root position (correct)"
       },
       {
         "id": "variation:variation-0003:legal",
@@ -131,6 +131,16 @@
         "id": "variation:variation-0007:legal",
         "status": "passed",
         "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "3 adjacent groups were put in atari by the answer"
       }
     ]
   },

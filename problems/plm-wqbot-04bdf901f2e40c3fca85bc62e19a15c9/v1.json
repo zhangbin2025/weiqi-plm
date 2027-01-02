@@ -67,7 +67,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -91,13 +91,23 @@
       },
       {
         "id": "variation:variation-0003:legal",
-        "status": "failed",
-        "evidence": "move is on an occupied point"
+        "status": "passed",
+        "evidence": "5 moves replayed independently from the root position (correct)"
       },
       {
         "id": "variation:variation-0004:legal",
         "status": "passed",
         "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "4 answer moves were played in direct contact with an enemy group"
       }
     ]
   },

@@ -31,7 +31,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -45,8 +45,13 @@
       },
       {
         "id": "variation:variation-0001:legal",
-        "status": "failed",
-        "evidence": "move is on an occupied point"
+        "status": "passed",
+        "evidence": "3 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "3 legal answer moves from the root position"
       }
     ]
   },

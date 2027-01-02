@@ -56,7 +56,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "pending",
     "checks": [
       {
         "id": "sgf_parse",
@@ -90,8 +90,8 @@
       },
       {
         "id": "tag:打吃",
-        "status": "failed",
-        "evidence": "0 adjacent groups were put in atari by the answer"
+        "status": "passed",
+        "evidence": "3 adjacent groups were put in atari by the answer"
       },
       {
         "id": "tag:征子",

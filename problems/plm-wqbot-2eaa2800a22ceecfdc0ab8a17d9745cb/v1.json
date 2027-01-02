@@ -89,7 +89,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -144,17 +144,17 @@
       {
         "id": "tag:收气",
         "status": "passed",
-        "evidence": "0 stones captured; 1 moves reduced adjacent enemy liberties"
+        "evidence": "3 stones captured; 4 moves reduced adjacent enemy liberties"
       },
       {
         "id": "tag:紧气",
         "status": "passed",
-        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+        "evidence": "4 answer moves reduced liberties of adjacent enemy groups"
       },
       {
         "id": "tag:提子",
-        "status": "failed",
-        "evidence": "0 stones captured by the answer"
+        "status": "passed",
+        "evidence": "3 stones captured by the answer"
       }
     ]
   },

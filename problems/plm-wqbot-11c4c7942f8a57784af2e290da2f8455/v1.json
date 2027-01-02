@@ -29,7 +29,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "pending",
     "checks": [
       {
         "id": "sgf_parse",
@@ -58,8 +58,8 @@
       },
       {
         "id": "tag:切断",
-        "status": "failed",
-        "evidence": "0 moves were played adjacent to at least two distinct enemy groups without capturing"
+        "status": "passed",
+        "evidence": "1 moves were played adjacent to at least two distinct enemy groups without capturing"
       }
     ]
   },

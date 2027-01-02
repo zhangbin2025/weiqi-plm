@@ -29,7 +29,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -53,8 +53,8 @@
       },
       {
         "id": "tag:直接提子",
-        "status": "failed",
-        "evidence": "0 stones captured by the answer"
+        "status": "passed",
+        "evidence": "18 stones captured by the answer"
       }
     ]
   },

@@ -59,12 +59,12 @@
       {
         "id": "tag:靠",
         "status": "passed",
-        "evidence": "2 answer moves were played in direct contact with an enemy group"
+        "evidence": "3 answer moves were played in direct contact with an enemy group"
       },
       {
         "id": "tag:紧气",
         "status": "passed",
-        "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+        "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },

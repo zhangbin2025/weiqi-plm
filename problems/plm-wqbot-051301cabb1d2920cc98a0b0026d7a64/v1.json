@@ -137,12 +137,12 @@
       {
         "id": "tag:打吃",
         "status": "passed",
-        "evidence": "2 adjacent groups were put in atari by the answer"
+        "evidence": "4 adjacent groups were put in atari by the answer"
       },
       {
         "id": "tag:紧气",
         "status": "passed",
-        "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
+        "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },

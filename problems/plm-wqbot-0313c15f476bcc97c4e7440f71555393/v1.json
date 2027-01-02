@@ -48,7 +48,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -82,8 +82,8 @@
       },
       {
         "id": "tag:靠",
-        "status": "failed",
-        "evidence": "0 answer moves were played in direct contact with an enemy group"
+        "status": "passed",
+        "evidence": "3 answer moves were played in direct contact with an enemy group"
       }
     ]
   },

@@ -30,7 +30,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -54,13 +54,13 @@
       },
       {
         "id": "tag:连接",
-        "status": "failed",
-        "evidence": "0 answer moves joined at least two previously separate friendly groups"
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
       },
       {
         "id": "tag:紧气",
-        "status": "failed",
-        "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },

@@ -80,7 +80,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -104,18 +104,33 @@
       },
       {
         "id": "variation:variation-0003:legal",
-        "status": "failed",
-        "evidence": "move is suicide"
+        "status": "passed",
+        "evidence": "4 moves replayed independently from the root position (incorrect)"
       },
       {
         "id": "variation:variation-0004:legal",
-        "status": "failed",
-        "evidence": "move is suicide"
+        "status": "passed",
+        "evidence": "4 moves replayed independently from the root position (incorrect)"
       },
       {
         "id": "variation:variation-0005:legal",
-        "status": "failed",
-        "evidence": "move is on an occupied point"
+        "status": "passed",
+        "evidence": "6 moves replayed independently from the root position (incorrect)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "4 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "4 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },

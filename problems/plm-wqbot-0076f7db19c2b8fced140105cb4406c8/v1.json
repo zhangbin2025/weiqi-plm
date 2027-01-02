@@ -29,7 +29,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -53,8 +53,8 @@
       },
       {
         "id": "tag:连接",
-        "status": "failed",
-        "evidence": "0 answer moves joined at least two previously separate friendly groups"
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },

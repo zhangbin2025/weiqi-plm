@@ -32,7 +32,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -56,13 +56,13 @@
       },
       {
         "id": "tag:打吃",
-        "status": "failed",
-        "evidence": "0 adjacent groups were put in atari by the answer"
+        "status": "passed",
+        "evidence": "1 adjacent groups were put in atari by the answer"
       },
       {
         "id": "tag:紧气",
-        "status": "failed",
-        "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },

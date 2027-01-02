@@ -49,7 +49,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -83,13 +83,13 @@
       },
       {
         "id": "tag:打吃",
-        "status": "failed",
-        "evidence": "0 adjacent groups were put in atari by the answer"
+        "status": "passed",
+        "evidence": "2 adjacent groups were put in atari by the answer"
       },
       {
         "id": "tag:提子",
-        "status": "failed",
-        "evidence": "0 stones captured by the answer"
+        "status": "passed",
+        "evidence": "1 stones captured by the answer"
       }
     ]
   },

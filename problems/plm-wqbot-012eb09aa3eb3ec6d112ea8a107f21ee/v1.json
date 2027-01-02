@@ -98,7 +98,7 @@
       {
         "id": "tag:挤",
         "status": "passed",
-        "evidence": "1 moves reduced liberties of at least two adjacent enemy groups at once"
+        "evidence": "3 moves reduced liberties of at least two adjacent enemy groups at once"
       },
       {
         "id": "tag:紧气",

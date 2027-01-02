@@ -30,7 +30,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -54,8 +54,8 @@
       },
       {
         "id": "tag:挤",
-        "status": "failed",
-        "evidence": "0 moves reduced liberties of at least two adjacent enemy groups at once"
+        "status": "passed",
+        "evidence": "1 moves reduced liberties of at least two adjacent enemy groups at once"
       },
       {
         "id": "tag:紧气",

@@ -50,7 +50,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -84,13 +84,13 @@
       },
       {
         "id": "tag:逃出",
-        "status": "failed",
-        "evidence": "0 moves extended a friendly group from one liberty to more than one without capturing"
+        "status": "passed",
+        "evidence": "1 moves extended a friendly group from one liberty to more than one without capturing"
       },
       {
         "id": "tag:长气",
-        "status": "failed",
-        "evidence": "0 moves extended a friendly group from one liberty to more than one without capturing"
+        "status": "passed",
+        "evidence": "1 moves extended a friendly group from one liberty to more than one without capturing"
       }
     ]
   },

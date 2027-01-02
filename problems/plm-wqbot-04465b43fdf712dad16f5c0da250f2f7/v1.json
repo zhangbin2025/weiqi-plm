@@ -50,7 +50,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -84,18 +84,18 @@
       },
       {
         "id": "tag:双打",
-        "status": "failed",
-        "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+        "status": "passed",
+        "evidence": "1 answer moves put at least two distinct enemy groups in atari simultaneously"
       },
       {
         "id": "tag:提子",
-        "status": "failed",
-        "evidence": "0 stones captured by the answer"
+        "status": "passed",
+        "evidence": "8 stones captured by the answer"
       },
       {
         "id": "tag:打吃",
-        "status": "failed",
-        "evidence": "0 adjacent groups were put in atari by the answer"
+        "status": "passed",
+        "evidence": "5 adjacent groups were put in atari by the answer"
       }
     ]
   },

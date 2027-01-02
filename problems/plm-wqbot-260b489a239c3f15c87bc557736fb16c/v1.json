@@ -65,7 +65,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -89,13 +89,18 @@
       },
       {
         "id": "variation:variation-0003:legal",
-        "status": "failed",
-        "evidence": "move is on an occupied point"
+        "status": "passed",
+        "evidence": "3 moves replayed independently from the root position (correct)"
       },
       {
         "id": "variation:variation-0004:legal",
         "status": "passed",
         "evidence": "4 moves replayed independently from the root position (incorrect)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "5 legal answer moves from the root position"
       }
     ]
   },

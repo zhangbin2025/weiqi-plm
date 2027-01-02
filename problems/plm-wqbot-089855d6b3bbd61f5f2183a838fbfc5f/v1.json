@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_对杀",
-    "source_rank_11K"
+    "source_rank_11K",
+    "弃子",
+    "打吃"
   ],
   "designGoal": "来源题型：对杀；原题：#25564。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ea]AB[ga]AW[ha]AW[db]AB[eb]AW[gb]AW[hb]AB[ib]AW[dc]AB[ec]AW[fc]AW[gc]AB[hc]AW[dd]AB[ed]AB[fd]AW[gd]AB[hd]AW[de]AB[ee]AW[fe]AW[ge]AB[he]AW[df]AW[ef]AB[ff]AB[gf]AB[hf]AB[eg]AB[fg]AB[gg](;C[正解图];B[fb];W[fa])(;C[失败图];B[ic];W[fa];B[ia];W[da])(;C[失败图];B[fa];W[da]))",
@@ -47,7 +49,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -78,15 +80,32 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "2 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:弃子",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:53:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：弃子",
+      "次要棋理/效果：打吃",
+      "B[fb] puts the adjacent white group in atari; W[fa] captures the offered black stone. The correct branch is a forcing sacrifice in a capturing race, not a direct capture by Black.",
+      "Reviewed the correct B[fb]-W[fa] line and both failed alternatives independently. The failed first moves do not reproduce the same atari/sacrifice sequence."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "弃子",
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

@@ -84,8 +84,11 @@
   },
   "teacherReview": {
     "status": "pending",
+    "reviewedAt": "2027-01-02T00:53:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：待进一步判定",
+      "B[fd] creates an atari threat and W[dd] responds by connecting several white groups, but the final B[gf] does not establish a clear capture or life/death result in the supplied line. The precise intended concept cannot be separated from generic liberty pressure with the available continuation.",
+      "Reviewed the correct three-move line and both supplied alternative branches. No specific fine-grained tag is assigned."
     ],
     "verifiedTags": []
   },

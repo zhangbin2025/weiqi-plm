@@ -10,7 +10,9 @@
     "source_rank_13K",
     "弃子换取连接",
     "连接",
-    "靠"
+    "靠",
+    "弃子",
+    "打吃"
   ],
   "designGoal": "来源题型：棋理；原题：#60827。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[eb]AB[fb]AB[gb]AB[ec]AW[fc]AB[gc]AW[fd]AB[gd]AW[fe]AB[ge]AW[ef]AB[ff]AW[gf]AW[gg]AW[fh](;C[正解图];B[ee];W[fg];B[ed])(;C[正解图];B[ee];W[fg];B[ed]))",
@@ -84,6 +86,16 @@
         "id": "tag:靠",
         "status": "passed",
         "evidence": "1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:弃子",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
       }
     ]
   },
@@ -91,15 +103,15 @@
     "status": "approved",
     "reviewedAt": "2027-01-02T00:45:00.000Z",
     "findings": [
-      "主旨棋理：弃子换取连接",
-      "次要棋理/效果：连接、靠",
-      "B[ee] makes direct contact with the white group around ef. W[fg] captures the offered black stone; B[ed] then joins two previously separate black groups. The key is the forcing sacrifice that secures the connection, not a generic life-and-death label.",
+      "主旨棋理：弃子",
+      "次要棋理/效果：靠、打吃",
+      "B[ee] is a direct contact play against the white group around ef. W[fg] captures the offered black stone; B[ed] then creates a forcing liberty threat against the adjacent white group. The line is a sacrifice followed by a forcing attack, not a confirmed connection label.",
       "Reviewed the correct line B[ee]-W[fg]-B[ed] as a single tactical sequence. The two supplied duplicate correct branches contain the same moves and are treated as duplicate source annotations, not independent evidence."
     ],
     "verifiedTags": [
-      "弃子换取连接",
-      "连接",
-      "靠"
+      "弃子",
+      "靠",
+      "打吃"
     ]
   },
   "humanReview": {

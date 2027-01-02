@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_官子",
-    "source_rank_11K"
+    "source_rank_11K",
+    "先手官子",
+    "打吃",
+    "弃子"
   ],
   "designGoal": "来源题型：官子；原题：#65914。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[gd]AB[he]AB[ff]AB[gf]AW[hf]AB[cg]AB[dg]AB[eg]AW[fg]AW[gg]AW[hg]AB[ch]AW[dh]AW[eh]AW[hh]AB[ci]AB[di]AW[fi]AW[gi]AB[hi](;C[正解图];B[fh];W[gh];B[ei];W[ii])(;C[变化图];B[fh];W[ii];B[ei])(;C[失败图];B[ei];W[fh]))",
@@ -50,7 +53,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "pending",
     "checks": [
       {
         "id": "sgf_parse",
@@ -81,15 +84,38 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "4 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:先手官子",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "1 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:弃子",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:53:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：先手官子",
+      "次要棋理/效果：打吃、弃子",
+      "B[fh] is a forcing endgame play that puts an adjacent white group in atari, although the black stone itself is vulnerable and is captured by W[gh]. B[ei] then creates a second forcing atari before W[ii]. The key is preserving sente through a forcing endgame exchange.",
+      "Reviewed the correct four-move line and the supplied alternative and failed branches separately. The label is limited to the forcing atari exchange; no territory count is inferred."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "先手官子",
+      "打吃",
+      "弃子"
+    ]
   },
   "humanReview": {
     "events": [

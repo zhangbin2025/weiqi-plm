@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_11K"
+    "source_rank_11K",
+    "双打",
+    "提子",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#58420。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[db]AB[eb]AB[fb]AB[gb]AW[hb]AW[kb]AW[lb]AW[dc]AW[ec]AW[fc]AB[gc]AB[hc]AW[ic]AW[jc]AB[kc]AW[lc]AW[gd]AW[hd]AB[id]AB[jd]AB[kd]AW[ld]AW[ge]AB[he]AW[ke]AW[le]AW[gf]AB[hf]AB[jf]AB[kf]AB[hg](;C[正解图];B[ib];W[jb];B[ha];W[ea];B[fa])(;C[失败图];B[ib];W[jb];B[ia];W[ea]))",
@@ -45,7 +48,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -71,15 +74,38 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:双打",
+        "status": "failed",
+        "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+      },
+      {
+        "id": "tag:提子",
+        "status": "failed",
+        "evidence": "0 stones captured by the answer"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:52:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：双打",
+      "次要棋理/效果：提子、打吃",
+      "B[ib] simultaneously puts two separate white groups into atari. After W[jb], B[ha] captures one stone; the later B[fa] creates another atari threat. The decisive opening technique is the double-atari in the capturing race.",
+      "Reviewed all five correct moves in sequence, including W[jb] and W[ea] as independent defensive replies. The final B[fa] is evaluated only in the supplied line; no unprovided continuation is inferred."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "双打",
+      "提子",
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

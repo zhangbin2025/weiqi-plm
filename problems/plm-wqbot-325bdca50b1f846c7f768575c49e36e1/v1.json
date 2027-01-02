@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_12K"
+    "source_rank_12K",
+    "弃子换取连接",
+    "打吃",
+    "连接"
   ],
   "designGoal": "来源题型：手筋；原题：#85506。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[db]AB[eb]AB[fb]AW[gb]AW[hb]AW[dc]AW[gc]AB[hc]AW[dd]AB[ed]AB[fd]AW[hd]AW[de]AW[ee]AW[fe]AB[he]AB[ff]AB[gf](;C[正解图];B[gd];W[ic];B[ge])(;C[变化图];B[gd];W[ge];B[id])(;C[失败图];B[ge];W[gd]))",
@@ -48,7 +51,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -79,15 +82,38 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:弃子换取连接",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:54:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：弃子换取连接",
+      "次要棋理/效果：打吃、连接",
+      "B[gd] puts a white group in atari. W[ic] captures one offered black stone; B[ge] then joins three adjacent black groups and secures the connection. The line trades the local stone for a strong connected shape.",
+      "Reviewed the correct line B[gd]-W[ic]-B[ge], the alternative B[gd]-W[ge]-B[id], and the failed B[ge]-W[gd] branch independently."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "弃子换取连接",
+      "打吃",
+      "连接"
+    ]
   },
   "humanReview": {
     "events": [

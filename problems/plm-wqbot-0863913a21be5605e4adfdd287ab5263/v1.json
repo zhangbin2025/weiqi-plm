@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K"
+    "source_rank_12K",
+    "打吃",
+    "提子"
   ],
   "designGoal": "来源题型：死活；原题：#42548。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ha]AW[eb]AW[hb]AB[ib]AW[ec]AW[gc]AB[ic]AW[ed]AB[gd]AB[hd]AW[fe]AW[ge]AW[he](;C[正解图];B[gb];W[fc];B[hc])(;C[变化图];B[hc];W[gb])(;C[变化图];B[fc];W[gb]))",
@@ -47,7 +49,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -78,15 +80,32 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "failed",
+        "evidence": "0 stones captured by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:54:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：提子",
+      "B[gb] puts the adjacent white group under atari pressure. After W[fc], B[hc] captures one white stone while stabilizing the local black group. The line is a forcing atari followed by a capture.",
+      "Reviewed the correct line and both supplied alternative first moves separately."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "提子"
+    ]
   },
   "humanReview": {
     "events": [

@@ -53,8 +53,11 @@
   },
   "teacherReview": {
     "status": "pending",
+    "reviewedAt": "2027-01-02T00:54:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：待进一步判定",
+      "The one-move 19x19 endgame play B[kb] joins/extends nearby black stones and changes local sente, but the SGF supplies no continuation or territory comparison to distinguish connection, a specific endgame tesuji, or a ko threat. No fine-grained tag is assigned without that evidence.",
+      "Only one correct move is supplied. The local shape is reviewed, but the strategic endgame purpose remains uncertain."
     ],
     "verifiedTags": []
   },

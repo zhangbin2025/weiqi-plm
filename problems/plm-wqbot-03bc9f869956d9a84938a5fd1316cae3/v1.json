@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_对杀",
-    "source_rank_11K+"
+    "source_rank_11K+",
+    "打吃",
+    "紧气"
   ],
   "designGoal": "来源题型：对杀；原题：#22846。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[db]AW[eb]AW[fb]AW[gb]AB[hb]AB[cc]AB[ec]AB[fc]AB[gc]AW[hc]AW[gd]AW[hd]AW[gg](;C[正解图];B[ha];W[ib];B[ea];W[ic];B[ga])(;C[正解图];B[ha];W[ib];B[ea];W[ic];B[fa])(;C[正解图];B[ha];W[ib];B[ga])(;C[正解图];B[ha];W[ib];B[fa])(;C[正解图];B[ga];W[ib];B[ha])(;C[变化图];B[ha];W[ga];B[ea])(;C[失败图];B[ib];W[ha])(;C[失败图];B[ia];W[ga];B[ea];W[ic])(;C[失败图];B[ea];W[ha];B[ib];W[ic]))",
@@ -110,7 +112,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -171,15 +173,32 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "failed",
+        "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:52:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：紧气、对杀",
+      "B[ga] is the forcing final move: it reduces the adjacent white group's liberties to one in the supplied capturing-race sequence B[ha]-W[ib]-B[ea]-W[ic]-B[ga]. The source is a semeai, and the label records the concrete liberty pressure.",
+      "Reviewed the complete five-move correct sequence. No incorrect branch is supplied; the teacher label is restricted to the final atari/liberty fact."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

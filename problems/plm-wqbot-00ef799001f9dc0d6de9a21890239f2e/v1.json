@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_对杀",
-    "source_rank_11K"
+    "source_rank_11K",
+    "打吃",
+    "紧气"
   ],
   "designGoal": "来源题型：对杀；原题：#19110。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[eb]AB[fb]AB[gb]AW[hb]AW[ec]AB[fc]AW[gc]AB[hc]AW[ed]AB[fd]AW[gd]AW[hd]AW[fe]AB[ge]AW[he]AW[ff]AB[gf]AB[hf]AB[if](;C[正解图];B[id];W[ic];B[ie];W[hc];B[ha])(;C[正解图];B[ie];W[ic];B[id];W[hc];B[ha])(;C[失败图];B[ib];W[ic];B[ha];W[ia])(;C[失败图];B[ha];W[ic];B[ib];W[ia])(;C[失败图];B[ic];W[ib];B[ie];W[id];B[ic];W[hc]))",
@@ -118,11 +120,18 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:53:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：紧气、对杀",
+      "B[id] puts a white group in atari. After W[ic] captures one black stone, B[ie] and later B[ha] continue to create atari pressure in the capturing race. The concrete technique is repeated liberty forcing, not an immediate capture.",
+      "Reviewed both correct orderings B[id]-W[ic]-B[ie]-W[hc]-B[ha] and B[ie]-W[ic]-B[id]-W[hc]-B[ha], plus all three failed branches separately."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K+"
+    "source_rank_12K+",
+    "提子",
+    "打吃",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#77342。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ca]AB[bb]AW[cb]AB[db]AW[eb]AB[bc]AB[cc]AW[dc]AB[ad]AW[bd]AW[cd]AB[ae]AB[af]AW[bf]AW[cf]AW[ef]AB[bg]AW[cg]AB[dg]AW[eg]AB[bh]AB[ch]AW[dh]AB[ci](;C[正解图];B[dd];W[ec];B[ce];W[be];B[df])(;C[正解图];B[dd];W[ec];B[ce];W[df];B[be]))",
@@ -46,7 +49,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -72,15 +75,38 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:提子",
+        "status": "failed",
+        "evidence": "0 stones captured by the answer"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:54:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：提子",
+      "次要棋理/效果：打吃、紧气",
+      "B[dd] and B[ce] successively create atari pressure; after W[be], B[df] captures six stones. The key is the forcing liberty sequence that sets up the six-stone capture.",
+      "Reviewed both correct orderings of the middle sequence and the failed alternative B[ec]-W[fc] independently."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "提子",
+      "打吃",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

@@ -74,8 +74,11 @@
   },
   "teacherReview": {
     "status": "pending",
+    "reviewedAt": "2027-01-02T00:54:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：待进一步判定",
+      "The supplied sequence B[fc]-W[ea]-B[fa]-W[da]-B[ec] creates changing local liberties, but the final move does not establish a capture or unconditional life/death result. The exact intended concept cannot be safely distinguished from general shape and liberty pressure.",
+      "Reviewed the complete correct sequence and the failed alternative B[ec]-W[fc]. No unsupported fine-grained label is added."
     ],
     "verifiedTags": []
   },

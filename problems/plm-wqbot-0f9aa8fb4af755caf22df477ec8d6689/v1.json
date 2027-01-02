@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_12K"
+    "source_rank_12K",
+    "连环打吃",
+    "打吃",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#43181。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cc]AW[bd]AW[be]AB[ce]AB[de]AB[af]AB[bf]AW[cf]AW[df]AW[ef]AW[bg]AB[cg]AB[dg]AB[eg]AB[fg]AW[bh]AW[ch]AW[dh]AW[eh](;C[正解图];B[ee];W[ff];B[gf];W[fe];B[fd];W[ge];B[he];W[gd];B[gc])(;C[正解图];B[ff];W[ee];B[ed];W[fe];B[ge];W[fd];B[fc];W[gd];B[hd])(;C[变化图];B[fe];W[ag])(;C[变化图];B[fd];W[ff])(;C[变化图];B[ge];W[ee]))",
@@ -82,7 +85,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -123,15 +126,38 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "9 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连环打吃",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "8 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:54:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连环打吃",
+      "次要棋理/效果：紧气",
+      "The correct line repeatedly uses B[ee], B[gf], B[fd], B[he], and B[gc] to put the adjacent white group under successive atari pressure. The sequence is a repeated forcing chase rather than a single capture.",
+      "Reviewed both supplied correct nine-move chase sequences and the three short alternatives separately. The alternatives stop before establishing the same repeated atari sequence."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连环打吃",
+      "打吃",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

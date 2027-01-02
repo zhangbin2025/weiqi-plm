@@ -100,8 +100,11 @@
   },
   "teacherReview": {
     "status": "pending",
+    "reviewedAt": "2027-01-02T00:52:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：待进一步判定",
+      "The three-move edge sequence B[me]-W[mb]-B[mc] changes local liberty pressure, but the strategic objective (eye destruction, eye making, or a specific throw-in) is not sufficiently established by the supplied short branches alone. No fine-grained tag is assigned rather than guessing.",
+      "Reviewed the supplied correct line and all three moves in order. The source has no incorrect or alternative branch establishing the tactical distinction; retained as teacher-uncertain."
     ],
     "verifiedTags": []
   },

@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K+"
+    "source_rank_12K+",
+    "弃子",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#97335。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[dd]AB[ed]AB[fd]AB[de]AW[ee]AW[fe]AB[ge]AB[df]AW[ef]AB[ff]AB[gf]AB[cg]AW[dg]AW[eg]AW[fg]AW[gg]AB[hg]AB[ch]AW[dh]AW[gh]AB[hh]AB[di]AW[fi]AB[gi]AB[hi]AW[ej]AW[gj]AW[gk](;C[正解图];B[fh];W[eh];B[ei])(;C[失败图];B[ei];W[fh])(;C[失败图];B[eh];W[fh]))",
@@ -47,7 +49,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -78,15 +80,32 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:弃子",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:54:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：弃子",
+      "次要棋理/效果：打吃",
+      "B[fh] is a vulnerable forcing placement with one liberty and puts an adjacent white group under atari pressure. W[eh] captures the offered black stone; B[ei] then creates a further atari threat. The line is a sacrifice followed by a forcing attack.",
+      "Reviewed the correct line B[fh]-W[eh]-B[ei] and both failed first moves independently."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "弃子",
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

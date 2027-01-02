@@ -89,8 +89,11 @@
   },
   "teacherReview": {
     "status": "pending",
+    "reviewedAt": "2027-01-02T00:53:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：待进一步判定",
+      "B[hd] is a local contact/shape move adjacent to one white and one black group, but the supplied one-move line does not establish whether the intended tesuji is a clamp, cut, or connection. No fine-grained tag is assigned by guess.",
+      "Reviewed the correct one-move line and both supplied incorrect branches independently; the short alternatives do not establish the strategic distinction."
     ],
     "verifiedTags": []
   },

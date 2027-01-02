@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_11K+"
+    "source_rank_11K+",
+    "挖",
+    "切断"
   ],
   "designGoal": "来源题型：死活；原题：#90746。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fa]AW[ha]AB[bb]AB[db]AB[eb]AW[fb]AW[hb]AB[ib]AB[cc]AW[dc]AW[ec]AW[gc]AB[hc]AB[bd]AW[cd]AW[fd]AW[gd]AB[hd]AB[be]AW[ce]AW[de]AB[fe]AB[ge]AB[he]AB[cf]AB[df]AB[ef](;C[正解图];B[ed]))",
@@ -27,7 +29,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -48,15 +50,32 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:挖",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+      },
+      {
+        "id": "tag:切断",
+        "status": "failed",
+        "evidence": "0 moves were played adjacent to at least two distinct enemy groups without capturing"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:52:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挖",
+      "次要棋理/效果：切断",
+      "B[ed] is inserted into the gap between the adjacent white groups around dd/de and the surrounding black stones, creating a wedge/cut rather than making a simple contact extension. The key shape technique is 挖.",
+      "Only the correct one-move line is supplied. The label is restricted to the local wedge/cut shape; no later capture is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挖",
+      "切断"
+    ]
   },
   "humanReview": {
     "events": [

@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K"
+    "source_rank_12K",
+    "双打",
+    "提子",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#8009。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[cb]AB[db]AB[bc]AW[cc]AW[dc]AB[ec]AB[fc]AB[gc]AB[bd]AW[cd]AB[dd]AW[ed]AW[fd]AW[gd]AB[hd]AB[be]AW[ce]AW[ge]AB[he]AB[bf]AW[cf]AW[df]AW[ef]AB[ff]AW[gf]AB[hf]AB[cg]AB[dg]AB[eg]AW[fg]AW[gg]AB[hg]AB[fh]AB[gh](;C[正解图];B[ee];W[de];B[dd])(;C[变化图];B[de];W[ee])(;C[变化图];B[fe];W[de]))",
@@ -47,7 +50,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -78,15 +81,38 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:双打",
+        "status": "failed",
+        "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+      },
+      {
+        "id": "tag:提子",
+        "status": "failed",
+        "evidence": "0 stones captured by the answer"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:54:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：双打",
+      "次要棋理/效果：提子、打吃",
+      "B[ee] simultaneously puts two separate white groups into atari. After W[de] captures one stone, B[dd] captures eight white stones. The decisive technique is double-atari followed by a large capture.",
+      "Reviewed correct sequence B[ee]-W[de]-B[dd] and the two supplied alternatives independently. The alternative first moves do not produce the same double-atari and eight-stone capture."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "双打",
+      "提子",
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_11K+"
+    "source_rank_11K+",
+    "弃子",
+    "提子",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#33741。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[hb]AB[ib]AB[hc]AW[ic]AB[ed]AB[fd]AB[gd]AW[hd]AB[de]AW[ee]AW[fe]AW[ge]AW[ie]AB[df]AW[ef]AW[gf]AW[if]AB[dg]AW[fg]AW[gg]AW[hg]AB[ig]AB[eh]AB[fh]AB[gh]AB[hh]AB[ih](;C[正解图];B[he];W[hf];B[id])(;C[失败图];B[id];W[he]))",
@@ -39,7 +42,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -65,15 +68,38 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:弃子",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+      },
+      {
+        "id": "tag:提子",
+        "status": "failed",
+        "evidence": "0 stones captured by the answer"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:52:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：弃子",
+      "次要棋理/效果：提子、打吃",
+      "B[he] is played with one liberty and is captured by W[hf]. B[id] then captures a white stone and creates a further atari threat. This is a forcing sacrifice followed by a capture/atari sequence; it is not labelled snapback because the recapture is not at the sacrificed point.",
+      "Reviewed the correct line B[he]-W[hf]-B[id] and the failed alternative B[id]-W[he] independently."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "弃子",
+      "提子",
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

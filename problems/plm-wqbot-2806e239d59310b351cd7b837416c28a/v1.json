@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_12K+"
+    "source_rank_12K+",
+    "弃子换取连接",
+    "连接"
   ],
   "designGoal": "来源题型：手筋；原题：#63400。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fa]AW[db]AW[eb]AB[fb]AB[gb]AB[hb]AB[ib]AW[bc]AW[dc]AB[ec]AW[hc]AW[ic]AW[cd]AB[dd]AW[ed]AW[fd]AB[de]AW[he]AB[df]AB[ff]AB[gf]AB[hg]AB[gh](;C[正解图];B[gd];W[fc];B[gc])(;C[变化图];B[gd];W[gc];B[fc];W[ge];B[fe];W[hd];B[ee])(;C[失败图];B[fc];W[gd]))",
@@ -52,7 +54,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -83,15 +85,32 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:弃子换取连接",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+      },
+      {
+        "id": "tag:连接",
+        "status": "failed",
+        "evidence": "0 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:53:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：弃子换取连接",
+      "次要棋理/效果：连接",
+      "B[gd] is a forcing local placement; W[fc] captures one black stone, then B[gc] joins two previously separate black groups. The key is the exchange of a local stone for a strategic connection.",
+      "Reviewed the correct line B[gd]-W[fc]-B[gc], the longer alternative continuation, and the failed B[fc]-W[gd] branch separately."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "弃子换取连接",
+      "连接"
+    ]
   },
   "humanReview": {
     "events": [

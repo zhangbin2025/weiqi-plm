@@ -23,6 +23,8 @@ export interface ModelKnowledgeAssessment {
   tag: string;
   status: ModelKnowledgeStatus;
   evidence?: string;
+  /** Model-generated concept reasoning. A label hit alone is never mastery evidence. */
+  modelEvidence?: string;
   outputRef?: string;
 }
 

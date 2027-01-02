@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K"
+    "source_rank_12K",
+    "提子",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#73151。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[de]AW[df]AB[ef]AB[ff]AW[cg]AW[fg]AB[gg]AW[eh]AW[fh]AB[gh]AW[fi]AB[gi](;C[正解图];B[dh];W[dg];B[eg];W[ch];B[ei])(;C[正解图];B[dh];W[dg];B[eg];W[ch];B[di];W[ci];B[ei]))",
@@ -48,7 +50,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -74,15 +76,32 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:提子",
+        "status": "failed",
+        "evidence": "0 stones captured by the answer"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "1 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:57:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：提子",
+      "次要棋理/效果：打吃",
+      "B[eg] puts the adjacent white group into atari; after W[ch], B[ei] captures four white stones. The decisive result is the capture set up by the forcing atari sequence.",
+      "Reviewed both supplied correct continuations, including the longer alternative with B[di]-W[ci], and confirmed that both lead to the final forcing B[ei]."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "提子",
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

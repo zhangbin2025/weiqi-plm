@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K"
+    "source_rank_12K",
+    "连环打吃",
+    "打吃",
+    "提子"
   ],
   "designGoal": "来源题型：死活；原题：#68517。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cb]AB[fc]AB[bd]AW[cd]AW[gd]AB[be]AW[ce]AB[de]AB[ee]AB[fe]AW[ge]AW[bf]AB[cf]AB[df]AB[ef]AW[ff]AW[bg]AW[cg]AW[dg]AW[eg]AW[gg](;C[正解图];B[cc];W[dd];B[dc];W[ed];B[fd];W[ec];B[eb])(;C[失败图];B[cc];W[dd];B[ed];W[dc];B[db];W[bc];B[ec];W[cc]))",
@@ -78,11 +81,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:57:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连环打吃",
+      "次要棋理/效果：提子",
+      "B[cc], B[dc], and B[fd] create successive atari threats across the local fight; after W[ec], B[eb] captures five stones. The key is the repeated forcing atari sequence that culminates in a five-stone capture.",
+      "Reviewed all seven moves in the correct line and the supplied incorrect eight-move branch independently. The final capture is limited to the five stones removed by B[eb]."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连环打吃",
+      "打吃",
+      "提子"
+    ]
   },
   "humanReview": {
     "events": [

@@ -234,8 +234,11 @@
   },
   "teacherReview": {
     "status": "pending",
+    "reviewedAt": "2027-01-02T00:57:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：待进一步判定",
+      "White to play W[ba] on the 19x19 edge position. The move is a legal local extension with two liberties, but the SGF has no continuation to prove whether the purpose is eye-making, a connection, or an endgame threat. No fine-grained tag is assigned from the single move alone.",
+      "Reviewed the correct one-move line and all thirteen supplied alternatives independently. The alternatives are short local replies but do not establish the final life/death or territory result."
     ],
     "verifiedTags": []
   },

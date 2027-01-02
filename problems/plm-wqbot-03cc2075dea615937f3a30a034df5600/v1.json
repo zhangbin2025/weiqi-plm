@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_12K"
+    "source_rank_12K",
+    "打吃",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#43953。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[bc]AW[cc]AB[dc]AB[cd]AW[dd]AB[ed]AB[fd]AB[ce]AW[de]AW[cg]AW[fg](;C[正解图];B[df];W[ee];B[ff])(;C[变化图];B[db];W[cf])(;C[变化图];B[cf];W[df])(;C[变化图];B[ef];W[df])(;C[变化图];B[bd];W[cf])(;C[变化图];B[dg];W[df])(;C[变化图];B[cb];W[cf]))",
@@ -79,7 +81,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -130,15 +132,32 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:57:30.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：紧气",
+      "B[df] puts the adjacent white group into atari. W[ee] responds, and B[ff] continues the tactical sequence while maintaining the local liberty pressure. The concrete forcing fact is the initial atari.",
+      "Reviewed the correct three-move sequence and all six supplied alternative first moves separately; the alternatives do not produce the same forcing sequence."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

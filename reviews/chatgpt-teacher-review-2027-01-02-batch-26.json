@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-26",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T04:31:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "a1a0fee0ae73265c1afa63e02103b3ecbef178cf",
+  "reviewedCount": 8,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-1550b4e416fcdf4de0f4edbfbe2c61e0",
+      "verdict": "approved",
+      "primaryConcept": "弃子",
+      "secondaryConcepts": [
+        "打吃",
+        "提子"
+      ],
+      "tags": [
+        "弃子",
+        "打吃",
+        "提子"
+      ],
+      "evidence": [
+        "In B[eg]-W[eh]-B[dh]-W[cg]-B[eg], the first B[eg] puts the white group at ef/ff/fg/fh in atari and is captured by W[eh]; Black then re-attempts the atari with B[dh] and finally captures five white stones at B[eg]."
+      ],
+      "variationReview": "Reviewed both correct continuations and the failed B[dh]-W[eg] branch. The main line is a sacrifice-and-capture sequence: B[eg] creates the first atari, W[eh] captures the offered black stone, B[dh] leaves the white group in atari again, and B[eg] captures five stones. The shorter correct branch B[eg]-W[dh]-B[eh] also captures the same white group.",
+      "tagEvidence": [
+        {
+          "tag": "弃子",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            1
+          ],
+          "points": [
+            "eg"
+          ],
+          "evidence": "The initial B[eg] is captured by W[eh] after it creates the atari threat.",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        },
+        {
+          "tag": "打吃",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            2
+          ],
+          "points": [
+            "eg"
+          ],
+          "evidence": "B[eg] and then B[dh] successively leave the white group at ef/ff/fg/fh with one liberty.",
+          "opponentResponseMoveIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "tag": "提子",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            4
+          ],
+          "points": [
+            "eg"
+          ],
+          "evidence": "The final B[eg] captures five white stones after W[cg]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1450002f33c35c4907a3e70fa2427a84",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [
+        "靠",
+        "紧气"
+      ],
+      "tags": [
+        "连接",
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[ge] fills the point between the existing black stones at gd and gf, joining them, and directly contacts the white group at fd/fe to reduce its liberties."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The connection of the black stones at gd/gf and the contact/liberty reduction against the adjacent white group are directly verifiable; no capture is claimed.",
+      "tagEvidence": [
+        {
+          "tag": "连接",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ge"
+          ],
+          "evidence": "B[ge] is orthogonally adjacent to both B[gd] and B[gf], joining them."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ge"
+          ],
+          "evidence": "B[ge] is directly adjacent to the white group at fd/fe."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ge"
+          ],
+          "evidence": "B[ge] removes a liberty from the adjacent white group at fd/fe."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-073e4a5c3b8363c5ef7e5bf4bcf23a82",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [
+        "靠",
+        "紧气"
+      ],
+      "tags": [
+        "延伸",
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[ed] extends the existing black group at fd/gd and directly contacts the white stone at ec, reducing its liberties."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. B[ed] is adjacent to the black group at fd/gd and to W[ec]; the local extension and liberty reduction are concrete, with no supplied continuation to justify a capture label.",
+      "tagEvidence": [
+        {
+          "tag": "延伸",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ed"
+          ],
+          "evidence": "B[ed] is orthogonally adjacent to the existing black group at fd/gd."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ed"
+          ],
+          "evidence": "B[ed] is directly adjacent to W[ec]."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ed"
+          ],
+          "evidence": "B[ed] removes a liberty from the adjacent white stone at ec."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-00785197f6355fe8746e9d9c58178fb8",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[ef] directly contacts the white stone at ff and reduces its liberties from three to two."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The contact and liberty reduction are directly verifiable; the white stone at ff retains two liberties, so it is not labelled 打吃.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ef"
+          ],
+          "evidence": "B[ef] is orthogonally adjacent to W[ff]."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ef"
+          ],
+          "evidence": "W[ff] loses one liberty after B[ef] but still has two liberties."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1ce54c9239220cf412f48fe14a8e3b4b",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "On the 13x13 board, B[jg] directly contacts the white stone at jh and reduces its liberties; the white group still has two liberties, so this is not an atari."
+      ],
+      "variationReview": "Reviewed the correct move B[jg] and the failed alternative B[ji]-W[ki]. The supported local facts are contact and liberty reduction against W[jh]; no capture or atari is claimed.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "jg"
+          ],
+          "evidence": "B[jg] is orthogonally adjacent to W[jh]."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "jg"
+          ],
+          "evidence": "B[jg] removes one liberty from W[jh], leaving two liberties."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-72f5959394747cf0039e87e0f583e9fc",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [],
+      "tags": [
+        "延伸"
+      ],
+      "evidence": [
+        "On the 19x19 board, B[pk] extends the existing black group at qk by one adjacent point."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. B[pk] is orthogonally adjacent to the black group at qk; no enemy group is adjacent and no tactical outcome is inferred.",
+      "tagEvidence": [
+        {
+          "tag": "延伸",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "pk"
+          ],
+          "evidence": "B[pk] is orthogonally adjacent to the existing black group at qk."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-081158c074d8ea2bb53b57350cd4a351",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "On the 13x13 board, B[fe] directly contacts the white group at fc/fd and reduces its liberties."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The local contact and liberty reduction are directly verifiable; the white group retains multiple liberties, so no atari or capture is claimed.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "fe"
+          ],
+          "evidence": "B[fe] is orthogonally adjacent to the white group at fc/fd."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "fe"
+          ],
+          "evidence": "B[fe] removes a liberty from the adjacent white group at fc/fd."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0521fe689f5390af797f9466a20d370e",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [],
+      "tags": [
+        "延伸"
+      ],
+      "evidence": [
+        "On the 13x13 board, B[kf] extends the existing black group at kg/kh by one adjacent point."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. B[kf] is orthogonally adjacent to the existing black group at kg/kh; no enemy group is adjacent and no tactical outcome is inferred.",
+      "tagEvidence": [
+        {
+          "tag": "延伸",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "kf"
+          ],
+          "evidence": "B[kf] is orthogonally adjacent to the existing black group at kg/kh."
+        }
+      ]
+    }
+  ]
+}

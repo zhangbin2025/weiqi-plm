@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-46",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T07:20:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "c01dcec9d67b6a822b394922dc69059d9c93d954",
+  "reviewedCount": 1,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-0cc33d384331eaaf5efaf9c27f65eda7",
+      "verdict": "approved",
+      "primaryConcept": "三间跳",
+      "secondaryConcepts": [],
+      "tags": [
+        "三间跳"
+      ],
+      "evidence": [
+        "On the 13x13 board, B[jg] is a straight three-point jump from the existing black stone at jd, with je and jf empty."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The point jg is three grid points from the existing black stone jd on the same line, with two intervening empty points je/jf. No enemy group is orthogonally adjacent, so no contact, atari, or capture label is inferred.",
+      "tagEvidence": [
+        {
+          "tag": "三间跳",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "jg"
+          ],
+          "evidence": "B[jg] is three grid points from B[jd] on the same line, with je and jf empty."
+        }
+      ]
+    }
+  ]
+}

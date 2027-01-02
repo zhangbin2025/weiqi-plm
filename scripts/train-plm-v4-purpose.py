@@ -240,6 +240,12 @@ def metrics(model, rows, concepts, device, role_threshold=0.5, presence_threshol
                         for role_position in range(len(PURPOSE_ROLE_NAMES))
                         if actual_roles[concept_position, role_position] and valid[concept_position, role_position]
                     ],
+                    "teacherRoleValidity": [
+                        {"concept": concepts[concept_position], "role": PURPOSE_ROLE_NAMES[role_position]}
+                        for concept_position in range(len(concepts))
+                        for role_position in range(len(PURPOSE_ROLE_NAMES))
+                        if valid[concept_position, role_position]
+                    ],
                     "teacherUntypedConcepts": list(row.get("untypedTargets", [])),
                 })
     precision = tp / max(1e-12, tp + fp)
@@ -328,15 +334,15 @@ def calibrate_thresholds(dev_predictions, concepts):
             probabilities = np.asarray(row["roleProbabilities"], dtype=np.float32)
             predicted = probabilities >= threshold
             actual = np.zeros_like(predicted, dtype=bool)
-            valid = np.ones_like(predicted, dtype=bool)
+            valid = np.zeros_like(predicted, dtype=bool)
             for target in row["teacherConceptRoles"]:
                 ci = concept_index.get(target["concept"])
                 if ci is not None:
                     actual[ci, PURPOSE_ROLE_NAMES.index(target["role"])] = True
-            for concept in row["teacherUntypedConcepts"]:
-                ci = concept_index.get(concept)
+            for target in row.get("teacherRoleValidity", []):
+                ci = concept_index.get(target["concept"])
                 if ci is not None:
-                    valid[ci, :] = False
+                    valid[ci, PURPOSE_ROLE_NAMES.index(target["role"])] = True
             tp += weight * int(np.logical_and(np.logical_and(predicted, actual), valid).sum())
             fp += weight * int(np.logical_and(np.logical_and(predicted, np.logical_not(actual)), valid).sum())
             fn += weight * int(np.logical_and(np.logical_and(np.logical_not(predicted), actual), valid).sum())

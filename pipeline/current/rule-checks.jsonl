@@ -1531,6 +1531,7 @@
 {"problemId":"plm-wqbot-0cc33d384331eaaf5efaf9c27f65eda7","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-0cc33d384331eaaf5efaf9c27f65eda7","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 13x13 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-0cc33d384331eaaf5efaf9c27f65eda7","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-0cc33d384331eaaf5efaf9c27f65eda7","revision":1,"checkId":"tag:三间跳","tag":"三间跳","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 solver moves make a straight three-space jump with two empty intermediate points from an existing friendly stone"}
 {"problemId":"plm-wqbot-0cc33d384331eaaf5efaf9c27f65eda7","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-0ceb8eac8910222f8f4fd55019c4c0f4","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-0ceb8eac8910222f8f4fd55019c4c0f4","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}

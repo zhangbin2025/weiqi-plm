@@ -8,7 +8,7 @@
     "imported_from_weiqi_bot",
     "source_type_棋理",
     "source_rank_12K+",
-    "尖",
+    "小尖",
     "靠"
   ],
   "designGoal": "来源题型：棋理；原题：#60653。请重新核验棋盘事实、正解与全部变化。",
@@ -52,31 +52,57 @@
         "evidence": "1 legal answer moves from the root position"
       },
       {
-        "id": "tag:尖",
+        "id": "tag:小尖",
         "status": "passed",
-        "evidence": "1 solver moves make a one-point diagonal extension from a friendly stone without an orthogonally adjacent friendly stone"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 solver moves make a one-point diagonal extension from a friendly stone without an orthogonally adjacent friendly stone"
       },
       {
         "id": "tag:靠",
         "status": "passed",
-        "evidence": "1 answer moves were played in direct contact with an enemy group"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
       }
     ]
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T00:45:00.000Z",
+    "reviewedAt": "2027-01-02T09:50:00.000Z",
     "findings": [
-      "主旨棋理：尖",
+      "主旨棋理：小尖",
       "次要棋理/效果：靠",
-      "B[ee] is played in direct contact with W[ef] and forms a diagonal one-point extension from the existing black stone at ff. The primary shape idea is the diagonal extension (尖); the contact with white is a secondary tactical effect.",
-      "Only one correct move is supplied. No capture, atari, or later continuation is claimed beyond the local board facts."
+      "B[ee] is a one-point diagonal extension from the existing black stone at ff, with no orthogonally adjacent friendly stone; it also directly contacts W[ef].",
+      "Second-pass shape refinement: the source label 尖 is more precisely 小尖 here. B[ee] is diagonally adjacent to B[ff] and has no orthogonally adjacent friendly stone, so it is a one-point diagonal extension; the contact with W[ef] is a separate supporting effect."
     ],
     "verifiedTags": [
-      "尖",
+      "小尖",
       "靠"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "小尖",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "B[ee] is diagonally adjacent to B[ff] and has no orthogonally adjacent friendly neighbor, forming a small-point extension."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "B[ee] is orthogonally adjacent to W[ef]."
+      }
+    ]
   },
   "humanReview": {
     "events": [

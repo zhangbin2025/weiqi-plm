@@ -69,7 +69,7 @@
     }
   ],
   "validation": {
-    "status": "pending",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -123,8 +123,8 @@
       },
       {
         "id": "tag:扳",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+        "status": "passed",
+        "evidence": "1 solver moves turn around an enemy group while remaining orthogonally connected to a friendly group"
       }
     ]
   },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T07:08:38.497Z",
-  "sourceCommit": "ea0de1b672fe39efc516f5ffda53befc098388c8",
+  "generatedAt": "2027-01-02T07:09:19.441Z",
+  "sourceCommit": "b9160d1c94cdfd430cc1d3d3b7f2b20a861e2512",
   "sourceProblemCount": 383,
   "readableProblemCount": 383,
   "humanSelection": {
@@ -161,9 +161,9 @@
       "靠": 103
     },
     "datasetSha256": "b466aacab0c5c92af53ed358fa2e4f9141249b83312a84ed018365eb190996b4",
-    "trainedAt": "2027-01-02T07:08:34.426Z",
+    "trainedAt": "2027-01-02T07:09:14.293Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T07:08:34.893Z",
+    "evaluatedAt": "2027-01-02T07:09:14.831Z",
     "devProblemCount": 57,
     "challengeProblemCount": 58,
     "evaluationReferenceProblemCount": 115,

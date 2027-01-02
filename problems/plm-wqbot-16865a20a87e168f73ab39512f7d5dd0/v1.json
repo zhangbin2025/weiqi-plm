@@ -42,7 +42,7 @@
     }
   ],
   "validation": {
-    "status": "pending",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -71,8 +71,8 @@
       },
       {
         "id": "tag:弃子",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+        "status": "passed",
+        "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure,capture] at [2]"
       },
       {
         "id": "tag:提子",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T02:49:49.654Z",
+  "updatedAt": "2027-01-02T02:50:07.297Z",
   "problems": [
     {
       "problemId": "plm-wqbot-000f42f1da14d6dbae32953c25459473",
@@ -71,7 +71,7 @@
       "path": "problems/plm-wqbot-005964cffbb56c01ea4b90f98d135ae6/v1.json",
       "humanReviewDecision": "retained",
       "sourceReference": "lib://life-and-death/005964cffbb56c01ea4b90f98d135ae6",
-      "machineValidationStatus": "pending",
+      "machineValidationStatus": "passed",
       "teacherReviewStatus": "approved"
     },
     {
@@ -971,7 +971,7 @@
       "path": "problems/plm-wqbot-08c16483a46b86f73a497c3ce8e5ae0b/v1.json",
       "humanReviewDecision": "retained",
       "sourceReference": "lib://life-and-death/08c16483a46b86f73a497c3ce8e5ae0b",
-      "machineValidationStatus": "pending",
+      "machineValidationStatus": "passed",
       "teacherReviewStatus": "approved"
     },
     {
@@ -1268,7 +1268,7 @@
       "path": "problems/plm-wqbot-0e8ab279c88b17c61fd28a6069c75909/v1.json",
       "humanReviewDecision": "retained",
       "sourceReference": "lib://life-and-death/0e8ab279c88b17c61fd28a6069c75909",
-      "machineValidationStatus": "pending",
+      "machineValidationStatus": "passed",
       "teacherReviewStatus": "approved"
     },
     {
@@ -1592,7 +1592,7 @@
       "path": "problems/plm-wqbot-16865a20a87e168f73ab39512f7d5dd0/v1.json",
       "humanReviewDecision": "retained",
       "sourceReference": "lib://life-and-death/16865a20a87e168f73ab39512f7d5dd0",
-      "machineValidationStatus": "pending",
+      "machineValidationStatus": "passed",
       "teacherReviewStatus": "approved"
     },
     {
@@ -1619,7 +1619,7 @@
       "path": "problems/plm-wqbot-173b08760eae500c35d7740d1b2fd42e/v1.json",
       "humanReviewDecision": "retained",
       "sourceReference": "lib://life-and-death/173b08760eae500c35d7740d1b2fd42e",
-      "machineValidationStatus": "pending",
+      "machineValidationStatus": "passed",
       "teacherReviewStatus": "approved"
     },
     {
@@ -2248,14 +2248,18 @@
       "revision": 1,
       "path": "problems/plm-wqbot-0a98520df07b24f736a4dfb49d180441/v1.json",
       "humanReviewDecision": "pending",
-      "sourceReference": "lib://life-and-death/0a98520df07b24f736a4dfb49d180441"
+      "sourceReference": "lib://life-and-death/0a98520df07b24f736a4dfb49d180441",
+      "machineValidationStatus": "passed",
+      "teacherReviewStatus": "pending"
     },
     {
       "problemId": "plm-wqbot-111b53bb290c16d8c79d8c35cf2ca11e",
       "revision": 1,
       "path": "problems/plm-wqbot-111b53bb290c16d8c79d8c35cf2ca11e/v1.json",
       "humanReviewDecision": "pending",
-      "sourceReference": "lib://life-and-death/111b53bb290c16d8c79d8c35cf2ca11e"
+      "sourceReference": "lib://life-and-death/111b53bb290c16d8c79d8c35cf2ca11e",
+      "machineValidationStatus": "passed",
+      "teacherReviewStatus": "pending"
     }
   ]
 }

@@ -348,6 +348,8 @@
 {"problemId":"plm-wqbot-01842921d7e78a578aa9a3a21c52aac8","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-01842921d7e78a578aa9a3a21c52aac8","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-01842921d7e78a578aa9a3a21c52aac8","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-01842921d7e78a578aa9a3a21c52aac8","revision":1,"checkId":"tag:紧气","tag":"紧气","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"}
+{"problemId":"plm-wqbot-01842921d7e78a578aa9a3a21c52aac8","revision":1,"checkId":"tag:连接","tag":"连接","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves joined at least two previously separate friendly groups"}
 {"problemId":"plm-wqbot-01842921d7e78a578aa9a3a21c52aac8","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-01842921d7e78a578aa9a3a21c52aac8","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-01842921d7e78a578aa9a3a21c52aac8","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (alternative)"}
@@ -538,6 +540,7 @@
 {"problemId":"plm-wqbot-025cf4fcdfb261cd3b8bed212e2eb4a1","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-025cf4fcdfb261cd3b8bed212e2eb4a1","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-025cf4fcdfb261cd3b8bed212e2eb4a1","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-025cf4fcdfb261cd3b8bed212e2eb4a1","revision":1,"checkId":"tag:紧气","tag":"紧气","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"}
 {"problemId":"plm-wqbot-025cf4fcdfb261cd3b8bed212e2eb4a1","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-025cf4fcdfb261cd3b8bed212e2eb4a1","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"5 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-025cf4fcdfb261cd3b8bed212e2eb4a1","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (alternative)"}
@@ -546,6 +549,7 @@
 {"problemId":"plm-wqbot-02655fcb2500735d56633323a7abd63c","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"5 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-02655fcb2500735d56633323a7abd63c","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-02655fcb2500735d56633323a7abd63c","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-02655fcb2500735d56633323a7abd63c","revision":1,"checkId":"tag:紧气","tag":"紧气","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"}
 {"problemId":"plm-wqbot-02655fcb2500735d56633323a7abd63c","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"5 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-02655fcb2500735d56633323a7abd63c","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"9 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-02655fcb2500735d56633323a7abd63c","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"9 moves replayed independently from the root position (alternative)"}
@@ -732,6 +736,7 @@
 {"problemId":"plm-wqbot-037468a023b4216e4f2db4e6eb2a74da","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"9 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-037468a023b4216e4f2db4e6eb2a74da","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 13x13 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-037468a023b4216e4f2db4e6eb2a74da","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-037468a023b4216e4f2db4e6eb2a74da","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"}
 {"problemId":"plm-wqbot-037468a023b4216e4f2db4e6eb2a74da","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"9 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-037468a023b4216e4f2db4e6eb2a74da","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"11 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-037468a023b4216e4f2db4e6eb2a74da","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (incorrect)"}
@@ -756,6 +761,8 @@
 {"problemId":"plm-wqbot-03bc880f8fac78d42547826ddbbf4ecc","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-03bc880f8fac78d42547826ddbbf4ecc","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-03bc880f8fac78d42547826ddbbf4ecc","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-03bc880f8fac78d42547826ddbbf4ecc","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [2]: 1 adjacent groups were put in atari by the answer"}
+{"problemId":"plm-wqbot-03bc880f8fac78d42547826ddbbf4ecc","revision":1,"checkId":"tag:逃出","tag":"逃出","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 moves extended a friendly group from one liberty to more than one without capturing"}
 {"problemId":"plm-wqbot-03bc880f8fac78d42547826ddbbf4ecc","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-03bc880f8fac78d42547826ddbbf4ecc","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-03bc880f8fac78d42547826ddbbf4ecc","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (alternative)"}
@@ -845,6 +852,7 @@
 {"problemId":"plm-wqbot-045810bba8ef5fa48c5e8dbc0bdf8e24","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-045810bba8ef5fa48c5e8dbc0bdf8e24","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-045810bba8ef5fa48c5e8dbc0bdf8e24","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-045810bba8ef5fa48c5e8dbc0bdf8e24","revision":1,"checkId":"tag:紧气","tag":"紧气","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0,2]: 3 answer moves reduced liberties of adjacent enemy groups"}
 {"problemId":"plm-wqbot-045810bba8ef5fa48c5e8dbc0bdf8e24","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-045810bba8ef5fa48c5e8dbc0bdf8e24","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-045810bba8ef5fa48c5e8dbc0bdf8e24","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (alternative)"}
@@ -1051,6 +1059,8 @@
 {"problemId":"plm-wqbot-05abf33e33277d4755bbd8b94e0d325a","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"7 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-05abf33e33277d4755bbd8b94e0d325a","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-05abf33e33277d4755bbd8b94e0d325a","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-05abf33e33277d4755bbd8b94e0d325a","revision":1,"checkId":"tag:双打","tag":"双打","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [4]: 1 answer moves put at least two distinct enemy groups in atari simultaneously"}
+{"problemId":"plm-wqbot-05abf33e33277d4755bbd8b94e0d325a","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"}
 {"problemId":"plm-wqbot-05abf33e33277d4755bbd8b94e0d325a","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"7 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-05abf33e33277d4755bbd8b94e0d325a","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (incorrect)"}
 {"problemId":"plm-wqbot-05abf33e33277d4755bbd8b94e0d325a","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"8 moves replayed independently from the root position (incorrect)"}
@@ -1104,6 +1114,7 @@
 {"problemId":"plm-wqbot-062ce3d8e6cc3cf2aa1d90f6e32655d3","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"5 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-062ce3d8e6cc3cf2aa1d90f6e32655d3","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 13x13 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-062ce3d8e6cc3cf2aa1d90f6e32655d3","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-062ce3d8e6cc3cf2aa1d90f6e32655d3","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0,2]: 3 adjacent groups were put in atari by the answer"}
 {"problemId":"plm-wqbot-062ce3d8e6cc3cf2aa1d90f6e32655d3","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"5 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-062ce3d8e6cc3cf2aa1d90f6e32655d3","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-062ce3d8e6cc3cf2aa1d90f6e32655d3","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"5 moves replayed independently from the root position (correct)"}
@@ -1168,6 +1179,7 @@
 {"problemId":"plm-wqbot-068f2c3213333d47eb9608010c8ec2ea","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-068f2c3213333d47eb9608010c8ec2ea","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-068f2c3213333d47eb9608010c8ec2ea","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-068f2c3213333d47eb9608010c8ec2ea","revision":1,"checkId":"tag:连接","tag":"连接","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves joined at least two previously separate friendly groups"}
 {"problemId":"plm-wqbot-068f2c3213333d47eb9608010c8ec2ea","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-068f2c3213333d47eb9608010c8ec2ea","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (incorrect)"}
 {"problemId":"plm-wqbot-068f2c3213333d47eb9608010c8ec2ea","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (incorrect)"}
@@ -1186,6 +1198,9 @@
 {"problemId":"plm-wqbot-06f50e978266c206ac7041b2407f4a12","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"9 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-06f50e978266c206ac7041b2407f4a12","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-06f50e978266c206ac7041b2407f4a12","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-06f50e978266c206ac7041b2407f4a12","revision":1,"checkId":"tag:提子","tag":"提子","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [6]: 1 stones captured by the answer"}
+{"problemId":"plm-wqbot-06f50e978266c206ac7041b2407f4a12","revision":1,"checkId":"tag:连接","tag":"连接","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [4,8]: 2 answer moves joined at least two previously separate friendly groups"}
+{"problemId":"plm-wqbot-06f50e978266c206ac7041b2407f4a12","revision":1,"checkId":"tag:逃出","tag":"逃出","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [4,8]: 2 moves extended a friendly group from one liberty to more than one without capturing"}
 {"problemId":"plm-wqbot-06f50e978266c206ac7041b2407f4a12","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"9 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-06f50e978266c206ac7041b2407f4a12","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-06f50e978266c206ac7041b2407f4a12","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"11 moves replayed independently from the root position (correct)"}
@@ -1519,6 +1534,7 @@
 {"problemId":"plm-wqbot-0aafb0f18a56e881b99e0080734c9b8c","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-0aafb0f18a56e881b99e0080734c9b8c","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 13x13 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-0aafb0f18a56e881b99e0080734c9b8c","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-0aafb0f18a56e881b99e0080734c9b8c","revision":1,"checkId":"tag:紧气","tag":"紧气","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [2]: 1 answer moves reduced liberties of adjacent enemy groups"}
 {"problemId":"plm-wqbot-0aafb0f18a56e881b99e0080734c9b8c","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-0aafb0f18a56e881b99e0080734c9b8c","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-0aafb0f18a56e881b99e0080734c9b8c","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (alternative)"}
@@ -1547,6 +1563,8 @@
 {"problemId":"plm-wqbot-0b3e88cd4f4e85db089676a0a9087086","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-0b3e88cd4f4e85db089676a0a9087086","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-0b3e88cd4f4e85db089676a0a9087086","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-0b3e88cd4f4e85db089676a0a9087086","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"}
+{"problemId":"plm-wqbot-0b3e88cd4f4e85db089676a0a9087086","revision":1,"checkId":"tag:紧气","tag":"紧气","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"}
 {"problemId":"plm-wqbot-0b3e88cd4f4e85db089676a0a9087086","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-0b3e88cd4f4e85db089676a0a9087086","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (incorrect)"}
 {"problemId":"plm-wqbot-0b48664312d0bd7996c24a091da858ac","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"2 legal answer moves from the root position"}
@@ -1777,6 +1795,7 @@
 {"problemId":"plm-wqbot-0e56f252058d30f24a9046e927cf4c48","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-0e56f252058d30f24a9046e927cf4c48","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-0e56f252058d30f24a9046e927cf4c48","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-0e56f252058d30f24a9046e927cf4c48","revision":1,"checkId":"tag:连接","tag":"连接","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves joined at least two previously separate friendly groups"}
 {"problemId":"plm-wqbot-0e56f252058d30f24a9046e927cf4c48","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-0e56f252058d30f24a9046e927cf4c48","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-0e56f252058d30f24a9046e927cf4c48","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
@@ -1851,6 +1870,7 @@
 {"problemId":"plm-wqbot-0f9b2ae99c003dcc34c29ab2e46a8a75","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"5 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-0f9b2ae99c003dcc34c29ab2e46a8a75","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-0f9b2ae99c003dcc34c29ab2e46a8a75","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-0f9b2ae99c003dcc34c29ab2e46a8a75","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0,2,4]: 5 adjacent groups were put in atari by the answer"}
 {"problemId":"plm-wqbot-0f9b2ae99c003dcc34c29ab2e46a8a75","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"5 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-0f9b2ae99c003dcc34c29ab2e46a8a75","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"7 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-0f9b2ae99c003dcc34c29ab2e46a8a75","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
@@ -1925,6 +1945,8 @@
 {"problemId":"plm-wqbot-106d9b22f923a39a162b7208f93b7ac9","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"7 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-106d9b22f923a39a162b7208f93b7ac9","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 13x13 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-106d9b22f923a39a162b7208f93b7ac9","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-106d9b22f923a39a162b7208f93b7ac9","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [2]: 2 adjacent groups were put in atari by the answer"}
+{"problemId":"plm-wqbot-106d9b22f923a39a162b7208f93b7ac9","revision":1,"checkId":"tag:连接","tag":"连接","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [4]: 1 answer moves joined at least two previously separate friendly groups"}
 {"problemId":"plm-wqbot-106d9b22f923a39a162b7208f93b7ac9","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"7 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-106d9b22f923a39a162b7208f93b7ac9","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-106d9b22f923a39a162b7208f93b7ac9","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (alternative)"}
@@ -2119,6 +2141,7 @@
 {"problemId":"plm-wqbot-12bbe72ec5f4e76e5fc6e287da7285a4","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"7 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-12bbe72ec5f4e76e5fc6e287da7285a4","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-12bbe72ec5f4e76e5fc6e287da7285a4","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-12bbe72ec5f4e76e5fc6e287da7285a4","revision":1,"checkId":"tag:紧气","tag":"紧气","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"}
 {"problemId":"plm-wqbot-12bbe72ec5f4e76e5fc6e287da7285a4","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"7 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-12bbe72ec5f4e76e5fc6e287da7285a4","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"8 moves replayed independently from the root position (incorrect)"}
 {"problemId":"plm-wqbot-12daa82a17e1bb5727772341c5abb6fa","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
@@ -2132,6 +2155,9 @@
 {"problemId":"plm-wqbot-1334cef424140faf890aa37e98562b46","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"7 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-1334cef424140faf890aa37e98562b46","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 13x13 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-1334cef424140faf890aa37e98562b46","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-1334cef424140faf890aa37e98562b46","revision":1,"checkId":"tag:紧气","tag":"紧气","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"}
+{"problemId":"plm-wqbot-1334cef424140faf890aa37e98562b46","revision":1,"checkId":"tag:连接","tag":"连接","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [4,6]: 4 answer moves joined at least two previously separate friendly groups"}
+{"problemId":"plm-wqbot-1334cef424140faf890aa37e98562b46","revision":1,"checkId":"tag:逃出","tag":"逃出","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [2]: 1 moves extended a friendly group from one liberty to more than one without capturing"}
 {"problemId":"plm-wqbot-1334cef424140faf890aa37e98562b46","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"7 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-1334cef424140faf890aa37e98562b46","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"7 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-1334cef424140faf890aa37e98562b46","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"5 moves replayed independently from the root position (alternative)"}
@@ -2218,6 +2244,9 @@
 {"problemId":"plm-wqbot-153c80e28260f8b8b98e6f4586527a9b","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"7 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-153c80e28260f8b8b98e6f4586527a9b","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-153c80e28260f8b8b98e6f4586527a9b","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-153c80e28260f8b8b98e6f4586527a9b","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"}
+{"problemId":"plm-wqbot-153c80e28260f8b8b98e6f4586527a9b","revision":1,"checkId":"tag:提子","tag":"提子","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [2]: 2 stones captured by the answer"}
+{"problemId":"plm-wqbot-153c80e28260f8b8b98e6f4586527a9b","revision":1,"checkId":"tag:连接","tag":"连接","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [2]: 1 answer moves joined at least two previously separate friendly groups"}
 {"problemId":"plm-wqbot-153c80e28260f8b8b98e6f4586527a9b","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"7 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-153c80e28260f8b8b98e6f4586527a9b","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"7 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-153c80e28260f8b8b98e6f4586527a9b","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"9 moves replayed independently from the root position (correct)"}
@@ -2347,6 +2376,8 @@
 {"problemId":"plm-wqbot-199ec9cc30f6fb9c2d97728581e0cefc","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-199ec9cc30f6fb9c2d97728581e0cefc","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-199ec9cc30f6fb9c2d97728581e0cefc","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-199ec9cc30f6fb9c2d97728581e0cefc","revision":1,"checkId":"tag:紧气","tag":"紧气","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [2]: 2 answer moves reduced liberties of adjacent enemy groups"}
+{"problemId":"plm-wqbot-199ec9cc30f6fb9c2d97728581e0cefc","revision":1,"checkId":"tag:连接","tag":"连接","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [2]: 1 answer moves joined at least two previously separate friendly groups"}
 {"problemId":"plm-wqbot-199ec9cc30f6fb9c2d97728581e0cefc","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-199ec9cc30f6fb9c2d97728581e0cefc","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-199ec9cc30f6fb9c2d97728581e0cefc","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (alternative)"}
@@ -2369,6 +2400,8 @@
 {"problemId":"plm-wqbot-1a35289ac3d2316f9148a995ae7df91f","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"5 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-1a35289ac3d2316f9148a995ae7df91f","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 13x13 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-1a35289ac3d2316f9148a995ae7df91f","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-1a35289ac3d2316f9148a995ae7df91f","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"}
+{"problemId":"plm-wqbot-1a35289ac3d2316f9148a995ae7df91f","revision":1,"checkId":"tag:连接","tag":"连接","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [2]: 1 answer moves joined at least two previously separate friendly groups"}
 {"problemId":"plm-wqbot-1a35289ac3d2316f9148a995ae7df91f","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"5 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-1a35289ac3d2316f9148a995ae7df91f","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-1a35289ac3d2316f9148a995ae7df91f","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"7 moves replayed independently from the root position (correct)"}
@@ -2383,6 +2416,8 @@
 {"problemId":"plm-wqbot-1aa13275710461b53c0a4679e7f3f26f","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-1aa13275710461b53c0a4679e7f3f26f","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-1aa13275710461b53c0a4679e7f3f26f","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-1aa13275710461b53c0a4679e7f3f26f","revision":1,"checkId":"tag:双打","tag":"双打","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [2]: 1 answer moves put at least two distinct enemy groups in atari simultaneously"}
+{"problemId":"plm-wqbot-1aa13275710461b53c0a4679e7f3f26f","revision":1,"checkId":"tag:紧气","tag":"紧气","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"}
 {"problemId":"plm-wqbot-1aa13275710461b53c0a4679e7f3f26f","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-1aa13275710461b53c0a4679e7f3f26f","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-1aa13275710461b53c0a4679e7f3f26f","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"5 moves replayed independently from the root position (alternative)"}
@@ -2399,6 +2434,7 @@
 {"problemId":"plm-wqbot-1b48759ff454aa019d41fcacc4148aad","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-1b48759ff454aa019d41fcacc4148aad","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-1b48759ff454aa019d41fcacc4148aad","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-1b48759ff454aa019d41fcacc4148aad","revision":1,"checkId":"tag:紧气","tag":"紧气","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0,2]: 3 answer moves reduced liberties of adjacent enemy groups"}
 {"problemId":"plm-wqbot-1b48759ff454aa019d41fcacc4148aad","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-1b48759ff454aa019d41fcacc4148aad","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-1b48759ff454aa019d41fcacc4148aad","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (alternative)"}
@@ -2609,6 +2645,7 @@
 {"problemId":"plm-wqbot-27ca2fa9141107eb4db484fe4576ff55","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-27ca2fa9141107eb4db484fe4576ff55","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-27ca2fa9141107eb4db484fe4576ff55","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-27ca2fa9141107eb4db484fe4576ff55","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"}
 {"problemId":"plm-wqbot-27ca2fa9141107eb4db484fe4576ff55","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-27ca2fa9141107eb4db484fe4576ff55","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-27ca2fa9141107eb4db484fe4576ff55","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (incorrect)"}
@@ -2629,6 +2666,7 @@
 {"problemId":"plm-wqbot-2864ddd792026f84ed32641f9cd4dc19","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"4 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-2864ddd792026f84ed32641f9cd4dc19","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 13x13 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-2864ddd792026f84ed32641f9cd4dc19","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-2864ddd792026f84ed32641f9cd4dc19","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [2]: 1 adjacent groups were put in atari by the answer"}
 {"problemId":"plm-wqbot-2864ddd792026f84ed32641f9cd4dc19","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-2864ddd792026f84ed32641f9cd4dc19","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-290bcee1c9000799d325b97c0c35ff45","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
@@ -2780,6 +2818,8 @@
 {"problemId":"plm-wqbot-3c117479f9f8f13efa9101bd591cc73b","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"7 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-3c117479f9f8f13efa9101bd591cc73b","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 13x13 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-3c117479f9f8f13efa9101bd591cc73b","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-3c117479f9f8f13efa9101bd591cc73b","revision":1,"checkId":"tag:双打","tag":"双打","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [4]: 1 answer moves put at least two distinct enemy groups in atari simultaneously"}
+{"problemId":"plm-wqbot-3c117479f9f8f13efa9101bd591cc73b","revision":1,"checkId":"tag:提子","tag":"提子","status":"passed","evidence":"verified on teacher-cited variation evidence: variation-0001 moves [6]: 1 stones captured by the answer"}
 {"problemId":"plm-wqbot-3c117479f9f8f13efa9101bd591cc73b","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"7 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-3d6fd37bf566551e60aa62d7bc237e3d","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-3d6fd37bf566551e60aa62d7bc237e3d","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}

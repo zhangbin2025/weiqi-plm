@@ -45,6 +45,10 @@ describe("training sample extraction", () => {
         ...problem.teacherReview,
         findings: ["主旨棋理：做眼", "The move secures a second eye."],
         verifiedTags: ["eye_making"],
+        tagEvidence: [{
+          tag: "eye_making", role: "primary", variationId: "correct-1",
+          moveIndices: [0], points: ["dd"], evidence: "The first move secures a distinct eye point.",
+        }],
       },
     };
     const sample = extractTrainingSamples(enriched)[0]!;
@@ -52,6 +56,7 @@ describe("training sample extraction", () => {
     expect(sample.input.variations).toEqual(enriched.variations);
     expect(sample.target.teacherEvidence).toEqual(enriched.teacherReview.findings);
     expect(sample.target.allVerifiedTags).toEqual(["eye_making"]);
+    expect(sample.target.tagEvidence?.[0]?.variationId).toBe("correct-1");
   });
 
   it("does not treat a user's retain decision as a training label", () => {

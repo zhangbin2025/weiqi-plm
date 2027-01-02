@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-16",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T00:57:30.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "cb34610a8744b171632447b79eae3bc462578b22",
+  "reviewedCount": 6,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-034126e6dfd6d59c735f3866e9ef97bf",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "扳"
+      ],
+      "tags": [
+        "靠",
+        "扳"
+      ],
+      "evidence": [
+        "B[ee] is played in direct contact with the adjacent white group while remaining connected to the nearby black chain. The local technique is a contact/turning shape move; it does not immediately capture or put the group in atari."
+      ],
+      "variationReview": "Reviewed the correct one-move line and all five supplied alternative first moves separately. The alternatives do not reproduce the same contact placement."
+    },
+    {
+      "problemId": "plm-wqbot-1bf61a7e54aeaf1bfbca5a7ff9aab1c1",
+      "verdict": "approved",
+      "primaryConcept": "提子",
+      "secondaryConcepts": [
+        "打吃"
+      ],
+      "tags": [
+        "提子",
+        "打吃"
+      ],
+      "evidence": [
+        "B[eg] puts the adjacent white group into atari; after W[ch], B[ei] captures four white stones. The decisive result is the capture set up by the forcing atari sequence."
+      ],
+      "variationReview": "Reviewed both supplied correct continuations, including the longer alternative with B[di]-W[ci], and confirmed that both lead to the final forcing B[ei]."
+    },
+    {
+      "problemId": "plm-wqbot-1156fb9c6230a930d8436869f3ca1c9d",
+      "verdict": "uncertain",
+      "primaryConcept": "待进一步判定",
+      "secondaryConcepts": [],
+      "tags": [],
+      "evidence": [
+        "White to play W[ba] on the 19x19 edge position. The move is a legal local extension with two liberties, but the SGF has no continuation to prove whether the purpose is eye-making, a connection, or an endgame threat. No fine-grained tag is assigned from the single move alone."
+      ],
+      "variationReview": "Reviewed the correct one-move line and all thirteen supplied alternatives independently. The alternatives are short local replies but do not establish the final life/death or territory result."
+    },
+    {
+      "problemId": "plm-wqbot-03cc2075dea615937f3a30a034df5600",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "打吃",
+        "紧气"
+      ],
+      "evidence": [
+        "B[df] puts the adjacent white group into atari. W[ee] responds, and B[ff] continues the tactical sequence while maintaining the local liberty pressure. The concrete forcing fact is the initial atari."
+      ],
+      "variationReview": "Reviewed the correct three-move sequence and all six supplied alternative first moves separately; the alternatives do not produce the same forcing sequence."
+    },
+    {
+      "problemId": "plm-wqbot-02a1d9a9e0f6f53385a8150276e3e97a",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "打吃",
+        "紧气"
+      ],
+      "evidence": [
+        "B[hd] puts the adjacent white group into atari. After W[ie], B[if] continues the forcing attack and again creates an atari threat. This is a repeated liberty-pressure sequence in a life-and-death problem."
+      ],
+      "variationReview": "Reviewed the correct line B[hd]-W[ie]-B[if], the alternative continuation after W[ic], and the failed B[ie]-W[hd] branch independently."
+    },
+    {
+      "problemId": "plm-wqbot-10dcd2cf1881a31c73c5fa096c1716b1",
+      "verdict": "approved",
+      "primaryConcept": "连环打吃",
+      "secondaryConcepts": [
+        "提子"
+      ],
+      "tags": [
+        "连环打吃",
+        "打吃",
+        "提子"
+      ],
+      "evidence": [
+        "B[cc], B[dc], and B[fd] create successive atari threats across the local fight; after W[ec], B[eb] captures five stones. The key is the repeated forcing atari sequence that culminates in a five-stone capture."
+      ],
+      "variationReview": "Reviewed all seven moves in the correct line and the supplied incorrect eight-move branch independently. The final capture is limited to the five stones removed by B[eb]."
+    }
+  ]
+}

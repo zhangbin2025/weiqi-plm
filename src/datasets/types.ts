@@ -8,11 +8,17 @@ export interface TrainingSample {
   input: {
     sgf: string;
     difficultyKyu: number;
+    designGoal: string;
+    /** Every supplied branch is retained as a separate replayable line. */
+    variations: Array<{ id: string; purpose: string; moves: string[] }>;
   };
   target: {
     concept: string;
     moves: string[];
     explanation: string;
+    /** Teacher findings are supervision evidence, not free-form source metadata. */
+    teacherEvidence: string[];
+    allVerifiedTags: string[];
   };
   split: "unassigned" | "train" | "dev" | "challenge";
 }

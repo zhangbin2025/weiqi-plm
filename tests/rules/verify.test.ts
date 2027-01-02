@@ -138,6 +138,25 @@ describe("rule verification", () => {
     expect(result.checks.find((check) => check.id === "tag:三间跳")?.status).toBe("failed");
   });
 
+  it("verifies a tiger-mouth shape from two diagonal friendly stones and an adjacent enemy stone", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[cd][ed]AW[dd])",
+      answer: { moves: ["de"], explanation: "Black completes a tiger-mouth shape around the adjacent white stone." },
+      tags: ["虎"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:虎")?.status).toBe("passed");
+    expect(result.checks.find((check) => check.id === "tag:虎")?.evidence).toContain("diagonal friendly stones");
+  });
+
+  it("does not classify a diagonal shape as a tiger mouth without an adjacent enemy stone", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[cd][ed])",
+      answer: { moves: ["de"], explanation: "The two diagonal friendly stones alone do not form a tiger mouth." },
+      tags: ["虎"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:虎")?.status).toBe("failed");
+  });
+
   it("verifies a teacher-tagged capture in a cited variation beyond the primary answer", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AW[fb]AW[gb]AB[dc]AB[fc]AW[gc]AB[fd]AW[gd]AW[hd]AW[fe]AB[ge]AW[he]AB[gf]AB[hf]AB[gg](;C[正解图];B[ee])(;C[变化图];B[ee];W[ff];B[eg])(;C[变化图];B[ee];W[ff];B[eg];W[ed];B[ec];W[ef];B[df];W[de];B[fg])(;C[失败图];B[ef];W[ce]))",

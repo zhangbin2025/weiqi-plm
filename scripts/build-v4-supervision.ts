@@ -158,6 +158,11 @@ for (const [problemId, groups] of evidenceByProblem) {
 for (const split of ["train", "dev", "challenge"] as const) {
   outputs[split].sort((a, b) => a.problemId.localeCompare(b.problemId) || a.variationId.localeCompare(b.variationId));
 }
+const ontology = JSON.parse(await readFile("schemas/concept-ontology-v4.json", "utf8")) as {
+  referenceVocabulary: { repository: string; modelVersion: string; conceptCount: number };
+  mappings: Record<string, { evolutionV4RelatedConcepts: string[]; relation: string }>;
+  dynamicConceptPolicy: { fixedMaximum: number | null; unknownTeacherTags: string; mapping: string };
+};
 const concepts = [...new Set(outputs.train.flatMap((row) => [
   ...row.targets.map((target) => target.concept), ...row.untypedTargets,
 ]))].sort((a, b) => a.localeCompare(b));
@@ -175,6 +180,16 @@ const manifest = {
   featureCount: 191,
   concepts,
   source: "retained PLM problems with approved teacher tagEvidence",
+  conceptOntology: {
+    referenceRepository: ontology.referenceVocabulary.repository,
+    referenceModelVersion: ontology.referenceVocabulary.modelVersion,
+    referenceConceptCount: ontology.referenceVocabulary.conceptCount,
+    fixedMaximum: ontology.dynamicConceptPolicy.fixedMaximum,
+    mappings: Object.fromEntries(concepts.map((concept) => [concept, ontology.mappings[concept] ?? {
+      evolutionV4RelatedConcepts: [], relation: "unmapped-dynamic-concept",
+    }])),
+    dynamicUnknownTagsPreserved: true,
+  },
   targetRoles: ["primary", "supporting"],
   inferenceInputsExcludeTeacherTags: true,
   teacherRoleUsage: "supervision targets only; never included in the 191-value feature sequences",

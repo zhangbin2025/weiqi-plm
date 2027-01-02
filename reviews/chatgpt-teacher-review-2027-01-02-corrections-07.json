@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-07",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T04:56:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "7f89f9c33d8d10fa75195df14768c4eddfe4cdbf",
+  "reviewedCount": 1,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-0ff9176a2fe59fd20c78bcf220e40322",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [],
+      "tags": [
+        "打吃"
+      ],
+      "evidence": [
+        "The retained answer is the single move B[ee], which puts the adjacent white stone at fe into atari. Captures appear only in longer alternative continuations and are not part of the retained answer, so 提子 is not an answer-level label."
+      ],
+      "variationReview": "Corrected the over-assigned 提子 tag. The answer field contains only B[ee]; it creates an atari but captures no stones. The longer correct/alternative continuations are reviewed as supporting variation evidence, not used to assign an answer-level capture tag.",
+      "tagEvidence": [
+        {
+          "tag": "打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] leaves the adjacent white stone at fe with exactly one liberty."
+        }
+      ]
+    }
+  ]
+}

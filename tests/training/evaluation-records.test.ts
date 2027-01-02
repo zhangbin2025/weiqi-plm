@@ -32,7 +32,7 @@ describe("separated model inference and teacher references", () => {
   it("never copies teacher trueTags into model inference records", () => {
     const rows: ConceptProblemPrediction[] = [{
       problemId: "p1", revision: 2, trueTags: ["做眼"],
-      predictions: [{ concept: "做眼", probability: 0.81, predicted: true }],
+      predictions: [{ concept: "做眼", probability: 0.81, predicted: true, trainingProblemCount: 3 }],
     }];
     const [inference] = toModelInferenceRecords(rows, "challenge", "plm-test");
     expect(inference).toEqual({

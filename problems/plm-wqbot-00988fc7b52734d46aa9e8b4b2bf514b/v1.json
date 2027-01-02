@@ -132,7 +132,8 @@
     "verifiedTags": [
       "弃子引征",
       "打吃"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -153,5 +154,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T00:05:31.961Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

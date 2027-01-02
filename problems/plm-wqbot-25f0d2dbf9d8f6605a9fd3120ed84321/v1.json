@@ -90,7 +90,8 @@
     "verifiedTags": [
       "切断",
       "防止连接"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -111,5 +112,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:11:21.289Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

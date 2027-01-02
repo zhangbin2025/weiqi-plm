@@ -99,7 +99,8 @@
       "提子",
       "打吃",
       "收气"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -128,7 +129,7 @@
       "assessments": [
         {
           "tag": "打吃",
-          "status": "good",
+          "status": "unassessed",
           "evidence": "Held-out dev output assigned 打吃 probability 0.588 against the 0.500 decision threshold; the model selected the teacher-confirmed tag.",
           "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171"
         },

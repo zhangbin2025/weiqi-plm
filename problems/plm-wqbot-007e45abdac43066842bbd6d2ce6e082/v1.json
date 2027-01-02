@@ -120,7 +120,8 @@
     "verifiedTags": [
       "连接",
       "打吃"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -141,5 +142,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:22:05.474Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

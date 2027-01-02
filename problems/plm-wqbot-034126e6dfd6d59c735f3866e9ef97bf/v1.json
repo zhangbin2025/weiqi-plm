@@ -140,7 +140,8 @@
     "verifiedTags": [
       "靠",
       "扳"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -161,5 +162,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T00:17:46.612Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

@@ -107,7 +107,8 @@
     "verifiedTags": [
       "逃出",
       "长气"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -128,5 +129,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:09:37.466Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

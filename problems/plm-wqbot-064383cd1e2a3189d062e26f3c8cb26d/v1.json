@@ -111,7 +111,8 @@
     "verifiedTags": [
       "靠",
       "紧气"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -132,5 +133,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:23:40.860Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

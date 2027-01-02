@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K"
+    "source_rank_12K",
+    "靠"
   ],
   "designGoal": "来源题型：死活；原题：#2908。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]PL[W]AB[da]AB[ra]AB[ab]AB[bb]AB[cb]AB[db]AW[eb]AW[gb]AW[ob]AW[qb]AB[rb]AW[bc]AW[cc]AW[dc]AW[ec]AW[qc]AB[rc]AW[qd]AB[rd]AW[be]AW[qe]AB[re]AB[se]AW[qf]AW[rf]AW[rh]AW[bn]AW[rn]AW[bp]AW[cp]AW[dp]AW[ep]AW[fp]AW[pp]AW[qp]AW[rp]AB[aq]AB[bq]AB[cq]AB[dq]AB[eq]AW[fq]AW[oq]AW[pq]AB[qq]AB[rq]AB[sq]AB[er]AW[fr]AW[hr]AW[mr]AW[or]AB[pr]AB[qr]AB[es]AB[ps]AB[rs](;C[正解图];W[ba])(;C[变化图];W[aa];B[ba])(;C[变化图];W[ca];B[ba])(;C[变化图];W[sb];B[sc])(;C[变化图];W[sa];B[sb])(;C[变化图];W[sd];B[sc])(;C[变化图];W[sc];B[sb])(;C[变化图];W[sr];B[rr])(;C[变化图];W[ss];B[sr])(;C[变化图];W[rr];B[sr])(;C[变化图];W[bs];B[cs];W[cr];B[ds];W[br];B[ar])(;C[变化图];W[ar];B[br];W[bs];B[cs])(;C[变化图];W[dr];B[cr];W[cs];B[bs])(;C[变化图];W[cs];B[bs];W[br];B[cr];W[as];B[ar]))",
@@ -143,7 +144,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -229,18 +230,27 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "failed",
+        "evidence": "0 answer moves were played in direct contact with an enemy group"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "uncertain",
     "reviewedAt": "2027-01-02T00:57:30.000Z",
     "findings": [
-      "主旨棋理：待进一步判定",
+      "主旨棋理：靠",
       "White to play W[ba] on the 19x19 edge position. The move is a legal local extension with two liberties, but the SGF has no continuation to prove whether the purpose is eye-making, a connection, or an endgame threat. No fine-grained tag is assigned from the single move alone.",
+      "W[ba] is directly adjacent to the black stone B[bb] on the edge, establishing a local contact/靠 pattern. The broader strategic purpose remains uncertain.",
       "Reviewed the correct one-move line and all thirteen supplied alternatives independently. The alternatives are short local replies but do not establish the final life/death or territory result."
     ],
-    "verifiedTags": []
+    "verifiedTags": [],
+    "candidateTags": [
+      "靠"
+    ]
   },
   "humanReview": {
     "events": [
@@ -261,5 +271,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T00:18:42.012Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

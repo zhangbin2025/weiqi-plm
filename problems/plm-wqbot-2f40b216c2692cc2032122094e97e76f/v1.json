@@ -142,7 +142,8 @@
     "verifiedTags": [
       "连接",
       "紧气"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -163,5 +164,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:15:46.549Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

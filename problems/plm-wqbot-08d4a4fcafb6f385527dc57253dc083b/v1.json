@@ -88,7 +88,8 @@
     "verifiedTags": [
       "连接",
       "靠"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -123,7 +124,7 @@
         },
         {
           "tag": "靠",
-          "status": "good",
+          "status": "unassessed",
           "evidence": "Held-out challenge output assigned 靠 probability 0.665 against the 0.500 decision threshold; the model selected the teacher-confirmed tag.",
           "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-08d4a4fcafb6f385527dc57253dc083b"
         }

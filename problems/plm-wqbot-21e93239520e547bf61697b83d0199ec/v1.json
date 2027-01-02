@@ -90,7 +90,8 @@
     "verifiedTags": [
       "打吃",
       "紧气"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -111,5 +112,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:28:57.605Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

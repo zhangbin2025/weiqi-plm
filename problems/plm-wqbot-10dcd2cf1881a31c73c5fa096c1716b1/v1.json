@@ -93,7 +93,8 @@
       "连环打吃",
       "打吃",
       "提子"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -114,5 +115,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T00:19:47.325Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

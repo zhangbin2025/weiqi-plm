@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "打吃",
+    "提子威胁"
   ],
   "designGoal": "来源题型：手筋；原题：#43549。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[bd]AB[cd]AW[be]AW[ce]AB[de]AW[bf]AB[cf]AW[df]AW[ef]AW[ff]AW[ag]AW[bg]AB[cg]AW[dg]AB[eg]AB[fg]AW[gg]AW[ah]AB[bh]AB[ch]AB[dh]AB[fh]AW[gh]AW[ai]AB[bi]AB[di]AB[ei]AW[fi]AW[gi](;C[正解图];B[ae];W[eh];B[af])(;C[正解图];B[af];W[ae];B[ad];W[eh];B[af]))",
@@ -78,7 +80,11 @@
       "The second branch B[af]-W[ae]-B[ad]-W[eh]-B[af] is illegal: Black plays af twice without the first stone being captured or the point becoming empty. The whole problem cannot be approved until this branch is corrected or removed.",
       "Variation 0001 demonstrates atari followed by a capture threat. Variation 0002 contains a repeated occupied-point move at its final B[af]; verdict needs_revision, no verified training tags are released."
     ],
-    "verifiedTags": []
+    "verifiedTags": [],
+    "candidateTags": [
+      "打吃",
+      "提子威胁"
+    ]
   },
   "humanReview": {
     "events": [
@@ -99,5 +105,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:10:09.750Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

@@ -105,7 +105,8 @@
     "verifiedTags": [
       "挤",
       "紧气"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -126,5 +127,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:24:05.203Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

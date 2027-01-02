@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_11K"
+    "source_rank_11K",
+    "连接"
   ],
   "designGoal": "来源题型：死活；原题：#91166。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[la]AW[kb]AB[lb]AW[kc]AB[lc]AW[kd]AB[ld]AW[ie]AW[ke]AB[le]AW[jf]AB[kf]AW[mf]AW[jg]AB[kg]AB[lg]AW[kh]AB[lh]AB[mh]AW[ki]AW[li]AW[mi](;C[正解图];B[me];W[mb];B[mc])(;C[失败图];B[lf];W[mb];B[mc];W[me])(;C[失败图];B[lf];W[mb];B[me];W[mc])(;C[失败图];B[mb];W[lf]))",
@@ -59,7 +60,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -95,18 +96,27 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "failed",
+        "evidence": "0 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "uncertain",
     "reviewedAt": "2027-01-02T00:52:00.000Z",
     "findings": [
-      "主旨棋理：待进一步判定",
+      "主旨棋理：连接",
       "The three-move edge sequence B[me]-W[mb]-B[mc] changes local liberty pressure, but the strategic objective (eye destruction, eye making, or a specific throw-in) is not sufficiently established by the supplied short branches alone. No fine-grained tag is assigned rather than guessing.",
+      "B[me] is orthogonally adjacent to the existing black stone B[le], extending that black chain along the edge. The strategic purpose beyond this local connection remains uncertain.",
       "Reviewed the supplied correct line and all three moves in order. The source has no incorrect or alternative branch establishing the tactical distinction; retained as teacher-uncertain."
     ],
-    "verifiedTags": []
+    "verifiedTags": [],
+    "candidateTags": [
+      "连接"
+    ]
   },
   "humanReview": {
     "events": [
@@ -127,5 +137,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T23:59:42.511Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

@@ -106,7 +106,8 @@
     "verifiedTags": [
       "倒脱靴",
       "弃子换取提子"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -127,5 +128,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:17:08.084Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

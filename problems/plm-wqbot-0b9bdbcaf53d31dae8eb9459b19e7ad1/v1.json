@@ -110,7 +110,8 @@
       "靠",
       "连接",
       "紧气"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -131,5 +132,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:12:32.288Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

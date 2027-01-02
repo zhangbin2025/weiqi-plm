@@ -92,7 +92,8 @@
     "verifiedTags": [
       "扑",
       "打吃"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -127,7 +128,7 @@
         },
         {
           "tag": "打吃",
-          "status": "good",
+          "status": "unassessed",
           "evidence": "Held-out challenge output assigned 打吃 probability 0.614 against the 0.500 decision threshold; the model selected the teacher-confirmed tag.",
           "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0fec86fbbb890b812946c45f47717c54"
         }

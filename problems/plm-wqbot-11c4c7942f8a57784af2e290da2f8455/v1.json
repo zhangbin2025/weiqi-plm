@@ -75,7 +75,8 @@
     "verifiedTags": [
       "挖",
       "切断"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -96,5 +97,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T00:02:13.313Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

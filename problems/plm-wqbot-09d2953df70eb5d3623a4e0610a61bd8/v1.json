@@ -108,7 +108,8 @@
     "verifiedTags": [
       "弃子",
       "紧气"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -129,5 +130,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:28:32.413Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

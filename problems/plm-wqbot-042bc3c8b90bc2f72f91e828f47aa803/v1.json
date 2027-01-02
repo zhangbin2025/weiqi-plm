@@ -77,7 +77,8 @@
     "verifiedTags": [
       "靠",
       "紧气"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -106,7 +107,7 @@
       "assessments": [
         {
           "tag": "紧气",
-          "status": "good",
+          "status": "unassessed",
           "evidence": "Held-out dev output assigned 紧气 probability 0.518 against the 0.500 decision threshold; the model selected the teacher-confirmed tag.",
           "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-042bc3c8b90bc2f72f91e828f47aa803"
         },

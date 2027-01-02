@@ -69,7 +69,8 @@
     ],
     "verifiedTags": [
       "连接"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -90,5 +91,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:06:56.156Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

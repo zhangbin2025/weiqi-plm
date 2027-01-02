@@ -113,7 +113,8 @@
       "弃子换取连接",
       "打吃",
       "连接"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -134,5 +135,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T00:14:33.865Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

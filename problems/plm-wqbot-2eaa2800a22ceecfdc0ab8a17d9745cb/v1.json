@@ -173,7 +173,8 @@
       "收气",
       "紧气",
       "提子"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -194,5 +195,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:21:35.520Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

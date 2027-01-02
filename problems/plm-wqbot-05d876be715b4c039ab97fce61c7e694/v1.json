@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_11K"
+    "source_rank_11K",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#67126。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[eb]AW[fb]AW[hb]AW[dc]AB[ec]AB[fc]AW[gc]AW[cd]AW[ed]AB[gd]AW[hd]AW[ce]AB[de]AB[ee]AB[ge]AW[he]AW[cf]AB[df]AB[ff]AW[hf]AW[cg]AW[dg]AB[eg]AB[fg]AW[gg]AW[eh]AW[fh](;C[正解图];B[fd];W[dd];B[gf])(;C[变化图];B[fd];W[gf];B[dd])(;C[失败图];B[dd];W[fd]))",
@@ -48,7 +49,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -79,18 +80,27 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "uncertain",
     "reviewedAt": "2027-01-02T00:53:30.000Z",
     "findings": [
-      "主旨棋理：待进一步判定",
+      "主旨棋理：打吃",
       "B[fd] creates an atari threat and W[dd] responds by connecting several white groups, but the final B[gf] does not establish a clear capture or life/death result in the supplied line. The precise intended concept cannot be separated from generic liberty pressure with the available continuation.",
+      "B[fd] creates an atari threat against the adjacent white group; W[dd] responds by connecting white stones. The final life/death result remains unresolved.",
       "Reviewed the correct three-move line and both supplied alternative branches. No specific fine-grained tag is assigned."
     ],
-    "verifiedTags": []
+    "verifiedTags": [],
+    "candidateTags": [
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [
@@ -111,5 +121,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T00:05:58.884Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

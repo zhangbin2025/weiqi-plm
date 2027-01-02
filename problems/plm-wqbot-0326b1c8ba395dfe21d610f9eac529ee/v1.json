@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K"
+    "source_rank_12K",
+    "连接"
   ],
   "designGoal": "来源题型：死活；原题：#94332。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ga]AW[db]AB[eb]AB[gb]AW[hb]AW[ib]AW[dc]AB[hc]AW[ic]AW[ed]AB[fd]AB[gd]AB[hd]AW[id]AW[ee]AW[fe]AW[ge]AW[he](;C[正解图];B[fc];W[ea];B[fa];W[da];B[ec])(;C[失败图];B[ec];W[fc]))",
@@ -43,7 +44,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -69,18 +70,27 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "failed",
+        "evidence": "0 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "uncertain",
     "reviewedAt": "2027-01-02T00:54:30.000Z",
     "findings": [
-      "主旨棋理：待进一步判定",
+      "主旨棋理：连接",
       "The supplied sequence B[fc]-W[ea]-B[fa]-W[da]-B[ec] creates changing local liberties, but the final move does not establish a capture or unconditional life/death result. The exact intended concept cannot be safely distinguished from general shape and liberty pressure.",
+      "B[fc] connects the pre-existing black stones at B[ec] and B[fd] by occupying their shared orthogonal bridge point. The broader tactical objective remains uncertain.",
       "Reviewed the complete correct sequence and the failed alternative B[ec]-W[fc]. No unsupported fine-grained label is added."
     ],
-    "verifiedTags": []
+    "verifiedTags": [],
+    "candidateTags": [
+      "连接"
+    ]
   },
   "humanReview": {
     "events": [
@@ -101,5 +111,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T00:17:11.258Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

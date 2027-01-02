@@ -128,7 +128,8 @@
     "verifiedTags": [
       "双打",
       "打吃"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -149,5 +150,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T00:12:10.946Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

@@ -112,7 +112,8 @@
       "双打",
       "提子",
       "打吃"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -133,5 +134,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T00:13:29.496Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

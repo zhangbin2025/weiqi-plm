@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_14K+",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "打吃",
+    "征子"
   ],
   "designGoal": "来源题型：死活；原题：#91503。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AB[fb]AW[gb]AW[hb]AB[ec]AW[fc]AB[gc]AB[dd]AW[ed]AW[fd]AB[gd]AW[be]AW[de]AW[ee]AW[fe]AB[ge]AW[ef]AB[ff]AW[gf]AW[hf]AW[bg]AB[eg]AB[fg]AB[dh](;C[正解图];B[ce];W[df];B[cf];W[dg];B[cg])(;C[失败图];B[df];W[ce])(;C[失败图];B[ce];W[df];B[dg];W[cf]))",
@@ -54,7 +56,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -85,6 +87,16 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:征子",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
       }
     ]
   },
@@ -98,7 +110,11 @@
       "However, the supplied 'correct' continuation contains W[dg] while dg is already occupied by a black stone in the root position. That move is illegal. The other incorrect branch also plays W[dg] on the occupied point.",
       "The correct line ce-df-cf-dg-cg and the third branch both attempt W[dg] on an occupied root stone. The source branch must be corrected before this problem can be approved; no verified training tags are released."
     ],
-    "verifiedTags": []
+    "verifiedTags": [],
+    "candidateTags": [
+      "打吃",
+      "征子"
+    ]
   },
   "humanReview": {
     "events": [
@@ -119,5 +135,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:31:18.349Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

@@ -107,7 +107,8 @@
     "verifiedTags": [
       "打吃",
       "弃子"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -128,5 +129,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T00:14:49.967Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

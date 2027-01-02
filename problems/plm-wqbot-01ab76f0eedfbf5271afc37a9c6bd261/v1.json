@@ -116,7 +116,8 @@
     "verifiedTags": [
       "切断",
       "连接"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [

@@ -85,7 +85,8 @@
       "打劫",
       "提子",
       "打吃"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -106,5 +107,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:17:50.916Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

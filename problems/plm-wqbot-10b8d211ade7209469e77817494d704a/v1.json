@@ -77,7 +77,8 @@
     "verifiedTags": [
       "靠",
       "紧气"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -112,7 +113,7 @@
         },
         {
           "tag": "靠",
-          "status": "good",
+          "status": "unassessed",
           "evidence": "Held-out dev output assigned 靠 probability 0.541 against the 0.500 decision threshold; the model selected the teacher-confirmed tag.",
           "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-10b8d211ade7209469e77817494d704a"
         }

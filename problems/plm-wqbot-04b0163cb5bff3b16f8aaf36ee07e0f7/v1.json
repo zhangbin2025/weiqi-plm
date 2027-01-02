@@ -102,7 +102,8 @@
     ],
     "verifiedTags": [
       "打吃"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [
@@ -123,5 +124,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-01T15:25:32.304Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

@@ -19,18 +19,26 @@ function buildSample(problem) {
   if (new Set([...black, ...white]).size !== black.length + white.length) throw new Error("棋盘包含重复或冲突的棋子坐标");
   const setup = [...black.map(point => "AB[" + point + "]"), ...white.map(point => "AW[" + point + "]")].join("");
   const sgf = "(;SZ[" + size + "]PL[" + (problem.nextPlayer === "black" ? "B" : "W") + "]" + setup + ")";
-  const variations = problem.variations.map((variation, index) => {
+  const variations = problem.variations.flatMap((variation, index) => {
+    if (!["correct", "incorrect", "alternative"].includes(variation.role)) return [];
+    let lastMove = variation.moves.length - 1;
+    while (lastMove >= 0 && variation.moves[lastMove]?.kind === "pass") lastMove--;
+    const moves = variation.moves.slice(0, lastMove + 1);
+    if (moves.some(move => move.kind === "pass")) {
+      if (variation.role === "correct") throw new Error("PLM当前特征模型不支持正解变化中途停着");
+      return [];
+    }
     let nextColor = problem.nextPlayer;
-    const moves = variation.moves.map(move => {
+    const coordinates = moves.map(move => {
       if (move.color !== nextColor) throw new Error("答案变化的黑白手顺与棋盘先后手不一致");
       nextColor = nextColor === "black" ? "white" : "black";
       return moveToSgf(move, size);
     });
-    return {
+    return [{
       id: String(variation.id || "variation-" + index),
-      purpose: variation.role === "correct" ? "correct" : variation.role === "incorrect" ? "incorrect" : variation.role === "alternative" ? "alternative" : "unknown",
-      moves,
-    };
+      purpose: variation.role,
+      moves: coordinates,
+    }];
   });
   const target = variations.find(variation => variation.purpose === "correct" && variation.moves.length > 0);
   if (!target) throw new Error("题目没有可供PLM分析的正解变化");

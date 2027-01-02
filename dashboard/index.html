@@ -8,24 +8,24 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1180px;margin:auto;padding:28px 20px 60px}
 header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700}h1{font-size:28px;margin:4px 0}.muted,.stamp{color:var(--muted)}.stamp{font-size:12px;text-align:right}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;margin:12px 0}.summary{display:flex;gap:20px;flex-wrap:wrap}.metric{font-size:25px;font-weight:750}.metric small{display:block;font-size:12px;color:var(--muted);font-weight:500}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}button,select{font:inherit;border:1px solid var(--line);background:var(--card);padding:8px 13px;border-radius:9px;color:var(--ink);cursor:pointer}button.active{background:#e5eee7;border-color:#a6c1ae}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}.unassessed{color:var(--amber)}details{border-bottom:1px solid var(--line);padding:9px 0}summary{cursor:pointer;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.tag{font-weight:700}.counts{margin-left:auto;font-size:13px}.problem-list{padding:8px 0 2px 18px}.problem-list li{padding:3px 0}.empty{padding:18px;color:var(--muted)}a{color:var(--blue)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}button,select{font:inherit;border:1px solid var(--line);background:var(--card);padding:8px 13px;border-radius:9px;color:var(--ink);cursor:pointer}button.active{background:#e5eee7;border-color:#a6c1ae}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}.unassessed{color:var(--amber)}details{border-bottom:1px solid var(--line);padding:9px 0}summary{cursor:pointer;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.tag{font-weight:700}.counts{margin-left:auto;font-size:13px}.problem-list{padding:8px 0 2px 18px}.problem-list li{padding:3px 0}.empty{padding:18px;color:var(--muted)}a{color:var(--blue)}.tag-search{min-width:220px;flex:1;max-width:360px}.coverage{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}.coverage strong{font-size:20px;display:block}.coverage .warn{color:var(--red)}.evidence{white-space:normal;max-width:760px;color:var(--muted);font-size:13px;margin:6px 0 10px 18px}
 @media(max-width:700px){header{display:block}.stamp{text-align:left;margin-top:8px}.counts{margin-left:0}}
 </style></head>
 <body><main>
 <header><div><div class="eyebrow">PROBLEM LANGUAGE MODEL</div><h1>围棋 PLM · 棋理掌握</h1><div class="muted">题目和教师审核决定标签集合；标签随每日收录与审核动态增减。</div></div><div class="stamp" id="stamp">读取数据中…</div></header>
 <div class="card summary" id="summary"></div>
-<div class="controls"><span>数据集：</span><button data-split="all" class="active">全部题目</button><button data-split="train">训练集</button><button data-split="dev">开发集</button><button data-split="challenge">挑战集</button><label for="model">模型版本：</label><select id="model"></select></div>
+<div class="controls"><span>数据集：</span><button data-split="all" class="active">全部题目</button><button data-split="train">训练集</button><button data-split="dev">开发集</button><button data-split="challenge">挑战集</button><label for="model">模型版本：</label><select id="model"></select><input id="tagFilter" class="tag-search" type="search" placeholder="搜索棋理标签名称…"></div>
 <section class="card"><h2 id="heading">棋理标签</h2><div class="muted" id="hint">每个标签展开后可查看对应题目及模型评价。</div><div id="knowledge"></div></section>
-<section class="card"><h2>题目审核与标签</h2><div class="muted">只统计 ChatGPT 已批准题目上的教师确认标签。来源题型、来源等级不自动充当棋理标签。</div><div id="review"></div></section>
+<section class="card"><h2>审核覆盖与标签完整性</h2><div class="muted">已审核题目必须有至少一个基于局面、正解和变化的棋理标签。来源题型不作为标签。</div><div id="coverage"></div><div id="review"></div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString("zh-CN");
-let data,split="all",model="";
+let data,split="all",model="",tagFilter="";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(){
  const ds=split==="all"?null:data.datasets.find(x=>x.id===split);
  const source=ds?ds.knowledgePoints:data.globalKnowledgePoints;
- const points=source.map(p=>({tag:p.tag,problemCount:p.problemCount,ruleStats:p.ruleStats||{passed:0,failed:0,pending:p.problemCount,problems:[]},...(p.modelStats[model]||{good:0,bad:0,unassessed:p.problemCount,masteryStatus:"unassessed",problems:[]})}));
+ const points=source.map(p=>({tag:p.tag,problemCount:p.problemCount,ruleStats:p.ruleStats||{passed:0,failed:0,pending:p.problemCount,problems:[]},...(p.modelStats[model]||{good:0,bad:0,unassessed:p.problemCount,masteryStatus:"unassessed",problems:[]})})).filter(p=>p.tag.toLowerCase().includes(tagFilter.toLowerCase()));
  $("heading").textContent=(split==="all"?"全部题目":({train:"训练集",dev:"开发集",challenge:"挑战集"}[split]))+" · 棋理标签";
  $("hint").textContent="标签数："+points.length+"；规则核验与模型表现分开统计。"+(data.conceptModel?"当前 PLM 模型 "+data.conceptModel.modelVersion+"，训练 "+fmt(data.conceptModel.trainingProblemCount)+" 道独立题；good / bad 尚待 ChatGPT 审核模型逐题输出。":"PLM 棋理模型尚未生成。")+" 规则未覆盖或标签核验失败不阻断结构合法且教师批准的样本入集。";
  $("knowledge").innerHTML=points.length?'<div class="table-wrap"><table><thead><tr><th>棋理标签</th><th>涉及题目</th><th>规则通过</th><th>规则失败</th><th>规则未覆盖</th><th>模型掌握</th><th>模型 good</th><th>模型 bad</th><th>模型未评估</th></tr></thead><tbody>'+points.map(p=>'<tr><td>'+esc(p.tag)+'</td><td>'+fmt(p.problemCount)+'</td><td class="good">'+fmt(p.ruleStats.passed)+'</td><td class="bad">'+fmt(p.ruleStats.failed)+'</td><td class="unassessed">'+fmt(p.ruleStats.pending)+'</td><td class="'+p.masteryStatus+'">'+({good:"good",bad:"bad",unassessed:"未评估"}[p.masteryStatus])+'</td><td class="good">'+fmt(p.good)+'</td><td class="bad">'+fmt(p.bad)+'</td><td class="unassessed">'+fmt(p.unassessed)+'</td></tr>').join("")+'</tbody></table></div>'+points.map(p=>{
@@ -38,6 +38,8 @@ function render(){
  const modelInfo=data.conceptModel;
  $("summary").innerHTML='<div class="metric">'+fmt(data.sourceProblemCount)+'<small>题库索引</small></div><div class="metric">'+fmt(retained)+'<small>用户已收录</small></div><div class="metric">'+fmt(pendingSelection)+'<small>待用户筛选</small></div><div class="metric">'+fmt(approved)+'<small>ChatGPT 审核通过</small></div><div class="metric">'+data.knowledgePointTags.length+'<small>动态棋理标签</small></div><div class="metric">'+fmt(modelInfo?.trainingProblemCount)+'<small>PLM 模型训练题数</small></div>';
  const reviewRows=Object.entries(data.teacherReview).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+fmt(v)+'</td></tr>').join("");
+ const c=data.reviewCoverage||{reviewed:0,approved:approved,approvedWithTags:approved,reviewedWithoutTags:0,missingTagProblems:[]};
+ $("coverage").innerHTML='<div class="coverage"><div><strong>'+fmt(c.reviewed)+'</strong><span>已完成审核</span></div><div><strong>'+fmt(c.approvedWithTags)+' / '+fmt(c.approved)+'</strong><span>审核通过且有棋理标签</span></div><div class="'+(c.reviewedWithoutTags?"warn":"good")+'"><strong>'+fmt(c.reviewedWithoutTags)+'</strong><span>已审核但无标签（必须清零）</span></div></div>'+(c.missingTagProblems.length?'<div class="bad">以下题目已审核但没有已确认标签：</div><ul class="problem-list">'+c.missingTagProblems.map(p=>'<li>'+esc(p.problemId)+'（'+esc(p.status)+'）</li>').join("")+'</ul>':'<div class="good">已审核题目均有教师确认标签。</div>');
  $("review").innerHTML='<table><thead><tr><th>审核状态</th><th>题目数</th></tr></thead><tbody>'+reviewRows+'</tbody></table>';
  document.querySelectorAll("button[data-split]").forEach(b=>b.classList.toggle("active",b.dataset.split===split));
 }
@@ -49,4 +51,5 @@ fetch("./data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.
 }).catch(e=>{$("stamp").textContent="数据读取失败："+e.message;$("knowledge").innerHTML='<div class="empty">无法读取 dashboard/data.json。</div>'});
 document.querySelectorAll("button[data-split]").forEach(b=>b.addEventListener("click",()=>{split=b.dataset.split;render()}));
 $("model").addEventListener("change",()=>{model=$("model").value;render()});
+$("tagFilter").addEventListener("input",()=>{tagFilter=$("tagFilter").value.trim();render()});
 </script></body></html>

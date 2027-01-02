@@ -5,6 +5,10 @@ import type { TrainingSample } from "../src/datasets/types.js";
 
 type JsonObject = Record<string, unknown>;
 const outputDir = "pipeline/current";
+const sourceCommit = process.env.GITHUB_SHA ?? "local";
+const workflowRunId = process.env.GITHUB_RUN_ID ?? null;
+const snapshotKey = workflowRunId ?? sourceCommit;
+const snapshotDir = `pipeline/runs/${snapshotKey}`;
 
 function sha256(value: string | Buffer): string {
   return createHash("sha256").update(value).digest("hex");
@@ -125,7 +129,7 @@ for (const split of ["dev", "challenge"] as const) {
   const rows = await readJsonl(`models/plm-concepts/current/predictions-${split}.jsonl`);
   for (const row of rows) modelInference.push({
     ...row, split, modelVersion: modelManifest.modelVersion,
-    outputRef: `models/plm-concepts/current/predictions-${split}.jsonl#${String(row.problemId)}`,
+    outputRef: `${snapshotDir}/model-inference.jsonl#${String(row.problemId)}`,
     reasoningCapability: "label-probabilities-only; no generated Go-theory explanation",
   });
 }
@@ -138,6 +142,9 @@ modelInference.sort((a, b) => String(a.split).localeCompare(String(b.split))
 const evolutionV4Manifest = await readOptionalJson("dist/comparison/weiqi-evolution-v4/manifest.json");
 const evolutionV4Inference = await readOptionalJsonl("dist/comparison/weiqi-evolution-v4/predictions.jsonl");
 evolutionV4Inference.sort((a, b) => String(a.problemId).localeCompare(String(b.problemId)));
+for (const row of evolutionV4Inference) {
+  row.outputRef = `${snapshotDir}/evolution-v4-inference.jsonl#${String(row.problemId)}`;
+}
 
 const artifacts: Record<string, { recordCount: number; sha256: string }> = {};
 const outputs: Array<[string, JsonObject[]]> = [
@@ -150,15 +157,18 @@ const outputs: Array<[string, JsonObject[]]> = [
   ["model-assessments.jsonl", modelAssessments],
 ];
 await mkdir(outputDir, { recursive: true });
+await mkdir(snapshotDir, { recursive: true });
 for (const [name, rows] of outputs) {
   const body = jsonl(rows);
   await writeFile(`${outputDir}/${name}`, body);
+  await writeFile(`${snapshotDir}/${name}`, body);
   artifacts[name] = { recordCount: rows.length, sha256: sha256(body) };
 }
 const manifest = {
   schemaVersion: 1,
-  sourceCommit: process.env.GITHUB_SHA ?? "local",
-  workflowRunId: process.env.GITHUB_RUN_ID ?? null,
+  sourceCommit,
+  workflowRunId,
+  snapshotPath: snapshotDir,
   modelVersion: modelManifest.modelVersion,
   comparisonModels: {
     evolutionV4: evolutionV4Manifest ? {
@@ -172,5 +182,7 @@ const manifest = {
   reviewedProblemCount: teacherReviews.length,
   artifacts,
 };
-await writeFile(`${outputDir}/manifest.json`, JSON.stringify(manifest, null, 2) + "\n");
+const manifestBody = JSON.stringify(manifest, null, 2) + "\n";
+await writeFile(`${outputDir}/manifest.json`, manifestBody);
+await writeFile(`${snapshotDir}/manifest.json`, manifestBody);
 process.stdout.write(`Built persistent PLM pipeline records: ${Object.values(artifacts).map((item) => item.recordCount).join("/")} records across ${outputs.length} artifacts.\n`);

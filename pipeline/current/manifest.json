@@ -11,7 +11,7 @@
         "modelId": "weiqi-explainer-v4-purpose",
         "version": "0.5.23-purpose-eye-focused-loss-r53069506453"
       },
-      "successfulPredictionCount": 138,
+      "successfulPredictionCount": 357,
       "errorCount": 0
     }
   },
@@ -56,8 +56,8 @@
       "sha256": "974116e52aeb43d5eb69a6fba9a52f5633de40a9bc3702e16d4f1972073c217b"
     },
     "evolution-v4-inference.jsonl": {
-      "recordCount": 138,
-      "sha256": "56d63406963505733170ae22000e973955ca9d0b1d29ec047a90b213e9d3ce70"
+      "recordCount": 357,
+      "sha256": "965df0c528c919ef9e2bf2ca3ee587fde056a60594be9e7b9b126edc1c3e2661"
     },
     "model-assessments.jsonl": {
       "recordCount": 593,

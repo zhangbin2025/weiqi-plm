@@ -42,11 +42,14 @@
     {
       "problemId": "plm-wqbot-011f52264874dafc7cb0f5dbb9f8cb21",
       "verdict": "uncertain",
-      "primaryConcept": "待进一步判定",
+      "primaryConcept": "连接",
       "secondaryConcepts": [],
-      "tags": [],
+      "tags": [
+        "连接"
+      ],
       "evidence": [
-        "The three-move edge sequence B[me]-W[mb]-B[mc] changes local liberty pressure, but the strategic objective (eye destruction, eye making, or a specific throw-in) is not sufficiently established by the supplied short branches alone. No fine-grained tag is assigned rather than guessing."
+        "The three-move edge sequence B[me]-W[mb]-B[mc] changes local liberty pressure, but the strategic objective (eye destruction, eye making, or a specific throw-in) is not sufficiently established by the supplied short branches alone. No fine-grained tag is assigned rather than guessing.",
+        "B[me] is orthogonally adjacent to the existing black stone B[le], extending that black chain along the edge. The strategic purpose beyond this local connection remains uncertain."
       ],
       "variationReview": "Reviewed the supplied correct line and all three moves in order. The source has no incorrect or alternative branch establishing the tactical distinction; retained as teacher-uncertain."
     },
@@ -120,11 +123,15 @@
     {
       "problemId": "plm-wqbot-1281044a1cb754f17e929bf5dd4c720a",
       "verdict": "uncertain",
-      "primaryConcept": "待进一步判定",
+      "primaryConcept": "提子",
       "secondaryConcepts": [],
-      "tags": [],
+      "tags": [
+        "提子",
+        "打吃"
+      ],
       "evidence": [
-        "The supplied five-move line includes a four-stone white capture after B[fa]-W[ia], followed by B[hc] putting a group in atari. The precise intended concept (sacrifice, eye destruction, or a forcing throw-in) cannot be safely distinguished from the supplied short line, so no fine-grained label is assigned."
+        "The supplied five-move line includes a four-stone white capture after B[fa]-W[ia], followed by B[hc] putting a group in atari. The precise intended concept (sacrifice, eye destruction, or a forcing throw-in) cannot be safely distinguished from the supplied short line, so no fine-grained label is assigned.",
+        "The reviewed line contains a four-stone white capture after B[fa]-W[ia], followed by B[hc] putting a group in atari. These local tactical facts are established; the broader strategic purpose remains uncertain."
       ],
       "variationReview": "Reviewed the correct line and the two alternative first moves separately. The alternatives do not provide enough continuation to establish the exact strategic idea."
     },

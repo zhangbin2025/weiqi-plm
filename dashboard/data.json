@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T01:27:51.197Z",
-  "sourceCommit": "183a29faa80bc1e647e44b456ab2233f959da69f",
+  "generatedAt": "2027-01-02T01:45:18.245Z",
+  "sourceCommit": "f47471bb52874171cc01b7bdcac22cf68cbceea7",
   "sourceProblemCount": 205,
   "readableProblemCount": 205,
   "humanSelection": {
@@ -11,7 +11,8 @@
   "teacherReview": {
     "approved": 126,
     "needs_revision": 4,
-    "pending": 75
+    "uncertain": 9,
+    "pending": 66
   },
   "reviewCoverage": {
     "reviewed": 139,
@@ -37,9 +38,10 @@
         "revision": 1,
         "status": "needs_revision",
         "findings": [
-          "主旨棋理：边上手筋（具体棋理待修正变化后复核）",
+          "主旨棋理：靠",
           "The correct branches begin with different edge points (em, cm, dm, fm); the move sequence suggests an edge tesuji, but the complete tactical purpose should not be overclaimed from the source labels alone.",
           "Variation 0003 B[dm]-W[em]-B[fm]-W[cm]-B[dm] repeats B[dm] while the original black stone remains on the point, making the branch illegal.",
+          "B[em] is directly adjacent to W[el] on the edge, establishing a local contact/靠 fact. The overall edge tesuji remains needs_revision because one supplied branch is illegal.",
           "Variations 0001, 0002 and 0004 are distinct supplied branches; variation 0003 is illegal due to repeated occupied point. Keep the whole problem out of approved training until the source branch is corrected or removed."
         ]
       },
@@ -51,6 +53,7 @@
           "主旨棋理：打吃",
           "B[ei] occupies one of the two liberties (di, ei) of the white three-stone group dg-dh-eh, leaving it in atari.",
           "Variation 0002 B[di]-W[ei]-B[fi]-W[ce]-B[di] repeats B[di] at the end while the original stone remains on the board; this is an illegal branch.",
+          "B[ei] occupies one of the two liberties of the white group at dg-dh-eh, leaving it in atari; this local fact is established even though an alternative branch is illegal.",
           "The correct branches 0001 and 0003 support the atari concept, but variation 0002 is illegal. Keep the whole problem needs_revision until the branch is corrected or removed; no verified training tag is released."
         ]
       },
@@ -69,90 +72,99 @@
       {
         "problemId": "plm-wqbot-011f52264874dafc7cb0f5dbb9f8cb21",
         "revision": 1,
-        "status": "pending",
+        "status": "uncertain",
         "findings": [
-          "主旨棋理：待进一步判定",
+          "主旨棋理：连接",
           "The three-move edge sequence B[me]-W[mb]-B[mc] changes local liberty pressure, but the strategic objective (eye destruction, eye making, or a specific throw-in) is not sufficiently established by the supplied short branches alone. No fine-grained tag is assigned rather than guessing.",
+          "B[me] is orthogonally adjacent to the existing black stone B[le], extending that black chain along the edge. The strategic purpose beyond this local connection remains uncertain.",
           "Reviewed the supplied correct line and all three moves in order. The source has no incorrect or alternative branch establishing the tactical distinction; retained as teacher-uncertain."
         ]
       },
       {
         "problemId": "plm-wqbot-1281044a1cb754f17e929bf5dd4c720a",
         "revision": 1,
-        "status": "pending",
+        "status": "uncertain",
         "findings": [
-          "主旨棋理：待进一步判定",
+          "主旨棋理：提子",
           "The supplied five-move line includes a four-stone white capture after B[fa]-W[ia], followed by B[hc] putting a group in atari. The precise intended concept (sacrifice, eye destruction, or a forcing throw-in) cannot be safely distinguished from the supplied short line, so no fine-grained label is assigned.",
+          "The reviewed line contains a four-stone white capture after B[fa]-W[ia], followed by B[hc] putting a group in atari. These local tactical facts are established; the broader strategic purpose remains uncertain.",
           "Reviewed the correct line and the two alternative first moves separately. The alternatives do not provide enough continuation to establish the exact strategic idea."
         ]
       },
       {
         "problemId": "plm-wqbot-01f75df3aabb0fa74abeede3294e05bb",
         "revision": 1,
-        "status": "pending",
+        "status": "uncertain",
         "findings": [
-          "主旨棋理：待进一步判定",
+          "主旨棋理：靠",
           "B[hd] is a local contact/shape move adjacent to one white and one black group, but the supplied one-move line does not establish whether the intended tesuji is a clamp, cut, or connection. No fine-grained tag is assigned by guess.",
+          "B[hd] is a direct contact play adjacent to the white group at W[gd] while remaining adjacent to the existing black group at B[he]. The larger clamp/cut/connection purpose remains unresolved.",
           "Reviewed the correct one-move line and both supplied incorrect branches independently; the short alternatives do not establish the strategic distinction."
         ]
       },
       {
         "problemId": "plm-wqbot-0313c15f476bcc97c4e7440f71555393",
         "revision": 1,
-        "status": "pending",
+        "status": "uncertain",
         "findings": [
-          "主旨棋理：待进一步判定",
+          "主旨棋理：靠",
           "White to play: W[jc]-B[he]-W[jd]. The line changes the edge group's shape and liberties but the supplied alternatives are too short to establish whether the intended result is unconditional life, eye-making, or a ko. No specific life-and-death tag is assigned without that proof.",
+          "W[jc] is directly adjacent to the black stone B[ic], establishing a local contact/靠 fact. The supplied short continuations do not establish the final life/death result.",
           "Reviewed the correct line and both alternative continuations separately. The alternatives do not establish a complete life/death outcome."
         ]
       },
       {
         "problemId": "plm-wqbot-05d876be715b4c039ab97fce61c7e694",
         "revision": 1,
-        "status": "pending",
+        "status": "uncertain",
         "findings": [
-          "主旨棋理：待进一步判定",
+          "主旨棋理：打吃",
           "B[fd] creates an atari threat and W[dd] responds by connecting several white groups, but the final B[gf] does not establish a clear capture or life/death result in the supplied line. The precise intended concept cannot be separated from generic liberty pressure with the available continuation.",
+          "B[fd] creates an atari threat against the adjacent white group; W[dd] responds by connecting white stones. The final life/death result remains unresolved.",
           "Reviewed the correct three-move line and both supplied alternative branches. No specific fine-grained tag is assigned."
         ]
       },
       {
         "problemId": "plm-wqbot-0ceb8eac8910222f8f4fd55019c4c0f4",
         "revision": 1,
-        "status": "pending",
+        "status": "uncertain",
         "findings": [
-          "主旨棋理：待进一步判定",
+          "主旨棋理：打入",
           "B[ib] is a legal invasion/placement in open space with no immediate adjacency to either color, no capture, and no atari. The intended life-and-death purpose (eye destruction, connection preparation, or another strategic invasion) is not established by the one-move line alone.",
+          "B[ib] is played into open space in the local 9x9 position, away from immediate contact, capture, or atari. This is retained only as a candidate 打入 classification; the intended life/death purpose is not established.",
           "Reviewed the correct one-move line and the long failed branch independently. The failed line does not establish a sufficiently clear concept label."
         ]
       },
       {
         "problemId": "plm-wqbot-199f637fd0529c57efd9b6f84031521f",
         "revision": 1,
-        "status": "pending",
+        "status": "uncertain",
         "findings": [
-          "主旨棋理：待进一步判定",
+          "主旨棋理：连接",
           "The one-move 19x19 endgame play B[kb] joins/extends nearby black stones and changes local sente, but the SGF supplies no continuation or territory comparison to distinguish connection, a specific endgame tesuji, or a ko threat. No fine-grained tag is assigned without that evidence.",
+          "B[kb] is orthogonally adjacent to B[ka], extending the existing black edge chain. The one-move record does not establish the larger endgame purpose.",
           "Only one correct move is supplied. The local shape is reviewed, but the strategic endgame purpose remains uncertain."
         ]
       },
       {
         "problemId": "plm-wqbot-0326b1c8ba395dfe21d610f9eac529ee",
         "revision": 1,
-        "status": "pending",
+        "status": "uncertain",
         "findings": [
-          "主旨棋理：待进一步判定",
+          "主旨棋理：连接",
           "The supplied sequence B[fc]-W[ea]-B[fa]-W[da]-B[ec] creates changing local liberties, but the final move does not establish a capture or unconditional life/death result. The exact intended concept cannot be safely distinguished from general shape and liberty pressure.",
+          "B[fc] connects the pre-existing black stones at B[ec] and B[fd] by occupying their shared orthogonal bridge point. The broader tactical objective remains uncertain.",
           "Reviewed the complete correct sequence and the failed alternative B[ec]-W[fc]. No unsupported fine-grained label is added."
         ]
       },
       {
         "problemId": "plm-wqbot-1156fb9c6230a930d8436869f3ca1c9d",
         "revision": 1,
-        "status": "pending",
+        "status": "uncertain",
         "findings": [
-          "主旨棋理：待进一步判定",
+          "主旨棋理：靠",
           "White to play W[ba] on the 19x19 edge position. The move is a legal local extension with two liberties, but the SGF has no continuation to prove whether the purpose is eye-making, a connection, or an endgame threat. No fine-grained tag is assigned from the single move alone.",
+          "W[ba] is directly adjacent to the black stone B[bb] on the edge, establishing a local contact/靠 pattern. The broader strategic purpose remains uncertain.",
           "Reviewed the correct one-move line and all thirteen supplied alternatives independently. The alternatives are short local replies but do not establish the final life/death or territory result."
         ]
       }
@@ -231,9 +243,9 @@
       "靠"
     ],
     "datasetSha256": "729c56c835c8113c858038e9f46dcd267fc7b79488ab5bbe67812c937d825da8",
-    "trainedAt": "2027-01-02T01:27:49.052Z",
+    "trainedAt": "2027-01-02T01:45:14.591Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T01:27:49.437Z",
+    "evaluatedAt": "2027-01-02T01:45:14.970Z",
     "devProblemCount": 24,
     "challengeProblemCount": 25
   },
@@ -2068,9 +2080,9 @@
       },
       "modelStats": {
         "plm-concepts-729c56c835c8": {
-          "good": 14,
+          "good": 0,
           "bad": 8,
-          "unassessed": 35,
+          "unassessed": 49,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -2086,7 +2098,7 @@
               "revision": 1,
               "title": "#76159",
               "difficulty": "15K+",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -2110,7 +2122,7 @@
               "revision": 1,
               "title": "#44420",
               "difficulty": "15K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -2230,7 +2242,7 @@
               "revision": 1,
               "title": "#55489",
               "difficulty": "14K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -2262,7 +2274,7 @@
               "revision": 1,
               "title": "#83247",
               "difficulty": "13K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -2270,7 +2282,7 @@
               "revision": 1,
               "title": "#95103",
               "difficulty": "13K+",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -2302,7 +2314,7 @@
               "revision": 1,
               "title": "#97323",
               "difficulty": "11K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -2310,7 +2322,7 @@
               "revision": 1,
               "title": "#81796",
               "difficulty": "11K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -2318,7 +2330,7 @@
               "revision": 1,
               "title": "#58420",
               "difficulty": "11K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -2326,7 +2338,7 @@
               "revision": 1,
               "title": "#22846",
               "difficulty": "11K+",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -2358,7 +2370,7 @@
               "revision": 1,
               "title": "#25564",
               "difficulty": "11K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -2382,7 +2394,7 @@
               "revision": 1,
               "title": "#79231",
               "difficulty": "12K+",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -2390,7 +2402,7 @@
               "revision": 1,
               "title": "#95344",
               "difficulty": "12K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -2470,7 +2482,7 @@
               "revision": 1,
               "title": "#42548",
               "difficulty": "12K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -2518,7 +2530,7 @@
               "revision": 1,
               "title": "#80115",
               "difficulty": "12K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -3004,9 +3016,9 @@
       },
       "modelStats": {
         "plm-concepts-729c56c835c8": {
-          "good": 1,
+          "good": 0,
           "bad": 6,
-          "unassessed": 8,
+          "unassessed": 9,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -3054,7 +3066,7 @@
               "revision": 1,
               "title": "#95103",
               "difficulty": "13K+",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -4215,9 +4227,9 @@
       },
       "modelStats": {
         "plm-concepts-729c56c835c8": {
-          "good": 5,
+          "good": 0,
           "bad": 21,
-          "unassessed": 30,
+          "unassessed": 35,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -4249,7 +4261,7 @@
               "revision": 1,
               "title": "#53075",
               "difficulty": "15K+",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -4281,7 +4293,7 @@
               "revision": 1,
               "title": "#51472",
               "difficulty": "15K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -4321,7 +4333,7 @@
               "revision": 1,
               "title": "#47412",
               "difficulty": "15K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -4385,7 +4397,7 @@
               "revision": 1,
               "title": "#56192",
               "difficulty": "15K+",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -4393,7 +4405,7 @@
               "revision": 1,
               "title": "#45740",
               "difficulty": "15K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -5118,9 +5130,9 @@
       },
       "modelStats": {
         "plm-concepts-729c56c835c8": {
-          "good": 1,
+          "good": 0,
           "bad": 7,
-          "unassessed": 18,
+          "unassessed": 19,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -5184,7 +5196,7 @@
               "revision": 1,
               "title": "#2315",
               "difficulty": "15K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -5966,9 +5978,9 @@
       },
       "modelStats": {
         "plm-concepts-729c56c835c8": {
-          "good": 9,
+          "good": 0,
           "bad": 8,
-          "unassessed": 14,
+          "unassessed": 23,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -6008,7 +6020,7 @@
               "revision": 1,
               "title": "#51472",
               "difficulty": "15K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -6024,7 +6036,7 @@
               "revision": 1,
               "title": "#47412",
               "difficulty": "15K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -6088,7 +6100,7 @@
               "revision": 1,
               "title": "#90869",
               "difficulty": "14K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -6160,7 +6172,7 @@
               "revision": 1,
               "title": "#57063",
               "difficulty": "14K+",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -6168,7 +6180,7 @@
               "revision": 1,
               "title": "#60827",
               "difficulty": "13K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -6176,7 +6188,7 @@
               "revision": 1,
               "title": "#48871",
               "difficulty": "12K+",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -6192,7 +6204,7 @@
               "revision": 1,
               "title": "#72627",
               "difficulty": "12K+",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -6200,7 +6212,7 @@
               "revision": 1,
               "title": "#65717",
               "difficulty": "11K+",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -6208,7 +6220,7 @@
               "revision": 1,
               "title": "#6383",
               "difficulty": "11K",
-              "status": "good",
+              "status": "unassessed",
               "assessedAt": "2027-01-02T01:06:00.000Z"
             },
             {
@@ -10062,9 +10074,9 @@
           },
           "modelStats": {
             "plm-concepts-729c56c835c8": {
-              "good": 10,
+              "good": 0,
               "bad": 3,
-              "unassessed": 0,
+              "unassessed": 10,
               "masteryStatus": "bad",
               "problems": [
                 {
@@ -10072,7 +10084,7 @@
                   "revision": 1,
                   "title": "#44420",
                   "difficulty": "15K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10088,7 +10100,7 @@
                   "revision": 1,
                   "title": "#55489",
                   "difficulty": "14K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10096,7 +10108,7 @@
                   "revision": 1,
                   "title": "#83247",
                   "difficulty": "13K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10104,7 +10116,7 @@
                   "revision": 1,
                   "title": "#95103",
                   "difficulty": "13K+",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10120,7 +10132,7 @@
                   "revision": 1,
                   "title": "#58420",
                   "difficulty": "11K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10128,7 +10140,7 @@
                   "revision": 1,
                   "title": "#22846",
                   "difficulty": "11K+",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10136,7 +10148,7 @@
                   "revision": 1,
                   "title": "#25564",
                   "difficulty": "11K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10144,7 +10156,7 @@
                   "revision": 1,
                   "title": "#79231",
                   "difficulty": "12K+",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10160,7 +10172,7 @@
                   "revision": 1,
                   "title": "#42548",
                   "difficulty": "12K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10168,7 +10180,7 @@
                   "revision": 1,
                   "title": "#80115",
                   "difficulty": "12K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 }
               ]
@@ -10330,9 +10342,9 @@
           },
           "modelStats": {
             "plm-concepts-729c56c835c8": {
-              "good": 1,
+              "good": 0,
               "bad": 5,
-              "unassessed": 0,
+              "unassessed": 1,
               "masteryStatus": "bad",
               "problems": [
                 {
@@ -10348,7 +10360,7 @@
                   "revision": 1,
                   "title": "#95103",
                   "difficulty": "13K+",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10675,9 +10687,9 @@
           },
           "modelStats": {
             "plm-concepts-729c56c835c8": {
-              "good": 4,
+              "good": 0,
               "bad": 10,
-              "unassessed": 0,
+              "unassessed": 4,
               "masteryStatus": "bad",
               "problems": [
                 {
@@ -10693,7 +10705,7 @@
                   "revision": 1,
                   "title": "#53075",
                   "difficulty": "15K+",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10709,7 +10721,7 @@
                   "revision": 1,
                   "title": "#47412",
                   "difficulty": "15K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10717,7 +10729,7 @@
                   "revision": 1,
                   "title": "#56192",
                   "difficulty": "15K+",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10725,7 +10737,7 @@
                   "revision": 1,
                   "title": "#45740",
                   "difficulty": "15K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10848,9 +10860,9 @@
           },
           "modelStats": {
             "plm-concepts-729c56c835c8": {
-              "good": 1,
+              "good": 0,
               "bad": 2,
-              "unassessed": 0,
+              "unassessed": 1,
               "masteryStatus": "bad",
               "problems": [
                 {
@@ -10866,7 +10878,7 @@
                   "revision": 1,
                   "title": "#2315",
                   "difficulty": "15K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -10976,9 +10988,9 @@
           },
           "modelStats": {
             "plm-concepts-729c56c835c8": {
-              "good": 4,
+              "good": 0,
               "bad": 2,
-              "unassessed": 0,
+              "unassessed": 4,
               "masteryStatus": "bad",
               "problems": [
                 {
@@ -10994,7 +11006,7 @@
                   "revision": 1,
                   "title": "#47412",
                   "difficulty": "15K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -11002,7 +11014,7 @@
                   "revision": 1,
                   "title": "#90869",
                   "difficulty": "14K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -11018,7 +11030,7 @@
                   "revision": 1,
                   "title": "#57063",
                   "difficulty": "14K+",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -11026,7 +11038,7 @@
                   "revision": 1,
                   "title": "#48871",
                   "difficulty": "12K+",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 }
               ]
@@ -11404,9 +11416,9 @@
           },
           "modelStats": {
             "plm-concepts-729c56c835c8": {
-              "good": 4,
+              "good": 0,
               "bad": 5,
-              "unassessed": 0,
+              "unassessed": 4,
               "masteryStatus": "bad",
               "problems": [
                 {
@@ -11414,7 +11426,7 @@
                   "revision": 1,
                   "title": "#76159",
                   "difficulty": "15K+",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -11462,7 +11474,7 @@
                   "revision": 1,
                   "title": "#97323",
                   "difficulty": "11K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -11470,7 +11482,7 @@
                   "revision": 1,
                   "title": "#81796",
                   "difficulty": "11K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -11478,7 +11490,7 @@
                   "revision": 1,
                   "title": "#95344",
                   "difficulty": "12K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 }
               ]
@@ -11897,9 +11909,9 @@
           },
           "modelStats": {
             "plm-concepts-729c56c835c8": {
-              "good": 1,
+              "good": 0,
               "bad": 11,
-              "unassessed": 0,
+              "unassessed": 1,
               "masteryStatus": "bad",
               "problems": [
                 {
@@ -11923,7 +11935,7 @@
                   "revision": 1,
                   "title": "#51472",
                   "difficulty": "15K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -12335,9 +12347,9 @@
           },
           "modelStats": {
             "plm-concepts-729c56c835c8": {
-              "good": 5,
+              "good": 0,
               "bad": 6,
-              "unassessed": 0,
+              "unassessed": 5,
               "masteryStatus": "bad",
               "problems": [
                 {
@@ -12345,7 +12357,7 @@
                   "revision": 1,
                   "title": "#51472",
                   "difficulty": "15K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -12401,7 +12413,7 @@
                   "revision": 1,
                   "title": "#60827",
                   "difficulty": "13K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -12409,7 +12421,7 @@
                   "revision": 1,
                   "title": "#72627",
                   "difficulty": "12K+",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -12417,7 +12429,7 @@
                   "revision": 1,
                   "title": "#65717",
                   "difficulty": "11K+",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 },
                 {
@@ -12425,7 +12437,7 @@
                   "revision": 1,
                   "title": "#6383",
                   "difficulty": "11K",
-                  "status": "good",
+                  "status": "unassessed",
                   "assessedAt": "2027-01-02T01:06:00.000Z"
                 }
               ]

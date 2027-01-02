@@ -10,7 +10,7 @@ export interface TrainingSample {
     difficultyKyu: number;
     designGoal: string;
     /** Every supplied branch is retained as a separate replayable line. */
-    variations: Array<{ id: string; purpose: string; moves: string[] }>;
+    variations: Array<{ id: string; moves: string[] }>;
   };
   target: {
     concept: string;

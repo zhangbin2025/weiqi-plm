@@ -1,9 +1,18 @@
 import { getHumanReviewStatus, type ProblemRecord } from "../problems/types.js";
 import type { TrainingSample } from "./types.js";
 
+function validationAllowsTraining(problem: ProblemRecord): boolean {
+  return problem.validation.status === "passed"
+    || (problem.validation.status === "pending"
+      && problem.validation.checks.length > 0
+      && problem.validation.checks.every((check) =>
+        check.status === "passed" || (check.status === "pending" && check.id.startsWith("tag:")),
+      ));
+}
+
 export function extractTrainingSamples(problem: ProblemRecord): TrainingSample[] {
   if (getHumanReviewStatus(problem) !== "retained") return [];
-  if (problem.validation.status !== "passed" || problem.teacherReview.status !== "approved") {
+  if (!validationAllowsTraining(problem) || problem.teacherReview.status !== "approved") {
     return [];
   }
 

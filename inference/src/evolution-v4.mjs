@@ -1604,7 +1604,7 @@ export function createExplainerV4({ assetBaseUrl = '', maxTokens: _unused = 0 } 
       );
       if (manifest.schemaVersion !== '4.0.0'
         || !['weiqi-explainer-v4-purpose', 'weiqi-plm-v4-purpose'].includes(manifest.modelId)
-        || !/^rule-conditioned-(?:(?:attention-|branch-consistent-)?sequence-purpose-classifier|bidirectional-gru-purpose-classifier)$/.test(manifest.modelType || '')
+        || !/^rule-conditioned-(?:(?:attention-|branch-consistent-|branch-outcome-)?sequence-purpose-classifier|bidirectional-gru-purpose-classifier)$/.test(manifest.modelType || '')
         || !featureContractSupported
         || manifest.runtime !== 'onnxruntime-web'
         || (manifest.inputFeatureNames !== undefined && (!Array.isArray(manifest.inputFeatureNames)

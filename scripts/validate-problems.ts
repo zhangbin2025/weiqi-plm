@@ -60,7 +60,8 @@ for (const item of index.problems) {
     const original = await readFile(item.path, "utf8");
     const problem = JSON.parse(original) as ProblemRecord;
     if (problem.problemId !== item.problemId || problem.revision !== item.revision) throw new Error("index identity mismatch");
-    if (problem.source?.provider === "weiqi-bot-builtin-library" && problem.humanReview.events.length === 0) {
+    if (problem.source?.provider === "weiqi-bot-builtin-library" && problem.humanReview.events.length === 0
+        && item.humanReviewDecision === "retained") {
       problem.humanReview = { events: [{ decision: "retained", decidedAt: problem.source.importedAt, reason: "用户在 PLM 中明确收录来源题目。" }] };
     }
     const result = processProblemForBatch(problem);

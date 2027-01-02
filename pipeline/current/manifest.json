@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "f47471bb52874171cc01b7bdcac22cf68cbceea7",
+  "workflowRunId": "53231212863",
+  "modelVersion": "plm-concepts-729c56c835c8",
+  "sourceProblemCount": 205,
+  "reviewedProblemCount": 139,
+  "artifacts": {
+    "teacher-reviews.jsonl": {
+      "recordCount": 139,
+      "sha256": "d269f90ad60c509088920762a752277b56f7d104265798aa6e762e0b72f8c9fb"
+    },
+    "concept-tags.jsonl": {
+      "recordCount": 263,
+      "sha256": "7076bbc4adaa21f4902d6bd530c850d187434f4f5634f53a60f1a8805b5fc3d8"
+    },
+    "training-samples.jsonl": {
+      "recordCount": 238,
+      "sha256": "2e33cb3fba2ba0ecf84a1288ae00f27202edd2b692e7380a5c9a7ec06ac11f8b"
+    },
+    "rule-checks.jsonl": {
+      "recordCount": 1385,
+      "sha256": "9ed826910dea0987978815ea4c65ac618ba20aa4c0bc75822a3e5c992da56b2a"
+    },
+    "model-inference.jsonl": {
+      "recordCount": 49,
+      "sha256": "1519756e5dc12c5649b7de57224b0355ba8a4e18c5b1e8b3baf647d26b90522e"
+    },
+    "model-assessments.jsonl": {
+      "recordCount": 100,
+      "sha256": "11bea93e826d7f23182a4cb32166a0882d04bd042c70095fd094d6ab6628117e"
+    }
+  }
+}

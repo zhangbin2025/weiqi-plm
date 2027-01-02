@@ -22,6 +22,7 @@ from training.v4_purpose_model import (
 )
 
 SPLITS = ("train", "dev", "challenge")
+TRAINING_ALGORITHM_VERSION = "plm-v4-purpose-partial-role-v2-dev-calibrated"
 
 
 def read_rows(directory: Path):
@@ -330,7 +331,7 @@ def calibrate_thresholds(dev_predictions, concepts):
     }
 
 
-def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_sha: str, thresholds):
+def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_sha: str, model_version: str, thresholds):
     import onnx
     import onnxruntime as ort
 
@@ -367,7 +368,8 @@ def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_
     manifest = {
         "schemaVersion": "4.0.0",
         "modelId": "weiqi-plm-v4-purpose",
-        "version": "plm-v4-purpose-" + dataset_sha[:12],
+        "version": model_version,
+        "trainingAlgorithmVersion": TRAINING_ALGORITHM_VERSION,
         "modelType": "rule-conditioned-bidirectional-gru-purpose-classifier",
         "sourceRepository": "zhangbin2025/weiqi-evolution",
         "architecture": "GoPurposeUnderstandingV4",
@@ -411,6 +413,23 @@ def main():
     for split in SPLITS:
         digest.update((args.dataset_dir / f"{split}.jsonl").read_bytes())
     dataset_sha = digest.hexdigest()
+    model_config = {
+        "trainingAlgorithmVersion": TRAINING_ALGORITHM_VERSION,
+        "seed": args.seed,
+        "epochs": args.epochs,
+        "patience": args.patience,
+        "hidden": 32,
+        "dropout": 0.25,
+        "learningRate": 0.003,
+        "weightDecay": 0.01,
+        "batchSize": 8,
+    }
+    model_config_sha = hashlib.sha256(
+        json.dumps(model_config, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    model_version = "plm-v4-purpose-" + hashlib.sha256(
+        (dataset_sha + ":" + model_config_sha).encode()
+    ).hexdigest()[:12]
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
@@ -496,7 +515,9 @@ def main():
         if score > best_score:
             best_score, best_epoch, stale = score, epoch, 0
             torch.save({
-                "modelVersion": "plm-v4-purpose-" + dataset_sha[:12],
+                "modelVersion": model_version,
+                "trainingAlgorithmVersion": TRAINING_ALGORITHM_VERSION,
+                "modelConfig": model_config,
                 "modelState": model.state_dict(),
                 "conceptNames": concepts,
                 "roleNames": list(PURPOSE_ROLE_NAMES),
@@ -530,10 +551,14 @@ def main():
         presence_threshold=thresholds["conceptPresence"],
     )
     checkpoint_sha = hashlib.sha256(checkpoint_path.read_bytes()).hexdigest()
-    manifest = export_onnx(model, concepts, output_dir, dataset_sha, checkpoint_sha, thresholds)
+    manifest = export_onnx(
+        model, concepts, output_dir, dataset_sha, checkpoint_sha, model_version, thresholds,
+    )
     report = {
         "schemaVersion": 1,
         "qualification": "experimental-plm-v4-purpose-model",
+        "trainingAlgorithmVersion": TRAINING_ALGORITHM_VERSION,
+        "modelConfig": model_config,
         "architecture": "weiqi-evolution GoPurposeUnderstandingV4 bidirectional GRU + attention",
         "preprocessingVersion": "counterfactual-rule-features-v5",
         "featureCount": INPUT_FEATURE_COUNT,

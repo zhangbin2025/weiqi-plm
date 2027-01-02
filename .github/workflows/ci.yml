@@ -70,7 +70,7 @@ jobs:
             git commit -m "chore: persist PLM concept model predictions"
             for attempt in 1 2 3 4 5; do
               git fetch origin main
-              git rebase origin/main
+              git rebase -X theirs origin/main
               if git push; then
                 break
               fi
@@ -90,7 +90,18 @@ jobs:
           git add pipeline/current pipeline/runs
           if ! git diff --cached --quiet; then
             git commit -m "chore: persist PLM pipeline stage records"
-            git push || (git pull --rebase origin main && git push)
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase -X theirs origin/main
+              if git push; then
+                break
+              fi
+              if [ "$attempt" -eq 5 ]; then
+                echo "Could not persist pipeline stage records after five retries."
+                exit 1
+              fi
+              sleep $((attempt * 2))
+            done
           fi
       - name: Run weiqi-evolution V4 comparison only
         run: npm run compare:evolution-v4
@@ -107,7 +118,7 @@ jobs:
             git commit -m "chore: persist PLM and V4 inference records"
             for attempt in 1 2 3 4 5; do
               git fetch origin main
-              git rebase origin/main
+              git rebase -X theirs origin/main
               if git push; then
                 break
               fi
@@ -150,7 +161,7 @@ jobs:
             git commit -m "chore: update live dashboard data"
             for attempt in 1 2 3 4 5; do
               git fetch origin main
-              git rebase origin/main
+              git rebase -X theirs origin/main
               if git push; then
                 break
               fi

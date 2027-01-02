@@ -93,9 +93,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add models/plm-v4-purpose/current
+          git add models/plm-v4-purpose/current models/plm-concepts/current
           if ! git diff --cached --quiet; then
-            git commit -m "chore: persist PLM V4 purpose model and challenge predictions"
+            git commit -m "chore: persist PLM V4 purpose and concept models"
             for attempt in 1 2 3 4 5; do
               git fetch origin main
               git rebase -X theirs origin/main

@@ -3,7 +3,7 @@
   "reviewId": "chatgpt-plm-model-assessment-e2c84a33f087-2027-01-02-01",
   "reviewer": "ChatGPT",
   "modelVersion": "plm-concepts-e2c84a33f087",
-  "assessedAt": "2027-01-02T02:00:00.000Z",
+  "assessedAt": "2027-01-02T01:55:31.502Z",
   "workflow": "Independent dev/challenge review of every teacher-verified tag. Label hits without model-generated Go-theory reasoning remain unassessed; missed in-vocabulary teacher tags are bad; out-of-vocabulary tags remain unassessed.",
   "problems": [
     {

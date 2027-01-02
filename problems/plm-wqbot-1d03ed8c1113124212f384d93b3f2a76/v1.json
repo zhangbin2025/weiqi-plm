@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K"
+    "source_rank_13K",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#78384。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ec]AW[fc]AW[hc]AB[dd]AB[ed]AW[fd]AW[ee]AB[fe]AW[ge]AW[he]AW[bf]AB[ff]AW[cg]AW[dg]AB[fg]AB[hg](;C[正解图];B[df];W[ef];B[eg])(;C[正解图];B[df];W[de];B[ce]))",
@@ -66,15 +67,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "1 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:20:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "In the correct line B[df]-W[ef]-B[eg], the final B[eg] leaves the connected white group at ee/ef with exactly one liberty at de.",
+      "Reviewed both supplied correct continuations B[df]-W[ef]-B[eg] and B[df]-W[de]-B[ce]. In the main line, B[eg] creates the atari on the white group at ee/ef; the alternative branch creates a separate atari at ce. Neither branch is treated as proof of a capture."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "eg"
+        ],
+        "evidence": "After B[eg], the connected white group at ee/ef has only one liberty at de."
+      }
+    ]
   },
   "humanReview": {
     "events": []

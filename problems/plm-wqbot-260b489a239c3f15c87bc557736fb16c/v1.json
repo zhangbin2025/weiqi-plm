@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K"
+    "source_rank_13K",
+    "弃子",
+    "打吃",
+    "提子"
   ],
   "designGoal": "来源题型：死活；原题：#66675。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ba]AW[ca]AW[da]AB[ea]AB[bb]AW[cb]AW[eb]AW[fb]AW[gb]AB[hb]AW[ib]AB[bc]AW[cc]AB[ec]AB[fc]AB[gc]AW[hc]AB[bd]AW[cd]AB[dd]AB[ed]AW[hd]AB[be]AB[ce]AW[de]AW[ee]AW[fe]AW[he](;C[正解图];B[db];W[fa];B[dc];W[ea];B[ga])(;C[正解图];B[db];W[fa];B[dc];W[ha];B[ea])(;C[正解图];B[db];W[dc];B[db])(;C[失败图];B[dc];W[db];B[ha];W[gd]))",
@@ -101,15 +104,86 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:弃子",
+        "status": "passed",
+        "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure,connection,capture] at [2,4]"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "5 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "21 stones captured by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:20:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：弃子",
+      "次要棋理/效果：打吃、提子",
+      "In the correct line B[db]-W[fa]-B[dc]-W[ea]-B[ga], the first black move creates an atari on the large white group around ca/cb/cc/cd/da while the black stone at db is sacrificed; Black later captures ten white stones with B[ga].",
+      "Reviewed all three supplied correct continuations and the failed B[dc]-W[db]-B[ha]-W[gd] branch. In the main line, B[db] offers a black stone while putting the white group in atari; W[fa] captures one black stone, B[dc] renews the atari, and B[ga] captures ten white stones. The alternate correct line also ends in a large capture; the failed branch does not."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "弃子",
+      "打吃",
+      "提子"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "弃子",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          1
+        ],
+        "points": [
+          "db"
+        ],
+        "evidence": "B[db] is offered and captured by W[fa] while the white group is put in atari.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "dc"
+        ],
+        "evidence": "B[db] and B[dc] successively leave the large white group with one liberty.",
+        "opponentResponseMoveIndices": [
+          1,
+          3
+        ]
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          4
+        ],
+        "points": [
+          "ga"
+        ],
+        "evidence": "B[ga] captures ten white stones after W[ea]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

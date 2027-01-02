@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_对杀",
-    "source_rank_14K+"
+    "source_rank_14K+",
+    "打吃"
   ],
   "designGoal": "来源题型：对杀；原题：#82682。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ha]AW[db]AB[gb]AW[hb]AW[ib]AW[ec]AB[fc]AB[gc]AW[hc]AW[dd]AB[fd]AW[gd]AW[hd]AW[id]AW[ee]AW[fe]AB[ge]AB[he]AW[ie]AB[gf]AB[if]AB[hg](;C[正解图];B[ga];W[ed];B[ia])(;C[失败图];B[ia];W[ga]))",
@@ -65,15 +66,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "1 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:20:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "In the correct line B[ga]-W[ed]-B[ia], the final B[ia] leaves the connected white group around gd/hb/hc/hd/ib/id/ie with exactly one liberty at ic.",
+      "Reviewed the correct three-move line and the failed alternative B[ia]-W[ga]. The correct continuation at ia puts the large connected white group in atari; the failed branch allows White to capture two black stones at ga. No capture is claimed in the correct line because it ends at the atari."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "ia"
+        ],
+        "evidence": "After B[ia], the connected white group has only one liberty at ic."
+      }
+    ]
   },
   "humanReview": {
     "events": []

@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "打吃",
+    "提子"
   ],
   "designGoal": "来源题型：死活；原题：#98526。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[be]AW[bf]AB[cf]AB[df]AB[bg]AW[cg]AW[dg]AB[eg]AB[fg]AW[bh]AW[eh]AB[fh]AW[di]AW[ei]AW[fi]AB[gi](;C[正解图];B[ci];W[dh];B[ch])(;C[正解图];B[ch];W[ag];B[ci]))",
@@ -66,15 +68,62 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "3 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "14 stones captured by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:20:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：提子",
+      "In B[ci]-W[dh]-B[ch], B[ci] puts the white group at di/eh/ei/fi into atari with sole liberty dh; after W[dh], B[ch] captures seven white stones.",
+      "Reviewed both supplied correct lines B[ci]-W[dh]-B[ch] and B[ch]-W[ag]-B[ci]. The main line shows the atari at ci followed by a seven-stone capture at ch; the alternative line is a separate valid sequence and is not merged into the main variation."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "提子"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ci"
+        ],
+        "evidence": "B[ci] leaves the connected white group at di/eh/ei/fi with only one liberty at dh.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "ch"
+        ],
+        "evidence": "B[ch] captures seven white stones after W[dh]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

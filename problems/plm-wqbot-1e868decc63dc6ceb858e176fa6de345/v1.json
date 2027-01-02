@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K"
+    "source_rank_13K",
+    "打吃",
+    "弃子"
   ],
   "designGoal": "来源题型：死活；原题：#91358。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cb]AW[bc]AB[cc]AB[dc]AB[ec]AB[fc]AB[gc]AW[bd]AB[cd]AW[dd]AW[ed]AW[fd]AW[gd]AB[hd]AW[be]AW[ce]AB[de]AW[ge]AB[he]AW[bf]AB[cf]AW[df]AW[ef]AW[ff]AW[gf]AB[hf]AW[bg]AB[cg]AB[dg]AB[eg]AB[fg]AB[gg]AW[ch](;C[正解图];B[ee];W[fe];B[de])(;C[失败图];B[fe];W[ee]))",
@@ -65,15 +67,63 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "3 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:弃子",
+        "status": "passed",
+        "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 2 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:20:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：弃子",
+      "In B[ee]-W[fe]-B[de], B[ee] puts the large connected white group in atari at fe while the black stones at de/ee are offered and captured by W[fe]. B[de] then re-establishes the atari with the white group's only liberty at ee.",
+      "Reviewed the correct line and failed alternative B[fe]-W[ee]. The correct sequence is a sacrifice-and-atari continuation: White captures the offered black stones at de/ee, but B[de] again leaves the large white group with one liberty. The continuation ends before any final capture, so no提子 tag is assigned to Black's line."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "弃子"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "B[ee] and then B[de] each leave the large white group with one liberty, first at fe and then at ee.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "弃子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "The black stones at de/ee are offered and are captured by W[fe], while Black preserves the atari threat."
+      }
+    ]
   },
   "humanReview": {
     "events": []

@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K"
+    "source_rank_13K",
+    "倒脱靴",
+    "弃子",
+    "提子"
   ],
   "designGoal": "来源题型：死活；原题：#91243。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ba]AB[ca]AB[ga]AW[bb]AB[cb]AB[db]AB[fb]AB[gb]AW[hb]AW[bc]AW[cc]AW[dc]AB[ec]AW[fc]AW[gc]AW[hc]AW[dd]AB[ed]AW[fd]AW[ee](;C[正解图];B[ea];W[eb];B[ec])(;C[变化图];B[ea];W[eb];B[ec];W[ed];B[eb])(;C[失败图];B[eb];W[ea]))",
@@ -50,7 +53,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -81,15 +84,82 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:倒脱靴",
+        "status": "failed",
+        "evidence": "0 answer sequences sacrifice a stone and immediately recapture a larger group"
+      },
+      {
+        "id": "tag:弃子",
+        "status": "pending",
+        "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "3 stones captured by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:20:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：倒脱靴",
+      "次要棋理/效果：弃子、提子",
+      "In B[ea]-W[eb]-B[ec], White captures two black stones at ec/ed after the throw-in, then Black immediately recaptures the white stone at eb with B[ec].",
+      "Reviewed the correct line and the longer alternative B[ea]-W[eb]-B[ec]-W[ed]-B[eb]. The first three moves show the snapback/倒脱靴 pattern: White takes the offered two-stone group, and Black recaptures the capturing white stone at the vacated point. The failed B[eb]-W[ea] branch does not reproduce this sequence."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "倒脱靴",
+      "弃子",
+      "提子"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "倒脱靴",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          1,
+          2
+        ],
+        "points": [
+          "ec"
+        ],
+        "evidence": "W[eb] captures the two black stones at ec/ed; B[ec] immediately recaptures the white stone at eb.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "弃子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ea"
+        ],
+        "evidence": "B[ea] is the throw-in that induces W[eb] to take the two black stones."
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "ec"
+        ],
+        "evidence": "B[ec] captures the white stone at eb."
+      }
+    ]
   },
   "humanReview": {
     "events": []

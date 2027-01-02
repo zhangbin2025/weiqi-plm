@@ -7,7 +7,11 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K+"
+    "source_rank_12K+",
+    "提子",
+    "靠",
+    "延伸",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#86456。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ea]AW[fa]AW[ha]AB[eb]AW[fb]AB[ib]AB[ec]AW[fc]AW[gc]AW[hc]AW[ic]AB[ed]AB[fd]AB[gd]AB[hd]AB[id](;C[正解图];B[hb];W[gb];B[ga])(;C[失败图];B[gb];W[hb])(;C[失败图];B[ga];W[hb]))",
@@ -78,15 +82,104 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "14 stones captured by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "3 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:20:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：提子",
+      "次要棋理/效果：靠、延伸、紧气",
+      "B[hb] extends the black group at ib and contacts W[ha]. After W[gb], B[ga] captures seven white stones; the supplied failed alternatives do not achieve the same capture.",
+      "Reviewed the correct line B[hb]-W[gb]-B[ga] and both failed alternatives B[gb]-W[hb] and B[ga]-W[hb]. B[hb] is a contact/extension move; W[gb] leaves the white group with one liberty at ga; B[ga] then captures seven white stones."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "提子",
+      "靠",
+      "延伸",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hb"
+        ],
+        "evidence": "B[hb] is orthogonally adjacent to the white stone at ha.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hb"
+        ],
+        "evidence": "B[hb] extends the existing black group at ib.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hb"
+        ],
+        "evidence": "B[hb] reduces liberties of the adjacent white group at ha.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "提子",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "ga"
+        ],
+        "evidence": "B[ga] captures the seven white stones after W[gb]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

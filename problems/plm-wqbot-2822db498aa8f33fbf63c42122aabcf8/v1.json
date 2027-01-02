@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K"
+    "source_rank_13K",
+    "双打",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#74178。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[bb]AW[eb]AW[fb]AB[gb]AW[bc]AB[cc]AB[dc]AW[ec]AB[fc]AB[hc]AW[cd]AW[ed]AB[fd]AW[be]AB[ce]AW[de]AB[fe]AB[cf]AB[df]AB[ef](;C[正解图];B[dd]))",
@@ -48,15 +50,59 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:双打",
+        "status": "passed",
+        "evidence": "1 answer moves put at least two distinct enemy groups in atari simultaneously"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "2 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:20:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：双打",
+      "次要棋理/效果：打吃",
+      "B[dd] simultaneously leaves the separate white stones at cd and de with one liberty each.",
+      "Reviewed the only supplied correct move. B[dd] attacks two separate white groups at once; no opponent reply is supplied, so no capture is inferred."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "双打",
+      "打吃"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "双打",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "dd"
+        ],
+        "evidence": "B[dd] leaves both separate white stones at cd and de with exactly one liberty each."
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "dd"
+        ],
+        "evidence": "Both adjacent white groups are placed in atari by B[dd]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

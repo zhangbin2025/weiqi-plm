@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_10K"
+    "source_rank_10K",
+    "打吃"
   ],
   "designGoal": "来源题型：棋理；原题：#62863。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[da]AW[ea]AB[ha]AB[db]AW[eb]AB[gb]AW[hb]AB[ib]AB[dc]AW[ec]AW[fc]AW[gc]AW[hc]AW[ic]AB[dd]AB[ed]AB[fd]AB[gd]AB[hd]AB[id](;C[正解图];B[fa])(;C[失败图];B[fb];W[ia]))",
@@ -61,15 +62,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "1 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:20:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "B[fa] leaves the large connected white group around ea/eb/ec/fc/gc/hb/hc/ic with exactly one liberty at fb. The failed B[fb]-W[ia] line does not achieve the same result.",
+      "Reviewed the correct one-move solution B[fa] and the failed alternative B[fb]-W[ia]. The correct move creates an immediate atari on the large white group; the failed alternative allows White to capture a black stone at ia."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fa"
+        ],
+        "evidence": "After B[fa], the connected white group has only one liberty at fb."
+      }
+    ]
   },
   "humanReview": {
     "events": []

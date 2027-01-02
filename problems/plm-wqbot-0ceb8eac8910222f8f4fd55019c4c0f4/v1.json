@@ -80,7 +80,8 @@
     "verifiedTags": [],
     "candidateTags": [
       "打入"
-    ]
+    ],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

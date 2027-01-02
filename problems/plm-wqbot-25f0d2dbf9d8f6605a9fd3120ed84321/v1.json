@@ -91,7 +91,8 @@
       "切断",
       "防止连接"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

@@ -76,7 +76,8 @@
       "挖",
       "切断"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

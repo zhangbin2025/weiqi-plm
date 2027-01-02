@@ -96,7 +96,8 @@
     "verifiedTags": [
       "直接提子"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

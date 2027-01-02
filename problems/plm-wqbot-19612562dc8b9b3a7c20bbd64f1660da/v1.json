@@ -108,7 +108,8 @@
       "逃出",
       "长气"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

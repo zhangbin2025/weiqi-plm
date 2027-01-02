@@ -109,7 +109,8 @@
     ],
     "candidateTags": [
       "征子"
-    ]
+    ],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

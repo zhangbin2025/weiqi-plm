@@ -122,7 +122,8 @@
       "倒脱靴",
       "弃子换取提子"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

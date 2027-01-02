@@ -93,7 +93,8 @@
       "二间跳",
       "棋形补强"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

@@ -108,6 +108,7 @@
       "打吃"
     ],
     "candidateTags": [],
+    "excludedTags": [],
     "tagEvidence": [
       {
         "tag": "逃出",

@@ -95,7 +95,8 @@
       "弃子换取连接",
       "连接"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

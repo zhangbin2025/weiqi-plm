@@ -70,7 +70,8 @@
     "verifiedTags": [
       "连接"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

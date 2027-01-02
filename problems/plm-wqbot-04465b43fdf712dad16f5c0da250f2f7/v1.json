@@ -113,7 +113,8 @@
       "提子",
       "打吃"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

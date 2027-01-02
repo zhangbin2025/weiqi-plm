@@ -106,7 +106,8 @@
       "打吃",
       "提子"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

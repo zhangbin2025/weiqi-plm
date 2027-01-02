@@ -141,7 +141,8 @@
       "靠",
       "扳"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

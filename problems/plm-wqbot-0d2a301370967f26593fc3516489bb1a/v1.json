@@ -79,7 +79,8 @@
       "延伸",
       "紧气"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

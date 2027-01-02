@@ -70,7 +70,8 @@
     "verifiedTags": [
       "打吃"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

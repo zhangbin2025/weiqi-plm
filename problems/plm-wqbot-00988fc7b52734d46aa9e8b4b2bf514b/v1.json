@@ -133,7 +133,8 @@
       "弃子引征",
       "打吃"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

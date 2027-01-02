@@ -100,7 +100,8 @@
       "打吃",
       "收气"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

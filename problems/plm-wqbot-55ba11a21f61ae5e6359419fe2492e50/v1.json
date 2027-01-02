@@ -96,7 +96,8 @@
     "verifiedTags": [
       "打入"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

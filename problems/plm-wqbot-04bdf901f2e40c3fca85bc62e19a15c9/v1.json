@@ -124,7 +124,8 @@
     "verifiedTags": [
       "靠"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

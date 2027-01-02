@@ -85,6 +85,7 @@
       "打吃"
     ],
     "candidateTags": [],
+    "excludedTags": [],
     "tagEvidence": [
       {
         "tag": "连环打吃",

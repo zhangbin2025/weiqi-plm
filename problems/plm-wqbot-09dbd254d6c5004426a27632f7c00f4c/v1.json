@@ -78,7 +78,8 @@
       "连接",
       "打吃"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

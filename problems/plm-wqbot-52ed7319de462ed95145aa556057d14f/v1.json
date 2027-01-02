@@ -78,7 +78,8 @@
       "双打",
       "打吃"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

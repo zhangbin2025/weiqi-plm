@@ -142,7 +142,8 @@
       "紧气",
       "角部死活"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "excludedTags": []
   },
   "humanReview": {
     "events": [

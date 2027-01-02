@@ -35,13 +35,39 @@
     }
   ],
   "validation": {
-    "status": "pending",
-    "checks": []
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF root position; variations kept separate"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:variation-0001:legal",
+        "status": "passed",
+        "evidence": "1 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:variation-0002:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (incorrect)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer moves from the root position"
+      }
+    ]
   },
   "teacherReview": {
     "status": "pending",
     "findings": [
-      "来源题目已导入，必须重新进行独立教师审核。"
+      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
     ],
     "verifiedTags": []
   },
@@ -58,5 +84,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T03:13:08.638Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

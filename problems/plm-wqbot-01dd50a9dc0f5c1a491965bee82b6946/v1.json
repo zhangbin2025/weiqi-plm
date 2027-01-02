@@ -7,7 +7,11 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "挤",
+    "切断",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#51733。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[hb]AB[ib]AW[cc]AW[dc]AB[ec]AW[ic]AB[jc]AW[ed]AW[gd]AB[kd]AB[je](;C[正解图];B[hc];W[gc]))",
@@ -50,15 +54,107 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "2 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:挤",
+        "status": "passed",
+        "evidence": "1 moves reduced liberties of at least two adjacent enemy groups at once"
+      },
+      {
+        "id": "tag:切断",
+        "status": "passed",
+        "evidence": "1 moves were played adjacent to at least two distinct enemy groups without capturing"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "2 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:22:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：切断、靠、紧气",
+      "B[hc] is played between the separate white groups at hb and ic. It reduces liberties of both groups and occupies a point adjacent to both, creating a concrete squeeze/cutting point. W[gc] is the supplied reply.",
+      "Reviewed the complete supplied line B[hc]-W[gc]. The initial move contacts and pressures both adjacent white groups; the line does not show a capture, so the tags describe the local squeeze/cut rather than a claimed capture."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "切断",
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "挤",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "B[hc] reduces liberties of both adjacent, previously separate white groups at hb and ic.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "切断",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "B[hc] is adjacent to two separate enemy groups at hb and ic without capturing either.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "B[hc] is in direct contact with the white groups at hb and ic.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "The move reduces liberties of both adjacent white groups.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

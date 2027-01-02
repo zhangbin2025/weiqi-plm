@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_11K"
+    "source_rank_11K",
+    "延伸"
   ],
   "designGoal": "来源题型：棋理；原题：#73756。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[dd]AW[ed]AW[ce]AB[de]AB[ee]AW[cf]AB[df]AW[ef]AW[cg]AW[dg]AB[eg]AB[fg](;C[正解图];B[fe])(;C[失败图];B[ff];W[fe];B[ef];W[ge]))",
@@ -63,15 +64,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:22:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：延伸",
+      "B[fe] extends the existing black group at ee by one adjacent point.",
+      "Reviewed the correct move B[fe] and the failed alternative sequence B[ff]-W[fe]-B[ef]-W[ge]. The correct move extends the ee group directly; the alternative starts at ff and permits the supplied white reply at fe."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "延伸"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "延伸",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fe"
+        ],
+        "evidence": "B[fe] is orthogonally adjacent to the existing black group at ee."
+      }
+    ]
   },
   "humanReview": {
     "events": []

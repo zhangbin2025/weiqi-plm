@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-14",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T09:50:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "10b2d8ece7e3441e89021a900acc33a65fba5946",
+  "reviewedCount": 1,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-07ffb606073c42df86142535f46c9432",
+      "verdict": "approved",
+      "primaryConcept": "小尖",
+      "secondaryConcepts": [
+        "靠"
+      ],
+      "tags": [
+        "小尖",
+        "靠"
+      ],
+      "evidence": [
+        "B[ee] is a one-point diagonal extension from the existing black stone at ff, with no orthogonally adjacent friendly stone; it also directly contacts W[ef]."
+      ],
+      "variationReview": "Second-pass shape refinement: the source label 尖 is more precisely 小尖 here. B[ee] is diagonally adjacent to B[ff] and has no orthogonally adjacent friendly stone, so it is a one-point diagonal extension; the contact with W[ef] is a separate supporting effect.",
+      "tagEvidence": [
+        {
+          "tag": "小尖",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] is diagonally adjacent to B[ff] and has no orthogonally adjacent friendly neighbor, forming a small-point extension."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] is orthogonally adjacent to W[ef]."
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "49fcd5348398cfe3de219f6ecb3b2901fd66059c",
-  "workflowRunId": "53291686069",
-  "snapshotPath": "pipeline/runs/53291686069",
+  "sourceCommit": "67d705ed4202def2ec39904379adbfcf487c9939",
+  "workflowRunId": "53292361972",
+  "snapshotPath": "pipeline/runs/53292361972",
   "modelVersion": "plm-concepts-6ecaa3cc3620",
   "plmV4PurposeModel": {
     "available": true,
@@ -4692,7 +4692,8 @@
       "available": true,
       "modelVersion": "plm-v4-purpose-15443993596a",
       "trainingAlgorithmVersion": "plm-v4-purpose-concept-role-branch-outcome-v4",
-      "challengePredictionCount": 137
+      "challengeSupervisionRowCount": 137,
+      "uniqueChallengeVariationCount": 110
     },
     "evolutionV4": {
       "available": true,
@@ -4761,7 +4762,7 @@
     },
     "model-inference.jsonl": {
       "recordCount": 115,
-      "sha256": "a0735a5c7d481d59d0ce9d5d7c20f5ef48272e8a2a4d806050dc31454e930c4d"
+      "sha256": "c733e22eb25bb651c6cfb4f9fb4bf6ef3442b35b85b3c5b1ccfec6729841d406"
     },
     "evaluation-references.jsonl": {
       "recordCount": 115,
@@ -4769,7 +4770,7 @@
     },
     "evolution-v4-inference.jsonl": {
       "recordCount": 115,
-      "sha256": "2163a76fcc9dc3f942fd103ca8c77fbc56529cd8fe53fea07da54b897986eaeb"
+      "sha256": "4264dc0a92a654034e2d3f5ad7121f8c93f654d8a2e27cf8f27166e710db9c38"
     },
     "model-assessments.jsonl": {
       "recordCount": 593,
@@ -4777,7 +4778,7 @@
     },
     "model-comparison.jsonl": {
       "recordCount": 115,
-      "sha256": "e62d59f10d941c83c77538d27587c0a2faa3210b8082ffc5865f52704275c1b6"
+      "sha256": "fc1de112ad4ca6e019f80fc5ec606b2639ab696e846124c2bfd9c173fa501f41"
     },
     "plm-v4-purpose-training-report.json": {
       "recordCount": 1,

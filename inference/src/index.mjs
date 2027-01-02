@@ -31,7 +31,8 @@ function buildSample(problem) {
       moves,
     };
   });
-  const target = variations.find(variation => variation.purpose === "correct" && variation.moves.length > 0);
+  const targetSource = problem.variations.find(variation => variation.role === "correct" && variation.moves?.length > 0);
+  const target = targetSource ? variations.find(variation => variation.id === String(targetSource.id || "variation-" + problem.variations.indexOf(targetSource))) : null;
   if (!target) throw new Error("题目没有可供PLM分析的正解变化");
   const difficulty = String(problem.difficulty || "").match(/(\d+)\s*([KD])/i);
   return {

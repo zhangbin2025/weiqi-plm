@@ -7,7 +7,13 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_10K"
+    "source_rank_10K",
+    "挤",
+    "切断",
+    "打吃",
+    "靠",
+    "紧气",
+    "延伸"
   ],
   "designGoal": "来源题型：棋理；原题：#64331。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[bc]AW[cc]AB[dc]AB[fc]AB[gc]AB[cd]AW[dd]AW[fd]AW[gd](;C[正解图];B[ed];W[de];B[ee]))",
@@ -52,15 +58,146 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:挤",
+        "status": "passed",
+        "evidence": "1 moves reduced liberties of at least two adjacent enemy groups at once"
+      },
+      {
+        "id": "tag:切断",
+        "status": "passed",
+        "evidence": "1 moves were played adjacent to at least two distinct enemy groups without capturing"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "1 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "2 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "2 answer moves extended one existing friendly group without bridging two separate groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:12:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：切断、打吃、靠、紧气、延伸",
+      "B[ed] is played between the separate white groups at dd and fd, reducing liberties of both and putting W[dd] into atari. After W[de], B[ee] extends the black group at ed.",
+      "Reviewed the full line B[ed]-W[de]-B[ee]. The first move creates a squeeze/cutting point and an atari; the final move at ee extends the black group from ed. No capture is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "切断",
+      "打吃",
+      "靠",
+      "紧气",
+      "延伸"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "挤",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ed"
+        ],
+        "evidence": "B[ed] reduces liberties of both separate white groups at dd and fd.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "切断",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ed"
+        ],
+        "evidence": "B[ed] is adjacent to two separate enemy groups without capturing either.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ed"
+        ],
+        "evidence": "B[ed] leaves the white group at dd with exactly one liberty.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ed"
+        ],
+        "evidence": "B[ed] directly contacts the white groups at dd and fd.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ed"
+        ],
+        "evidence": "Both adjacent white groups lose liberties after B[ed].",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "B[ee] extends the existing black group at ed."
+      }
+    ]
   },
   "humanReview": {
     "events": []

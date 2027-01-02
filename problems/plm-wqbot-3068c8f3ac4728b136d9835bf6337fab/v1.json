@@ -7,7 +7,12 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_14K+"
+    "source_rank_14K+",
+    "连环打吃",
+    "打吃",
+    "提子",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#60142。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[gb]AB[fc]AW[gc]AB[hc]AB[ed]AW[fd]AW[gd]AB[hd]AW[ef]AB[hf]AW[if]AW[gg]AW[hg](;C[正解图];B[fe];W[ge];B[gf];W[he];B[ie])(;C[失败图];B[ff];W[ge];B[gf];W[he])(;C[失败图];B[ge];W[fe])(;C[失败图];B[fe];W[ge];B[he];W[gf]))",
@@ -99,15 +104,131 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连环打吃",
+        "status": "passed",
+        "evidence": "3 solver moves created new atari pressure at indices [0,2,4]; repeated forcing sequence=true"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "4 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "5 stones captured by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "5 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "5 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:12:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连环打吃",
+      "次要棋理/效果：打吃、提子、靠、紧气",
+      "In B[fe]-W[ge]-B[gf]-W[he]-B[ie], Black creates atari pressure first at fe and again at gf, then B[ie] captures five white stones.",
+      "Reviewed the correct five-ply line and all three failed alternatives. The correct line contains two distinct forcing atari moves followed by the five-stone capture; the alternatives do not reproduce the same sequence."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连环打吃",
+      "打吃",
+      "提子",
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连环打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "fe"
+        ],
+        "evidence": "B[fe] and B[gf] each create a new atari on a white group, separated by W[ge] and W[he].",
+        "opponentResponseMoveIndices": [
+          1,
+          3
+        ]
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "gf"
+        ],
+        "evidence": "The answer creates successive atari threats at fe and gf.",
+        "opponentResponseMoveIndices": [
+          1,
+          3
+        ]
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          4
+        ],
+        "points": [
+          "ie"
+        ],
+        "evidence": "B[ie] captures five white stones after W[he]."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fe"
+        ],
+        "evidence": "B[fe] directly contacts the white group at fd.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "gf"
+        ],
+        "evidence": "The two forcing moves reduce liberties of the adjacent white groups.",
+        "opponentResponseMoveIndices": [
+          1,
+          3
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

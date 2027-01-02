@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "靠",
+    "紧气",
+    "连接"
   ],
   "designGoal": "来源题型：死活；原题：#9408。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[ib]AW[jb]AW[kb]AW[gc]AW[hc]AB[ic]AB[jc]AB[kc]AW[lc]AW[gd]AB[hd]AB[kd]AW[ld]AW[ge]AB[he]AW[ie]AB[ke]AW[le]AW[gf]AB[hf]AB[kf]AW[lf]AW[gg]AB[hg]AB[ig]AB[jg]AW[kg]AW[gh]AW[ih]AW[jh]AW[kh]AW[hi](;C[正解图];B[je];W[if];B[id])(;C[正解图];B[je];W[id];B[if])(;C[变化图];B[je];W[id];B[if];W[hh];B[jd])(;C[失败图];B[id];W[je])(;C[失败图];B[je];W[if];B[jd])(;C[失败图];B[if];W[je]))",
@@ -122,15 +125,77 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "3 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:12:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气、连接",
+      "On the 13x13 board, B[je] directly contacts W[ie] and reduces that white group's liberties. Later B[id] joins the previously separate black groups at hd and ic.",
+      "Reviewed both correct continuations B[je]-W[if]-B[id] and B[je]-W[id]-B[if], plus the longer alternative and all failed branches. The first move is a contact/pressure play; the final move in the first correct branch makes the verified connection."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气",
+      "连接"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "je"
+        ],
+        "evidence": "B[je] is directly adjacent to the white group at ie."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "je"
+        ],
+        "evidence": "B[je] removes a liberty from the adjacent white group at ie."
+      },
+      {
+        "tag": "连接",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "id"
+        ],
+        "evidence": "B[id] bridges the previously separate black groups at hd and ic."
+      }
+    ]
   },
   "humanReview": {
     "events": []

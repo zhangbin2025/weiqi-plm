@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_15K"
+    "source_rank_15K",
+    "打吃",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#39903。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ba]AW[ca]AB[bb]AW[cb]AB[db](;C[正解图];B[cc])(;C[变化图];B[da];W[cc]))",
@@ -61,15 +64,77 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "1 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:12:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：靠、紧气",
+      "B[cc] directly contacts W[cb] and reduces that white group's liberties from two to one, putting it in atari.",
+      "Reviewed the correct move B[cc] and the alternative B[da]-W[cc]. The correct point creates the immediate atari at cb; the alternative allows the white reply at cc."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "cc"
+        ],
+        "evidence": "B[cc] leaves the white group at cb with exactly one liberty."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "cc"
+        ],
+        "evidence": "B[cc] is directly adjacent to the white group at cb."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "cc"
+        ],
+        "evidence": "B[cc] removes one of the two liberties of W[cb]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

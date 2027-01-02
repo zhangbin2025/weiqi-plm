@@ -16,8 +16,10 @@ function sample(problemId: string, concept: string): TrainingSample {
     input: {
       sgf: "(;GM[1]FF[4]SZ[9]AB[bc][cb][dc]AW[cc]PL[B])",
       difficultyKyu: 15,
+      designGoal: "Test a local tactical concept.",
+      variations: [],
     },
-    target: { concept, moves: ["cd"], explanation: "Black captures the white stone." },
+    target: { concept, moves: ["cd"], explanation: "Black captures the white stone.", teacherEvidence: ["Teacher-verified capture evidence."], allVerifiedTags: [concept] },
     split: "train",
   };
 }

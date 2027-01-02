@@ -5,7 +5,7 @@ const ROLES = new Set(["correct", "incorrect", "alternative"]);
 
 export function toEvolutionV4Problem(
   problem: ProblemRecord,
-  options: { includeAlternative?: boolean } = {},
+  options: { includeAlternative?: boolean; includeIncorrect?: boolean } = {},
 ) {
   const position = parseSgfPosition(problem.sgf);
   const replayed = replaySgf(position);
@@ -23,7 +23,9 @@ export function toEvolutionV4Problem(
     nextPlayer: replayed.toPlay === "B" ? "black" as const : "white" as const,
     stones,
     variations: problem.variations.filter((variation) =>
-      variation.purpose === "correct" || (options.includeAlternative && variation.purpose === "alternative"),
+      variation.purpose === "correct"
+      || (options.includeIncorrect && variation.purpose === "incorrect")
+      || (options.includeAlternative && variation.purpose === "alternative"),
     ).map((variation) => {
       let color: "black" | "white" = replayed.toPlay === "B" ? "black" : "white";
       const moves = variation.moves.map((coordinate) => {

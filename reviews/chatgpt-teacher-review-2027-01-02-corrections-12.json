@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "reviewId": "chatgpt-plm-2027-01-02-corrections-12",
   "reviewer": "ChatGPT",
-  "reviewedAt": "2027-01-02T09:05:00.000Z",
+  "reviewedAt": "2027-01-02T09:30:00.000Z",
   "sourceRepository": "zhangbin2025/weiqi-plm",
-  "sourceRevision": "423a58d20a7038c91f4e1a9b98fa2d5755c65c08",
+  "sourceRevision": "c3dfd079ae85173bd4b238262cefee7c5673c88c",
   "reviewedCount": 4,
   "problems": [
     {
@@ -66,32 +66,46 @@
     {
       "problemId": "plm-wqbot-0194423888352195d2a253418e1cf9c5",
       "verdict": "approved",
-      "primaryConcept": "虎",
+      "primaryConcept": "打吃",
       "secondaryConcepts": [
+        "提子",
         "靠",
         "紧气"
       ],
       "tags": [
-        "虎",
+        "打吃",
+        "提子",
         "靠",
         "紧气"
       ],
       "evidence": [
-        "B[ee] is diagonally adjacent to the friendly stones at dd and fd and orthogonally adjacent to W[ed], completing a tiger-mouth shape. It contacts and reduces liberties of the adjacent white group, which retains several liberties and is not in atari."
+        "B[eb] directly contacts the white groups at db and ec/fc and leaves the connected white group at ec/fc with one liberty at fb. After W[ea], B[fb] captures the two white stones at ec/fc."
       ],
-      "variationReview": "Second-pass shape review: B[ee] completes the tiger-mouth shape around W[ed]. Replayed the root position: the connected white group retains multiple liberties after B[ee], so the earlier 打吃 label is withdrawn; retain tiger-mouth, contact, and liberty reduction.",
+      "variationReview": "Corrected the mistaken tiger-mouth classification after re-reading the actual SGF and full answer B[eb]-W[ea]-B[fb]. The move is not a tiger mouth. B[eb] puts the white group ec/fc in atari; B[fb] then captures two stones. Retain the contact and liberty-reduction effects.",
       "tagEvidence": [
         {
-          "tag": "虎",
+          "tag": "打吃",
           "role": "primary",
           "variationId": "variation-0001",
           "moveIndices": [
             0
           ],
           "points": [
-            "ee"
+            "eb"
           ],
-          "evidence": "B[ee] has two diagonal friendly neighbors at dd and fd and an orthogonal enemy neighbor at ed, forming a tiger-mouth shape."
+          "evidence": "B[eb] leaves the connected white group at ec/fc with exactly one liberty at fb."
+        },
+        {
+          "tag": "提子",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            2
+          ],
+          "points": [
+            "fb"
+          ],
+          "evidence": "B[fb] captures the two white stones at ec/fc after W[ea]."
         },
         {
           "tag": "靠",
@@ -101,9 +115,9 @@
             0
           ],
           "points": [
-            "ee"
+            "eb"
           ],
-          "evidence": "B[ee] is orthogonally adjacent to W[ed]."
+          "evidence": "B[eb] is orthogonally adjacent to the white groups at db and ec/fc."
         },
         {
           "tag": "紧气",
@@ -113,9 +127,9 @@
             0
           ],
           "points": [
-            "ee"
+            "eb"
           ],
-          "evidence": "B[ee] removes a liberty from the adjacent white group at ed."
+          "evidence": "B[eb] reduces the liberties of the adjacent white group at ec/fc to one."
         }
       ]
     },

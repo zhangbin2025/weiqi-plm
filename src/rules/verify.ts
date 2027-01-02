@@ -3,13 +3,13 @@ import { parseSgfPosition, replaySgf } from "./sgf.js";
 import { GoBoard, type Move, type Point, type StoneColor } from "./board.js";
 import type { SgfPosition } from "./sgf.js";
 
-type RuleConcept = "atari" | "doubleAtari" | "capture" | "connection" | "escape"
+type RuleConcept = "atari" | "doubleAtari" | "capture" | "connection" | "extension" | "escape"
   | "cutting" | "pressure" | "squeeze" | "contact" | "ko" | "snapback" | "jump" | "captureOrPressure";
 const ruleConceptByTag = new Map<string, RuleConcept>([
   ["atari", "atari"], ["打吃", "atari"],
   ["双打", "doubleAtari"],
   ["capture", "capture"], ["提子", "capture"], ["直接提子", "capture"],
-  ["connection", "connection"], ["连接", "connection"],
+  ["connection", "connection"], ["连接", "connection"], ["延伸", "extension"],
   ["escape", "escape"], ["逃出", "escape"], ["长气", "escape"],
   ["cutting", "cutting"], ["切断", "cutting"], ["防止连接", "cutting"],
   ["紧气", "pressure"], ["挤", "squeeze"], ["靠", "contact"],
@@ -137,6 +137,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
   let atariFacts = 0;
   let doubleAtariFacts = 0;
   let connectionFacts = 0;
+  let extensionFacts = 0;
   let escapeFacts = 0;
   let cuttingFacts = 0;
   let pressureFacts = 0;
@@ -187,6 +188,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       if (newAtariGroups.length >= 2) doubleAtariFacts++;
       if (result.captured.length === 0 && adjacentEnemyBefore.length >= 2) cuttingFacts++;
       if (result.connectedGroupsBefore.length >= 2) connectionFacts++;
+      if (result.connectedGroupsBefore.length === 1) extensionFacts++;
       if (reducedEnemyGroups.length > 0) pressureFacts++;
       if (reducedEnemyGroups.length >= 2) squeezeFacts++;
       if (adjacentEnemyBefore.length > 0) contactFacts++;
@@ -221,6 +223,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       case "doubleAtari": passed = doubleAtariFacts > 0; evidence = `${doubleAtariFacts} answer moves put at least two distinct enemy groups in atari simultaneously`; break;
       case "capture": passed = captures > 0; evidence = `${captures} stones captured by the answer`; break;
       case "connection": passed = connectionFacts > 0; evidence = `${connectionFacts} answer moves joined at least two previously separate friendly groups`; break;
+      case "extension": passed = extensionFacts > 0; evidence = `${extensionFacts} answer moves extended one existing friendly group without bridging two separate groups`; break;
       case "escape": passed = escapeFacts > 0; evidence = `${escapeFacts} moves extended a friendly group from one liberty to more than one without capturing`; break;
       case "cutting": passed = cuttingFacts > 0; evidence = `${cuttingFacts} moves were played adjacent to at least two distinct enemy groups without capturing`; break;
       case "pressure": passed = pressureFacts > 0; evidence = `${pressureFacts} answer moves reduced liberties of adjacent enemy groups`; break;

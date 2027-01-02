@@ -89,7 +89,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "pending",
     "checks": [
       {
         "id": "sgf_parse",
@@ -140,6 +140,21 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:收气",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet"
+      },
+      {
+        "id": "tag:提子",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet"
       }
     ]
   },

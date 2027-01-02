@@ -63,6 +63,34 @@ describe("problem records", () => {
     ]));
   });
 
+  it("preserves uncertain teacher review and candidate tags without promoting them to ground truth", () => {
+    const problem: ProblemRecord = {
+      ...baseProblem,
+      tags: [...baseProblem.tags, "挖"],
+      teacherReview: {
+        status: "uncertain",
+        reviewedAt: "2027-01-02T00:00:00.000Z",
+        findings: ["Local move fact is established; overall purpose remains uncertain."],
+        verifiedTags: [],
+        candidateTags: ["挖"],
+      },
+    };
+    expect(validateProblem(problem)).toEqual([]);
+  });
+
+  it("rejects approved reviews without verified Go-concept tags", () => {
+    const problem: ProblemRecord = {
+      ...baseProblem,
+      teacherReview: {
+        status: "approved",
+        reviewedAt: "2027-01-02T00:00:00.000Z",
+        findings: [],
+        verifiedTags: [],
+      },
+    };
+    expect(validateProblem(problem)).toContain("approved teacher review requires at least one verified Go-concept tag");
+  });
+
   it("accepts a reviewed candidate without treating it as retained", () => {
     expect(validateProblem(baseProblem)).toEqual([]);
     expect(getHumanReviewStatus(baseProblem)).toBe("pending");

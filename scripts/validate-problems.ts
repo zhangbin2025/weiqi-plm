@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import { processProblemForBatch } from "../src/problems/batch.js";
 import { getHumanReviewStatus, type ProblemRecord } from "../src/problems/types.js";
 import { validateProblem } from "../src/problems/validate.js";
+import { reconcileProblemTags } from "../src/problems/tags.js";
 
 interface ProblemIndex {
   schemaVersion: 1;
@@ -76,14 +77,7 @@ for (const item of index.problems) {
       if (status === "approved" && (!entry.primaryConcept.trim() || !verifiedTags.length)) {
         throw new Error("approved teacher review requires a primary concept and tags");
       }
-      const previousTeacherTags = new Set([
-        ...problem.teacherReview.verifiedTags,
-        ...(problem.teacherReview.candidateTags ?? []),
-      ]);
-      problem.tags = [...new Set([
-        ...problem.tags.filter((tag) => !previousTeacherTags.has(tag)),
-        ...verifiedTags,
-      ])];
+
       problem.teacherReview = {
         status, reviewedAt,
         findings: [
@@ -103,6 +97,9 @@ for (const item of index.problems) {
         verifiedTags: [],
       };
     }
+    // Only source provenance and the latest verified teacher labels enter rule assertions.
+    // Candidate, withdrawn, and stale historical labels remain outside problem.tags.
+    problem.tags = reconcileProblemTags(problem.tags, problem.teacherReview.verifiedTags);
     // Apply teacher tags before machine verification so every new concept gets
     // an explicit passed/failed/pending rule check in the same persisted record.
     // Legacy assessments that only recorded a predicted-label hit cannot remain

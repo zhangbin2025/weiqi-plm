@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-02",
+  "reviewer": "ChatGPT",
+  "workflow": "weiqi-evolution teacher review: reconstruct the board, inspect the move's immediate board-state effect, distinguish purpose from method and side effects, and audit every supplied branch independently.",
+  "reviewedAt": "2027-01-02T00:04:33.807Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "a38c33408b538d3087750cfb55e68d15fe6c9c13",
+  "reviewedCount": 10,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-0468bc14dd9787f070cb813ead91070b",
+      "verdict": "approved",
+      "primaryConcept": "直接提子",
+      "secondaryConcepts": [],
+      "tags": [
+        "直接提子"
+      ],
+      "evidence": [
+        "Before B[fa], the five-stone white group fb-fc-gc-hc-ic has exactly one liberty, fa.",
+        "B[fa] occupies that final liberty and removes all five stones immediately; this is direct capture, not merely atari."
+      ],
+      "variationReview": "The alternative B[ga]-W[fa] is an independently supplied failed line; W[fa] does not capture the same five-stone group as B[fa]."
+    },
+    {
+      "problemId": "plm-wqbot-01bda33c3ebf7229ec5ed6d7a45b3e8c",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [],
+      "tags": [
+        "连接"
+      ],
+      "evidence": [
+        "B[gi] fills the gap between black gh and hi, joining the two black groups.",
+        "The nearby white groups remain on the board with multiple liberties; no capture or atari is caused by the move."
+      ],
+      "variationReview": "Reviewed B[ig]-W[gi] and B[ie]-W[gi]-B[id]-W[ic] as separate alternatives; the short sequences do not establish any later result beyond the supplied moves."
+    },
+    {
+      "problemId": "plm-wqbot-19612562dc8b9b3a7c20bbd64f1660da",
+      "verdict": "approved",
+      "primaryConcept": "逃出",
+      "secondaryConcepts": [
+        "长气"
+      ],
+      "tags": [
+        "逃出",
+        "长气"
+      ],
+      "evidence": [
+        "The black stone at db is in atari before the answer; its only liberty is da.",
+        "B[da] extends from db, leaving the resulting black group with two liberties (ca and ea), so the primary purpose is escaping atari by extending and increasing liberties; it is not a capture."
+      ],
+      "variationReview": "The correct line da-ea-fa and alternatives ea-da and ca-da were checked as distinct branches. The teacher label is grounded in the immediate escape from atari; no final life/death claim is added."
+    },
+    {
+      "problemId": "plm-wqbot-0b4a541b8e4a89d6b68fc7b30238930b",
+      "verdict": "needs_revision",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "提子威胁"
+      ],
+      "tags": [
+        "打吃",
+        "提子威胁"
+      ],
+      "evidence": [
+        "B[ae] reduces the seven-stone white group be-ce-bf-ag-bg-ah-ai from two liberties (ae, af) to one liberty (af), creating atari.",
+        "In the first supplied line, after W[eh] tenukis, B[af] occupies the last liberty and captures the group.",
+        "The second branch B[af]-W[ae]-B[ad]-W[eh]-B[af] is illegal: Black plays af twice without the first stone being captured or the point becoming empty. The whole problem cannot be approved until this branch is corrected or removed."
+      ],
+      "variationReview": "Variation 0001 demonstrates atari followed by a capture threat. Variation 0002 contains a repeated occupied-point move at its final B[af]; verdict needs_revision, no verified training tags are released."
+    },
+    {
+      "problemId": "plm-wqbot-0ac5d61d0430d903f6021e468b53592c",
+      "verdict": "approved",
+      "primaryConcept": "直接提子",
+      "secondaryConcepts": [],
+      "tags": [
+        "直接提子"
+      ],
+      "evidence": [
+        "The white group cd-dd-ed-fd-ce-fe-ge-he-hf has only one liberty, de, before the answer.",
+        "B[de] occupies that last liberty and captures all nine stones immediately."
+      ],
+      "variationReview": "Only the correct one-move line is supplied."
+    },
+    {
+      "problemId": "plm-wqbot-000f42f1da14d6dbae32953c25459473",
+      "verdict": "approved",
+      "primaryConcept": "直接提子",
+      "secondaryConcepts": [],
+      "tags": [
+        "直接提子"
+      ],
+      "evidence": [
+        "The white stone at gc is in atari with hc as its only liberty.",
+        "B[hc] occupies the last liberty and captures gc immediately; the black move itself remains legal with two liberties."
+      ],
+      "variationReview": "Both incorrect alternatives B[ec]-W[ge] and B[ge]-W[ec] were checked as separate short branches; the supplied lines do not justify adding further tactical claims."
+    },
+    {
+      "problemId": "plm-wqbot-25f0d2dbf9d8f6605a9fd3120ed84321",
+      "verdict": "approved",
+      "primaryConcept": "切断",
+      "secondaryConcepts": [
+        "防止连接"
+      ],
+      "tags": [
+        "切断",
+        "防止连接"
+      ],
+      "evidence": [
+        "B[bf] occupies the single-point gap between the two separate white groups around ad-bd-be-ce and bg-cg-ah-bh.",
+        "This prevents the two white groups from connecting through bf and keeps them separated; the move is not a direct capture."
+      ],
+      "variationReview": "Reviewed the alternative B[ac]-W[bf] as a separate branch; the supplied line does not change the primary cut/separation lesson."
+    },
+    {
+      "problemId": "plm-wqbot-09a0d397fbb467bcdb255b6ad523d45f",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "打吃",
+        "紧气"
+      ],
+      "evidence": [
+        "The four-stone white group ea-fa-eb-ec has two liberties, da and fb, before the answer.",
+        "B[da] occupies one liberty and leaves fb as the sole liberty, putting the group in atari; no stones are captured on this move."
+      ],
+      "variationReview": "The failed line B[fb]-W[hb] is kept separate from the correct one-move B[da] line; no unprovided continuation is inferred."
+    },
+    {
+      "problemId": "plm-wqbot-042bc3c8b90bc2f72f91e828f47aa803",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[eg] is a contact play directly adjacent to the white stone at fg, so the concrete move mechanism is 靠.",
+        "It also removes one liberty from the connected white group (eight to seven); this is a secondary liberty-pressure effect, not atari."
+      ],
+      "variationReview": "Only the correct one-move line is supplied. The annotation does not claim that the move alone proves a final capture or life/death result."
+    },
+    {
+      "problemId": "plm-wqbot-0b9bdbcaf53d31dae8eb9459b19e7ad1",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "连接",
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "连接",
+        "紧气"
+      ],
+      "evidence": [
+        "B[fe] is a contact play against W[fd] and simultaneously joins the new black stone to the black stone at ge.",
+        "The white group fc-fd loses liberty fe, decreasing from five liberties to four; this is pressure but not atari."
+      ],
+      "variationReview": "The alternatives B[ee]-W[fe] and B[ec]-W[fe] were checked as separate branches. The correct move's primary visible mechanism is 靠; no final tactical result is inferred beyond the supplied lines."
+    }
+  ]
+}

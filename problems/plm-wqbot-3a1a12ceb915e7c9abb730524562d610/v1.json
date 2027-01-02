@@ -144,13 +144,13 @@
           "tag": "弃子换取连接",
           "status": "bad",
           "evidence": "模型未识别教师确认的棋理标签（概率 0.081，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
-          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-3a1a12ceb915e7c9abb730524562d610"
+          "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-3a1a12ceb915e7c9abb730524562d610"
         },
         {
           "tag": "连接",
           "status": "bad",
           "evidence": "模型未识别教师确认的棋理标签（概率 0.254，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
-          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-3a1a12ceb915e7c9abb730524562d610"
+          "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-3a1a12ceb915e7c9abb730524562d610"
         }
       ]
     },
@@ -163,14 +163,14 @@
           "status": "unassessed",
           "evidence": "V4输出没有提供足以核验该细粒度标签的专属概念角色与局部事实，保持unassessed。",
           "modelEvidence": "{\"primaryConcept\":\"connection\",\"predictedConceptRoles\":[],\"verifiedVariationFacts\":[],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
-          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-3a1a12ceb915e7c9abb730524562d610"
+          "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-3a1a12ceb915e7c9abb730524562d610"
         },
         {
           "tag": "连接",
           "status": "good",
           "evidence": "模型对连接给出了对应概念角色，且V4逐步复盘事实提供了直接支持。该good仅确认本标签的局部棋理识别，不代表整体战略意图已被证明。",
           "modelEvidence": "{\"primaryConcept\":\"connection\",\"predictedConceptRoles\":[{\"concept\":\"connection\",\"role\":\"supporting\",\"roleConfidence\":0.67568,\"primaryConfidence\":0.64631}],\"verifiedVariationFacts\":[{\"moveIndex\":2,\"move\":{\"kind\":\"play\",\"color\":\"black\",\"x\":8,\"y\":6},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[],\"friendlyGroupsJoinedBefore\":[{\"color\":\"black\",\"stones\":[[8,5]],\"liberties\":[[8,6]],\"libertyCount\":1},{\"color\":\"black\",\"stones\":[[7,6]],\"liberties\":[[6,6],[8,6],[7,7]],\"libertyCount\":3}],\"connectedFriendlyGroups\":true,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[{\"targetColor\":\"black\",\"targetStones\":[[5,0],[7,0],[4,1],[5,1],[6,1],[7,1],[6,2]],\"invasions\":[{\"point\":[6,0],\"eyeStatus\":\"true_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (6,0)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]},{\"targetColor\":\"white\",\"targetStones\":[[8,1],[7,2],[8,2],[6,3],[7,3],[6,4],[7,4],[8,4],[7,5]],\"invasions\":[{\"point\":[8,3],\"eyeStatus\":\"true_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (8,3)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]}],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null}],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
-          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-3a1a12ceb915e7c9abb730524562d610"
+          "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-3a1a12ceb915e7c9abb730524562d610"
         }
       ]
     }

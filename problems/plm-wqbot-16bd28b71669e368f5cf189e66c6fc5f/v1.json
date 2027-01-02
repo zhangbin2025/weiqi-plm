@@ -127,13 +127,13 @@
           "tag": "先手官子",
           "status": "bad",
           "evidence": "模型未识别教师确认的棋理标签（概率 0.056，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
-          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-16bd28b71669e368f5cf189e66c6fc5f"
+          "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-16bd28b71669e368f5cf189e66c6fc5f"
         },
         {
           "tag": "打吃",
           "status": "unassessed",
           "evidence": "模型预测命中教师标签（概率 0.625），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
-          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-16bd28b71669e368f5cf189e66c6fc5f"
+          "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-16bd28b71669e368f5cf189e66c6fc5f"
         }
       ]
     }

@@ -156,19 +156,19 @@
           "tag": "弃子",
           "status": "bad",
           "evidence": "模型未识别教师确认的棋理标签（概率 0.499，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
-          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+          "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
         },
         {
           "tag": "靠",
           "status": "bad",
           "evidence": "模型未识别教师确认的棋理标签（概率 0.171，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
-          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+          "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
         },
         {
           "tag": "打吃",
           "status": "unassessed",
           "evidence": "模型预测命中教师标签（概率 0.673），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
-          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+          "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
         }
       ]
     },
@@ -181,21 +181,21 @@
           "status": "unassessed",
           "evidence": "V4输出没有提供足以核验该细粒度标签的专属概念角色与局部事实，保持unassessed。",
           "modelEvidence": "{\"primaryConcept\":\"attack\",\"predictedConceptRoles\":[],\"verifiedVariationFacts\":[],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
-          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+          "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
         },
         {
           "tag": "靠",
           "status": "unassessed",
           "evidence": "V4输出没有提供足以核验该细粒度标签的专属概念角色与局部事实，保持unassessed。",
           "modelEvidence": "{\"primaryConcept\":\"attack\",\"predictedConceptRoles\":[],\"verifiedVariationFacts\":[],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
-          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+          "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
         },
         {
           "tag": "打吃",
           "status": "bad",
           "evidence": "V4逐步复盘事实已确认打吃相关棋理事实，但模型概念角色中没有相应标签，属于明确漏识别，判bad。",
           "modelEvidence": "{\"primaryConcept\":\"attack\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.59277,\"primaryConfidence\":0.05879}],\"verifiedVariationFacts\":[{\"moveIndex\":0,\"move\":{\"kind\":\"play\",\"color\":\"black\",\"x\":4,\"y\":4},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[{\"color\":\"white\",\"stones\":[[5,2],[5,3],[5,4]],\"liberties\":[[4,3]],\"libertyCount\":1}],\"friendlyGroupsJoinedBefore\":[],\"connectedFriendlyGroups\":false,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null},{\"moveIndex\":2,\"move\":{\"kind\":\"play\",\"color\":\"black\",\"x\":4,\"y\":3},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[{\"color\":\"white\",\"stones\":[[5,2],[5,3],[5,4]],\"liberties\":[[5,5]],\"libertyCount\":1}],\"friendlyGroupsJoinedBefore\":[{\"color\":\"black\",\"stones\":[[4,2]],\"liberties\":[[3,2],[4,3]],\"libertyCount\":2},{\"color\":\"black\",\"stones\":[[4,4]],\"liberties\":[[4,3],[3,4]],\"libertyCount\":2}],\"connectedFriendlyGroups\":true,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[{\"targetColor\":\"white\",\"targetStones\":[[5,2],[5,3],[5,4]],\"invasions\":[{\"point\":[5,5],\"eyeStatus\":\"false_eye\",\"legal\":true,\"illegalityReason\":null,\"invadedGroup\":{\"color\":\"black\",\"stones\":[[5,5]],\"liberties\":[[5,4]]},\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[{\"move\":{\"kind\":\"play\",\"color\":\"white\",\"x\":5,\"y\":4},\"capturedStones\":[[5,5]]}]}]},{\"targetColor\":\"white\",\"targetStones\":[[4,5]],\"invasions\":[{\"point\":[5,5],\"eyeStatus\":\"false_eye\",\"legal\":true,\"illegalityReason\":null,\"invadedGroup\":{\"color\":\"black\",\"stones\":[[5,5]],\"liberties\":[[5,4]]},\"targetGroupsAfter\":[{\"color\":\"white\",\"stones\":[[4,5]],\"liberties\":[[3,5],[4,6]],\"libertyCount\":2}],\"immediateCaptureReplies\":[{\"move\":{\"kind\":\"play\",\"color\":\"white\",\"x\":5,\"y\":4},\"capturedStones\":[[5,5]]}]}]},{\"targetColor\":\"white\",\"targetStones\":[[6,5],[5,6],[6,6],[5,7]],\"invasions\":[{\"point\":[5,5],\"eyeStatus\":\"false_eye\",\"legal\":true,\"illegalityReason\":null,\"invadedGroup\":{\"color\":\"black\",\"stones\":[[5,5]],\"liberties\":[[5,4]]},\"targetGroupsAfter\":[{\"color\":\"white\",\"stones\":[[6,5],[5,6],[6,6],[5,7]],\"liberties\":[[7,5],[4,6],[7,6],[4,7],[6,7],[5,8]],\"libertyCount\":6}],\"immediateCaptureReplies\":[{\"move\":{\"kind\":\"play\",\"color\":\"white\",\"x\":5,\"y\":4},\"capturedStones\":[[5,5]]}]}]}],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null}],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
-          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+          "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
         }
       ]
     }

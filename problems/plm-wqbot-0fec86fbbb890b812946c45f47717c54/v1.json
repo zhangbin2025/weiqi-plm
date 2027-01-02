@@ -142,13 +142,13 @@
           "tag": "扑",
           "status": "unassessed",
           "evidence": "该标签不在本模型的概念词表中，模型无法对该棋理作出预测；不能据此判good或bad。",
-          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0fec86fbbb890b812946c45f47717c54"
+          "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0fec86fbbb890b812946c45f47717c54"
         },
         {
           "tag": "打吃",
           "status": "unassessed",
           "evidence": "模型预测命中教师标签（概率 0.724），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
-          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0fec86fbbb890b812946c45f47717c54"
+          "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0fec86fbbb890b812946c45f47717c54"
         }
       ]
     },
@@ -161,14 +161,14 @@
           "status": "unassessed",
           "evidence": "模型没有给出足够明确的扑概念角色或可核验事实，保持unassessed。",
           "modelEvidence": "{\"primaryConcept\":\"attack\",\"predictedConceptRoles\":[],\"verifiedVariationFacts\":[],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
-          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-0fec86fbbb890b812946c45f47717c54"
+          "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-0fec86fbbb890b812946c45f47717c54"
         },
         {
           "tag": "打吃",
           "status": "good",
           "evidence": "模型对打吃给出了对应概念角色，且V4逐步复盘事实提供了直接支持。该good仅确认本标签的局部棋理识别，不代表整体战略意图已被证明。",
           "modelEvidence": "{\"primaryConcept\":\"attack\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.87955,\"primaryConfidence\":0.02254}],\"verifiedVariationFacts\":[{\"moveIndex\":1,\"move\":{\"kind\":\"play\",\"color\":\"white\",\"x\":7,\"y\":1},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[{\"color\":\"black\",\"stones\":[[7,0]],\"liberties\":[[8,0]],\"libertyCount\":1}],\"friendlyGroupsJoinedBefore\":[{\"color\":\"white\",\"stones\":[[8,1],[8,2]],\"liberties\":[[8,0],[7,1],[7,2]],\"libertyCount\":3}],\"connectedFriendlyGroups\":false,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[{\"targetColor\":\"black\",\"targetStones\":[[6,1],[6,2],[6,3],[7,3],[8,3],[7,4],[7,5],[8,5]],\"invasions\":[{\"point\":[8,4],\"eyeStatus\":\"true_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (8,4)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]}],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null},{\"moveIndex\":2,\"move\":{\"kind\":\"play\",\"color\":\"black\",\"x\":7,\"y\":2},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[{\"color\":\"white\",\"stones\":[[7,1],[8,1],[8,2]],\"liberties\":[[8,0]],\"libertyCount\":1}],\"friendlyGroupsJoinedBefore\":[{\"color\":\"black\",\"stones\":[[6,1],[6,2],[6,3],[7,3],[8,3],[7,4],[7,5],[8,5]],\"liberties\":[[7,2],[6,4],[8,4],[8,6]],\"libertyCount\":4}],\"connectedFriendlyGroups\":false,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[{\"targetColor\":\"black\",\"targetStones\":[[6,1],[6,2],[7,2],[6,3],[7,3],[8,3],[7,4],[7,5],[8,5]],\"invasions\":[{\"point\":[8,4],\"eyeStatus\":\"true_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (8,4)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]}],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null}],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
-          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-0fec86fbbb890b812946c45f47717c54"
+          "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-0fec86fbbb890b812946c45f47717c54"
         }
       ]
     }

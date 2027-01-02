@@ -179,13 +179,13 @@
           "tag": "靠",
           "status": "unassessed",
           "evidence": "模型预测命中教师标签（概率 0.906），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
-          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00d0e117cda37843476e728c7d15182c"
+          "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00d0e117cda37843476e728c7d15182c"
         },
         {
           "tag": "紧气",
           "status": "unassessed",
           "evidence": "模型预测命中教师标签（概率 0.778），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
-          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00d0e117cda37843476e728c7d15182c"
+          "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00d0e117cda37843476e728c7d15182c"
         }
       ]
     },
@@ -198,14 +198,14 @@
           "status": "unassessed",
           "evidence": "V4输出没有提供足以核验该细粒度标签的专属概念角色与局部事实，保持unassessed。",
           "modelEvidence": "{\"primaryConcept\":\"connection\",\"predictedConceptRoles\":[],\"verifiedVariationFacts\":[],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
-          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-00d0e117cda37843476e728c7d15182c"
+          "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-00d0e117cda37843476e728c7d15182c"
         },
         {
           "tag": "紧气",
           "status": "unassessed",
           "evidence": "V4输出没有提供足以核验该细粒度标签的专属概念角色与局部事实，保持unassessed。",
           "modelEvidence": "{\"primaryConcept\":\"connection\",\"predictedConceptRoles\":[],\"verifiedVariationFacts\":[],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
-          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-00d0e117cda37843476e728c7d15182c"
+          "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-00d0e117cda37843476e728c7d15182c"
         }
       ]
     }

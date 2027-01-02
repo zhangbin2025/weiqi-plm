@@ -127,13 +127,13 @@
           "tag": "连接",
           "status": "unassessed",
           "evidence": "模型预测命中教师标签（概率 0.967），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
-          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292"
+          "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292"
         },
         {
           "tag": "紧气",
           "status": "bad",
           "evidence": "模型未识别教师确认的棋理标签（概率 0.346，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
-          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292"
+          "outputRef": "github-actions-artifact:18439155229/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292"
         }
       ]
     },
@@ -146,14 +146,14 @@
           "status": "good",
           "evidence": "模型对连接给出了对应概念角色，且V4逐步复盘事实提供了直接支持。该good仅确认本标签的局部棋理识别，不代表整体战略意图已被证明。",
           "modelEvidence": "{\"primaryConcept\":\"connection\",\"predictedConceptRoles\":[{\"concept\":\"connection\",\"role\":\"primary\",\"roleConfidence\":0.85008,\"primaryConfidence\":0.82531}],\"verifiedVariationFacts\":[{\"moveIndex\":0,\"move\":{\"kind\":\"play\",\"color\":\"black\",\"x\":1,\"y\":4},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[],\"friendlyGroupsJoinedBefore\":[{\"color\":\"black\",\"stones\":[[1,3]],\"liberties\":[[0,3],[1,4]],\"libertyCount\":2},{\"color\":\"black\",\"stones\":[[2,4],[3,4],[4,4]],\"liberties\":[[3,3],[4,3],[1,4],[5,4],[2,5],[3,5],[4,5]],\"libertyCount\":7}],\"connectedFriendlyGroups\":true,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null}],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
-          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292"
+          "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292"
         },
         {
           "tag": "紧气",
           "status": "unassessed",
           "evidence": "V4输出没有提供足以核验该细粒度标签的专属概念角色与局部事实，保持unassessed。",
           "modelEvidence": "{\"primaryConcept\":\"connection\",\"predictedConceptRoles\":[],\"verifiedVariationFacts\":[],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
-          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292"
+          "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292"
         }
       ]
     }

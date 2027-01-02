@@ -133,6 +133,24 @@
           "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-e2c84a33f087",
+      "assessedAt": "2027-01-02T01:55:31.502Z",
+      "assessments": [
+        {
+          "tag": "二间跳",
+          "status": "unassessed",
+          "evidence": "该标签不在本模型的概念词表中，模型无法对该棋理作出预测；不能据此判good或bad。",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
+        },
+        {
+          "tag": "棋形补强",
+          "status": "unassessed",
+          "evidence": "该标签不在本模型的概念词表中，模型无法对该棋理作出预测；不能据此判good或bad。",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
+        }
+      ]
     }
   ]
 }

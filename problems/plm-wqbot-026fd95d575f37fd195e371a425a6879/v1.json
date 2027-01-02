@@ -121,6 +121,18 @@
           "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-026fd95d575f37fd195e371a425a6879"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-e2c84a33f087",
+      "assessedAt": "2027-01-02T01:55:31.502Z",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.687），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-026fd95d575f37fd195e371a425a6879"
+        }
+      ]
     }
   ]
 }

@@ -10,7 +10,7 @@
     "source_rank_15K+",
     "concept_go_principles",
     "靠",
-    "连接",
+    "延伸",
     "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#50915。请重新核验棋盘事实、正解与全部变化。",
@@ -47,7 +47,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -85,9 +85,9 @@
         "evidence": "1 answer moves were played in direct contact with an enemy group"
       },
       {
-        "id": "tag:连接",
-        "status": "failed",
-        "evidence": "0 answer moves joined at least two previously separate friendly groups"
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups"
       },
       {
         "id": "tag:紧气",
@@ -98,17 +98,18 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T00:04:33.807Z",
+    "reviewedAt": "2027-01-02T01:55:54.334Z",
     "findings": [
       "主旨棋理：靠",
-      "次要棋理/效果：连接、紧气",
-      "B[fe] is a contact play against W[fd] and simultaneously joins the new black stone to the black stone at ge.",
-      "The white group fc-fd loses liberty fe, decreasing from five liberties to four; this is pressure but not atari.",
-      "The alternatives B[ee]-W[fe] and B[ec]-W[fe] were checked as separate branches. The correct move's primary visible mechanism is 靠; no final tactical result is inferred beyond the supplied lines."
+      "次要棋理/效果：延伸、紧气",
+      "B[fe] is a direct contact play against W[fd].",
+      "B[fe] extends the existing black chain at B[ge]; it does not bridge two previously separate friendly groups, so the former 连接 label is replaced by 延伸.",
+      "The white group fc-fd loses one liberty (from five to four); this is pressure, not atari.",
+      "The answer B[fe] and both supplied incorrect branches B[ee]-W[fe] and B[ec]-W[fe] were checked separately. The verified concepts are limited to contact, single-chain extension, and liberty pressure."
     ],
     "verifiedTags": [
       "靠",
-      "连接",
+      "延伸",
       "紧气"
     ],
     "candidateTags": []

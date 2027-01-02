@@ -8,8 +8,7 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_14K",
-    "concept_tesuji",
-    "打吃"
+    "concept_tesuji"
   ],
   "designGoal": "来源题型：手筋；原题：#46743。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ca]AW[bb]AW[db]AB[eb]AW[bc]AW[cc]AB[dc]AB[ec]AW[bd]AB[cd]AW[dd]AW[ed]AB[fd]AW[hd]AB[ce]AB[de]AW[ee]AB[cf]AW[gg](;C[正解图];B[ff];W[ef];B[eg])(;C[变化图];B[ef];W[fe];B[ff];W[ge])(;C[变化图];B[fe];W[ef];B[ff];W[eg]))",
@@ -53,7 +52,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -84,26 +83,23 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
-      },
-      {
-        "id": "tag:打吃",
-        "status": "failed",
-        "evidence": "0 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "approved",
-    "reviewedAt": "2027-01-02T00:12:39.476Z",
+    "status": "uncertain",
+    "reviewedAt": "2027-01-02T01:55:54.334Z",
     "findings": [
-      "主旨棋理：打吃",
-      "B[ff] occupies one of the two liberties (fe,ef) of the white group dd-ed-ee, leaving fe as its sole liberty.",
-      "Reviewed main line ff-ef-eg and alternatives ef-fe-ff-ge and fe-ef-ff-eg as separate branches."
+      "主旨棋理：二间跳",
+      "B[ff] is a two-space jump from the existing black stone B[fd], with the intervening point B[fe] empty.",
+      "B[ff] is not adjacent to the cited white group dd-ed-ee and does not occupy either of the liberties fe or ef; the previous 打吃 label is withdrawn.",
+      "The subsequent W[ef]-B[eg] sequence and the two supplied alternatives are reviewed, but their larger tactical purpose is not sufficiently established by the supplied continuations.",
+      "The main answer and both alternatives were checked as separate branches. Keep 二间跳 as a candidate local-shape label only; do not promote this problem to training until its full purpose is established."
     ],
-    "verifiedTags": [
-      "打吃"
-    ],
-    "candidateTags": []
+    "verifiedTags": [],
+    "candidateTags": [
+      "二间跳"
+    ]
   },
   "humanReview": {
     "events": [

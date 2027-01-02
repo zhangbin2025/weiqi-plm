@@ -140,15 +140,39 @@
           "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
         },
         {
+          "tag": "提子",
+          "status": "bad",
+          "evidence": "Held-out dev output assigned 提子 probability 0.449 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
+        },
+        {
           "tag": "打吃",
           "status": "unassessed",
           "evidence": "Held-out dev output assigned 打吃 probability 0.607 against the 0.500 decision threshold; the model selected the teacher-confirmed tag.",
           "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
+        }
+      ]
+    },
+    {
+      "modelVersion": "plm-concepts-e2c84a33f087",
+      "assessedAt": "2027-01-02T01:55:31.502Z",
+      "assessments": [
+        {
+          "tag": "双打",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.220，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
         },
         {
           "tag": "提子",
-          "status": "bad",
-          "evidence": "Held-out dev output assigned 提子 probability 0.449 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.573），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
+        },
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.874），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
           "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
         }
       ]

@@ -157,6 +157,24 @@
           "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-e2c84a33f087",
+      "assessedAt": "2027-01-02T01:55:31.502Z",
+      "assessments": [
+        {
+          "tag": "切断",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.071，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261"
+        },
+        {
+          "tag": "连接",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.776），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261"
+        }
+      ]
     }
   ]
 }

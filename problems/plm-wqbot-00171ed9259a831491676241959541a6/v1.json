@@ -147,15 +147,39 @@
           "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
         },
         {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "Held-out challenge output assigned 靠 probability 0.773 against the 0.500 decision threshold; the model selected the teacher-confirmed tag.",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+        },
+        {
           "tag": "打吃",
           "status": "bad",
           "evidence": "Held-out challenge output assigned 打吃 probability 0.405 against the 0.500 decision threshold; the model missed the teacher-confirmed tag.",
           "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+        }
+      ]
+    },
+    {
+      "modelVersion": "plm-concepts-e2c84a33f087",
+      "assessedAt": "2027-01-02T01:55:31.502Z",
+      "assessments": [
+        {
+          "tag": "弃子",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.499，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
         },
         {
           "tag": "靠",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.171，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+        },
+        {
+          "tag": "打吃",
           "status": "unassessed",
-          "evidence": "Held-out challenge output assigned 靠 probability 0.773 against the 0.500 decision threshold; the model selected the teacher-confirmed tag.",
+          "evidence": "模型预测命中教师标签（概率 0.673），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
           "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
         }
       ]

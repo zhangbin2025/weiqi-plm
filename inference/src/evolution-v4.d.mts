@@ -1,8 +1,8 @@
 export interface EvolutionV4Inference {
-  initialize(): Promise<{ modelId: string; version: string }>;
+  initialize(): Promise<{ modelId: 'weiqi-plm-v4-purpose' | string; version: string }>;
   infer(problem: unknown): Promise<{
     understanding: Record<string, unknown>;
-    model: Record<string, unknown>;
+    model: { modelId: string; version: string; artifactSha256: string; manifestSha256: string };
   }>;
   dispose(): Promise<void>;
 }

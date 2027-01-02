@@ -1,11 +1,47 @@
 /** V4 inference adapted from weiqi-evolution for Node/CI comparison runs. */
-import * as ort from 'onnxruntime-web';
 const BOARD_LIMIT = 19;
 const ROLE_NAMES = ['primary', 'supporting', 'incidental'];
 
+const ORT_VERSION = '1.19.2';
+const ORT_CDN = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/`;
+let ortReady = null;
+
 async function loadOrt() {
-  ort.env.wasm.numThreads = 1;
-  return ort;
+  if (ortReady) return ortReady;
+  ortReady = (async () => {
+    if (typeof globalThis.ort !== 'undefined') {
+      globalThis.ort.env.wasm.wasmPaths = ORT_CDN;
+      globalThis.ort.env.wasm.numThreads = 1;
+      return globalThis.ort;
+    }
+    if (typeof document !== 'undefined') {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = ORT_CDN + 'ort.min.js';
+        script.onload = () => {
+          if (typeof globalThis.ort === 'undefined') {
+            reject(new Error('ONNX Runtime Web loaded but global runtime is unavailable'));
+            return;
+          }
+          globalThis.ort.env.wasm.wasmPaths = ORT_CDN;
+          globalThis.ort.env.wasm.numThreads = 1;
+          resolve(globalThis.ort);
+        };
+        script.onerror = () => reject(new Error('Failed to load ONNX Runtime Web from jsDelivr'));
+        document.head.appendChild(script);
+      });
+    }
+    const moduleName = 'onnxruntime-web';
+    const runtime = await import(moduleName);
+    runtime.env.wasm.numThreads = 1;
+    return runtime;
+  })();
+  try {
+    return await ortReady;
+  } catch (error) {
+    ortReady = null;
+    throw error;
+  }
 }
 
 async function sha256(bytes) {

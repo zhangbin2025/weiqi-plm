@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-14",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T00:54:30.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "0c0b67a67d0359a1e1b84c9e42e5ff40c40bccee",
+  "reviewedCount": 10,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-0f9aa8fb4af755caf22df477ec8d6689",
+      "verdict": "approved",
+      "primaryConcept": "连环打吃",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "连环打吃",
+        "打吃",
+        "紧气"
+      ],
+      "evidence": [
+        "The correct line repeatedly uses B[ee], B[gf], B[fd], B[he], and B[gc] to put the adjacent white group under successive atari pressure. The sequence is a repeated forcing chase rather than a single capture."
+      ],
+      "variationReview": "Reviewed both supplied correct nine-move chase sequences and the three short alternatives separately. The alternatives stop before establishing the same repeated atari sequence."
+    },
+    {
+      "problemId": "plm-wqbot-325bdca50b1f846c7f768575c49e36e1",
+      "verdict": "approved",
+      "primaryConcept": "弃子换取连接",
+      "secondaryConcepts": [
+        "打吃",
+        "连接"
+      ],
+      "tags": [
+        "弃子换取连接",
+        "打吃",
+        "连接"
+      ],
+      "evidence": [
+        "B[gd] puts a white group in atari. W[ic] captures one offered black stone; B[ge] then joins three adjacent black groups and secures the connection. The line trades the local stone for a strong connected shape."
+      ],
+      "variationReview": "Reviewed the correct line B[gd]-W[ic]-B[ge], the alternative B[gd]-W[ge]-B[id], and the failed B[ge]-W[gd] branch independently."
+    },
+    {
+      "problemId": "plm-wqbot-09ab29e243fece5f3e570e53629747ac",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "弃子"
+      ],
+      "tags": [
+        "打吃",
+        "弃子"
+      ],
+      "evidence": [
+        "B[fd] puts the adjacent white group into atari. W[he] captures one vulnerable black stone; B[ee] then continues the forcing liberty sequence. The sacrifice is part of the atari tactic, not a snapback."
+      ],
+      "variationReview": "Reviewed the correct line B[fd]-W[he]-B[ee] and both failed alternatives independently."
+    },
+    {
+      "problemId": "plm-wqbot-0c230450c8050e1bd2aa701da7372889",
+      "verdict": "approved",
+      "primaryConcept": "双打",
+      "secondaryConcepts": [
+        "提子",
+        "打吃"
+      ],
+      "tags": [
+        "双打",
+        "提子",
+        "打吃"
+      ],
+      "evidence": [
+        "B[ee] simultaneously puts two separate white groups into atari. After W[de] captures one stone, B[dd] captures eight white stones. The decisive technique is double-atari followed by a large capture."
+      ],
+      "variationReview": "Reviewed correct sequence B[ee]-W[de]-B[dd] and the two supplied alternatives independently. The alternative first moves do not produce the same double-atari and eight-stone capture."
+    },
+    {
+      "problemId": "plm-wqbot-0863913a21be5605e4adfdd287ab5263",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "提子"
+      ],
+      "tags": [
+        "打吃",
+        "提子"
+      ],
+      "evidence": [
+        "B[gb] puts the adjacent white group under atari pressure. After W[fc], B[hc] captures one white stone while stabilizing the local black group. The line is a forcing atari followed by a capture."
+      ],
+      "variationReview": "Reviewed the correct line and both supplied alternative first moves separately."
+    },
+    {
+      "problemId": "plm-wqbot-2b4a3ea8d29f8022b0d13595b5d6d80f",
+      "verdict": "approved",
+      "primaryConcept": "提子",
+      "secondaryConcepts": [
+        "打吃",
+        "紧气"
+      ],
+      "tags": [
+        "提子",
+        "打吃",
+        "紧气"
+      ],
+      "evidence": [
+        "B[dd] and B[ce] successively create atari pressure; after W[be], B[df] captures six stones. The key is the forcing liberty sequence that sets up the six-stone capture."
+      ],
+      "variationReview": "Reviewed both correct orderings of the middle sequence and the failed alternative B[ec]-W[fc] independently."
+    },
+    {
+      "problemId": "plm-wqbot-199f637fd0529c57efd9b6f84031521f",
+      "verdict": "uncertain",
+      "primaryConcept": "待进一步判定",
+      "secondaryConcepts": [],
+      "tags": [],
+      "evidence": [
+        "The one-move 19x19 endgame play B[kb] joins/extends nearby black stones and changes local sente, but the SGF supplies no continuation or territory comparison to distinguish connection, a specific endgame tesuji, or a ko threat. No fine-grained tag is assigned without that evidence."
+      ],
+      "variationReview": "Only one correct move is supplied. The local shape is reviewed, but the strategic endgame purpose remains uncertain."
+    },
+    {
+      "problemId": "plm-wqbot-173b08760eae500c35d7740d1b2fd42e",
+      "verdict": "approved",
+      "primaryConcept": "弃子",
+      "secondaryConcepts": [
+        "打吃"
+      ],
+      "tags": [
+        "弃子",
+        "打吃"
+      ],
+      "evidence": [
+        "B[fh] is a vulnerable forcing placement with one liberty and puts an adjacent white group under atari pressure. W[eh] captures the offered black stone; B[ei] then creates a further atari threat. The line is a sacrifice followed by a forcing attack."
+      ],
+      "variationReview": "Reviewed the correct line B[fh]-W[eh]-B[ei] and both failed first moves independently."
+    },
+    {
+      "problemId": "plm-wqbot-0326b1c8ba395dfe21d610f9eac529ee",
+      "verdict": "uncertain",
+      "primaryConcept": "待进一步判定",
+      "secondaryConcepts": [],
+      "tags": [],
+      "evidence": [
+        "The supplied sequence B[fc]-W[ea]-B[fa]-W[da]-B[ec] creates changing local liberties, but the final move does not establish a capture or unconditional life/death result. The exact intended concept cannot be safely distinguished from general shape and liberty pressure."
+      ],
+      "variationReview": "Reviewed the complete correct sequence and the failed alternative B[ec]-W[fc]. No unsupported fine-grained label is added."
+    },
+    {
+      "problemId": "plm-wqbot-005964cffbb56c01ea4b90f98d135ae6",
+      "verdict": "approved",
+      "primaryConcept": "弃子",
+      "secondaryConcepts": [
+        "打吃"
+      ],
+      "tags": [
+        "弃子",
+        "打吃"
+      ],
+      "evidence": [
+        "B[hb] is a vulnerable move with one liberty and puts a white group in atari. W[ib] captures one black stone; B[ga] then puts another white group into atari. The technique is a forcing sacrifice followed by continued liberty pressure."
+      ],
+      "variationReview": "Reviewed the correct line B[hb]-W[ib]-B[ga]. No alternative continuation is supplied."
+    }
+  ]
+}

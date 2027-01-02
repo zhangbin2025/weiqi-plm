@@ -43,6 +43,22 @@ const tags = [...new Set(records.flatMap((p) =>
 ))].sort();
 const aggregateTag = (tag: string, members: ProblemRecord[]) => {
   const problems = members.filter((p) => p.teacherReview.status === "approved" && p.teacherReview.verifiedTags.includes(tag));
+  const ruleRows = problems.map((p) => {
+    const check = p.validation.checks.find((item) => item.id === `tag:${tag}`);
+    return {
+      problemId: p.problemId,
+      title: p.source?.title ?? p.problemId,
+      difficulty: p.source?.difficulty ?? `${p.difficultyKyu}K`,
+      status: check?.status ?? "pending",
+      evidence: check?.evidence ?? "规则引擎尚未覆盖此标签",
+    };
+  });
+  const ruleStats = {
+    passed: ruleRows.filter((p) => p.status === "passed").length,
+    failed: ruleRows.filter((p) => p.status === "failed").length,
+    pending: ruleRows.filter((p) => p.status === "pending").length,
+    problems: ruleRows,
+  };
   const modelStats = Object.fromEntries(modelVersions.map((version) => {
     const rows = problems.map((p) => ({
       problemId: p.problemId,
@@ -60,7 +76,7 @@ const aggregateTag = (tag: string, members: ProblemRecord[]) => {
       problems: rows,
     }];
   }));
-  return { tag, problemCount: problems.length, modelStats };
+  return { tag, problemCount: problems.length, ruleStats, modelStats };
 };
 const datasets = (["train", "dev", "challenge"] as const).map((split) => {
   const members = records.filter((p) => splitIds[split].has(p.problemId));
@@ -74,7 +90,7 @@ const datasets = (["train", "dev", "challenge"] as const).map((split) => {
 const globalKnowledgePoints = tags.map((tag) => aggregateTag(tag, records))
   .filter((item) => item.problemCount > 0);
 const report = {
-  schemaVersion: 2,
+  schemaVersion: 3,
   generatedAt: new Date().toISOString(),
   sourceCommit: process.env.GITHUB_SHA ?? "local",
   sourceProblemCount: index.problems.length,

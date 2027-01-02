@@ -46,7 +46,13 @@ for (const item of index.problems) {
       // A predicted tag crossing a probability threshold is not proof of Go
       // understanding. Require the model's own concept-specific reasoning and
       // a traceable output before accepting a ChatGPT "good" assessment.
-      const assessments = entry.assessments.map((assessment) => {
+      const verifiedTags = new Set(problem.teacherReview.verifiedTags);
+      const supplied = new Map(entry.assessments
+        .filter((assessment) => verifiedTags.has(assessment.tag))
+        .map((assessment) => [assessment.tag, assessment]));
+      const assessments = [...verifiedTags].map((tag) => {
+        const assessment = supplied.get(tag);
+        if (!assessment) return { tag, status: "unassessed" as const };
         if (assessment.status === "good" && (!assessment.modelEvidence?.trim() || !assessment.outputRef?.trim())) {
           return { ...assessment, status: "unassessed" as const };
         }
@@ -57,9 +63,13 @@ for (const item of index.problems) {
         assessedAt: entry.assessedAt,
         assessments,
       };
-      const previous = (problem.modelAssessments ?? []).filter((row) =>
-        row.modelVersion !== record.modelVersion || row.assessedAt !== record.assessedAt,
-      );
+      const previous = (problem.modelAssessments ?? [])
+        .map((row) => ({
+          ...row,
+          assessments: row.assessments.filter((assessment) => verifiedTags.has(assessment.tag)),
+        }))
+        .filter((row) => row.assessments.length > 0
+          && (row.modelVersion !== record.modelVersion || row.assessedAt !== record.assessedAt));
       problem.modelAssessments = [...previous, record]
         .sort((a, b) => a.assessedAt.localeCompare(b.assessedAt));
     }

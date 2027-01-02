@@ -61,7 +61,12 @@ const body = predictions.map((row) => JSON.stringify(row)).join("\n") + (predict
 await writeFile(outputDir + "/predictions.jsonl", body);
 const manifest = {
   schemaVersion: 1,
-  model: { ...model, sourceRepository: "zhangbin2025/weiqi-evolution", modelVersion, modelBaseUrl },
+  model: {
+    ...model,
+    sourceRepository: "zhangbin2025/weiqi-evolution",
+    modelVersion,
+    modelAssetPath: "models/evolution-v4/onnx/",
+  },
   source: "user-retained PLM problems with teacher-verified evaluation references",
   inferenceInputExcludesTeacherTags: true,
   branchRoleUse: "selects correct answer variations only; never included in the per-move feature tensor",

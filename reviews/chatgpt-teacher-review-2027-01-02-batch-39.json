@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-39",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T06:35:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "cb142a68c7c21725f794916aee7de9af1957df82",
+  "reviewedCount": 5,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-033fdd458c55d634955a91c9ca650219",
+      "verdict": "approved",
+      "primaryConcept": "连环打吃",
+      "secondaryConcepts": [
+        "打吃",
+        "提子"
+      ],
+      "tags": [
+        "连环打吃",
+        "打吃",
+        "提子"
+      ],
+      "evidence": [
+        "In B[fd]-W[gc]-B[fe]-W[ef]-B[ff], B[fd] first puts W[fc] in atari, B[fe] then puts the white group at ed/ee in atari, and B[ff] captures three white stones."
+      ],
+      "variationReview": "Reviewed all four correct continuations and the failed B[gc]-W[gd] branch. The main line contains successive atari threats against different white groups, followed by the three-stone capture at ff. The other correct lines preserve the same first atari and force White's response.",
+      "tagEvidence": [
+        {
+          "tag": "连环打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            2
+          ],
+          "points": [
+            "fd"
+          ],
+          "evidence": "B[fd] and then B[fe] create successive atari threats, separated by W[gc].",
+          "opponentResponseMoveIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "tag": "打吃",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            2
+          ],
+          "points": [
+            "fe"
+          ],
+          "evidence": "Both black moves leave adjacent white groups with one liberty.",
+          "opponentResponseMoveIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "tag": "提子",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            4
+          ],
+          "points": [
+            "ff"
+          ],
+          "evidence": "B[ff] captures the three white stones at ed/ee/ef after W[ef]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0367c684419a0b850a8f766780654bf1",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [],
+      "tags": [
+        "连接"
+      ],
+      "evidence": [
+        "B[ed] bridges the existing black groups at ec and fd/gd, joining them into one connected group."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. B[ed] is orthogonally adjacent to the existing black groups at ec and fd/gd, joining them; no adjacent white group is put in atari.",
+      "tagEvidence": [
+        {
+          "tag": "连接",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ed"
+          ],
+          "evidence": "B[ed] is orthogonally adjacent to both the black group at ec and the group at fd/gd, joining them."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-03b749ee85814470de392258c80fd8f4",
+      "verdict": "approved",
+      "primaryConcept": "连环打吃",
+      "secondaryConcepts": [
+        "打吃"
+      ],
+      "tags": [
+        "连环打吃",
+        "打吃"
+      ],
+      "evidence": [
+        "In B[mf]-W[lf]-B[lg], B[mf] puts the large white group around ja/jb/jc/jd/kc/kd/ke/ld/le/me in atari; after W[lf] captures the offered black stone, B[lg] re-establishes the atari with sole liberty mf."
+      ],
+      "variationReview": "Reviewed the correct line and failed B[lf]-W[mf]. The correct sequence is a repeated forcing atari: B[mf] leaves the large white group with one liberty at lf; W[lf] captures the isolated black stone; B[lg] then leaves the same white group with one liberty at mf. No final capture is claimed.",
+      "tagEvidence": [
+        {
+          "tag": "连环打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            2
+          ],
+          "points": [
+            "mf"
+          ],
+          "evidence": "B[mf] and then B[lg] successively leave the same large white group with one liberty, first at lf and then at mf.",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        },
+        {
+          "tag": "打吃",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            2
+          ],
+          "points": [
+            "lg"
+          ],
+          "evidence": "Both black moves create atari threats against the same connected white group.",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-03bb674a8547c5e8ba304656c18c7020",
+      "verdict": "approved",
+      "primaryConcept": "连环打吃",
+      "secondaryConcepts": [
+        "打吃"
+      ],
+      "tags": [
+        "连环打吃",
+        "打吃"
+      ],
+      "evidence": [
+        "In B[gc]-W[fd]-B[fe]-W[gd]-B[hd], Black repeatedly puts the connected white group around fc/fd/gd into atari, shifting the sole liberty from fd to gd and then ge."
+      ],
+      "variationReview": "Reviewed the full supplied correct five-move line. B[gc] first leaves W[fc] in atari; after W[fd], B[fe] renews the atari on the connected group at fc/fd; after W[gd], B[hd] creates the next atari at ge. No capture is shown.",
+      "tagEvidence": [
+        {
+          "tag": "连环打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            2,
+            4
+          ],
+          "points": [
+            "gc"
+          ],
+          "evidence": "B[gc], B[fe], and B[hd] create successive atari threats on the connected white group, separated by W[fd] and W[gd].",
+          "opponentResponseMoveIndices": [
+            1,
+            3
+          ]
+        },
+        {
+          "tag": "打吃",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            2,
+            4
+          ],
+          "points": [
+            "fe"
+          ],
+          "evidence": "Each black forcing move leaves the connected white group with one liberty.",
+          "opponentResponseMoveIndices": [
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-03da30b6b5b3619c663ae8d21bf33f91",
+      "verdict": "approved",
+      "primaryConcept": "双打",
+      "secondaryConcepts": [
+        "打吃",
+        "提子"
+      ],
+      "tags": [
+        "双打",
+        "打吃",
+        "提子"
+      ],
+      "evidence": [
+        "B[fb] simultaneously leaves the separate white groups at ea/eb and fc/gc in atari. After W[gb], B[fa] captures the two white stones at ea/eb."
+      ],
+      "variationReview": "Reviewed the correct line B[fb]-W[gb]-B[fa] and both alternatives B[fa]-W[fb] and B[gb]-W[fb]. The first move is a double-atari against two separate white groups; the correct continuation captures two stones, while the alternatives do not reproduce the same sequence.",
+      "tagEvidence": [
+        {
+          "tag": "双打",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "fb"
+          ],
+          "evidence": "B[fb] leaves both separate white groups at ea/eb and fc/gc with one liberty each.",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        },
+        {
+          "tag": "打吃",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "fb"
+          ],
+          "evidence": "Both adjacent white groups are put in atari by B[fb].",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        },
+        {
+          "tag": "提子",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            2
+          ],
+          "points": [
+            "fa"
+          ],
+          "evidence": "B[fa] captures the two white stones at ea/eb after W[gb]."
+        }
+      ]
+    }
+  ]
+}

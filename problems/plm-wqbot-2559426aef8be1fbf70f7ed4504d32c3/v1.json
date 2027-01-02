@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_14K+",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "直接提子"
   ],
   "designGoal": "来源题型：死活；原题：#80893。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ee]AW[fe]AB[bf]AW[cf]AW[df]AB[ef]AB[ff]AW[gf]AW[hf]AB[bg]AW[cg]AB[dg]AB[gg]AW[hg]AB[ch]AB[dh]AW[eh]AB[fh]AB[gh]AW[hh]AB[di]AW[fi]AB[gi]AW[hi](;C[正解图];B[ei];W[eg];B[fg]))",
@@ -57,11 +58,17 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:12:39.476Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：直接提子",
+      "The white stone fi has a single liberty, ei, before the answer.",
+      "B[ei] occupies that final liberty and removes fi immediately; this is direct capture.",
+      "Only the correct ei-eg-fg line is supplied."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "直接提子"
+    ]
   },
   "humanReview": {
     "events": [

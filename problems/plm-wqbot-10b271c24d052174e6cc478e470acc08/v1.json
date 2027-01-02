@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_14K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#91228。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[gb]AB[hb]AW[ib]AW[jb]AB[ec]AB[gc]AW[hc]AB[ic]AW[kc]AW[gd]AW[hd]AB[id]AW[ld]AB[fe]AB[ie]AB[je]AB[ke]AW[le]AW[hf]AW[if]AW[jf]AW[kf](;C[正解图];B[he];W[ge];B[gf]))",
@@ -57,11 +59,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:12:39.476Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[he] is a contact play against the white group around hc-gd-hd and extends the black chain from ie.",
+      "That white group loses liberty he (three to two); no capture or atari occurs.",
+      "Only the correct he-ge-gf line is supplied."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

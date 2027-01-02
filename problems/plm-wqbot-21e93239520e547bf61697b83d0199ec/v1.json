@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_14K+",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "打吃",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#68482。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[W]AW[dh]AW[eh]AW[fh]AW[gh]AW[hh]AW[ih]AW[jh]AW[di]AB[ei]AB[fi]AB[gi]AB[hi]AB[ii]AW[ji]AW[ki]AW[dj]AB[ej]AB[gj]AB[jj]AW[lj]AW[dk]AB[ek]AB[fk]AB[gk]AB[hk]AB[ik]AW[jk]AW[kk]AW[dl]AW[el]AW[fl]AW[gl]AW[hl]AW[il]AW[jl](;C[正解图];W[ij])(;C[失败图];W[kj];B[ij]))",
@@ -66,11 +68,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:12:39.476Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：紧气",
+      "White plays W[ij] at the only liberty of the black stone jj, leaving that stone in atari.",
+      "The same move also removes one liberty from the larger central black group (four to three); the immediate, specific tactical effect is atari on jj.",
+      "Reviewed the correct W[ij] and incorrect W[kj]-B[ij] branches as separate lines."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

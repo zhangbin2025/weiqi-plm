@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_14K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "弃子",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#36518。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AB[fb]AB[gb]AB[dc]AW[ec]AW[fc]AB[hc]AB[cd]AW[dd]AW[ed]AW[gd]AB[hd]AB[be]AW[ce]AW[de]AW[ee]AB[fe]AW[he]AB[bf]AW[cf]AW[df]AB[ef]AW[gf]AB[cg]AB[dg](;C[正解图];B[fd];W[gc];B[ge])(;C[正解图];B[gc];W[ge];B[fd])(;C[变化图];B[ge];W[ff]))",
@@ -84,11 +86,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:12:39.476Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：弃子",
+      "次要棋理/效果：紧气",
+      "B[fd] creates a black stone with only one liberty (fe), so the move is a deliberate sacrifice candidate rather than a safe extension.",
+      "At the same time it removes one liberty from the large white group ec-fc-dd-ed-ce-de-ee-cf-df; the supplied follow-up B[ge] takes another liberty after White plays elsewhere.",
+      "Reviewed fd-gc-ge and gc-ge-fd as separate correct sequences, plus ge-ff. The annotation records the visible sacrifice/pressure pattern without claiming the black stone is already captured."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "弃子",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

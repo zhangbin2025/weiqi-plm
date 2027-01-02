@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_14K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "连接"
   ],
   "designGoal": "来源题型：手筋；原题：#44201。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[be]AW[ce]AW[df]AW[ef]AB[ag]AB[bg]AB[cg]AB[dg]AW[eg]AB[fg]AW[ah]AW[bh]AW[ch]AW[dh]AB[eh]AB[gh]AW[bi]AB[di](;C[正解图];B[ei];W[af];B[ci])(;C[变化图];B[ci];W[ei])(;C[变化图];B[af];W[ae])(;C[变化图];B[ae];W[bf]))",
@@ -96,11 +97,17 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:12:39.476Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "B[ei] fills the gap between black di and eh, joining those black sections into one connected group.",
+      "The adjacent white groups are not captured or put in atari by the move.",
+      "Reviewed ei-af-ci and alternatives ci-ei, af-ae, ae-bf separately."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接"
+    ]
   },
   "humanReview": {
     "events": [

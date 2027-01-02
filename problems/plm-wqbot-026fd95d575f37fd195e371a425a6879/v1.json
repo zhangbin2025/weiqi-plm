@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_14K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "打吃"
   ],
   "designGoal": "来源题型：手筋；原题：#42277。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fb]AB[cc]AB[dc]AB[ec]AW[fc]AB[bd]AW[cd]AW[dd]AW[ed]AB[fd]AW[ee]AB[fe]AW[cf]AB[ef]AW[ff]AW[gf]AB[eg](;C[正解图];B[ce];W[de];B[df])(;C[变化图];B[de];W[ce]))",
@@ -70,11 +71,17 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:12:39.476Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "The four-stone white group cd-dd-ed-ee has two liberties, ce and de, before the move.",
+      "B[ce] occupies one liberty and leaves de as the sole liberty, putting the group in atari.",
+      "Reviewed ce-de-df and alternative de-ce separately."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

@@ -98,7 +98,13 @@
     ]
   },
   "humanReview": {
-    "events": []
+    "events": [
+      {
+        "decision": "retained",
+        "decidedAt": "2027-01-02T02:34:09.874Z",
+        "reason": "用户通过 PLM 小程序主动提交来源题目；提交即代表已筛选。"
+      }
+    ]
   },
   "source": {
     "provider": "weiqi-bot-builtin-library",

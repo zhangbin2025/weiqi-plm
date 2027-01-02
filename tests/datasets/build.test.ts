@@ -68,24 +68,24 @@ describe("dataset builder", () => {
 
   it("trains teacher-approved samples while a dynamic concept rule remains pending", () => {
     const a = makeProblem("a");
-    a.tags.push("eye_making");
-    a.teacherReview.verifiedTags.push("eye_making");
+    a.tags.push("连接");
+    a.teacherReview.verifiedTags.push("连接");
     a.validation.status = "pending";
-    a.validation.checks.push({ id: "tag:eye_making", status: "pending" });
+    a.validation.checks.push({ id: "tag:连接", status: "pending" });
     const dataset = buildDataset([a, makeProblem("b"), makeProblem("c"), makeProblem("d")]);
     expect(dataset.manifest.eligibleProblemCount).toBe(4);
-    expect(Object.values(dataset.samples).flat().some((sample) => sample.target.concept === "eye_making")).toBe(true);
+    expect(Object.values(dataset.samples).flat().some((sample) => sample.target.concept === "连接")).toBe(true);
   });
 
   it("keeps teacher-approved samples trainable when a concept rule check is bad", () => {
     const a = makeProblem("a");
-    a.tags.push("eye_making");
-    a.teacherReview.verifiedTags.push("eye_making");
+    a.tags.push("连接");
+    a.teacherReview.verifiedTags.push("连接");
     a.validation.status = "failed";
-    a.validation.checks.push({ id: "tag:eye_making", status: "failed" });
+    a.validation.checks.push({ id: "tag:连接", status: "failed" });
     const dataset = buildDataset([a, makeProblem("b"), makeProblem("c"), makeProblem("d")]);
     expect(dataset.manifest.eligibleProblemCount).toBe(4);
-    expect(Object.values(dataset.samples).flat().some((sample) => sample.target.concept === "eye_making")).toBe(true);
+    expect(Object.values(dataset.samples).flat().some((sample) => sample.target.concept === "连接")).toBe(true);
   });
 
   it("keeps identical SGF positions together to prevent cross-split leakage", () => {

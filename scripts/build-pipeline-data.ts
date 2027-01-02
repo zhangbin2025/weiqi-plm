@@ -188,9 +188,21 @@ if (!plmV4PurposeReport || !plmV4PurposeManifest) {
 const plmV4PurposeByProblem = new Map<string, JsonObject[]>();
 for (const row of plmV4PurposePredictions) {
   const problemId = String(row.problemId);
-  const existing = plmV4PurposeByProblem.get(problemId) ?? [];
-  existing.push(row);
-  plmV4PurposeByProblem.set(problemId, existing);
+  const byVariation = new Map((plmV4PurposeByProblem.get(problemId) ?? [])
+    .map((item) => [String(item.variationId), item]));
+  const variationId = String(row.variationId);
+  const previous = byVariation.get(variationId);
+  if (previous) {
+    const previousOutcome = String(previous.teacherVariationOutcome ?? "unresolved");
+    const nextOutcome = String(row.teacherVariationOutcome ?? "unresolved");
+    if (previousOutcome !== "unresolved" && nextOutcome !== "unresolved" && previousOutcome !== nextOutcome) {
+      throw new Error("conflicting teacher variation outcomes for " + problemId + "/" + variationId);
+    }
+    if (previousOutcome === "unresolved" && nextOutcome !== "unresolved") byVariation.set(variationId, row);
+  } else {
+    byVariation.set(variationId, row);
+  }
+  plmV4PurposeByProblem.set(problemId, [...byVariation.values()]);
 }
 const evolutionV4Manifest = await readOptionalJson("dist/comparison/weiqi-evolution-v4/manifest.json");
 const evolutionV4Inference = await readOptionalJsonl("dist/comparison/weiqi-evolution-v4/predictions.jsonl");
@@ -348,7 +360,8 @@ const manifest = {
       available: true,
       modelVersion: plmV4PurposeManifest.version ?? null,
       trainingAlgorithmVersion: plmV4PurposeReport.trainingAlgorithmVersion ?? null,
-      challengePredictionCount: plmV4PurposePredictions.length,
+      challengeSupervisionRowCount: plmV4PurposePredictions.length,
+      uniqueChallengeVariationCount: [...plmV4PurposeByProblem.values()].reduce((sum, rows) => sum + rows.length, 0),
     },
     evolutionV4: evolutionV4Manifest ? {
       available: true,

@@ -221,7 +221,6 @@ for (const prediction of modelInference) {
         primaryConcept: purpose?.primaryConcept ?? understanding.primaryConcept ?? null,
         conceptRoles: understanding.conceptRoles ?? purpose?.conceptRoles ?? [],
         uncertainty: understanding.uncertainty ?? null,
-        verifiedVariationFacts: understanding.verifiedVariationFacts ?? [],
       },
     },
     reference: {

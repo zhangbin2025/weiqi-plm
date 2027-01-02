@@ -84,6 +84,37 @@ describe("rule verification", () => {
     expect(snapback.checks.find((check) => check.id === "tag:倒脱靴")?.status).toBe("passed");
   });
 
+  it("verifies a forcing sacrifice followed by a capture", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AW[bc][dc][cd][gf]AB[ff][gg][ge])",
+      answer: { moves: ["cc", "cb", "hf"], explanation: "Black offers a vulnerable stone, then captures a white stone after it is taken." },
+      tags: ["弃子", "弃子换取提子"],
+    });
+    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
+    expect(result.checks.find((check) => check.id === "tag:弃子")?.evidence).toContain("captured");
+    expect(result.checks.find((check) => check.id === "tag:弃子换取提子")?.status).toBe("passed");
+  });
+
+  it("keeps an unproven sacrifice pending when no solver stone is captured", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AW[bc][dc][cd][gf]AB[ff][gg][ge])",
+      answer: { moves: ["cc"], explanation: "Black creates a vulnerable one-liberty group, but the line does not show it being sacrificed." },
+      tags: ["弃子"],
+    });
+    expect(result.status).toBe("pending");
+    expect(result.checks.find((check) => check.id === "tag:弃子")?.status).toBe("pending");
+  });
+
+  it("does not claim sacrifice-for-capture without a later capture", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AW[bc][dc][cd][gf]AB[ff][gg][ge])",
+      answer: { moves: ["cc", "cb"], explanation: "White captures the offered black stone; no later black capture is shown." },
+      tags: ["弃子换取提子"],
+    });
+    expect(result.status).toBe("pending");
+    expect(result.checks.find((check) => check.id === "tag:弃子换取提子")?.status).toBe("pending");
+  });
+
   it("rejects a branch that plays on a root setup stone", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[dg])",

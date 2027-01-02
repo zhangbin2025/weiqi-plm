@@ -147,6 +147,26 @@
           "outputRef": "models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-08d4a4fcafb6f385527dc57253dc083b"
         }
       ]
+    },
+    {
+      "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+      "assessedAt": "2027-01-02T02:05:06.285Z",
+      "assessments": [
+        {
+          "tag": "连接",
+          "status": "good",
+          "evidence": "模型对连接给出了对应概念角色，且V4逐步复盘事实提供了直接支持。该good仅确认本标签的局部棋理识别，不代表整体战略意图已被证明。",
+          "modelEvidence": "{\"primaryConcept\":\"reduce_opponent_liberties\",\"predictedConceptRoles\":[{\"concept\":\"connection\",\"role\":\"supporting\",\"roleConfidence\":0.92653,\"primaryConfidence\":0.05386},{\"concept\":\"connect_to_escape\",\"role\":\"supporting\",\"roleConfidence\":0.38249,\"primaryConfidence\":0.00001}],\"verifiedVariationFacts\":[{\"moveIndex\":0,\"move\":{\"kind\":\"play\",\"color\":\"black\",\"x\":4,\"y\":3},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[],\"friendlyGroupsJoinedBefore\":[{\"color\":\"black\",\"stones\":[[4,2]],\"liberties\":[[4,1],[3,2],[4,3]],\"libertyCount\":3},{\"color\":\"black\",\"stones\":[[5,3]],\"liberties\":[[4,3]],\"libertyCount\":1}],\"connectedFriendlyGroups\":true,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[{\"targetColor\":\"white\",\"targetStones\":[[6,1]],\"invasions\":[{\"point\":[6,2],\"eyeStatus\":\"true_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (6,2)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]},{\"targetColor\":\"white\",\"targetStones\":[[5,2]],\"invasions\":[{\"point\":[6,2],\"eyeStatus\":\"true_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (6,2)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]},{\"targetColor\":\"white\",\"targetStones\":[[7,2]],\"invasions\":[{\"point\":[6,2],\"eyeStatus\":\"true_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (6,2)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]},{\"targetColor\":\"white\",\"targetStones\":[[6,3]],\"invasions\":[{\"point\":[6,2],\"eyeStatus\":\"true_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (6,2)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]}],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null}],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
+          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-08d4a4fcafb6f385527dc57253dc083b"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "V4输出没有提供足以核验该细粒度标签的专属概念角色与局部事实，保持unassessed。",
+          "modelEvidence": "{\"primaryConcept\":\"reduce_opponent_liberties\",\"predictedConceptRoles\":[],\"verifiedVariationFacts\":[],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
+          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-08d4a4fcafb6f385527dc57253dc083b"
+        }
+      ]
     }
   ]
 }

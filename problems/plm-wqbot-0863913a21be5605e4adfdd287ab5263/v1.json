@@ -164,6 +164,26 @@
           "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0863913a21be5605e4adfdd287ab5263"
         }
       ]
+    },
+    {
+      "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+      "assessedAt": "2027-01-02T02:05:06.285Z",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "good",
+          "evidence": "模型对打吃给出了对应概念角色，且V4逐步复盘事实提供了直接支持。该good仅确认本标签的局部棋理识别，不代表整体战略意图已被证明。",
+          "modelEvidence": "{\"primaryConcept\":\"attack\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.89633,\"primaryConfidence\":0.00992}],\"verifiedVariationFacts\":[{\"moveIndex\":0,\"move\":{\"kind\":\"play\",\"color\":\"black\",\"x\":6,\"y\":1},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[{\"color\":\"white\",\"stones\":[[7,1]],\"liberties\":[[7,2]],\"libertyCount\":1}],\"friendlyGroupsJoinedBefore\":[],\"connectedFriendlyGroups\":false,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[{\"targetColor\":\"black\",\"targetStones\":[[7,0]],\"invasions\":[{\"point\":[8,0],\"eyeStatus\":\"false_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (8,0)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]},{\"targetColor\":\"black\",\"targetStones\":[[8,1],[8,2]],\"invasions\":[{\"point\":[8,0],\"eyeStatus\":\"false_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (8,0)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]}],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null}],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
+          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-0863913a21be5605e4adfdd287ab5263"
+        },
+        {
+          "tag": "提子",
+          "status": "good",
+          "evidence": "模型对提子给出了对应概念角色，且V4逐步复盘事实提供了直接支持。该good仅确认本标签的局部棋理识别，不代表整体战略意图已被证明。",
+          "modelEvidence": "{\"primaryConcept\":\"attack\",\"predictedConceptRoles\":[{\"concept\":\"capture\",\"role\":\"supporting\",\"roleConfidence\":0.6993,\"primaryConfidence\":0.22113}],\"verifiedVariationFacts\":[{\"moveIndex\":2,\"move\":{\"kind\":\"play\",\"color\":\"black\",\"x\":7,\"y\":2},\"capturedStones\":[[7,1]],\"enemyGroupsPutInAtariAfter\":[],\"friendlyGroupsJoinedBefore\":[{\"color\":\"black\",\"stones\":[[8,1],[8,2]],\"liberties\":[[8,0],[7,2],[8,3]],\"libertyCount\":3},{\"color\":\"black\",\"stones\":[[6,3],[7,3]],\"liberties\":[[7,2],[5,3],[8,3]],\"libertyCount\":3}],\"connectedFriendlyGroups\":true,\"twoPointAtari\":false,\"eyeChanges\":[{\"color\":\"black\",\"point\":[8,0],\"before\":\"false_eye\",\"after\":\"true_eye\"},{\"color\":\"black\",\"point\":[7,1],\"before\":\"not_eye\",\"after\":\"true_eye\"}],\"eyeInvasionEvidenceAfter\":[{\"targetColor\":\"black\",\"targetStones\":[[7,0]],\"invasions\":[{\"point\":[8,0],\"eyeStatus\":\"true_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (8,0)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]},{\"point\":[7,1],\"eyeStatus\":\"true_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (7,1)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]},{\"targetColor\":\"black\",\"targetStones\":[[6,1]],\"invasions\":[{\"point\":[7,1],\"eyeStatus\":\"true_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (7,1)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]},{\"targetColor\":\"black\",\"targetStones\":[[8,1],[7,2],[8,2],[6,3],[7,3]],\"invasions\":[{\"point\":[8,0],\"eyeStatus\":\"true_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (8,0)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]},{\"point\":[7,1],\"eyeStatus\":\"true_eye\",\"legal\":false,\"illegalityReason\":\"suicide is forbidden at (7,1)\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]}],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null}],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
+          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-0863913a21be5605e4adfdd287ab5263"
+        }
+      ]
     }
   ]
 }

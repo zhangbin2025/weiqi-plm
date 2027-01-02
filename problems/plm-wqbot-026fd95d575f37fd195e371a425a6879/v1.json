@@ -133,6 +133,19 @@
           "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-026fd95d575f37fd195e371a425a6879"
         }
       ]
+    },
+    {
+      "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+      "assessedAt": "2027-01-02T02:05:06.285Z",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "good",
+          "evidence": "模型对打吃给出了对应概念角色，且V4逐步复盘事实提供了直接支持。该good仅确认本标签的局部棋理识别，不代表整体战略意图已被证明。",
+          "modelEvidence": "{\"primaryConcept\":\"atari\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.92775,\"primaryConfidence\":0.42761}],\"verifiedVariationFacts\":[{\"moveIndex\":0,\"move\":{\"kind\":\"play\",\"color\":\"black\",\"x\":2,\"y\":4},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[{\"color\":\"white\",\"stones\":[[2,3],[3,3],[4,3],[4,4]],\"liberties\":[[3,4]],\"libertyCount\":1}],\"friendlyGroupsJoinedBefore\":[],\"connectedFriendlyGroups\":false,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null},{\"moveIndex\":1,\"move\":{\"kind\":\"play\",\"color\":\"white\",\"x\":3,\"y\":4},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[{\"color\":\"black\",\"stones\":[[2,4]],\"liberties\":[[1,4]],\"libertyCount\":1}],\"friendlyGroupsJoinedBefore\":[{\"color\":\"white\",\"stones\":[[2,3],[3,3],[4,3],[4,4]],\"liberties\":[[3,4]],\"libertyCount\":1}],\"connectedFriendlyGroups\":false,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":{\"throwInPoint\":[3,4],\"capturePoint\":[3,5],\"throwInStones\":[[2,3],[3,3],[4,3],[3,4],[4,4]],\"capturedThrowInStones\":[[2,3],[3,3],[4,3],[3,4],[4,4]],\"snapback\":false,\"recapturedOpponentStones\":[]},\"throwInSnapbackCandidateAfter\":null}],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
+          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-026fd95d575f37fd195e371a425a6879"
+        }
+      ]
     }
   ]
 }

@@ -134,6 +134,26 @@
           "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
         }
       ]
+    },
+    {
+      "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+      "assessedAt": "2027-01-02T02:05:06.285Z",
+      "assessments": [
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "V4输出没有提供足以核验该细粒度标签的专属概念角色与局部事实，保持unassessed。",
+          "modelEvidence": "{\"primaryConcept\":\"atari\",\"predictedConceptRoles\":[],\"verifiedVariationFacts\":[],\"uncertainty\":{\"level\":\"medium\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
+          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
+        },
+        {
+          "tag": "打吃",
+          "status": "good",
+          "evidence": "模型对打吃给出了对应概念角色，且V4逐步复盘事实提供了直接支持。该good仅确认本标签的局部棋理识别，不代表整体战略意图已被证明。",
+          "modelEvidence": "{\"primaryConcept\":\"atari\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"primary\",\"roleConfidence\":0.94581,\"primaryConfidence\":0.83443}],\"verifiedVariationFacts\":[{\"moveIndex\":0,\"move\":{\"kind\":\"play\",\"color\":\"black\",\"x\":3,\"y\":4},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[{\"color\":\"white\",\"stones\":[[3,3]],\"liberties\":[[3,2]],\"libertyCount\":1}],\"friendlyGroupsJoinedBefore\":[],\"connectedFriendlyGroups\":false,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null}],\"uncertainty\":{\"level\":\"medium\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
+          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
+        }
+      ]
     }
   ]
 }

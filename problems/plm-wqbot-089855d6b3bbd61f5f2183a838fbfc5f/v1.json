@@ -164,6 +164,26 @@
           "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f"
         }
       ]
+    },
+    {
+      "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+      "assessedAt": "2027-01-02T02:05:06.285Z",
+      "assessments": [
+        {
+          "tag": "弃子",
+          "status": "unassessed",
+          "evidence": "V4输出没有提供足以核验该细粒度标签的专属概念角色与局部事实，保持unassessed。",
+          "modelEvidence": "{\"primaryConcept\":\"snapback\",\"predictedConceptRoles\":[],\"verifiedVariationFacts\":[],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
+          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f"
+        },
+        {
+          "tag": "打吃",
+          "status": "bad",
+          "evidence": "V4逐步复盘事实已确认打吃相关棋理事实，但模型概念角色中没有相应标签，属于明确漏识别，判bad。",
+          "modelEvidence": "{\"primaryConcept\":\"snapback\",\"predictedConceptRoles\":[],\"verifiedVariationFacts\":[{\"moveIndex\":0,\"move\":{\"kind\":\"play\",\"color\":\"black\",\"x\":5,\"y\":1},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[{\"color\":\"white\",\"stones\":[[7,0],[6,1],[7,1],[5,2],[6,2],[6,3],[5,4],[6,4]],\"liberties\":[[8,0]],\"libertyCount\":1}],\"friendlyGroupsJoinedBefore\":[{\"color\":\"black\",\"stones\":[[4,0],[4,1],[4,2],[4,3],[5,3],[4,4]],\"liberties\":[[3,0],[5,0],[5,1]],\"libertyCount\":3}],\"connectedFriendlyGroups\":false,\"twoPointAtari\":false,\"eyeChanges\":[{\"color\":\"black\",\"point\":[5,0],\"before\":\"not_eye\",\"after\":\"false_eye\"}],\"eyeInvasionEvidenceAfter\":[{\"targetColor\":\"black\",\"targetStones\":[[4,0],[4,1],[5,1],[4,2],[4,3],[5,3],[4,4]],\"invasions\":[{\"point\":[5,0],\"eyeStatus\":\"false_eye\",\"legal\":true,\"illegalityReason\":null,\"invadedGroup\":{\"color\":\"white\",\"stones\":[[5,0]],\"liberties\":[[6,0]]},\"targetGroupsAfter\":[{\"color\":\"black\",\"stones\":[[4,0],[4,1],[5,1],[4,2],[4,3],[5,3],[4,4]],\"liberties\":[[3,0]],\"libertyCount\":1}],\"immediateCaptureReplies\":[]}]},{\"targetColor\":\"black\",\"targetStones\":[[6,0]],\"invasions\":[{\"point\":[5,0],\"eyeStatus\":\"false_eye\",\"legal\":true,\"illegalityReason\":null,\"invadedGroup\":{\"color\":\"white\",\"stones\":[[5,0]],\"liberties\":[[6,0]]},\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]}],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null},{\"moveIndex\":1,\"move\":{\"kind\":\"play\",\"color\":\"white\",\"x\":5,\"y\":0},\"capturedStones\":[[6,0]],\"enemyGroupsPutInAtariAfter\":[{\"color\":\"black\",\"stones\":[[4,0],[4,1],[5,1],[4,2],[4,3],[5,3],[4,4]],\"liberties\":[[3,0]],\"libertyCount\":1}],\"friendlyGroupsJoinedBefore\":[],\"connectedFriendlyGroups\":false,\"twoPointAtari\":false,\"eyeChanges\":[{\"color\":\"black\",\"point\":[5,0],\"before\":\"false_eye\",\"after\":\"not_eye\"},{\"color\":\"white\",\"point\":[6,0],\"before\":\"not_eye\",\"after\":\"false_eye\"}],\"eyeInvasionEvidenceAfter\":[{\"targetColor\":\"white\",\"targetStones\":[[5,0]],\"invasions\":[{\"point\":[6,0],\"eyeStatus\":\"false_eye\",\"legal\":false,\"illegalityReason\":\"simple ko recapture is forbidden\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]},{\"targetColor\":\"white\",\"targetStones\":[[7,0],[6,1],[7,1],[5,2],[6,2],[6,3],[5,4],[6,4]],\"invasions\":[{\"point\":[6,0],\"eyeStatus\":\"false_eye\",\"legal\":false,\"illegalityReason\":\"simple ko recapture is forbidden\",\"invadedGroup\":null,\"targetGroupsAfter\":[],\"immediateCaptureReplies\":[]}]}],\"koPointAfter\":[6,0],\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null}],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
+          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f"
+        }
+      ]
     }
   ]
 }

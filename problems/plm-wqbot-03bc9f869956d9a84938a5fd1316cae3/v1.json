@@ -257,6 +257,26 @@
           "outputRef": "models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-03bc9f869956d9a84938a5fd1316cae3"
         }
       ]
+    },
+    {
+      "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+      "assessedAt": "2027-01-02T02:05:06.285Z",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "bad",
+          "evidence": "V4逐步复盘事实已确认打吃相关棋理事实，但模型概念角色中没有相应标签，属于明确漏识别，判bad。",
+          "modelEvidence": "{\"primaryConcept\":\"connection\",\"predictedConceptRoles\":[],\"verifiedVariationFacts\":[{\"moveIndex\":4,\"move\":{\"kind\":\"play\",\"color\":\"black\",\"x\":6,\"y\":0},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[{\"color\":\"white\",\"stones\":[[4,1],[5,1],[6,1]],\"liberties\":[[5,0]],\"libertyCount\":1}],\"friendlyGroupsJoinedBefore\":[{\"color\":\"black\",\"stones\":[[7,0],[7,1]],\"liberties\":[[6,0],[8,0]],\"libertyCount\":2}],\"connectedFriendlyGroups\":false,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null},{\"moveIndex\":4,\"move\":{\"kind\":\"play\",\"color\":\"black\",\"x\":5,\"y\":0},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[{\"color\":\"white\",\"stones\":[[4,1],[5,1],[6,1]],\"liberties\":[[6,0]],\"libertyCount\":1}],\"friendlyGroupsJoinedBefore\":[{\"color\":\"black\",\"stones\":[[4,0]],\"liberties\":[[3,0],[5,0]],\"libertyCount\":2}],\"connectedFriendlyGroups\":false,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null},{\"moveIndex\":1,\"move\":{\"kind\":\"play\",\"color\":\"white\",\"x\":8,\"y\":1},\"capturedStones\":[],\"enemyGroupsPutInAtariAfter\":[{\"color\":\"black\",\"stones\":[[7,1]],\"liberties\":[[7,0]],\"libertyCount\":1}],\"friendlyGroupsJoinedBefore\":[],\"connectedFriendlyGroups\":false,\"twoPointAtari\":false,\"eyeChanges\":[],\"eyeInvasionEvidenceAfter\":[],\"koPointAfter\":null,\"throwInCaptureEvidenceAfter\":null,\"throwInSnapbackCandidateAfter\":null}],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
+          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-03bc9f869956d9a84938a5fd1316cae3"
+        },
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "V4输出没有提供足以核验该细粒度标签的专属概念角色与局部事实，保持unassessed。",
+          "modelEvidence": "{\"primaryConcept\":\"connection\",\"predictedConceptRoles\":[],\"verifiedVariationFacts\":[],\"uncertainty\":{\"level\":\"high\",\"reasons\":[\"experimental-purpose-classifier\",\"concept-role-prediction-is-not-a-causal-proof\"]}}",
+          "outputRef": "pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-03bc9f869956d9a84938a5fd1316cae3"
+        }
+      ]
     }
   ]
 }

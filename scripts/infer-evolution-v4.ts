@@ -1,4 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import type { ProblemRecord } from "../src/problems/types.js";
 import { toEvolutionV4Problem } from "../src/comparison/evolution-v4-input.js";
 import { createExplainerV4 } from "../inference/src/evolution-v4.mjs";
@@ -7,8 +9,7 @@ interface IndexEntry { problemId: string; revision: number; path: string }
 interface EvaluationReference { problemId: string; revision: number; split: "dev" | "challenge" }
 
 const modelVersion = "0.5.23-purpose-eye-focused-loss-r53069506453";
-const modelBaseUrl = "https://api.github.com/repos/zhangbin2025/weiqi-evolution/contents/models/candidates-v4/"
-  + modelVersion + "/onnx/";
+const modelBaseUrl = pathToFileURL(resolve("models/evolution-v4/onnx") + "/").href;
 const outputDir = "dist/comparison/weiqi-evolution-v4";
 const index = JSON.parse(await readFile("problems/index.json", "utf8")) as { problems: IndexEntry[] };
 const latest = new Map<string, IndexEntry>();

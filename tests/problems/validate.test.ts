@@ -39,7 +39,13 @@ describe("problem records", () => {
       modelAssessments: [{
         modelVersion: "purpose-v4.2",
         assessedAt: "2027-01-02T00:00:00.000Z",
-        assessments: [{ tag: "eye_making", status: "good", evidence: "Correctly explains the move's eye-making purpose." }],
+        assessments: [{
+          tag: "eye_making",
+          status: "good",
+          evidence: "Reviewer checked the explanation against the teacher-confirmed concept.",
+          modelEvidence: "The model explains how the move creates a distinct eye space and why the opponent cannot immediately destroy it.",
+          outputRef: "predictions.jsonl#plm-test-001",
+        }],
       }],
     };
     expect(validateProblem(problem)).toEqual([]);

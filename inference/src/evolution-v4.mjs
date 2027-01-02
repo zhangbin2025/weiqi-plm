@@ -32,7 +32,7 @@ async function loadOrt() {
       });
     }
     const moduleName = 'onnxruntime-web';
-    const runtime = await import(moduleName);
+    const runtime = await import(/* @vite-ignore */ moduleName);
     runtime.env.wasm.numThreads = 1;
     return runtime;
   })();
@@ -54,7 +54,7 @@ async function fetchBytes(url) {
   if (url.startsWith('file://')) {
     const fsModule = 'node:fs/promises';
     const urlModule = 'node:url';
-    const [{ readFile }, { fileURLToPath }] = await Promise.all([import(fsModule), import(urlModule)]);
+    const [{ readFile }, { fileURLToPath }] = await Promise.all([import(/* @vite-ignore */ fsModule), import(/* @vite-ignore */ urlModule)]);
     const path = fileURLToPath(url);
     if (path.endsWith('.onnx')) {
       try {

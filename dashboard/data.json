@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T05:06:45.222Z",
-  "sourceCommit": "b085d00483952c0638edae70faaf9ea9afeb610e",
+  "generatedAt": "2027-01-02T05:10:58.966Z",
+  "sourceCommit": "3383106372520a5214a9589df95f5cfcc5d8a97d",
   "sourceProblemCount": 358,
   "readableProblemCount": 358,
   "humanSelection": {
@@ -156,9 +156,9 @@
       "靠": 17
     },
     "datasetSha256": "6adc9603da693ffb98dfe3219838cf28bf93e289cdd0985c77b8affa19a6c840",
-    "trainedAt": "2027-01-02T05:04:55.356Z",
+    "trainedAt": "2027-01-02T05:09:39.590Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T05:04:55.879Z",
+    "evaluatedAt": "2027-01-02T05:09:39.950Z",
     "devProblemCount": 27,
     "challengeProblemCount": 29,
     "evaluationReferenceProblemCount": 56,
@@ -13778,33 +13778,33 @@
       "modelStats": {
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 0,
-          "bad": 0,
-          "unassessed": 3,
-          "masteryStatus": "unassessed",
+          "bad": 3,
+          "unassessed": 0,
+          "masteryStatus": "bad",
           "problems": [
             {
               "problemId": "plm-wqbot-105d17e71ae3753ac300a6361e1fa5d0",
               "revision": 1,
               "title": "#73317",
               "difficulty": "14K+",
-              "status": "unassessed",
-              "assessedAt": null
+              "status": "bad",
+              "assessedAt": "2027-01-02T05:10:00.000Z"
             },
             {
               "problemId": "plm-wqbot-12b51b707ba17e2cbba872585717cc1b",
               "revision": 1,
               "title": "#94928",
               "difficulty": "14K+",
-              "status": "unassessed",
-              "assessedAt": "2027-01-02T02:05:06.285Z"
+              "status": "bad",
+              "assessedAt": "2027-01-02T05:10:00.000Z"
             },
             {
               "problemId": "plm-wqbot-1e32bba32d5ced01fad5dd304873f4c0",
               "revision": 1,
               "title": "#43683",
               "difficulty": "15K",
-              "status": "unassessed",
-              "assessedAt": null
+              "status": "bad",
+              "assessedAt": "2027-01-02T05:10:00.000Z"
             }
           ]
         },
@@ -16031,9 +16031,9 @@
       },
       "modelStats": {
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
-          "good": 19,
+          "good": 21,
           "bad": 3,
-          "unassessed": 95,
+          "unassessed": 93,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -16618,7 +16618,7 @@
               "title": "#97323",
               "difficulty": "11K",
               "status": "good",
-              "assessedAt": "2027-01-02T02:05:06.285Z"
+              "assessedAt": "2027-01-02T05:10:00.000Z"
             },
             {
               "problemId": "plm-wqbot-0e8ab279c88b17c61fd28a6069c75909",
@@ -16681,8 +16681,8 @@
               "revision": 1,
               "title": "#73317",
               "difficulty": "14K+",
-              "status": "unassessed",
-              "assessedAt": null
+              "status": "good",
+              "assessedAt": "2027-01-02T05:10:00.000Z"
             },
             {
               "problemId": "plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d",
@@ -16746,7 +16746,7 @@
               "title": "#94928",
               "difficulty": "14K+",
               "status": "good",
-              "assessedAt": "2027-01-02T02:05:06.285Z"
+              "assessedAt": "2027-01-02T05:10:00.000Z"
             },
             {
               "problemId": "plm-wqbot-13c1ae8b7a8cb01de7d96179045c2c1a",
@@ -16841,8 +16841,8 @@
               "revision": 1,
               "title": "#43683",
               "difficulty": "15K",
-              "status": "unassessed",
-              "assessedAt": null
+              "status": "good",
+              "assessedAt": "2027-01-02T05:10:00.000Z"
             },
             {
               "problemId": "plm-wqbot-1e49d3c14be559c0ce9d2f8cbe05f4fc",
@@ -25423,7 +25423,7 @@
               "title": "#94928",
               "difficulty": "14K+",
               "status": "good",
-              "assessedAt": "2027-01-02T02:05:06.285Z"
+              "assessedAt": "2027-01-02T05:10:00.000Z"
             },
             {
               "problemId": "plm-wqbot-152bbe2baf727e48d7dfa416fd1c3718",
@@ -28511,8 +28511,8 @@
       "modelStats": {
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 0,
-          "bad": 1,
-          "unassessed": 1,
+          "bad": 2,
+          "unassessed": 0,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -28521,15 +28521,15 @@
               "title": "#77707",
               "difficulty": "14K+",
               "status": "bad",
-              "assessedAt": "2027-01-02T02:05:06.285Z"
+              "assessedAt": "2027-01-02T05:10:00.000Z"
             },
             {
               "problemId": "plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f",
               "revision": 1,
               "title": "#97323",
               "difficulty": "11K",
-              "status": "unassessed",
-              "assessedAt": "2027-01-02T02:05:06.285Z"
+              "status": "bad",
+              "assessedAt": "2027-01-02T05:10:00.000Z"
             }
           ]
         },
@@ -30984,10 +30984,10 @@
       },
       "modelStats": {
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
-          "good": 0,
+          "good": 1,
           "bad": 0,
-          "unassessed": 173,
-          "masteryStatus": "unassessed",
+          "unassessed": 172,
+          "masteryStatus": "good",
           "problems": [
             {
               "problemId": "plm-wqbot-001c8ca61abb04b9126360f40fc86270",
@@ -31130,8 +31130,8 @@
               "revision": 1,
               "title": "#77707",
               "difficulty": "14K+",
-              "status": "unassessed",
-              "assessedAt": "2027-01-02T02:05:06.285Z"
+              "status": "good",
+              "assessedAt": "2027-01-02T05:10:00.000Z"
             },
             {
               "problemId": "plm-wqbot-012eb09aa3eb3ec6d112ea8a107f21ee",
@@ -41111,7 +41111,7 @@
               "title": "#77707",
               "difficulty": "14K+",
               "status": "unassessed",
-              "assessedAt": "2027-01-02T02:05:06.285Z"
+              "assessedAt": "2027-01-02T05:10:00.000Z"
             }
           ]
         },
@@ -59967,25 +59967,25 @@
           "modelStats": {
             "0.5.23-purpose-eye-focused-loss-r53069506453": {
               "good": 0,
-              "bad": 0,
-              "unassessed": 2,
-              "masteryStatus": "unassessed",
+              "bad": 2,
+              "unassessed": 0,
+              "masteryStatus": "bad",
               "problems": [
                 {
                   "problemId": "plm-wqbot-105d17e71ae3753ac300a6361e1fa5d0",
                   "revision": 1,
                   "title": "#73317",
                   "difficulty": "14K+",
-                  "status": "unassessed",
-                  "assessedAt": null
+                  "status": "bad",
+                  "assessedAt": "2027-01-02T05:10:00.000Z"
                 },
                 {
                   "problemId": "plm-wqbot-1e32bba32d5ced01fad5dd304873f4c0",
                   "revision": 1,
                   "title": "#43683",
                   "difficulty": "15K",
-                  "status": "unassessed",
-                  "assessedAt": null
+                  "status": "bad",
+                  "assessedAt": "2027-01-02T05:10:00.000Z"
                 }
               ]
             },
@@ -60959,10 +60959,10 @@
           },
           "modelStats": {
             "0.5.23-purpose-eye-focused-loss-r53069506453": {
-              "good": 0,
+              "good": 2,
               "bad": 0,
-              "unassessed": 35,
-              "masteryStatus": "unassessed",
+              "unassessed": 33,
+              "masteryStatus": "good",
               "problems": [
                 {
                   "problemId": "plm-wqbot-005964cffbb56c01ea4b90f98d135ae6",
@@ -61137,8 +61137,8 @@
                   "revision": 1,
                   "title": "#73317",
                   "difficulty": "14K+",
-                  "status": "unassessed",
-                  "assessedAt": null
+                  "status": "good",
+                  "assessedAt": "2027-01-02T05:10:00.000Z"
                 },
                 {
                   "problemId": "plm-wqbot-1281044a1cb754f17e929bf5dd4c720a",
@@ -61193,8 +61193,8 @@
                   "revision": 1,
                   "title": "#43683",
                   "difficulty": "15K",
-                  "status": "unassessed",
-                  "assessedAt": null
+                  "status": "good",
+                  "assessedAt": "2027-01-02T05:10:00.000Z"
                 },
                 {
                   "problemId": "plm-wqbot-20197bbea079330ab5e20bdc03259a3c",
@@ -75717,17 +75717,17 @@
           "modelStats": {
             "0.5.23-purpose-eye-focused-loss-r53069506453": {
               "good": 0,
-              "bad": 0,
-              "unassessed": 1,
-              "masteryStatus": "unassessed",
+              "bad": 1,
+              "unassessed": 0,
+              "masteryStatus": "bad",
               "problems": [
                 {
                   "problemId": "plm-wqbot-12b51b707ba17e2cbba872585717cc1b",
                   "revision": 1,
                   "title": "#94928",
                   "difficulty": "14K+",
-                  "status": "unassessed",
-                  "assessedAt": "2027-01-02T02:05:06.285Z"
+                  "status": "bad",
+                  "assessedAt": "2027-01-02T05:10:00.000Z"
                 }
               ]
             },
@@ -76219,7 +76219,7 @@
                   "title": "#97323",
                   "difficulty": "11K",
                   "status": "good",
-                  "assessedAt": "2027-01-02T02:05:06.285Z"
+                  "assessedAt": "2027-01-02T05:10:00.000Z"
                 },
                 {
                   "problemId": "plm-wqbot-0fb1c1c1ce97f013b11ec5a21240a6a5",
@@ -76243,7 +76243,7 @@
                   "title": "#94928",
                   "difficulty": "14K+",
                   "status": "good",
-                  "assessedAt": "2027-01-02T02:05:06.285Z"
+                  "assessedAt": "2027-01-02T05:10:00.000Z"
                 },
                 {
                   "problemId": "plm-wqbot-1e49d3c14be559c0ce9d2f8cbe05f4fc",
@@ -77112,7 +77112,7 @@
                   "title": "#94928",
                   "difficulty": "14K+",
                   "status": "good",
-                  "assessedAt": "2027-01-02T02:05:06.285Z"
+                  "assessedAt": "2027-01-02T05:10:00.000Z"
                 }
               ]
             },
@@ -77531,8 +77531,8 @@
           "modelStats": {
             "0.5.23-purpose-eye-focused-loss-r53069506453": {
               "good": 0,
-              "bad": 1,
-              "unassessed": 1,
+              "bad": 2,
+              "unassessed": 0,
               "masteryStatus": "bad",
               "problems": [
                 {
@@ -77541,15 +77541,15 @@
                   "title": "#77707",
                   "difficulty": "14K+",
                   "status": "bad",
-                  "assessedAt": "2027-01-02T02:05:06.285Z"
+                  "assessedAt": "2027-01-02T05:10:00.000Z"
                 },
                 {
                   "problemId": "plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f",
                   "revision": 1,
                   "title": "#97323",
                   "difficulty": "11K",
-                  "status": "unassessed",
-                  "assessedAt": "2027-01-02T02:05:06.285Z"
+                  "status": "bad",
+                  "assessedAt": "2027-01-02T05:10:00.000Z"
                 }
               ]
             },
@@ -77877,10 +77877,10 @@
           },
           "modelStats": {
             "0.5.23-purpose-eye-focused-loss-r53069506453": {
-              "good": 0,
+              "good": 1,
               "bad": 0,
-              "unassessed": 12,
-              "masteryStatus": "unassessed",
+              "unassessed": 11,
+              "masteryStatus": "good",
               "problems": [
                 {
                   "problemId": "plm-wqbot-00fc06de368ccc72762aee1464a20267",
@@ -77895,8 +77895,8 @@
                   "revision": 1,
                   "title": "#77707",
                   "difficulty": "14K+",
-                  "status": "unassessed",
-                  "assessedAt": "2027-01-02T02:05:06.285Z"
+                  "status": "good",
+                  "assessedAt": "2027-01-02T05:10:00.000Z"
                 },
                 {
                   "problemId": "plm-wqbot-01d0fe195c929a4f7f9e9d1ce6bf0ec3",
@@ -78643,7 +78643,7 @@
                   "title": "#77707",
                   "difficulty": "14K+",
                   "status": "unassessed",
-                  "assessedAt": "2027-01-02T02:05:06.285Z"
+                  "assessedAt": "2027-01-02T05:10:00.000Z"
                 }
               ]
             },

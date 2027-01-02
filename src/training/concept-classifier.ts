@@ -163,6 +163,11 @@ function summarizeSequence(
   const ownLiberties: number[] = [];
   const ownGroupSizes: number[] = [];
   for (const [moveIndex, raw] of moves.entries()) {
+    if (raw === "tt") {
+      if (moveIndex % 2 === 1) opponentResponseMoves++;
+      toPlay = toPlay === "B" ? "W" : "B";
+      continue;
+    }
     if (!/^[a-s]{2}$/.test(raw)) throw new Error("variation has an invalid move coordinate");
     const point = { x: raw.charCodeAt(0) - 97, y: raw.charCodeAt(1) - 97 };
     if (!board.isOnBoard(point) || board.get(point) !== null) throw new Error("variation contains an occupied or off-board move");

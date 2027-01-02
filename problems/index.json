@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T03:22:06.061Z",
+  "updatedAt": "2027-01-02T03:24:04.016Z",
   "problems": [
     {
       "problemId": "plm-wqbot-000f42f1da14d6dbae32953c25459473",
@@ -2773,6 +2773,13 @@
       "sourceReference": "lib://life-and-death/1dc278a811c1e306442cd977675e25b1",
       "machineValidationStatus": "passed",
       "teacherReviewStatus": "pending"
+    },
+    {
+      "problemId": "plm-wqbot-00b7c0eaeba0627ab3a1c98d79be8dfe",
+      "revision": 1,
+      "path": "problems/plm-wqbot-00b7c0eaeba0627ab3a1c98d79be8dfe/v1.json",
+      "humanReviewDecision": "pending",
+      "sourceReference": "lib://life-and-death/00b7c0eaeba0627ab3a1c98d79be8dfe"
     }
   ]
 }

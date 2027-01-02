@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "reviewId": "chatgpt-plm-2027-01-02-corrections-12",
   "reviewer": "ChatGPT",
-  "reviewedAt": "2027-01-02T08:45:00.000Z",
+  "reviewedAt": "2027-01-02T09:05:00.000Z",
   "sourceRepository": "zhangbin2025/weiqi-plm",
-  "sourceRevision": "0842e9cd31d23c79e6b652726b5b1132e03d776d",
+  "sourceRevision": "0a7fb215e804614b3d163516600db2708b8fa64",
   "reviewedCount": 4,
   "problems": [
     {
@@ -13,17 +13,17 @@
       "primaryConcept": "虎",
       "secondaryConcepts": [
         "靠",
-        "打吃"
+        "紧气"
       ],
       "tags": [
         "虎",
         "靠",
-        "打吃"
+        "紧气"
       ],
       "evidence": [
-        "B[de] is diagonally adjacent to the friendly stones at cd and ed and orthogonally adjacent to the white stone at dd, completing a tiger-mouth shape around that enemy stone."
+        "B[de] is diagonally adjacent to the friendly stones at cd and ed and orthogonally adjacent to the white stone at dd, completing a tiger-mouth shape around that enemy stone. It also reduces the liberties of W[dd], but does not put it in atari."
       ],
-      "variationReview": "Second-pass shape review: the move is not only contact/atari; it completes a tiger-mouth enclosure. The two friendly stones cd/ed lie diagonally adjacent to de, while the enemy stone dd is orthogonally adjacent.",
+      "variationReview": "Second-pass shape review: B[de] completes a tiger-mouth enclosure. The two friendly stones cd/ed lie diagonally adjacent to de, while the enemy stone dd is orthogonally adjacent. The white stone retains two liberties, so the earlier 打吃 label is withdrawn; retain contact and liberty reduction.",
       "tagEvidence": [
         {
           "tag": "虎",
@@ -36,6 +36,30 @@
             "de"
           ],
           "evidence": "B[de] has two diagonal friendly neighbors at cd and ed and an orthogonal enemy neighbor at dd, forming a tiger-mouth shape."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "de"
+          ],
+          "evidence": "B[de] is orthogonally adjacent to W[dd]."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "de"
+          ],
+          "evidence": "B[de] removes a liberty from W[dd], reducing its liberties without putting it in atari."
         }
       ]
     },
@@ -44,20 +68,22 @@
       "verdict": "approved",
       "primaryConcept": "虎",
       "secondaryConcepts": [
-        "打吃"
+        "靠",
+        "紧气"
       ],
       "tags": [
         "虎",
-        "打吃"
+        "靠",
+        "紧气"
       ],
       "evidence": [
-        "B[ee] is diagonally adjacent to the friendly stones at dd and fd and orthogonally adjacent to the white stone at ed, completing a tiger-mouth shape; the same move puts the adjacent white group in atari."
+        "B[ee] is diagonally adjacent to the friendly stones at dd and fd and orthogonally adjacent to W[ed], completing a tiger-mouth shape. It contacts and reduces liberties of the adjacent white group, which retains several liberties and is not in atari."
       ],
-      "variationReview": "Second-pass shape review: B[ee] completes the tiger-mouth shape around W[ed] and also creates the atari already captured by the 打吃 label.",
+      "variationReview": "Second-pass shape review: B[ee] completes the tiger-mouth shape around W[ed]. Replayed the root position: the connected white group retains multiple liberties after B[ee], so the earlier 打吃 label is withdrawn; retain tiger-mouth, contact, and liberty reduction.",
       "tagEvidence": [
         {
           "tag": "虎",
-          "role": "supporting",
+          "role": "primary",
           "variationId": "variation-0001",
           "moveIndices": [
             0
@@ -66,6 +92,30 @@
             "ee"
           ],
           "evidence": "B[ee] has two diagonal friendly neighbors at dd and fd and an orthogonal enemy neighbor at ed, forming a tiger-mouth shape."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] is orthogonally adjacent to W[ed]."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] removes a liberty from the adjacent white group at ed."
         }
       ]
     },
@@ -98,6 +148,30 @@
             "hc"
           ],
           "evidence": "After B[hc], the connected white group at ib/ic has exactly one liberty at id."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hc"
+          ],
+          "evidence": "B[hc] is orthogonally adjacent to the white group at ib/ic."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hc"
+          ],
+          "evidence": "B[hc] removes liberties from the adjacent white group at ib/ic."
         }
       ]
     },
@@ -127,7 +201,19 @@
           "points": [
             "ie"
           ],
-          "evidence": "After B[ie], the connected white group at fd/gd/hd/id has only one liberty at ge."
+          "evidence": "After B[ie], the connected white group at fd/gd/hd/id has exactly one liberty at ge."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ie"
+          ],
+          "evidence": "B[ie] reduces the liberties of the adjacent white group at fd/gd/hd/id to one."
         }
       ]
     }

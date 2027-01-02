@@ -120,7 +120,7 @@ describe("rule verification", () => {
       ],
     });
     expect(result.status, JSON.stringify(result.checks)).toBe("passed");
-    expect(result.checks.filter((check) => check.id.startsWith("variation:")).toHaveLength(2);
+    expect(result.checks.filter((check) => check.id.startsWith("variation:"))).toHaveLength(2);
     expect(result.checks.every((check) => check.status === "passed")).toBe(true);
   });
 

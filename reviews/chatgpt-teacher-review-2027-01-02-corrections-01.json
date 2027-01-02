@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-01",
+  "reviewer": "ChatGPT",
+  "workflow": "Correction to earlier teacher review tags after cross-checking rule-verifier evidence; only the affected tags are superseded.",
+  "reviewedAt": "2027-01-02T00:24:06.496Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "a38c33408b538d3087750cfb55e68d15fe6c9c13",
+  "reviewedCount": 2,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-00fc06de368ccc72762aee1464a20267",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "Correction: B[hc] extends the existing black chain at ic and contacts W[hd], reducing the adjacent white group from five liberties to four.",
+        "It does not join two previously separate friendly groups, so the earlier 连接 label is withdrawn."
+      ],
+      "variationReview": "The supplied alternatives remain reviewed as separate branches; only the primary/secondary concept tags are corrected."
+    },
+    {
+      "problemId": "plm-wqbot-0368bf263550b965e965f8990b12439d",
+      "verdict": "approved",
+      "primaryConcept": "挤",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "挤",
+        "紧气"
+      ],
+      "evidence": [
+        "Correction: B[ec] is a squeeze between two white groups and reduces both groups' liberties.",
+        "It is not adjacent to two separate black groups, so the earlier 连接 label is withdrawn."
+      ],
+      "variationReview": "Only the correct one-move line is supplied; only the incorrect 连接 tag is removed."
+    }
+  ]
+}

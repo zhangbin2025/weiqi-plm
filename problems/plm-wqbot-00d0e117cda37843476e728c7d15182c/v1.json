@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#47412。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[dc]AB[ec]AW[cd]AW[fd]AW[ce]AB[de]AW[fe]AW[cf]AW[ff]AW[cg]AB[dg]AB[eg]AW[fg](;C[正解图];B[ee])(;C[变化图];B[df];W[dd])(;C[变化图];B[dd];W[df])(;C[变化图];B[ed];W[df])(;C[变化图];B[ef];W[dd]))",
@@ -105,11 +107,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:08:16.121Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[ee] is a contact play against the adjacent white group and extends from black de.",
+      "The move reduces liberties of the adjacent white groups but does not put either group in atari or capture stones; this is pressure through a contact play.",
+      "Reviewed alternatives df-dd, dd-df, ed-df, and ef-dd separately; no unshown continuation is assumed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

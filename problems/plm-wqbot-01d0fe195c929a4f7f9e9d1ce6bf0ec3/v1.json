@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#45152。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ca]AW[ea]AB[bb]AB[cb]AW[db]AW[fb]AB[gb]AW[hb]AW[ac]AW[bc]AB[cc]AW[dc]AW[ec]AB[fc]AW[gc]AW[bd]AB[cd]AB[dd]AW[ed]AB[fd]AW[gd]AW[ae]AW[be]AW[ce]AB[de]AW[ee]AB[fe]AW[ge]AW[cf]AB[df]AB[ef]AB[ff]AW[gf]AB[bg]AW[cg]AW[dg]AW[eg]AW[fg]AB[gg]AB[hg]AB[bh]AB[ch]AB[dh]AB[eh]AB[fh](;C[正解图];B[da])(;C[变化图];B[ga];W[ab])(;C[变化图];B[ab];W[da])(;C[变化图];B[af];W[ab])(;C[变化图];B[bf];W[ab])(;C[变化图];B[aa];W[da]))",
@@ -118,11 +120,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:08:16.121Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[da] is a contact play adjacent to the white stones at ea and db, extending the existing black group from ca.",
+      "It reduces liberties of the adjacent white group db-dc-ec-ed-ee from three to two; it is not atari or capture.",
+      "Reviewed alternatives ga-ab, ab-da, af-ab, bf-ab, and aa-da as separate branches; no extra result is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

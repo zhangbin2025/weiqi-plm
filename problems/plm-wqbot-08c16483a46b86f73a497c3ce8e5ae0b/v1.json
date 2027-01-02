@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "倒脱靴",
+    "弃子换取提子"
   ],
   "designGoal": "来源题型：手筋；原题：#43564。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[de]AB[ee]AW[fe]AW[ge]AB[cf]AW[ef]AB[ff]AW[gf]AW[cg]AW[eg]AB[fg]AW[gg]AW[dh]AB[eh]AB[fh]AW[gh](;C[正解图];B[dg];W[df];B[dg])(;C[变化图];B[df];W[dg])(;C[变化图];B[bg];W[dg])(;C[变化图];B[di];W[dg]))",
@@ -91,11 +93,20 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:08:16.121Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：倒脱靴",
+      "次要棋理/效果：弃子换取提子",
+      "B[dg] is a deliberate sacrifice: after the move, the black stone at dg has only one liberty, df.",
+      "W[df] captures the black stone at dg, but that white move leaves the connected white group df-ef-eg with dg as its sole liberty.",
+      "B[dg] then captures the three white stones df-ef-eg. This is a snapback/倒脱靴, not an illegal repeated move.",
+      "Variation 0001 B[dg]-W[df]-B[dg] is a legal snapback: the first black stone is captured by W[df], making dg empty before Black recaptures. The machine verifier reports 'occupied point', which is a false positive caused by incorrect capture/suicide ordering; the rule engine needs a regression fix. Other three alternatives are separate legal branches."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "倒脱靴",
+      "弃子换取提子"
+    ]
   },
   "humanReview": {
     "events": [

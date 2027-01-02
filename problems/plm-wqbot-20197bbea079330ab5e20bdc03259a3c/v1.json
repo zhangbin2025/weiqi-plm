@@ -8,7 +8,10 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K+",
-    "concept_tesuji"
+    "concept_tesuji",
+    "打劫",
+    "提子",
+    "打吃"
   ],
   "designGoal": "来源题型：手筋；原题：#72400。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ca]AW[da]AW[fa]AW[ga]AB[ha]AW[cb]AB[db]AW[eb]AB[fb]AW[gb]AW[hb]AW[ib]AW[cc]AB[dc]AB[ec]AB[fc]AB[gc]AB[hc]AB[ic]AW[ce]AB[ef](;C[正解图];B[ea]))",
@@ -53,11 +56,21 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:08:16.121Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打劫",
+      "次要棋理/效果：提子、打吃",
+      "B[ea] captures the white stone at eb, which was in atari.",
+      "The capturing black stone at ea is itself left with one liberty at eb; an immediate W[eb] recapture would recreate the prior position, so this is a ko capture.",
+      "At the same time, the five-stone white group fa-ga-gb-hb-ib loses liberty ea and is left with only ia, creating a secondary atari.",
+      "Only the correct one-move line is supplied; ko threats and the eventual ko result are not invented."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打劫",
+      "提子",
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

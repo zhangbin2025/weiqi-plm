@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "连接",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#44133。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ea]AW[db]AW[fb]AB[gb]AB[hb]AW[bc]AW[ec]AW[fc]AB[gc]AB[ic]AW[bd]AB[cd]AB[dd]AB[ed]AB[fd]AW[gd]AB[hd]AB[be]AW[ce]AW[de]AW[ee]AB[fe]AW[ge]AB[he]AB[bf]AW[cf]AB[ef]AW[ff]AW[gf]AW[hf]AW[ag]AB[bg]AW[cg]AB[dg]AW[eg]AW[bh]AW[fh](;C[正解图];B[ch];W[df];B[ef])(;C[变化图];B[df];W[dh])(;C[变化图];B[dh];W[ch])(;C[变化图];B[if];W[df]))",
@@ -96,11 +98,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:08:16.121Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "次要棋理/效果：紧气",
+      "B[ch] joins black bh and cg through the new stone, connecting the two black sections.",
+      "It also removes liberty ch from the white group ce-de-ee-cf-cg, reducing that group's liberties from four to three; no atari or capture occurs.",
+      "Reviewed alternatives df-dh, dh-ch, and if-df separately; no unprovided continuation is added."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

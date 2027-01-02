@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#43767。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[dc]AB[bd]AB[ed]AW[bf]AW[cf]AW[df]AW[ef]AB[bg]AB[cg]AB[dg]AB[eg]AW[gg](;C[正解图];B[ff]))",
@@ -53,11 +55,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:08:16.121Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[ff] is a contact play against the white group ending at ef.",
+      "It occupies one liberty of the four-stone white group bf-cf-df-ef, reducing its liberties from six to five; no atari or capture occurs.",
+      "Only the correct one-move line is supplied."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

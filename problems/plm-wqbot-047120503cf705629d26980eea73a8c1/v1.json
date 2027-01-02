@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "连接"
   ],
   "designGoal": "来源题型：手筋；原题：#43004。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[cj]AW[dj]AW[ej]AW[fj]AW[gj]AW[hj]AW[bk]AB[ck]AB[dk]AW[ek]AB[fk]AB[gk]AB[hk]AW[ik]AW[bl]AB[cl]AB[el]AW[fl]AB[hl]AB[cm]AW[dm]AW[em]AW[fm]AB[gm](;C[正解图];B[gl];W[dl];B[el])(;C[变化图];B[bm];W[dl])(;C[变化图];B[dl];W[bm])(;C[变化图];B[il];W[dl]))",
@@ -96,11 +97,17 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:08:16.121Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "B[gl] fills the gap between the black groups around gk and hl, joining them into one connected group.",
+      "No immediate capture or atari is produced against the adjacent white groups.",
+      "Reviewed alternatives bm-dl, dl-bm, and il-dl as separate branches; no later result is inferred."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接"
+    ]
   },
   "humanReview": {
     "events": [

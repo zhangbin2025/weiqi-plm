@@ -9,10 +9,10 @@ describe("rule verification", () => {
     expect(position.board.get({ x: 3, y: 2 })).toBe("B");
   });
 
-  it("verifies atari, capture, connection, contact and liberty pressure from board facts", () => {
+  it("verifies Chinese teacher labels for atari, connection, contact and pressure", () => {
     const capture = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]AB[bc][cb][dc]AW[cc]PL[B])",
-      answer: { moves: ["cd"], explanation: "Black plays the last liberty and captures the white stone." },
+      answer: { moves: ["cd"], explanation: "Black captures the white stone in atari." },
       tags: ["打吃", "直接提子"],
     });
     expect(capture.status, JSON.stringify(capture.checks)).toBe("passed");
@@ -120,7 +120,7 @@ describe("rule verification", () => {
       ],
     });
     expect(result.status, JSON.stringify(result.checks)).toBe("passed");
-    expect(result.checks.filter((check) => check.id.startsWith("variation:"))).toHaveLength(2);
+    expect(result.checks.filter((check) => check.id.startsWith("variation:")).toHaveLength(2);
     expect(result.checks.every((check) => check.status === "passed")).toBe(true);
   });
 

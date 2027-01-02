@@ -6,8 +6,12 @@
   "modelVersion": "plm-concepts-b466aacab0c5",
   "comparisonModels": {
     "evolutionV4": {
-      "available": false,
-      "successfulPredictionCount": 0,
+      "available": true,
+      "model": {
+        "modelId": "weiqi-explainer-v4-purpose",
+        "version": "0.5.23-purpose-eye-focused-loss-r53069506453"
+      },
+      "successfulPredictionCount": 382,
       "errorCount": 0
     }
   },
@@ -52,16 +56,16 @@
       "sha256": "61833bfc17bc0da6f58b88556860e1576e3b1578ac7fcd4e226d103e095ce396"
     },
     "evolution-v4-inference.jsonl": {
-      "recordCount": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "recordCount": 382,
+      "sha256": "c51307e4ea809e96e2750cab9b57697718bddd0e02c901e73004e4f4e1f75652"
     },
     "model-assessments.jsonl": {
       "recordCount": 593,
       "sha256": "42d84189e61ad1930ebf1306dde714b715bc5af8845b840ed3a36d0b9a4f1a1f"
     },
     "model-comparison.jsonl": {
-      "recordCount": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "recordCount": 115,
+      "sha256": "6cecdb1d1fbd19e78d318258e89ee34e08264430b799c1a42b91ace6a4b7c9d1"
     }
   }
 }

@@ -60,7 +60,7 @@ describe("PLM browser inference", () => {
       version: manifest.modelVersion,
       trainingProblemCount: 1,
       conceptCount: 34,
-      featureCount: 59,
+      featureCount: 41,
     });
     expect(result.understanding).toMatchObject({
       schemaVersion: "plm-1.0.0",

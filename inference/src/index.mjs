@@ -28,7 +28,6 @@ function buildSample(problem) {
     });
     return {
       id: String(variation.id || "variation-" + index),
-      purpose: variation.role === "correct" ? "correct" : variation.role === "incorrect" ? "incorrect" : variation.role === "alternative" ? "alternative" : "unknown",
       moves,
     };
   });

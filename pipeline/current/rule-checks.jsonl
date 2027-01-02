@@ -1189,7 +1189,7 @@
 {"problemId":"plm-wqbot-07ffb606073c42df86142535f46c9432","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-07ffb606073c42df86142535f46c9432","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-07ffb606073c42df86142535f46c9432","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
-{"problemId":"plm-wqbot-07ffb606073c42df86142535f46c9432","revision":1,"checkId":"tag:尖","tag":"尖","status":"pending","evidence":"no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"}
+{"problemId":"plm-wqbot-07ffb606073c42df86142535f46c9432","revision":1,"checkId":"tag:尖","tag":"尖","status":"passed","evidence":"1 solver moves make a one-point diagonal extension from a friendly stone without an orthogonally adjacent friendly stone"}
 {"problemId":"plm-wqbot-07ffb606073c42df86142535f46c9432","revision":1,"checkId":"tag:靠","tag":"靠","status":"passed","evidence":"1 answer moves were played in direct contact with an enemy group"}
 {"problemId":"plm-wqbot-07ffb606073c42df86142535f46c9432","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-0800e70924812db0e94d0d6bf9c0d102","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}

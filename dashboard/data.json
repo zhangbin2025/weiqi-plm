@@ -1,15 +1,16 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T00:13:28.906Z",
-  "sourceCommit": "8ad84a45a4714ab78d5383f7fdc523b885c0753a",
-  "sourceProblemCount": 122,
-  "readableProblemCount": 122,
+  "generatedAt": "2027-01-02T00:16:24.951Z",
+  "sourceCommit": "cc4e236248238bc66e718261bea4e38023946256",
+  "sourceProblemCount": 129,
+  "readableProblemCount": 129,
   "teacherReview": {
-    "approved": 67,
-    "needs_revision": 3,
-    "pending": 52
+    "approved": 81,
+    "needs_revision": 4,
+    "pending": 44
   },
   "knowledgePointTags": [
+    "二间跳",
     "倒脱靴",
     "切断",
     "双打",
@@ -22,8 +23,11 @@
     "挤",
     "提子",
     "收气",
+    "棋形补强",
     "直接提子",
+    "破眼",
     "紧气",
+    "角部死活",
     "连接",
     "逃出",
     "长气",
@@ -33,6 +37,11 @@
   "modelVersions": [],
   "selectedModelVersion": null,
   "globalKnowledgePoints": [
+    {
+      "tag": "二间跳",
+      "problemCount": 1,
+      "modelStats": {}
+    },
     {
       "tag": "倒脱靴",
       "problemCount": 1,
@@ -45,7 +54,7 @@
     },
     {
       "tag": "双打",
-      "problemCount": 1,
+      "problemCount": 2,
       "modelStats": {}
     },
     {
@@ -60,7 +69,7 @@
     },
     {
       "tag": "征子",
-      "problemCount": 1,
+      "problemCount": 3,
       "modelStats": {}
     },
     {
@@ -75,7 +84,7 @@
     },
     {
       "tag": "打吃",
-      "problemCount": 17,
+      "problemCount": 22,
       "modelStats": {}
     },
     {
@@ -85,11 +94,16 @@
     },
     {
       "tag": "提子",
-      "problemCount": 3,
+      "problemCount": 4,
       "modelStats": {}
     },
     {
       "tag": "收气",
+      "problemCount": 1,
+      "modelStats": {}
+    },
+    {
+      "tag": "棋形补强",
       "problemCount": 1,
       "modelStats": {}
     },
@@ -99,13 +113,23 @@
       "modelStats": {}
     },
     {
+      "tag": "破眼",
+      "problemCount": 1,
+      "modelStats": {}
+    },
+    {
       "tag": "紧气",
-      "problemCount": 34,
+      "problemCount": 43,
+      "modelStats": {}
+    },
+    {
+      "tag": "角部死活",
+      "problemCount": 1,
       "modelStats": {}
     },
     {
       "tag": "连接",
-      "problemCount": 20,
+      "problemCount": 21,
       "modelStats": {}
     },
     {
@@ -125,7 +149,7 @@
     },
     {
       "tag": "靠",
-      "problemCount": 17,
+      "problemCount": 23,
       "modelStats": {}
     }
   ],

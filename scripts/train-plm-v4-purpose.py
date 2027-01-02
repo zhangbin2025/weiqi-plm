@@ -75,6 +75,9 @@ def collate(rows, concepts, device):
     for i, row in enumerate(rows):
         features = np.asarray(row["features"], dtype=np.float32)
         sequences[i, :len(features)] = features
+        if not row["targets"] and not row.get("untypedTargets"):
+            # Outcome-only counterfactual branches have no concept-role negatives.
+            role_mask[i, :, :] = 0.0
         for target in row["targets"]:
             if target["concept"] in concept_index:
                 ci = concept_index[target["concept"]]
@@ -541,8 +544,8 @@ def main():
 
         dev = metrics(model, rows["dev"], concepts, device)
         score = (
-            0.4 * dev["conceptPresenceMicroF1"]
-            + 0.3 * dev["conceptRoleMicroF1"]
+            0.35 * dev["conceptPresenceMicroF1"]
+            + 0.25 * dev["conceptRoleMicroF1"]
             + 0.25 * dev["primaryConceptAccuracy"]
             + 0.15 * dev["variationOutcomeAccuracy"]
         )

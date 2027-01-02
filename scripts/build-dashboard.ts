@@ -76,12 +76,11 @@ const aggregateTag = (tag: string, members: ProblemRecord[]) => {
       assessedAt: (p.modelAssessments ?? []).filter((a) => a.modelVersion === version)
         .sort((a, b) => a.assessedAt.localeCompare(b.assessedAt)).at(-1)?.assessedAt ?? null,
     }));
-    return [version, {
-      good: rows.filter((p) => p.status === "good").length,
-      bad: rows.filter((p) => p.status === "bad").length,
-      unassessed: rows.filter((p) => p.status === "unassessed").length,
-      problems: rows,
-    }];
+    const good = rows.filter((p) => p.status === "good").length;
+    const bad = rows.filter((p) => p.status === "bad").length;
+    const unassessed = rows.filter((p) => p.status === "unassessed").length;
+    const masteryStatus = good + bad === 0 ? "unassessed" : bad === 0 ? "good" : "bad";
+    return [version, { good, bad, unassessed, masteryStatus, problems: rows }];
   }));
   return { tag, problemCount: problems.length, ruleStats, modelStats };
 };

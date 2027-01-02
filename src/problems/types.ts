@@ -72,6 +72,8 @@ export interface ProblemRecord {
     reviewedAt?: string;
     findings: string[];
     verifiedTags: string[];
+    /** Explicitly reviewed and ruled-out concepts; absence from verifiedTags alone is not a negative label. */
+    excludedTags?: string[];
     /** Reviewed but not admitted as ground truth; never enters training. */
     candidateTags?: string[];
     /** Per-tag links to the exact variation and move evidence; absent on legacy reviews. */

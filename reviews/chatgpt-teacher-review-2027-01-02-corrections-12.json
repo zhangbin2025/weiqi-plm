@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-12",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T08:45:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "0842e9cd31d23c79e6b652726b5b1132e03d776d",
+  "reviewedCount": 4,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e",
+      "verdict": "approved",
+      "primaryConcept": "虎",
+      "secondaryConcepts": [
+        "靠",
+        "打吃"
+      ],
+      "tags": [
+        "虎",
+        "靠",
+        "打吃"
+      ],
+      "evidence": [
+        "B[de] is diagonally adjacent to the friendly stones at cd and ed and orthogonally adjacent to the white stone at dd, completing a tiger-mouth shape around that enemy stone."
+      ],
+      "variationReview": "Second-pass shape review: the move is not only contact/atari; it completes a tiger-mouth enclosure. The two friendly stones cd/ed lie diagonally adjacent to de, while the enemy stone dd is orthogonally adjacent.",
+      "tagEvidence": [
+        {
+          "tag": "虎",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "de"
+          ],
+          "evidence": "B[de] has two diagonal friendly neighbors at cd and ed and an orthogonal enemy neighbor at dd, forming a tiger-mouth shape."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0194423888352195d2a253418e1cf9c5",
+      "verdict": "approved",
+      "primaryConcept": "虎",
+      "secondaryConcepts": [
+        "打吃"
+      ],
+      "tags": [
+        "虎",
+        "打吃"
+      ],
+      "evidence": [
+        "B[ee] is diagonally adjacent to the friendly stones at dd and fd and orthogonally adjacent to the white stone at ed, completing a tiger-mouth shape; the same move puts the adjacent white group in atari."
+      ],
+      "variationReview": "Second-pass shape review: B[ee] completes the tiger-mouth shape around W[ed] and also creates the atari already captured by the 打吃 label.",
+      "tagEvidence": [
+        {
+          "tag": "虎",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] has two diagonal friendly neighbors at dd and fd and an orthogonal enemy neighbor at ed, forming a tiger-mouth shape."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-00fc06de368ccc72762aee1464a20267",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "靠",
+        "紧气"
+      ],
+      "tags": [
+        "打吃",
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[hc] directly contacts the white group at ib/ic and leaves that connected group with one liberty at id."
+      ],
+      "variationReview": "Second-pass tactical review: the move is an immediate atari on the connected white group ib/ic, in addition to the already labelled contact and liberty reduction.",
+      "tagEvidence": [
+        {
+          "tag": "打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hc"
+          ],
+          "evidence": "After B[hc], the connected white group at ib/ic has exactly one liberty at id."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01d8b95b5cdface0801c3509800f3459",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "打吃",
+        "紧气"
+      ],
+      "evidence": [
+        "B[ie] leaves the connected white group at fd/gd/hd/id with exactly one liberty at ge."
+      ],
+      "variationReview": "Second-pass tactical review: the first move is an immediate atari on the connected white group; retain the existing liberty-reduction label and add the more specific 打吃 label.",
+      "tagEvidence": [
+        {
+          "tag": "打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ie"
+          ],
+          "evidence": "After B[ie], the connected white group at fd/gd/hd/id has only one liberty at ge."
+        }
+      ]
+    }
+  ]
+}

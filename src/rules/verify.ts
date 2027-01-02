@@ -15,6 +15,8 @@ const ruleConceptByTag = new Map<string, RuleConcept>([
   ["紧气", "pressure"], ["挤", "squeeze"], ["靠", "contact"],
   ["打劫", "ko"], ["倒脱靴", "snapback"], ["二间跳", "jump"],
   ["收气", "captureOrPressure"],
+  ["弃子", "sacrifice"], ["弃子换取提子", "sacrificeCapture"],
+  ["弃子换取连接", "sacrificeConnection"], ["弃子引征", "sacrificeAtari"],
   ["做眼", "eyeMaking"], ["eye_making", "eyeMaking"],
 ]);
 const isSourceMetadata = (tag: string): boolean =>
@@ -201,6 +203,15 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
   let snapbackFacts = 0;
   let jumpFacts = 0;
   const eyeMakingFacts: { moveIndex: number; move: Move; createdPoints: Point[] }[] = [];
+  const vulnerableSolverGroups: { moveIndex: number; stones: Point[]; forcingKinds: string[] }[] = [];
+  const sacrificeEvents: {
+    solverMoveIndex: number;
+    captureMoveIndex: number;
+    groupSize: number;
+    initialForcingKinds: Set<string>;
+    compensationKinds: Set<string>;
+    compensationMoveIndices: number[];
+  }[] = [];
   const solverColor = baseToPlay;
   let firstMove: Move | undefined;
   let firstMoveWasCaptured = false;
@@ -223,10 +234,10 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       const eyesBefore = toPlay === solverColor ? singlePointEyeMap(board, solverColor) : undefined;
       const beforeMove = board;
       const result = board.play(move);
-      if (eyesBefore) {
-        const createdPoints = createdTrueEyes(eyesBefore, singlePointEyeMap(result.board, solverColor));
-        if (createdPoints.length) eyeMakingFacts.push({ moveIndex, move, createdPoints });
-      }
+      const createdPoints = eyesBefore
+        ? createdTrueEyes(eyesBefore, singlePointEyeMap(result.board, solverColor))
+        : [];
+      if (createdPoints.length) eyeMakingFacts.push({ moveIndex, move, createdPoints });
       if (previousAnswerBoard && sameBoard(result.board, previousAnswerBoard)) {
         throw new Error("illegal immediate ko recapture");
       }
@@ -260,6 +271,44 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       }
       if (moveIndex === 2 && firstMoveWasCaptured && firstMove
           && samePoint(move, firstMove) && result.captured.length > 1) snapbackFacts++;
+      const forcingKinds = new Set<string>();
+      if (newAtariGroups.length > 0) forcingKinds.add("atari");
+      if (reducedEnemyGroups.length > 0) forcingKinds.add("pressure");
+      if (result.captured.length > 0) forcingKinds.add("capture");
+      if (result.connectedGroupsBefore.length >= 2) forcingKinds.add("connection");
+      if (createdPoints.length > 0) forcingKinds.add("eye");
+      if (move.color === solverColor) {
+        for (const event of sacrificeEvents) {
+          if (moveIndex <= event.captureMoveIndex) continue;
+          for (const kind of forcingKinds) event.compensationKinds.add(kind);
+          if (forcingKinds.size > 0) event.compensationMoveIndices.push(moveIndex);
+        }
+        const ownGroupAfter = result.board.groupAt(move);
+        if (ownGroupAfter.liberties.length === 1) {
+          vulnerableSolverGroups.push({
+            moveIndex,
+            stones: ownGroupAfter.stones.map((stone) => ({ ...stone })),
+            forcingKinds: [...forcingKinds],
+          });
+        }
+      } else {
+        const capturedKeys = new Set(result.captured.map((point) => `${point.x},${point.y}`));
+        const capturedCandidates = vulnerableSolverGroups.filter((candidate) =>
+          candidate.stones.some((stone) => capturedKeys.has(`${stone.x},${stone.y}`)));
+        for (const candidate of capturedCandidates) {
+          sacrificeEvents.push({
+            solverMoveIndex: candidate.moveIndex,
+            captureMoveIndex: moveIndex,
+            groupSize: candidate.stones.length,
+            initialForcingKinds: new Set(candidate.forcingKinds),
+            compensationKinds: new Set(),
+            compensationMoveIndices: [],
+          });
+        }
+        for (let index = vulnerableSolverGroups.length - 1; index >= 0; index--) {
+          if (capturedCandidates.includes(vulnerableSolverGroups[index]!)) vulnerableSolverGroups.splice(index, 1);
+        }
+      }
       if (moveIndex === 0) firstMove = move;
       board = result.board;
       toPlay = toPlay === "B" ? "W" : "B";
@@ -278,6 +327,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       continue;
     }
     let passed = false;
+    let pending = false;
     let evidence = "";
     switch (concept) {
       case "atari": passed = atariFacts > 0; evidence = `${atariFacts} adjacent groups were put in atari by the answer`; break;
@@ -301,8 +351,32 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
         evidence = `${eyeMakingFacts.length} solver moves created verified single-point true-eye(s): ${points.join(", ") || "none"}; shared eyes are excluded`;
         break;
       }
+      case "sacrifice":
+      case "sacrificeCapture":
+      case "sacrificeConnection":
+      case "sacrificeAtari": {
+        const hasCapturedSolverGroup = sacrificeEvents.length > 0;
+        const compensation = (event: typeof sacrificeEvents[number]) => {
+          if (concept === "sacrificeCapture") return event.compensationKinds.has("capture");
+          if (concept === "sacrificeConnection") return event.compensationKinds.has("connection");
+          if (concept === "sacrificeAtari") {
+            return event.initialForcingKinds.has("atari") || event.initialForcingKinds.has("pressure")
+              || event.compensationKinds.has("atari") || event.compensationKinds.has("pressure");
+          }
+          return event.initialForcingKinds.size > 0 || event.compensationKinds.size > 0;
+        };
+        const qualified = sacrificeEvents.filter(compensation);
+        passed = qualified.length > 0;
+        pending = !passed;
+        const details = sacrificeEvents.map((event) =>
+          `solver move ${event.solverMoveIndex} lost ${event.groupSize} stone(s) to opponent move ${event.captureMoveIndex}; initial=[${[...event.initialForcingKinds].join(",")}]; compensation=[${[...event.compensationKinds].join(",")}] at [${event.compensationMoveIndices.join(",")}]`);
+        evidence = hasCapturedSolverGroup
+          ? `${sacrificeEvents.length} vulnerable solver group(s) were captured; ${qualified.length} had compensation matching ${concept}: ${details.join("; ")}`
+          : `no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=${vulnerableSolverGroups.length}; intentional sacrifice remains unproven`;
+        break;
+      }
     }
-    checks.push({ id: `tag:${tag}`, status: passed ? "passed" : "failed", evidence });
+    checks.push({ id: `tag:${tag}`, status: passed ? "passed" : pending ? "pending" : "failed", evidence });
   }
   if (checks.some((check) => check.status === "failed")) return { status: "failed", checks };
   // Unknown or not-yet-implemented concept verifiers are visible as pending

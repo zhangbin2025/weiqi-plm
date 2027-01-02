@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-model-assessment-weiqi-v4-0.5.23-2027-01-02-02",
+  "reviewer": "ChatGPT",
+  "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+  "assessedAt": "2027-01-02T05:10:00.000Z",
+  "workflow": "Reassessment against the completed 53251811389 V4 inference snapshot. Good requires a matching role and direct replay facts; bad records a clear missed or inverted concept; unresolved concepts remain unassessed.",
+  "problems": [
+    {
+      "problemId": "plm-wqbot-01133be49390e3243e72d8ad85109523",
+      "assessments": [
+        {
+          "tag": "破眼",
+          "status": "bad",
+          "evidence": "教师确认目标为破眼；V4只输出 attack/atari/capture/connection 等通用角色，没有 eye_breaking 角色。变化事实记录连续紧气和最终提子，却没有识别破眼目标，属于明确漏识别。",
+          "modelEvidence": "{\"primaryConcept\":\"attack\",\"predictedConceptRoles\":[{\"concept\":\"attack\",\"role\":\"primary\",\"roleConfidence\":0.8806},{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.9491},{\"concept\":\"capture\",\"role\":\"supporting\",\"roleConfidence\":0.68198}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"ladderSequenceEvidence\":[],\"eyeBreakingRolePresent\":false,\"steps\":[{\"moveIndex\":0,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":2,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":4,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":6,\"capturedStones\":13,\"eyeChanges\":[]}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        },
+        {
+          "tag": "紧气",
+          "status": "good",
+          "evidence": "V4输出 atari supporting 角色（0.9491），逐步事实在正确变化中多次将相邻白棋块压至一气，直接支持紧气识别。",
+          "modelEvidence": "{\"primaryConcept\":\"attack\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.9491},{\"concept\":\"reduce_opponent_liberties\",\"role\":\"supporting\",\"roleConfidence\":0.56069}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"steps\":[{\"moveIndex\":0,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":2,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":4,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        },
+        {
+          "tag": "角部死活",
+          "status": "unassessed",
+          "evidence": "虽然题目属于角部死活场景，但V4没有给出足以证明死活判断的眼形/存活结果或对应概念角色；不把通用攻击预测当作掌握。",
+          "modelEvidence": "{\"primaryConcept\":\"attack\",\"predictedConceptRoles\":[{\"concept\":\"attack\",\"role\":\"primary\",\"roleConfidence\":0.8806}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"groupsWithTwoTrueEyesAfter\":[],\"lifeDeathConclusion\":\"unresolved\"}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f",
+      "assessments": [
+        {
+          "tag": "破眼",
+          "status": "bad",
+          "evidence": "教师确认目标为破眼；V4没有 eye_breaking 角色，反而输出 eye_making supporting（0.35921）。逐步事实只记录黑棋形成 false_eye 和打吃，没有证明模型识别了破坏对方眼形的目的，属于方向性混淆。",
+          "modelEvidence": "{\"primaryConcept\":\"atari\",\"predictedConceptRoles\":[{\"concept\":\"life_death\",\"role\":\"primary\",\"roleConfidence\":0.90235},{\"concept\":\"attack\",\"role\":\"primary\",\"roleConfidence\":0.88714},{\"concept\":\"eye_making\",\"role\":\"supporting\",\"roleConfidence\":0.35921},{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.81793}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"steps\":[{\"moveIndex\":0,\"eyeChanges\":[{\"color\":\"black\",\"before\":\"not_eye\",\"after\":\"false_eye\"}],\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]}],\"eyeBreakingRolePresent\":false,\"eyeMakingRolePresent\":true}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f"
+        },
+        {
+          "tag": "打吃",
+          "status": "good",
+          "evidence": "V4输出 atari supporting 角色（0.81793），且首手后相邻白棋块仅余一气，直接支持打吃识别。",
+          "modelEvidence": "{\"primaryConcept\":\"atari\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.81793}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"steps\":[{\"moveIndex\":0,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-105d17e71ae3753ac300a6361e1fa5d0",
+      "assessments": [
+        {
+          "tag": "征子",
+          "status": "bad",
+          "evidence": "教师确认征子；V4只输出 atari/attack/capture 等通用角色，ladder_attack 角色缺失，ladderSequenceEvidence 为空，仅记录 atari_chase_candidate。没有识别征子的阶梯追击结构。",
+          "modelEvidence": "{\"primaryConcept\":\"atari\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"primary\",\"roleConfidence\":0.92574},{\"concept\":\"attack\",\"role\":\"primary\",\"roleConfidence\":0.74214},{\"concept\":\"capture\",\"role\":\"primary\",\"roleConfidence\":0.50508}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"ladderSequenceEvidence\":[],\"atariChaseSequenceEvidence\":[{\"status\":\"atari_chase_candidate\",\"targetCaptured\":false,\"finalLiberties\":1}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-105d17e71ae3753ac300a6361e1fa5d0"
+        },
+        {
+          "tag": "打吃",
+          "status": "good",
+          "evidence": "V4输出 atari primary 角色（0.92574），并在三处正解黑棋手后记录白棋群仅余一气，打吃事实识别正确。",
+          "modelEvidence": "{\"primaryConcept\":\"atari\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"primary\",\"roleConfidence\":0.92574}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"steps\":[{\"moveIndex\":0,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":2,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":4,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-105d17e71ae3753ac300a6361e1fa5d0"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-12b51b707ba17e2cbba872585717cc1b",
+      "assessments": [
+        {
+          "tag": "征子",
+          "status": "bad",
+          "evidence": "教师确认征子；V4未输出 ladder_attack 角色或 ladderSequenceEvidence，只识别到 atari_chase_capture_line。识别到追打/提子结果不等于识别征子棋理。",
+          "modelEvidence": "{\"primaryConcept\":\"capture\",\"predictedConceptRoles\":[{\"concept\":\"capture\",\"role\":\"supporting\",\"roleConfidence\":0.89651},{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.93429},{\"concept\":\"cut\",\"role\":\"primary\",\"roleConfidence\":0.43692}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"ladderSequenceEvidence\":[],\"atariChaseSequenceEvidence\":[{\"status\":\"atari_chase_capture_line\",\"targetCaptured\":true,\"finalLiberties\":0}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-12b51b707ba17e2cbba872585717cc1b"
+        },
+        {
+          "tag": "打吃",
+          "status": "good",
+          "evidence": "V4输出 atari supporting 角色（0.93429），前两手黑棋后均将白棋块压至一气，直接事实支持打吃识别。",
+          "modelEvidence": "{\"primaryConcept\":\"capture\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.93429}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"steps\":[{\"moveIndex\":0,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":2,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-12b51b707ba17e2cbba872585717cc1b"
+        },
+        {
+          "tag": "提子",
+          "status": "good",
+          "evidence": "V4输出 capture supporting 角色（0.89651），正确变化最后一手直接提掉三颗白棋，模型识别与棋盘事实一致。",
+          "modelEvidence": "{\"primaryConcept\":\"capture\",\"predictedConceptRoles\":[{\"concept\":\"capture\",\"role\":\"supporting\",\"roleConfidence\":0.89651}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"steps\":[{\"moveIndex\":4,\"capturedStones\":3}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-12b51b707ba17e2cbba872585717cc1b"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1e32bba32d5ced01fad5dd304873f4c0",
+      "assessments": [
+        {
+          "tag": "征子",
+          "status": "bad",
+          "evidence": "教师确认征子；V4只输出 atari/attack/connection/capture 等角色，ladder_attack 角色缺失，ladderSequenceEvidence 为空，仅有 atari_chase_candidate，未识别征子结构。",
+          "modelEvidence": "{\"primaryConcept\":\"atari\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"primary\",\"roleConfidence\":0.98415},{\"concept\":\"attack\",\"role\":\"primary\",\"roleConfidence\":0.72839},{\"concept\":\"connection\",\"role\":\"primary\",\"roleConfidence\":0.63451}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"ladderSequenceEvidence\":[],\"atariChaseSequenceEvidence\":[{\"status\":\"atari_chase_candidate\",\"targetCaptured\":false,\"finalLiberties\":1}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-1e32bba32d5ced01fad5dd304873f4c0"
+        },
+        {
+          "tag": "打吃",
+          "status": "good",
+          "evidence": "V4输出 atari primary 角色（0.98415），每次黑棋追击手后都记录白棋块仅余一气，打吃事实识别正确。",
+          "modelEvidence": "{\"primaryConcept\":\"atari\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"primary\",\"roleConfidence\":0.98415}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"steps\":[{\"moveIndex\":0,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":2,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":4,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":6,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-1e32bba32d5ced01fad5dd304873f4c0"
+        }
+      ]
+    }
+  ]
+}

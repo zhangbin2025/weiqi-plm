@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-09",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T06:08:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "298bae4a04a6d3d523bea09e4762a1858b4995cb",
+  "reviewedCount": 1,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-04fbca597595299734829e98e55878f7",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[fc] directly contacts the white groups at fa/fb and gc, reducing their liberties. The neighboring point gc is White, not Black, so this move does not extend an existing black group."
+      ],
+      "variationReview": "Corrected the over-assigned 延伸 label after checking the actual setup colors. B[fc] is adjacent to white stones at fb and gc; there is no orthogonally adjacent black group to extend. Retain only contact and liberty reduction.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "fc"
+          ],
+          "evidence": "B[fc] is directly adjacent to the white stones at fb and gc."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "fc"
+          ],
+          "evidence": "B[fc] removes liberties from the adjacent white groups."
+        }
+      ]
+    }
+  ]
+}

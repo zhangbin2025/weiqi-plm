@@ -129,6 +129,18 @@
           "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-0fbe6a5d9593f87d476bd417506dbc8a"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-760c56da0505",
+      "assessedAt": "2027-01-02T02:09:29.746Z",
+      "assessments": [
+        {
+          "tag": "直接提子",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.062，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0fbe6a5d9593f87d476bd417506dbc8a"
+        }
+      ]
     }
   ]
 }

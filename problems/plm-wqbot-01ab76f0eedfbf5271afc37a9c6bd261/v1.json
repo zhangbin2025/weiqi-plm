@@ -195,6 +195,24 @@
           "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-760c56da0505",
+      "assessedAt": "2027-01-02T02:09:29.746Z",
+      "assessments": [
+        {
+          "tag": "切断",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.069，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261"
+        },
+        {
+          "tag": "连接",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.796），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261"
+        }
+      ]
     }
   ]
 }

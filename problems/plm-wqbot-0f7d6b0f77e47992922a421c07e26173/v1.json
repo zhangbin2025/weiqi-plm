@@ -171,6 +171,24 @@
           "outputRef": "github-actions-artifact:18438938444/pipeline/current/evolution-v4-inference.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
         }
       ]
+    },
+    {
+      "modelVersion": "plm-concepts-760c56da0505",
+      "assessedAt": "2027-01-02T02:09:29.746Z",
+      "assessments": [
+        {
+          "tag": "二间跳",
+          "status": "unassessed",
+          "evidence": "该标签不在本模型概念词表中，模型无法对该棋理作出预测，保持unassessed。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
+        },
+        {
+          "tag": "棋形补强",
+          "status": "unassessed",
+          "evidence": "该标签不在本模型概念词表中，模型无法对该棋理作出预测，保持unassessed。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
+        }
+      ]
     }
   ]
 }

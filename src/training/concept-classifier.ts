@@ -53,11 +53,23 @@ export interface ConceptClassifierModel {
   trainedAt: string;
 }
 
+export interface ConceptFeatureContribution {
+  featureName: string;
+  featureValue: number;
+  weight: number;
+  contribution: number;
+}
+
 export interface ConceptPrediction {
   concept: string;
   probability: number;
   predicted: boolean;
   trainingProblemCount: number;
+  decisionTrace: {
+    bias: number;
+    logit: number;
+    topFeatureContributions: ConceptFeatureContribution[];
+  };
 }
 
 export interface ConceptProblemPrediction {
@@ -455,11 +467,32 @@ export function predictConcepts(
       + features.reduce((sum, value, featureIndex) =>
         sum + value * (model.weights[index]?.[featureIndex] ?? 0), 0);
     const probability = sigmoid(score);
+    const row = model.weights[index] ?? [];
+    const topFeatureContributions = features.map((featureValue, featureIndex) => ({
+      featureName: model.featureNames[featureIndex] ?? `feature_${featureIndex}`,
+      featureValue,
+      weight: row[featureIndex] ?? 0,
+      contribution: featureValue * (row[featureIndex] ?? 0),
+    })).filter((item) => item.featureName !== "bias" && Math.abs(item.contribution) > 1e-9)
+      .sort((a, b) => Math.abs(b.contribution) - Math.abs(a.contribution)
+        || a.featureName.localeCompare(b.featureName))
+      .slice(0, 5)
+      .map((item) => ({
+        featureName: item.featureName,
+        featureValue: Number(item.featureValue.toFixed(6)),
+        weight: Number(item.weight.toFixed(6)),
+        contribution: Number(item.contribution.toFixed(6)),
+      }));
     return {
       concept,
       probability: Number(probability.toFixed(6)),
       predicted: probability >= threshold,
       trainingProblemCount: model.conceptSupport[concept] ?? 0,
+      decisionTrace: {
+        bias: Number((model.biases[index] ?? 0).toFixed(6)),
+        logit: Number(score.toFixed(6)),
+        topFeatureContributions,
+      },
     };
   }).sort((a, b) => b.probability - a.probability || a.concept.localeCompare(b.concept));
 }

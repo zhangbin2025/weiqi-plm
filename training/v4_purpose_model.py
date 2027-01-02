@@ -29,6 +29,7 @@ class GoPurposeUnderstandingV4(nn.Module):
         self.dropout = nn.Dropout(dropout)
         self.role_head = nn.Linear(hidden * 4, concept_count * len(PURPOSE_ROLE_NAMES))
         self.primary_head = nn.Linear(hidden * 4, concept_count)
+        self.variation_outcome_head = nn.Linear(hidden * 4, 2)
 
     def forward(self, sequences, lengths):
         packed = pack_padded_sequence(
@@ -49,6 +50,7 @@ class GoPurposeUnderstandingV4(nn.Module):
         return {
             "concept_roles": self.role_head(pooled).view(-1, self.concept_count, len(PURPOSE_ROLE_NAMES)),
             "primary_concept": self.primary_head(pooled),
+            "variation_outcome": self.variation_outcome_head(pooled),
         }
 
 
@@ -66,4 +68,4 @@ class ExportablePurposeModel(nn.Module):
         final_state = torch.cat((hidden[-2], hidden[-1]), dim=-1)
         pooled = self.model.dropout(self.model.norm(torch.cat((final_state, attended), dim=-1)))
         roles = self.model.role_head(pooled).view(-1, self.model.concept_count, len(PURPOSE_ROLE_NAMES))
-        return roles, self.model.primary_head(pooled)
+        return roles, self.model.primary_head(pooled), self.model.variation_outcome_head(pooled)

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-02",
+  "reviewer": "ChatGPT",
+  "workflow": "Correction after checking the exact board coordinates and separating connection between groups from extension of one existing group.",
+  "reviewedAt": "2027-01-02T01:55:54.334Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "c4153e3d3624a00ead390dd836f16d50f8018d93",
+  "reviewedCount": 3,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-0b9bdbcaf53d31dae8eb9459b19e7ad1",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "延伸",
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "延伸",
+        "紧气"
+      ],
+      "evidence": [
+        "B[fe] is a direct contact play against W[fd].",
+        "B[fe] extends the existing black chain at B[ge]; it does not bridge two previously separate friendly groups, so the former 连接 label is replaced by 延伸.",
+        "The white group fc-fd loses one liberty (from five to four); this is pressure, not atari."
+      ],
+      "variationReview": "The answer B[fe] and both supplied incorrect branches B[ee]-W[fe] and B[ec]-W[fe] were checked separately. The verified concepts are limited to contact, single-chain extension, and liberty pressure."
+    },
+    {
+      "problemId": "plm-wqbot-0d2a301370967f26593fc3516489bb1a",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "延伸",
+        "紧气"
+      ],
+      "evidence": [
+        "B[hc] is directly adjacent to the existing black chain at B[ic]-B[id]-B[ie], extending one friendly group.",
+        "B[hc] does not join two previously separate friendly groups; the earlier 连接 label is replaced by 延伸.",
+        "The white group hd-he-hf loses one liberty (from five to four); no capture or atari is established."
+      ],
+      "variationReview": "Only the correct one-move line is supplied. The review is restricted to the visible chain extension and liberty reduction."
+    },
+    {
+      "problemId": "plm-wqbot-04b0163cb5bff3b16f8aaf36ee07e0f7",
+      "verdict": "uncertain",
+      "primaryConcept": "二间跳",
+      "secondaryConcepts": [],
+      "tags": [
+        "二间跳"
+      ],
+      "evidence": [
+        "B[ff] is a two-space jump from the existing black stone B[fd], with the intervening point B[fe] empty.",
+        "B[ff] is not adjacent to the cited white group dd-ed-ee and does not occupy either of the liberties fe or ef; the previous 打吃 label is withdrawn.",
+        "The subsequent W[ef]-B[eg] sequence and the two supplied alternatives are reviewed, but their larger tactical purpose is not sufficiently established by the supplied continuations."
+      ],
+      "variationReview": "The main answer and both alternatives were checked as separate branches. Keep 二间跳 as a candidate local-shape label only; do not promote this problem to training until its full purpose is established."
+    }
+  ]
+}

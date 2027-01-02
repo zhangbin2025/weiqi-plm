@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-44",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T08:05:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "43860fda94003bc512bcdadf8951c59c7e2357ca",
+  "reviewedCount": 2,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-0217484504f3bfcd61354f0dda973727",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [],
+      "tags": [
+        "延伸"
+      ],
+      "evidence": [
+        "唯一正解B[ha]与原有黑棋ia正交相邻，沿顶边连接延伸黑棋群。",
+        "该手不直接接触白棋，不形成当前可证实的打吃或提子；不推断其后续死活结果。"
+      ],
+      "variationReview": "只审核一手正解B[ha]。棋盘上明确成立的是与B[ia]的正交连接，因此仅标延伸。",
+      "tagEvidence": [
+        {
+          "tag": "延伸",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ha"
+          ],
+          "evidence": "B[ha]与原有B[ia]正交相邻，形成一步延伸。"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-02b3d00e101ed0c7fa2448e912f3d51f",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [],
+      "tags": [
+        "延伸"
+      ],
+      "evidence": [
+        "唯一正解W[if]与原有白棋hf正交相邻，落子后并入同一白棋群，是沿hf向if的一步延伸。",
+        "失败变化W[ig]-B[if]与正解不同；当前正解W[if]没有直接接触黑棋，也没有提子或打吃证据。"
+      ],
+      "variationReview": "审核一手正解及失败变化。只标明确的延伸，不额外推断逃出、做眼或杀棋。",
+      "tagEvidence": [
+        {
+          "tag": "延伸",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "if"
+          ],
+          "evidence": "W[if]与既有W[hf]正交相邻，形成连续白棋群。"
+        }
+      ]
+    }
+  ]
+}

@@ -15,6 +15,7 @@ interface EvidenceGroup {
   moveIndices: Set<number>;
   evidenceKeys: Set<string>;
   untypedTargets: Set<string>;
+  variationOutcome: "works" | "fails" | "unresolved";
 }
 interface SupervisionRow {
   schemaVersion: 1;

@@ -1,4 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { parseSgfPosition, replaySgf } from "../src/rules/sgf.js";
 
 type Color = "black" | "white";
@@ -18,7 +20,8 @@ type ProblemRecord = {
   answer: { moves: string[] };
   variations: Array<{ id: string; purpose: string; moves: string[] }>;
   teacherReview: { status: string; verifiedTags: string[] };
-  validation: { status: string };
+  validation: { status: string; checks: Array<{ id: string; status: string }> };
+  humanReview: { events: Array<{ decision: string }> };
 };
 
 const repository = "zhangbin2025/weiqi-plm";
@@ -27,7 +30,7 @@ const modelPath = "models/candidates-v4/0.5.23-purpose-eye-focused-loss-r5306950
 const assetBaseUrl = `https://raw.githubusercontent.com/${repository}/${commit}/${modelPath}/`;
 const outputDirectory = "dist/comparison/weiqi-evolution-v4";
 const ort = await import("onnxruntime-web");
-ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/";
+ort.env.wasm.wasmPaths = pathToFileURL(resolve("node_modules/onnxruntime-web/dist") + "/").href;
 ort.env.wasm.numThreads = 1;
 (globalThis as typeof globalThis & { ort?: typeof ort }).ort = ort;
 
@@ -40,7 +43,12 @@ const index = JSON.parse(await readFile("problems/index.json", "utf8")) as {
 const records: ProblemRecord[] = [];
 for (const item of index.problems) {
   const problem = JSON.parse(await readFile(item.path, "utf8")) as ProblemRecord;
-  if (problem.teacherReview.status !== "approved" || problem.validation.status !== "passed") continue;
+  const structurallyLegal = problem.validation.checks.length > 0
+    && problem.validation.checks
+      .filter((check) => !check.id.startsWith("tag:"))
+      .every((check) => check.status === "passed");
+  const retained = problem.humanReview.events.at(-1)?.decision === "retained";
+  if (problem.teacherReview.status !== "approved" || !structurallyLegal || !retained) continue;
   records.push(problem);
 }
 

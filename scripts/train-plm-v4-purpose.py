@@ -96,7 +96,7 @@ def collate(rows, concepts, device):
     )
 
 
-def metrics(model, rows, concepts, device):
+def metrics(model, rows, concepts, device, role_threshold=0.5, presence_threshold=0.5):
     model.eval()
     problem_branch_counts = Counter(row["problemId"] for row in rows)
     grouped_predictions = []
@@ -136,7 +136,7 @@ def metrics(model, rows, concepts, device):
             presence_probabilities = 1.0 - np.prod(1.0 - probabilities, axis=2)
             for index, row in enumerate(batch):
                 weight = 1.0 / problem_branch_counts[row["problemId"]]
-                predicted_roles = probabilities[index] >= 0.5
+                predicted_roles = probabilities[index] >= role_threshold
                 actual_roles = role_targets[index] >= 0.5
                 valid = role_valid[index]
                 tp += weight * int(np.logical_and(np.logical_and(predicted_roles, actual_roles), valid).sum())
@@ -150,7 +150,7 @@ def metrics(model, rows, concepts, device):
                         role_totals[concept_position, role_position, 1] += weight * int(predicted_roles[concept_position, role_position] and not actual_roles[concept_position, role_position])
                         role_totals[concept_position, role_position, 2] += weight * int(not predicted_roles[concept_position, role_position] and actual_roles[concept_position, role_position])
                         role_totals[concept_position, role_position, 3] += weight * int(actual_roles[concept_position, role_position])
-                predicted_presence = presence_probabilities[index] >= 0.5
+                predicted_presence = presence_probabilities[index] >= presence_threshold
                 actual_presence = presence_targets[index]
                 presence_tp += weight * int(np.logical_and(predicted_presence, actual_presence).sum())
                 presence_fp += weight * int(np.logical_and(predicted_presence, np.logical_not(actual_presence)).sum())
@@ -180,12 +180,19 @@ def metrics(model, rows, concepts, device):
                          "probability": float(probabilities[index, concept_position, role_position])}
                         for concept_position in range(len(concepts))
                         for role_position in range(len(PURPOSE_ROLE_NAMES))
-                        if probabilities[index, concept_position, role_position] >= 0.5
+                        if probabilities[index, concept_position, role_position] >= role_threshold
                     ],
                     "predictedConceptPresence": [
                         {"concept": concepts[concept_position], "probability": float(presence_probabilities[index, concept_position])}
                         for concept_position in range(len(concepts))
                         if predicted_presence[concept_position]
+                    ],
+                    "roleProbabilities": probabilities[index].tolist(),
+                    "conceptPresenceProbabilities": presence_probabilities[index].tolist(),
+                    "teacherConceptPresence": [
+                        concepts[concept_position]
+                        for concept_position in range(len(concepts))
+                        if presence_targets[index, concept_position]
                     ],
                     "teacherConceptRoles": [
                         {"concept": concepts[concept_position], "role": PURPOSE_ROLE_NAMES[role_position]}
@@ -233,6 +240,8 @@ def metrics(model, rows, concepts, device):
     ]
     return {
         "problemCount": len(problem_branch_counts),
+        "roleThreshold": role_threshold,
+        "presenceThreshold": presence_threshold,
         "conceptRolePrecision": precision,
         "conceptRoleRecall": recall,
         "conceptRoleMicroF1": 2 * precision * recall / max(1e-12, precision + recall),
@@ -264,7 +273,64 @@ def metrics(model, rows, concepts, device):
     }
 
 
-def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_sha: str):
+def calibrate_thresholds(dev_predictions, concepts):
+    """Tune only global output thresholds on dev; never inspect challenge labels."""
+    concept_index = {name: index for index, name in enumerate(concepts)}
+    branch_counts = Counter(row["problemId"] for row in dev_predictions)
+    candidates = [round(value, 3) for value in np.arange(0.2, 0.801, 0.025)]
+
+    def role_f1(threshold):
+        tp = fp = fn = 0.0
+        for row in dev_predictions:
+            weight = 1.0 / branch_counts[row["problemId"]]
+            probabilities = np.asarray(row["roleProbabilities"], dtype=np.float32)
+            predicted = probabilities >= threshold
+            actual = np.zeros_like(predicted, dtype=bool)
+            valid = np.ones_like(predicted, dtype=bool)
+            for target in row["teacherConceptRoles"]:
+                ci = concept_index.get(target["concept"])
+                if ci is not None:
+                    actual[ci, PURPOSE_ROLE_NAMES.index(target["role"])] = True
+            for concept in row["teacherUntypedConcepts"]:
+                ci = concept_index.get(concept)
+                if ci is not None:
+                    valid[ci, :] = False
+            tp += weight * int(np.logical_and(np.logical_and(predicted, actual), valid).sum())
+            fp += weight * int(np.logical_and(np.logical_and(predicted, np.logical_not(actual)), valid).sum())
+            fn += weight * int(np.logical_and(np.logical_and(np.logical_not(predicted), actual), valid).sum())
+        precision = tp / max(1e-12, tp + fp)
+        recall = tp / max(1e-12, tp + fn)
+        return 2 * precision * recall / max(1e-12, precision + recall)
+
+    def presence_f1(threshold):
+        tp = fp = fn = 0.0
+        for row in dev_predictions:
+            weight = 1.0 / branch_counts[row["problemId"]]
+            probabilities = np.asarray(row["conceptPresenceProbabilities"], dtype=np.float32)
+            predicted = probabilities >= threshold
+            actual_names = set(row["teacherConceptPresence"])
+            actual = np.asarray([name in actual_names for name in concepts], dtype=bool)
+            tp += weight * int(np.logical_and(predicted, actual).sum())
+            fp += weight * int(np.logical_and(predicted, np.logical_not(actual)).sum())
+            fn += weight * int(np.logical_and(np.logical_not(predicted), actual).sum())
+        precision = tp / max(1e-12, tp + fp)
+        recall = tp / max(1e-12, tp + fn)
+        return 2 * precision * recall / max(1e-12, precision + recall)
+
+    def choose(score_fn):
+        scored = [(score_fn(threshold), threshold) for threshold in candidates]
+        return max(scored, key=lambda item: (item[0], -abs(item[1] - 0.5)))[1]
+
+    return {
+        "conceptRole": choose(role_f1),
+        "conceptPresence": choose(presence_f1),
+        "calibrationSplit": "dev",
+        "selectionMetric": "global micro-F1",
+        "candidateThresholds": candidates,
+    }
+
+
+def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_sha: str, thresholds):
     import onnx
     import onnxruntime as ort
 
@@ -309,6 +375,7 @@ def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_
         "inputFeatureCount": INPUT_FEATURE_COUNT,
         "conceptNames": concepts,
         "roleNames": list(PURPOSE_ROLE_NAMES),
+        "decisionThresholds": thresholds,
         "modelFile": model_path.name,
         "modelSha256": model_sha,
         "checkpointSha256": checkpoint_sha,
@@ -445,11 +512,25 @@ def main():
 
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
     model.load_state_dict(checkpoint["modelState"])
-    dev_report = metrics(model, rows["dev"], concepts, device)
-    challenge_report = metrics(model, rows["challenge"], concepts, device)
-    train_report = metrics(model, rows["train"], concepts, device)
+    uncalibrated_dev_report = metrics(model, rows["dev"], concepts, device)
+    thresholds = calibrate_thresholds(uncalibrated_dev_report["predictions"], concepts)
+    dev_report = metrics(
+        model, rows["dev"], concepts, device,
+        role_threshold=thresholds["conceptRole"],
+        presence_threshold=thresholds["conceptPresence"],
+    )
+    challenge_report = metrics(
+        model, rows["challenge"], concepts, device,
+        role_threshold=thresholds["conceptRole"],
+        presence_threshold=thresholds["conceptPresence"],
+    )
+    train_report = metrics(
+        model, rows["train"], concepts, device,
+        role_threshold=thresholds["conceptRole"],
+        presence_threshold=thresholds["conceptPresence"],
+    )
     checkpoint_sha = hashlib.sha256(checkpoint_path.read_bytes()).hexdigest()
-    manifest = export_onnx(model, concepts, output_dir, dataset_sha, checkpoint_sha)
+    manifest = export_onnx(model, concepts, output_dir, dataset_sha, checkpoint_sha, thresholds)
     report = {
         "schemaVersion": 1,
         "qualification": "experimental-plm-v4-purpose-model",
@@ -470,6 +551,18 @@ def main():
         "untypedTagTargetCount": sum(len(row.get("untypedTargets", [])) for split in SPLITS for row in rows[split]),
         "bestEpoch": best_epoch,
         "bestDevelopmentScore": best_score,
+        "decisionThresholds": thresholds,
+        "uncalibratedDevelopment": {
+            "conceptRoleMicroF1": uncalibrated_dev_report["conceptRoleMicroF1"],
+            "conceptPresenceMicroF1": uncalibrated_dev_report["conceptPresenceMicroF1"],
+            "primaryConceptAccuracy": uncalibrated_dev_report["primaryConceptAccuracy"],
+        },
+        "calibratedDevelopmentScore": (
+            0.4 * dev_report["conceptPresenceMicroF1"]
+            + 0.3 * dev_report["conceptRoleMicroF1"]
+            + 0.3 * dev_report["primaryConceptAccuracy"]
+        ),
+        "thresholdCalibration": "global thresholds optimized on dev only; challenge labels are not used",
         "training": {k:v for k,v in train_report.items() if k != "predictions"},
         "development": {k:v for k,v in dev_report.items() if k != "predictions"},
         "challenge": {k:v for k,v in challenge_report.items() if k != "predictions"},

@@ -2,52 +2,52 @@
   "schemaVersion": 1,
   "reviewId": "chatgpt-plm-2027-01-02-corrections-13",
   "reviewer": "ChatGPT",
-  "reviewedAt": "2027-01-02T09:22:00.000Z",
+  "reviewedAt": "2027-01-02T09:40:00.000Z",
   "sourceRepository": "zhangbin2025/weiqi-plm",
-  "sourceRevision": "c292a9f8dbc88341f484a2a2441c48bc219cb3be",
+  "sourceRevision": "87902b3a5c80b3100bead56e616d7c956ac0d98b",
   "reviewedCount": 4,
   "problems": [
     {
       "problemId": "plm-wqbot-019b8132ce84a99f310ea6d9a4699841",
       "verdict": "approved",
-      "primaryConcept": "刺",
+      "primaryConcept": "虎",
       "secondaryConcepts": [
-        "挤",
+        "靠",
         "紧气"
       ],
       "tags": [
-        "刺",
-        "挤",
+        "虎",
+        "靠",
         "紧气"
       ],
       "evidence": [
-        "B[ge] occupies the shared point between the separate white stones at fe and he, directly peeping between the two groups; the move also reduces liberties on both sides."
+        "B[ee] is diagonally adjacent to the friendly stones at dd and fd and orthogonally adjacent to W[ed], completing a tiger-mouth shape. It contacts and reduces liberties of the adjacent white group, which retains several liberties and is not in atari."
       ],
-      "variationReview": "Second-pass tactical refinement: the move is not only a squeeze. It is played at the shared cutting point between two distinct enemy groups on opposite sides, which is the specific peep/刺 pattern.",
+      "variationReview": "Corrected the earlier misidentified coordinates after re-reading the actual SGF. The correct move is B[ee], not B[ge]. B[ee] forms a tiger-mouth shape with friendly stones dd/fd around W[ed], while reducing liberties of the connected white group. The adjacent group is not in atari, so the peep/squeeze labels are withdrawn.",
       "tagEvidence": [
         {
-          "tag": "刺",
+          "tag": "虎",
           "role": "primary",
           "variationId": "variation-0001",
           "moveIndices": [
             0
           ],
           "points": [
-            "ge"
+            "ee"
           ],
-          "evidence": "W[fe] and W[he] are separate groups on opposite sides of B[ge]; B[ge] occupies their shared gap."
+          "evidence": "B[ee] has two diagonal friendly neighbors at dd and fd and an orthogonal enemy neighbor at ed, forming a tiger-mouth shape."
         },
         {
-          "tag": "挤",
+          "tag": "靠",
           "role": "supporting",
           "variationId": "variation-0001",
           "moveIndices": [
             0
           ],
           "points": [
-            "ge"
+            "ee"
           ],
-          "evidence": "B[ge] reduces liberties of both separate white groups at fe and he."
+          "evidence": "B[ee] is orthogonally adjacent to W[ed]."
         },
         {
           "tag": "紧气",
@@ -57,9 +57,9 @@
             0
           ],
           "points": [
-            "ge"
+            "ee"
           ],
-          "evidence": "B[ge] reduces liberties of the adjacent white groups at fe and he."
+          "evidence": "B[ee] removes a liberty from the adjacent white group at ec/fc/gc/ed."
         }
       ]
     },

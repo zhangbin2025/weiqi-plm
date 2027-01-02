@@ -1,16 +1,16 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T02:27:59.827Z",
-  "sourceCommit": "b3115e67bb3a327ddd5068b3bbe00d9b4d60035c",
-  "sourceProblemCount": 222,
-  "readableProblemCount": 222,
+  "generatedAt": "2027-01-02T02:36:47.537Z",
+  "sourceCommit": "62e716451462b4f9d32952241259199250a1f600",
+  "sourceProblemCount": 235,
+  "readableProblemCount": 235,
   "humanSelection": {
     "retained": 139,
-    "pending": 83
+    "pending": 96
   },
   "teacherReview": {
     "approved": 133,
-    "pending": 75,
+    "pending": 88,
     "uncertain": 10,
     "needs_revision": 4
   },
@@ -226,7 +226,8 @@
   ],
   "selectedModelVersion": "plm-concepts-760c56da0505",
   "conceptModel": {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
+    "modelSchemaVersion": 2,
     "modelVersion": "plm-concepts-760c56da0505",
     "modelType": "multilabel-go-concept-sequence-classifier",
     "trainingProblemCount": 75,
@@ -262,12 +263,44 @@
       "防止连接",
       "靠"
     ],
+    "conceptSupport": {
+      "倒脱靴": 1,
+      "先手官子": 2,
+      "切断": 2,
+      "双打": 4,
+      "尖": 1,
+      "延伸": 1,
+      "弃子": 7,
+      "弃子引征": 2,
+      "弃子换取提子": 1,
+      "弃子换取连接": 1,
+      "征子": 2,
+      "打入": 1,
+      "打劫": 2,
+      "打吃": 33,
+      "扳": 1,
+      "挖": 1,
+      "挤": 4,
+      "提子": 7,
+      "收气": 1,
+      "直接提子": 3,
+      "紧气": 30,
+      "补断": 1,
+      "连接": 17,
+      "连环打吃": 1,
+      "逃出": 1,
+      "长气": 1,
+      "防止连接": 1,
+      "靠": 14
+    },
     "datasetSha256": "760c56da05050f9286ed8279a6becaacebb9b0034f6659b23c3625160cf87574",
-    "trainedAt": "2027-01-02T02:26:20.181Z",
+    "trainedAt": "2027-01-02T02:35:33.145Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T02:26:20.655Z",
+    "evaluatedAt": "2027-01-02T02:35:33.520Z",
     "devProblemCount": 25,
-    "challengeProblemCount": 25
+    "challengeProblemCount": 25,
+    "evaluationReferenceProblemCount": 50,
+    "inferenceContainsTeacherLabels": false
   },
   "globalKnowledgePoints": [
     {

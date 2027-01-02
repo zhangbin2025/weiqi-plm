@@ -7,8 +7,8 @@ function sample(problemId: string, move: string, concept: string): TrainingSampl
     schemaVersion: 1,
     sampleId: `${problemId}@1:${concept}`,
     source: { problemId, revision: 1 },
-    input: { sgf: "(;GM[1]FF[4]SZ[9]AB[ce][ee][df]AW[de])", difficultyKyu: 15 },
-    target: { concept, moves: [move], explanation: "Capture." },
+    input: { sgf: "(;GM[1]FF[4]SZ[9]AB[ce][ee][df]AW[de])", difficultyKyu: 15, designGoal: "Test a local move.", variations: [] },
+    target: { concept, moves: [move], explanation: "Capture.", teacherEvidence: ["Teacher-verified move evidence."], allVerifiedTags: [concept] },
     split: "train",
   };
 }

@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "征子",
+    "打吃"
   ],
   "designGoal": "来源题型：手筋；原题：#43683。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[eb]AW[cc]AW[ec]AB[fc]AB[ed]AW[fd]AB[ee](;C[正解图];B[gd];W[fe];B[ff];W[ge];B[he];W[gf];B[gg])(;C[变化图];B[fe];W[gd]))",
@@ -78,11 +80,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:09:55.143Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：征子",
+      "次要棋理/效果：打吃",
+      "B[gd] puts the white stone fd in atari by taking liberty gd.",
+      "The supplied continuation alternates B[ff], W[ge], B[he], W[gf], B[gg], repeatedly taking the escaping white chain's next liberty; the target group is progressively chased along a ladder.",
+      "Reviewed the main ladder sequence and the alternative B[fe]-W[gd] line independently. The annotation identifies the demonstrated ladder chase, not an unsupported final capture claim."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "征子",
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

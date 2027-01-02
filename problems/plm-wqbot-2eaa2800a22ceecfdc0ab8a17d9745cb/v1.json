@@ -8,7 +8,10 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "收气",
+    "紧气",
+    "提子"
   ],
   "designGoal": "来源题型：手筋；原题：#46030。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ha]AW[gb]AB[hb]AW[gc]AB[hc]AW[gd]AB[hd]AB[ge]AW[he]AB[gf]AW[hf]AB[gg]AW[hg]AB[gh]AB[hh](;C[正解图];B[ig];W[ib];B[if];W[ic];B[ie])(;C[正解图];B[ie];W[ib];B[ig];W[ic];B[if])(;C[正解图];B[ib])(;C[正解图];B[id];W[ib];B[ig])(;C[正解图];B[if])(;C[变化图];B[ic];W[ib])(;C[变化图];B[ih];W[ib]))",
@@ -141,11 +144,21 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:09:55.143Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：收气",
+      "次要棋理/效果：紧气、提子",
+      "The white group he-hf-hg has three liberties: ie, if, and ig.",
+      "B[ig] begins taking those liberties one by one; in the supplied line B[ig]-W[ib]-B[if]-W[ic]-B[ie], Black takes the final liberty and captures the three-stone white group.",
+      "The white moves ib and ic are separate plays and do not restore liberties to the target group.",
+      "Reviewed all five correct starting choices (ig, ie, ib, id, if) and the two alternatives (ic, ih). The confirmed concept is progressive liberty collection; no ladder label is added."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "收气",
+      "紧气",
+      "提子"
+    ]
   },
   "humanReview": {
     "events": [

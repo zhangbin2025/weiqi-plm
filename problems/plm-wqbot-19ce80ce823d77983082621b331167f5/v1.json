@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#43085。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[bc]AB[dc]AW[gc]AB[dd]AW[ed]AW[ce]AW[de]AB[ee]AB[fe]AB[gf]AW[cg](;C[正解图];B[fc])(;C[变化图];B[ec];W[fd])(;C[变化图];B[fd];W[ec];B[fc];W[eb];B[fb];W[db]))",
@@ -83,11 +85,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:09:55.143Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[fc] is a contact play against the white stone at gc.",
+      "The white stone gc loses one liberty (four to three); there is no immediate capture or atari.",
+      "Reviewed alternatives ec-fd and fd-ec-fc-eb-fb-db as separate branches; no unprovided result is added."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "挤",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#46172。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[dd]AW[de]AB[ee]AW[bf]AW[df]AB[ef]AW[cg]AB[dg]AW[eg]AB[fg]AB[gg]AW[ah]AW[bh]AB[ch]AB[dh]AW[eh]AW[gh]AB[bi](;C[正解图];B[fh])(;C[变化图];B[ei];W[fh];B[hh];W[di];B[ci];W[ai])(;C[变化图];B[hh];W[di]))",
@@ -83,11 +85,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:09:55.143Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：紧气",
+      "B[fh] is played into the narrow space between the white groups around eg-eh and gh, contacting both sides.",
+      "The move removes a liberty from each adjacent white group (the eg-eh group falls from three liberties to two; the gh stone from three to two). Neither is yet in atari.",
+      "Reviewed alternatives ei-fh-hh-di-ci-ai and hh-di as separate branches. The main concept is the squeezing contact play, not a capture."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "打吃"
   ],
   "designGoal": "来源题型：手筋；原题：#43399。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ca]AB[da]AW[cb]AB[db]AB[bc]AB[cc]AW[dc]AW[ec]AB[ce](;C[正解图];B[bb];W[eb];B[ba])(;C[正解图];B[ba];W[eb];B[bb]))",
@@ -71,11 +72,17 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:09:55.143Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "The white group ca-cb has two liberties, ba and bb, before the move.",
+      "B[bb] takes one liberty and leaves ba as the only liberty, putting both white stones in atari.",
+      "Both correct branches bb-eb-ba and ba-eb-bb were inspected independently; no further continuation is invented."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

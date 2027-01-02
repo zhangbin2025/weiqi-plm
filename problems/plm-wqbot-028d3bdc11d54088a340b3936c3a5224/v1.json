@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K+",
-    "concept_tesuji"
+    "concept_tesuji",
+    "连接"
   ],
   "designGoal": "来源题型：手筋；原题：#70393。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[bb]AB[cb]AW[db]AW[eb]AW[fb]AB[gb]AB[bc]AW[cc]AB[dc]AB[ec]AB[fc]AB[hc]AW[cd]AW[dd]AW[ed]AW[fd]AB[gd]AW[ge](;C[正解图];B[gc])(;C[失败图];B[he];W[gc]))",
@@ -66,11 +67,17 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:09:55.143Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "B[gc] fills the gap between the black chain at gb and the black stones at hc/gd, joining them into one group.",
+      "The adjacent white groups remain with multiple liberties; no capture or atari is created immediately.",
+      "The incorrect branch B[he]-W[gc] is retained as a distinct failed alternative; no later result is inferred."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接"
+    ]
   },
   "humanReview": {
     "events": [

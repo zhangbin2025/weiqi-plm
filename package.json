@@ -1,6 +1,6 @@
 {
   "name": "weiqi-plm",
-  "version": "0.1.45",
+  "version": "0.1.46",
   "private": true,
   "type": "module",
   "engines": {
@@ -16,7 +16,9 @@
     "train:baseline": "tsx scripts/train.ts",
     "evaluate:baseline": "tsx scripts/evaluate.ts",
     "build:dashboard": "tsx scripts/build-dashboard.ts",
-    "compare:evolution-v4": "tsx scripts/compare-evolution-v4.ts"
+    "compare:evolution-v4": "tsx scripts/compare-evolution-v4.ts",
+    "train:concepts": "tsx scripts/train-concepts.ts",
+    "evaluate:concepts": "tsx scripts/evaluate-concepts.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

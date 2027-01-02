@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-05",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T03:55:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "ca8c7bd225b2218dac79808cfa0259a0c458cc5b",
+  "reviewedCount": 1,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-1738b3475fcd9b4b72451d92bde846c5",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气",
+        "二间跳"
+      ],
+      "tags": [
+        "靠",
+        "紧气",
+        "二间跳"
+      ],
+      "evidence": [
+        "B[dc] directly contacts W[cc] and reduces that white group's liberties. Rechecking the setup shows no orthogonally adjacent friendly black group, so 延伸 is withdrawn; B[dc] is instead a straight two-point jump from B[fc] with ec empty."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The supported facts are direct contact, liberty reduction, and the two-space jump from fc; the earlier extension label was incorrect.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "dc"
+          ],
+          "evidence": "B[dc] is directly adjacent to the white group at cc."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "dc"
+          ],
+          "evidence": "B[dc] removes a liberty from the adjacent white group at cc."
+        },
+        {
+          "tag": "二间跳",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "dc"
+          ],
+          "evidence": "B[dc] is two grid points from B[fc] on the same line, with ec empty."
+        }
+      ]
+    }
+  ]
+}

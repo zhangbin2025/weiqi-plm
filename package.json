@@ -19,6 +19,7 @@
     "compare:evolution-v4": "tsx scripts/compare-evolution-v4.ts",
     "train:concepts": "tsx scripts/train-concepts.ts",
     "evaluate:concepts": "tsx scripts/evaluate-concepts.ts",
+    "build:pipeline-data": "tsx scripts/build-pipeline-data.ts",
     "apply:model-assessments": "tsx scripts/apply-model-assessments.ts"
   },
   "devDependencies": {

@@ -1665,7 +1665,8 @@ export function createExplainerV4({ assetBaseUrl = '', maxTokens: _unused = 0 } 
         const output = await state.session.run({ move_features: tensor });
         const roles = output.concept_roles?.data;
         const primary = output.primary_concept?.data;
-        if (!roles || !primary || roles.length !== state.manifest.conceptNames.length * 3
+        const outcome = output.variation_outcome?.data;
+        if (!roles || !primary || !outcome || outcome.length !== 2 || roles.length !== state.manifest.conceptNames.length * 3
           || primary.length !== state.manifest.conceptNames.length) {
           throw new Error('V4 purpose model returned an unexpected output shape');
         }

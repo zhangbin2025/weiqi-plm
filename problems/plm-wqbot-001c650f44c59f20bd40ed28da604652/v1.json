@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_10K",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "做眼"
   ],
   "designGoal": "V4 teacher-reviewed eye_making seed; PLM human retention pending. 逐题教师复核V3已审核目标：正确变化按次序占据I3/I5一带，在I4形成第二眼；错误次序让白棋抢占要点。eye_making是life_death主目标下的明确支持概念。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[gb][gc][hc][fd][hd][ge][he]AW[ga][ia][fb][hb][ec][ed][ee][ff][gf][hf])",
@@ -107,13 +108,85 @@
     }
   ],
   "validation": {
-    "status": "pending",
-    "checks": []
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF root position; variations kept separate"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:wqbot-001c650f44c59f20bd40ed28da604652-v0001:legal",
+        "status": "passed",
+        "evidence": "5 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:wqbot-001c650f44c59f20bd40ed28da604652-v0002:legal",
+        "status": "passed",
+        "evidence": "5 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:wqbot-001c650f44c59f20bd40ed28da604652-v0003:legal",
+        "status": "passed",
+        "evidence": "7 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:wqbot-001c650f44c59f20bd40ed28da604652-v0004:legal",
+        "status": "passed",
+        "evidence": "5 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:wqbot-001c650f44c59f20bd40ed28da604652-v0005:legal",
+        "status": "passed",
+        "evidence": "7 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:wqbot-001c650f44c59f20bd40ed28da604652-v0006:legal",
+        "status": "passed",
+        "evidence": "5 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:wqbot-001c650f44c59f20bd40ed28da604652-v0007:legal",
+        "status": "passed",
+        "evidence": "6 moves replayed independently from the root position (incorrect)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:做眼",
+        "status": "passed",
+        "evidence": "2 solver moves created verified single-point true-eye(s): id, gd; shared eyes are excluded"
+      }
+    ]
   },
   "teacherReview": {
-    "status": "pending",
-    "findings": [],
-    "verifiedTags": [],
+    "status": "approved",
+    "reviewedAt": "2027-01-02T02:19:00.846Z",
+    "findings": [
+      "主旨棋理：做眼",
+      "move:4",
+      "state:4",
+      "state:5",
+      "point:8,2",
+      "point:8,4",
+      "point:6,3",
+      "V4 teacher annotation confidence: 0.98.",
+      "V4 source problem revision: 9bd5a836454f457eec3cc4937a74cd954b9c8946.",
+      "逐题教师复核V3已审核目标：正确变化按次序占据I3/I5一带，在I4形成第二眼；错误次序让白棋抢占要点。eye_making是life_death主目标下的明确支持概念。",
+      "V4 annotation repository revision: 88a258ff1bf5ebaa80eaa1888754e4d62a9e945c.",
+      "Correct branch wqbot-001c650f44c59f20bd40ed28da604652-v0001: ic ha ie fc fe. 逐题教师复核V3已审核目标：正确变化按次序占据I3/I5一带，在I4形成第二眼；错误次序让白棋抢占要点。eye_making是life_death主目标下的明确支持概念。 Other supplied branches are retained separately for PLM replay; human retention remains pending."
+    ],
+    "verifiedTags": [
+      "做眼"
+    ],
     "candidateTags": []
   },
   "humanReview": {

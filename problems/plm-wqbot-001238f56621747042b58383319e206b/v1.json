@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_13K",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "连接",
+    "做眼"
   ],
   "designGoal": "V4 teacher-reviewed eye_making seed; PLM human retention pending. V4多标签补充：黑C8连接原本分离的两块黑棋，A9、C9两个空点最终均由同一连通黑棋块围住，形成两只真眼。connection仍是该手的直接动作；eye_making是经棋盘事实核验的支持概念。此标注不把make_two_eyes简单映射成eye_making。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ah][bh][dh][bi][di]AW[bf][df][bg][dg][eg][eh])",
@@ -38,13 +40,67 @@
     }
   ],
   "validation": {
-    "status": "pending",
-    "checks": []
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF root position; variations kept separate"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:wqbot-001238f56621747042b58383319e206b-v0001:legal",
+        "status": "passed",
+        "evidence": "1 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:wqbot-001238f56621747042b58383319e206b-v0002:legal",
+        "status": "passed",
+        "evidence": "4 moves replayed independently from the root position (incorrect)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
+      },
+      {
+        "id": "tag:做眼",
+        "status": "passed",
+        "evidence": "1 solver moves created verified single-point true-eye(s): ci; shared eyes are excluded"
+      }
+    ]
   },
   "teacherReview": {
-    "status": "pending",
-    "findings": [],
-    "verifiedTags": [],
+    "status": "approved",
+    "reviewedAt": "2027-01-02T02:19:00.846Z",
+    "findings": [
+      "主旨棋理：连接",
+      "次要棋理/效果：做眼",
+      "move:0",
+      "state:0",
+      "state:1",
+      "point:2,7",
+      "point:0,8",
+      "point:2,8",
+      "V4 teacher annotation confidence: 0.98.",
+      "V4 source problem revision: e8c22e1b45b828c10cc4c5439f454f0ed3e418c7.",
+      "V4多标签补充：黑C8连接原本分离的两块黑棋，A9、C9两个空点最终均由同一连通黑棋块围住，形成两只真眼。connection仍是该手的直接动作；eye_making是经棋盘事实核验的支持概念。此标注不把make_two_eyes简单映射成eye_making。",
+      "V4 annotation repository revision: 88a258ff1bf5ebaa80eaa1888754e4d62a9e945c.",
+      "Correct branch wqbot-001238f56621747042b58383319e206b-v0001: ch. V4多标签补充：黑C8连接原本分离的两块黑棋，A9、C9两个空点最终均由同一连通黑棋块围住，形成两只真眼。connection仍是该手的直接动作；eye_making是经棋盘事实核验的支持概念。此标注不把make_two_eyes简单映射成eye_making。 Other supplied branches are retained separately for PLM replay; human retention remains pending."
+    ],
+    "verifiedTags": [
+      "连接",
+      "做眼"
+    ],
     "candidateTags": []
   },
   "humanReview": {

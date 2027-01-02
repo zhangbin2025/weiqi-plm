@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_15K"
+    "source_rank_15K",
+    "做眼",
+    "提子"
   ],
   "designGoal": "V4 teacher-reviewed eye_making seed; PLM human retention pending. 逐题教师复核V3已审核目标：先E3提子形成第一眼，再E7形成第二眼；次序颠倒会被白棋抢占E3。提子是手段，主目的明确是两眼成形，因此增加eye_making支持概念。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[gd][gc][gg][fd][ee][fa][ef][ff][gh][gf][fh][fb][fi][gb][ed]AW[dg][dd][dc][ea][fc][fg][eh][de][df][dh][ei][eb])",
@@ -39,13 +41,67 @@
     }
   ],
   "validation": {
-    "status": "pending",
-    "checks": []
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF root position; variations kept separate"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:wqbot-03dfe74e9b381d3edc399b65558b694a-v0001:legal",
+        "status": "passed",
+        "evidence": "3 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:wqbot-03dfe74e9b381d3edc399b65558b694a-v0002:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (incorrect)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:做眼",
+        "status": "passed",
+        "evidence": "2 solver moves created verified single-point true-eye(s): fc, fg; shared eyes are excluded"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "2 stones captured by the answer"
+      }
+    ]
   },
   "teacherReview": {
-    "status": "pending",
-    "findings": [],
-    "verifiedTags": [],
+    "status": "approved",
+    "reviewedAt": "2027-01-02T02:19:00.846Z",
+    "findings": [
+      "主旨棋理：做眼",
+      "次要棋理/效果：提子",
+      "move:0",
+      "move:2",
+      "state:0",
+      "state:3",
+      "point:4,2",
+      "point:4,6",
+      "V4 teacher annotation confidence: 0.99.",
+      "V4 source problem revision: 34e0790e0b60931732d3ec31fab0618fd9aaba3d.",
+      "逐题教师复核V3已审核目标：先E3提子形成第一眼，再E7形成第二眼；次序颠倒会被白棋抢占E3。提子是手段，主目的明确是两眼成形，因此增加eye_making支持概念。",
+      "V4 annotation repository revision: 88a258ff1bf5ebaa80eaa1888754e4d62a9e945c.",
+      "Correct branch wqbot-03dfe74e9b381d3edc399b65558b694a-v0001: ec db eg. 逐题教师复核V3已审核目标：先E3提子形成第一眼，再E7形成第二眼；次序颠倒会被白棋抢占E3。提子是手段，主目的明确是两眼成形，因此增加eye_making支持概念。 Other supplied branches are retained separately for PLM replay; human retention remains pending."
+    ],
+    "verifiedTags": [
+      "做眼",
+      "提子"
+    ],
     "candidateTags": []
   },
   "humanReview": {

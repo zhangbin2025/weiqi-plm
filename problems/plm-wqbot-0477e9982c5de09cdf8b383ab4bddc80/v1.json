@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_15K",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "连接",
+    "做眼"
   ],
   "designGoal": "V4 teacher-reviewed eye_making seed; PLM human retention pending. 逐题教师复核V3已审核目标与棋盘连通性：黑(10,18)连接两块原本分离的黑棋，落子后(9,18)与原有(13,18)两只真眼均归属于同一连通黑棋块。连接是手段，做眼活棋是明确目标。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]PL[B]AB[kr][jr][ir][iq][ls][mr][nr][or][os][ms][hr][is]AW[hq][er][rr][ip][jq][kq][lq][lr][mq][nq][oq][pr][gr][qq][gp][fq])",
@@ -68,13 +70,85 @@
     }
   ],
   "validation": {
-    "status": "pending",
-    "checks": []
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 19x19 SGF root position; variations kept separate"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0001:legal",
+        "status": "passed",
+        "evidence": "1 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0002:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0003:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0004:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0005:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0006:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
+      },
+      {
+        "id": "tag:做眼",
+        "status": "passed",
+        "evidence": "1 solver moves created verified single-point true-eye(s): js; shared eyes are excluded"
+      }
+    ]
   },
   "teacherReview": {
-    "status": "pending",
-    "findings": [],
-    "verifiedTags": [],
+    "status": "approved",
+    "reviewedAt": "2027-01-02T02:19:00.846Z",
+    "findings": [
+      "主旨棋理：连接",
+      "次要棋理/效果：做眼",
+      "variation:wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0001",
+      "move:0",
+      "point:9,18",
+      "point:13,18",
+      "V4 teacher annotation confidence: 0.99.",
+      "V4 source problem revision: e8c22e1b45b828c10cc4c5439f454f0ed3e418c7.",
+      "逐题教师复核V3已审核目标与棋盘连通性：黑(10,18)连接两块原本分离的黑棋，落子后(9,18)与原有(13,18)两只真眼均归属于同一连通黑棋块。连接是手段，做眼活棋是明确目标。",
+      "V4 annotation repository revision: 88a258ff1bf5ebaa80eaa1888754e4d62a9e945c.",
+      "Correct branch wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0001: ks. 逐题教师复核V3已审核目标与棋盘连通性：黑(10,18)连接两块原本分离的黑棋，落子后(9,18)与原有(13,18)两只真眼均归属于同一连通黑棋块。连接是手段，做眼活棋是明确目标。 Other supplied branches are retained separately for PLM replay; human retention remains pending."
+    ],
+    "verifiedTags": [
+      "连接",
+      "做眼"
+    ],
     "candidateTags": []
   },
   "humanReview": {

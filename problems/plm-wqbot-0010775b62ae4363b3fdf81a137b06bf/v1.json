@@ -8,7 +8,10 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_15K",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "做眼",
+    "连接",
+    "提子"
   ],
   "designGoal": "V4 teacher-reviewed eye_making seed; PLM human retention pending. 逐题教师复核V3已审核目标：F2连接两块棋是方法，随后F1提子形成第二眼，整体目标是连接后做活；eye_making作为支持概念，不能把连接或提子误作唯一目的。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ha][eb][gb][hb][ib]AW[da][ga][db][dc][ec][fc][gc][hc][ic])",
@@ -48,13 +51,78 @@
     }
   ],
   "validation": {
-    "status": "pending",
-    "checks": []
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF root position; variations kept separate"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:wqbot-0010775b62ae4363b3fdf81a137b06bf-v0001:legal",
+        "status": "passed",
+        "evidence": "3 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:wqbot-0010775b62ae4363b3fdf81a137b06bf-v0002:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "variation:wqbot-0010775b62ae4363b3fdf81a137b06bf-v0003:legal",
+        "status": "passed",
+        "evidence": "2 moves replayed independently from the root position (alternative)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:做眼",
+        "status": "passed",
+        "evidence": "1 solver moves created verified single-point true-eye(s): ga; shared eyes are excluded"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "1 stones captured by the answer"
+      }
+    ]
   },
   "teacherReview": {
-    "status": "pending",
-    "findings": [],
-    "verifiedTags": [],
+    "status": "approved",
+    "reviewedAt": "2027-01-02T02:19:00.846Z",
+    "findings": [
+      "主旨棋理：做眼",
+      "次要棋理/效果：连接、提子",
+      "move:0",
+      "move:2",
+      "state:0",
+      "state:3",
+      "point:5,1",
+      "point:5,0",
+      "V4 teacher annotation confidence: 0.98.",
+      "V4 source problem revision: 34e0790e0b60931732d3ec31fab0618fd9aaba3d.",
+      "逐题教师复核V3已审核目标：F2连接两块棋是方法，随后F1提子形成第二眼，整体目标是连接后做活；eye_making作为支持概念，不能把连接或提子误作唯一目的。",
+      "V4 annotation repository revision: 88a258ff1bf5ebaa80eaa1888754e4d62a9e945c.",
+      "Correct branch wqbot-0010775b62ae4363b3fdf81a137b06bf-v0001: fb ea fa. 逐题教师复核V3已审核目标：F2连接两块棋是方法，随后F1提子形成第二眼，整体目标是连接后做活；eye_making作为支持概念，不能把连接或提子误作唯一目的。 Other supplied branches are retained separately for PLM replay; human retention remains pending."
+    ],
+    "verifiedTags": [
+      "做眼",
+      "连接",
+      "提子"
+    ],
     "candidateTags": []
   },
   "humanReview": {

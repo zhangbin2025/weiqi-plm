@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-0b4a85e13de81f911944bef8ac8796e8",
+  "revision": 1,
+  "createdAt": "2027-01-02T00:10:18.408Z",
+  "difficultyKyu": 12,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_对杀",
+    "source_rank_12K+"
+  ],
+  "designGoal": "来源题型：对杀；原题：#87889。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ga]AW[fb]AB[gb]AB[hb]AW[ib]AW[fc]AB[gc]AW[ic]AW[fd]AB[gd]AW[hd]AW[id]AW[fe]AB[ge]AB[he]AB[ie]AB[ef]AB[ff]AW[gf]AW[hf]AW[if]AW[gg]AB[eh]AB[fh]AB[hh](;C[正解图];B[ha]))",
+  "answer": {
+    "moves": [
+      "ha"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "ha"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/0b4a85e13de81f911944bef8ac8796e8",
+    "sourceProblemId": "wqbot-0b4a85e13de81f911944bef8ac8796e8",
+    "title": "#87889",
+    "puzzleType": "对杀",
+    "difficulty": "12K+",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T00:10:18.408Z",
+    "answerRole": "correct"
+  }
+}

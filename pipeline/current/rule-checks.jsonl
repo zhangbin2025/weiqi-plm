@@ -24,7 +24,7 @@
 {"problemId":"plm-wqbot-00171ed9259a831491676241959541a6","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-00171ed9259a831491676241959541a6","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-00171ed9259a831491676241959541a6","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
-{"problemId":"plm-wqbot-00171ed9259a831491676241959541a6","revision":1,"checkId":"tag:弃子","tag":"弃子","status":"pending","evidence":"no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven"}
+{"problemId":"plm-wqbot-00171ed9259a831491676241959541a6","revision":1,"checkId":"tag:弃子","tag":"弃子","status":"passed","evidence":"1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure,connection] at [2]"}
 {"problemId":"plm-wqbot-00171ed9259a831491676241959541a6","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"3 adjacent groups were put in atari by the answer"}
 {"problemId":"plm-wqbot-00171ed9259a831491676241959541a6","revision":1,"checkId":"tag:靠","tag":"靠","status":"passed","evidence":"3 answer moves were played in direct contact with an enemy group"}
 {"problemId":"plm-wqbot-00171ed9259a831491676241959541a6","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
@@ -90,7 +90,7 @@
 {"problemId":"plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
-{"problemId":"plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b","revision":1,"checkId":"tag:弃子引征","tag":"弃子引征","status":"pending","evidence":"no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven"}
+{"problemId":"plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b","revision":1,"checkId":"tag:弃子引征","tag":"弃子引征","status":"passed","evidence":"1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeAtari: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]"}
 {"problemId":"plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"3 adjacent groups were put in atari by the answer"}
 {"problemId":"plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
@@ -790,7 +790,7 @@
 {"problemId":"plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"2 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
-{"problemId":"plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f","revision":1,"checkId":"tag:弃子","tag":"弃子","status":"pending","evidence":"no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven"}
+{"problemId":"plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f","revision":1,"checkId":"tag:弃子","tag":"弃子","status":"passed","evidence":"1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[] at []"}
 {"problemId":"plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"2 adjacent groups were put in atari by the answer"}
 {"problemId":"plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (incorrect)"}
@@ -855,7 +855,7 @@
 {"problemId":"plm-wqbot-09ab29e243fece5f3e570e53629747ac","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-09ab29e243fece5f3e570e53629747ac","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-09ab29e243fece5f3e570e53629747ac","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
-{"problemId":"plm-wqbot-09ab29e243fece5f3e570e53629747ac","revision":1,"checkId":"tag:弃子","tag":"弃子","status":"pending","evidence":"no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven"}
+{"problemId":"plm-wqbot-09ab29e243fece5f3e570e53629747ac","revision":1,"checkId":"tag:弃子","tag":"弃子","status":"passed","evidence":"1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]"}
 {"problemId":"plm-wqbot-09ab29e243fece5f3e570e53629747ac","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"3 adjacent groups were put in atari by the answer"}
 {"problemId":"plm-wqbot-09ab29e243fece5f3e570e53629747ac","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-09ab29e243fece5f3e570e53629747ac","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (incorrect)"}
@@ -1020,7 +1020,7 @@
 {"problemId":"plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
 {"problemId":"plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d","revision":1,"checkId":"tag:先手官子","tag":"先手官子","status":"pending","evidence":"no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"}
-{"problemId":"plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d","revision":1,"checkId":"tag:弃子","tag":"弃子","status":"passed","evidence":"1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]"}
+{"problemId":"plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d","revision":1,"checkId":"tag:弃子","tag":"弃子","status":"passed","evidence":"2 vulnerable solver group(s) were captured; 2 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]; solver move 0 lost 1 stone(s) to opponent move 3; initial=[atari,pressure]; compensation=[] at []"}
 {"problemId":"plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"4 adjacent groups were put in atari by the answer"}
 {"problemId":"plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (alternative)"}
@@ -1032,6 +1032,10 @@
 {"problemId":"plm-wqbot-0d9363768315f29c01581ee4af466933","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-0d9363768315f29c01581ee4af466933","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (incorrect)"}
 {"problemId":"plm-wqbot-0d9363768315f29c01581ee4af466933","revision":1,"checkId":"variation:variation-0004:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (incorrect)"}
+{"problemId":"plm-wqbot-0dac32542f7bf0dc71f3bb0f37284f42","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
+{"problemId":"plm-wqbot-0dac32542f7bf0dc71f3bb0f37284f42","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
+{"problemId":"plm-wqbot-0dac32542f7bf0dc71f3bb0f37284f42","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-0dac32542f7bf0dc71f3bb0f37284f42","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-0ddd4c301e960d2ed6290ff918a093b3","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-0ddd4c301e960d2ed6290ff918a093b3","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-0ddd4c301e960d2ed6290ff918a093b3","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
@@ -1366,6 +1370,10 @@
 {"problemId":"plm-wqbot-173b08760eae500c35d7740d1b2fd42e","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-173b08760eae500c35d7740d1b2fd42e","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (incorrect)"}
 {"problemId":"plm-wqbot-173b08760eae500c35d7740d1b2fd42e","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (incorrect)"}
+{"problemId":"plm-wqbot-17549a2a9783822015db44c35bf72276","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
+{"problemId":"plm-wqbot-17549a2a9783822015db44c35bf72276","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
+{"problemId":"plm-wqbot-17549a2a9783822015db44c35bf72276","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-17549a2a9783822015db44c35bf72276","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-19612562dc8b9b3a7c20bbd64f1660da","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-19612562dc8b9b3a7c20bbd64f1660da","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-19612562dc8b9b3a7c20bbd64f1660da","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
@@ -1537,7 +1545,7 @@
 {"problemId":"plm-wqbot-2806e239d59310b351cd7b837416c28a","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-2806e239d59310b351cd7b837416c28a","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-2806e239d59310b351cd7b837416c28a","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
-{"problemId":"plm-wqbot-2806e239d59310b351cd7b837416c28a","revision":1,"checkId":"tag:弃子换取连接","tag":"弃子换取连接","status":"pending","evidence":"no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven"}
+{"problemId":"plm-wqbot-2806e239d59310b351cd7b837416c28a","revision":1,"checkId":"tag:弃子换取连接","tag":"弃子换取连接","status":"passed","evidence":"1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: solver move 0 lost 1 stone(s) to opponent move 1; initial=[pressure]; compensation=[pressure,connection] at [2]"}
 {"problemId":"plm-wqbot-2806e239d59310b351cd7b837416c28a","revision":1,"checkId":"tag:连接","tag":"连接","status":"passed","evidence":"1 answer moves joined at least two previously separate friendly groups"}
 {"problemId":"plm-wqbot-2806e239d59310b351cd7b837416c28a","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-2806e239d59310b351cd7b837416c28a","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"7 moves replayed independently from the root position (alternative)"}
@@ -1607,7 +1615,7 @@
 {"problemId":"plm-wqbot-325bdca50b1f846c7f768575c49e36e1","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-325bdca50b1f846c7f768575c49e36e1","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-325bdca50b1f846c7f768575c49e36e1","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
-{"problemId":"plm-wqbot-325bdca50b1f846c7f768575c49e36e1","revision":1,"checkId":"tag:弃子换取连接","tag":"弃子换取连接","status":"pending","evidence":"no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven"}
+{"problemId":"plm-wqbot-325bdca50b1f846c7f768575c49e36e1","revision":1,"checkId":"tag:弃子换取连接","tag":"弃子换取连接","status":"passed","evidence":"1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[pressure,connection] at [2]"}
 {"problemId":"plm-wqbot-325bdca50b1f846c7f768575c49e36e1","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"2 adjacent groups were put in atari by the answer"}
 {"problemId":"plm-wqbot-325bdca50b1f846c7f768575c49e36e1","revision":1,"checkId":"tag:连接","tag":"连接","status":"passed","evidence":"1 answer moves joined at least two previously separate friendly groups"}
 {"problemId":"plm-wqbot-325bdca50b1f846c7f768575c49e36e1","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
@@ -1645,7 +1653,7 @@
 {"problemId":"plm-wqbot-3a1a12ceb915e7c9abb730524562d610","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-3a1a12ceb915e7c9abb730524562d610","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-3a1a12ceb915e7c9abb730524562d610","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
-{"problemId":"plm-wqbot-3a1a12ceb915e7c9abb730524562d610","revision":1,"checkId":"tag:弃子换取连接","tag":"弃子换取连接","status":"pending","evidence":"no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven"}
+{"problemId":"plm-wqbot-3a1a12ceb915e7c9abb730524562d610","revision":1,"checkId":"tag:弃子换取连接","tag":"弃子换取连接","status":"passed","evidence":"1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: solver move 0 lost 1 stone(s) to opponent move 1; initial=[pressure]; compensation=[connection] at [2]"}
 {"problemId":"plm-wqbot-3a1a12ceb915e7c9abb730524562d610","revision":1,"checkId":"tag:连接","tag":"连接","status":"passed","evidence":"1 answer moves joined at least two previously separate friendly groups"}
 {"problemId":"plm-wqbot-3a1a12ceb915e7c9abb730524562d610","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-3a1a12ceb915e7c9abb730524562d610","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (incorrect)"}
@@ -1659,7 +1667,7 @@
 {"problemId":"plm-wqbot-4cac7892c933a24fb4532fadcb0d1010","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-4cac7892c933a24fb4532fadcb0d1010","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 13x13 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-4cac7892c933a24fb4532fadcb0d1010","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
-{"problemId":"plm-wqbot-4cac7892c933a24fb4532fadcb0d1010","revision":1,"checkId":"tag:弃子","tag":"弃子","status":"pending","evidence":"no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven"}
+{"problemId":"plm-wqbot-4cac7892c933a24fb4532fadcb0d1010","revision":1,"checkId":"tag:弃子","tag":"弃子","status":"passed","evidence":"1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]"}
 {"problemId":"plm-wqbot-4cac7892c933a24fb4532fadcb0d1010","revision":1,"checkId":"tag:打吃","tag":"打吃","status":"passed","evidence":"3 adjacent groups were put in atari by the answer"}
 {"problemId":"plm-wqbot-4cac7892c933a24fb4532fadcb0d1010","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-4cac7892c933a24fb4532fadcb0d1010","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}

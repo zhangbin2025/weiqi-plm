@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_15K"
+    "source_rank_15K",
+    "弃子换取提子",
+    "弃子",
+    "提子"
   ],
   "designGoal": "来源题型：手筋；原题：#43419。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fe]AW[ge]AW[ie]AW[ff]AB[gf]AB[hf]AB[dg]AB[eg]AB[fg]AW[gg]AB[hg]AB[ig]AB[dh]AW[eh]AW[fh]AW[gh]AW[hh]AW[ih]AB[di]AW[ei]AB[gi]AW[ii](;C[正解图];B[hi];W[fi];B[gi];W[he];B[hi])(;C[正解图];B[fi];W[hi];B[gi];W[he];B[fi]))",
@@ -72,15 +75,87 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:弃子换取提子",
+        "status": "passed",
+        "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeCapture: solver move 0 lost 2 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure,capture] at [2,4]"
+      },
+      {
+        "id": "tag:弃子",
+        "status": "passed",
+        "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 2 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure,capture] at [2,4]"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "20 stones captured by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:02:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：弃子换取提子",
+      "次要棋理/效果：弃子、提子",
+      "In B[hi]-W[fi]-B[gi]-W[he]-B[hi], the initial connected black group at gi-hi is captured by W[fi]. Black then captures nine white stones with the final B[hi], demonstrating a deliberate sacrifice for a larger capture.",
+      "Reviewed both supplied correct continuations. The first branch explicitly shows the two-stone black group being captured and the later nine-stone white capture; the second branch is a different move order and is not used as the primary sacrifice evidence."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "弃子换取提子",
+      "弃子",
+      "提子"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "弃子换取提子",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2,
+          4
+        ],
+        "points": [
+          "hi"
+        ],
+        "evidence": "The black group created by B[hi] and B[gi] is captured by W[fi]; after the intervening W[he], B[hi] captures nine white stones.",
+        "opponentResponseMoveIndices": [
+          1,
+          3
+        ]
+      },
+      {
+        "tag": "弃子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "hi"
+        ],
+        "evidence": "Black deliberately leaves the connected gi-hi group capturable by W[fi] before taking the larger compensation.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          4
+        ],
+        "points": [
+          "hi"
+        ],
+        "evidence": "The final B[hi] captures nine white stones."
+      }
+    ]
   },
   "humanReview": {
     "events": []

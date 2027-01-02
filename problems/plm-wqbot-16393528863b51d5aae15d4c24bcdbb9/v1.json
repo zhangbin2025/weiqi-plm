@@ -7,7 +7,12 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_15K"
+    "source_rank_15K",
+    "挤",
+    "切断",
+    "靠",
+    "延伸",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#43481。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[fb]AW[hb]AB[dc]AB[fc]AW[gc]AW[ed]AW[fd]AB[hd]AW[ff]AB[hf](;C[正解图];B[gd])(;C[正解图];B[gb];W[gd];B[hc])(;C[正解图];B[hc];W[gd];B[gb]))",
@@ -76,15 +81,113 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:挤",
+        "status": "passed",
+        "evidence": "1 moves reduced liberties of at least two adjacent enemy groups at once"
+      },
+      {
+        "id": "tag:切断",
+        "status": "passed",
+        "evidence": "1 moves were played adjacent to at least two distinct enemy groups without capturing"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:02:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：切断、靠、延伸、紧气",
+      "B[gd] is played between the separate white groups at fd and gc, reducing liberties of both. It also extends the existing black group at hd.",
+      "Reviewed all three supplied correct continuations: B[gd], B[gb]-W[gd]-B[hc], and B[hc]-W[gd]-B[gb]. The first move B[gd] is the common squeeze/contact point; the alternative correct lines pursue different follow-up placements."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "切断",
+      "靠",
+      "延伸",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "挤",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gd"
+        ],
+        "evidence": "B[gd] reduces liberties of both adjacent, separate white groups at fd and gc."
+      },
+      {
+        "tag": "切断",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gd"
+        ],
+        "evidence": "B[gd] is adjacent to two separate enemy groups without capturing either."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gd"
+        ],
+        "evidence": "B[gd] directly contacts the white groups at fd and gc."
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gd"
+        ],
+        "evidence": "B[gd] extends the existing black group at hd."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gd"
+        ],
+        "evidence": "Both adjacent white groups lose a liberty after B[gd]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_15K+"
+    "source_rank_15K+",
+    "二间跳"
   ],
   "designGoal": "来源题型：死活；原题：#62301。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ba]AB[ca]AB[ga]AW[ha]AW[bb]AB[cb]AB[db]AB[fb]AB[gb]AW[hb]AW[bc]AW[cc]AB[dc]AB[ec]AB[fc]AW[gc]AW[hc]AW[dd]AW[ed]AW[fd](;C[正解图];B[ea])(;C[失败图];B[eb];W[ea])(;C[失败图];B[fa];W[ea])(;C[失败图];B[da];W[ea]))",
@@ -87,15 +88,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:二间跳",
+        "status": "passed",
+        "evidence": "1 answer moves make a two-space jump from an existing friendly stone"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:02:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：二间跳",
+      "B[ea] is a straight two-point jump from both existing black stones at ca and ga, with the intervening points da and fa empty.",
+      "Reviewed the correct move B[ea] and all three failed alternatives B[eb], B[fa], and B[da], each followed by W[ea]. The correct point is the central two-space jump point between the existing black stones; no broader life/death outcome is inferred from the one-move line."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "二间跳"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "二间跳",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ea"
+        ],
+        "evidence": "B[ea] is two grid points from B[ca] and B[ga] on the same line, with da and fa empty."
+      }
+    ]
   },
   "humanReview": {
     "events": []

@@ -7,7 +7,14 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_15K"
+    "source_rank_15K",
+    "挤",
+    "切断",
+    "打吃",
+    "提子",
+    "靠",
+    "紧气",
+    "小飞"
   ],
   "designGoal": "来源题型：手筋；原题：#38145。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AW[fb]AW[gb]AB[dc]AB[fc]AW[gc]AB[fd]AW[gd]AB[fe]AB[ge]AW[he]AB[ff]AW[gf]AW[cg]AW[dg]AB[fg]AW[gg]AW[eh]AW[fh]AB[gh]AB[hh](;C[正解图];B[hf];W[hg];B[ig])(;C[变化图];B[hg];W[hf]))",
@@ -65,15 +72,164 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:挤",
+        "status": "passed",
+        "evidence": "2 moves reduced liberties of at least two adjacent enemy groups at once"
+      },
+      {
+        "id": "tag:切断",
+        "status": "passed",
+        "evidence": "2 moves were played adjacent to at least two distinct enemy groups without capturing"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "3 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "3 stones captured by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "3 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+      },
+      {
+        "id": "tag:小飞",
+        "status": "passed",
+        "evidence": "2 answer moves use a 2-by-1 knight-move offset from an existing friendly stone"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:02:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：切断、打吃、提子、靠、紧气、小飞",
+      "B[hf] contacts the separate white groups at gf-gg and he, reducing liberties of both and putting the gf-gg group into atari. After W[hg], B[ig] captures three white stones. The move is also a small-knight offset from B[gh].",
+      "Reviewed the correct line B[hf]-W[hg]-B[ig] and the alternative B[hg]-W[hf]. The correct line begins with a squeeze/contact move, creates an atari, and ends with a three-stone capture; the alternative does not reproduce that forcing order."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "切断",
+      "打吃",
+      "提子",
+      "靠",
+      "紧气",
+      "小飞"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "挤",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf] reduces liberties of the separate white groups at gf-gg and he.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "切断",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf] is adjacent to two separate white groups without capturing either.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf] leaves the white group at gf-gg with exactly one liberty.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "ig"
+        ],
+        "evidence": "B[ig] captures the three white stones at gf, gg, and hg."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf] directly contacts the white groups at gf-gg and he.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf] removes liberties from both adjacent white groups.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "小飞",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf] is at a 2-by-1 small-knight offset from B[gh]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

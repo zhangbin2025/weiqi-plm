@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_14K+"
+    "source_rank_14K+",
+    "提子"
   ],
   "designGoal": "来源题型：死活；原题：#90091。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fb]AW[gb]AW[hb]AB[fc]AB[gc]AW[hc]AB[fd]AW[gd]AB[hd]AB[de]AB[fe]AW[ge]AW[he]AB[ie]AW[ff]AW[hf]AW[if]AB[eg]AW[fg]AW[gg]AB[hg]AW[ig]AB[fh]AB[gh]AB[hh]AB[ih](;C[正解图];B[gf])(;C[失败图];B[ef];W[id]))",
@@ -61,15 +62,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "12 stones captured by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:02:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：提子",
+      "B[gf] captures six white stones in the connected group around gc, gd, ge, hf, hg, and ig.",
+      "Reviewed the only supplied correct move and the failed alternative B[ef]-W[id]. The correct move at gf captures the six white stones in the surrounded group; the failed branch does not produce that capture."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "提子"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "提子",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gf"
+        ],
+        "evidence": "B[gf] removes six white stones from the surrounded group."
+      }
+    ]
   },
   "humanReview": {
     "events": []

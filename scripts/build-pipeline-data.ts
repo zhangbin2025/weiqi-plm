@@ -3,6 +3,7 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import type { ProblemRecord } from "../src/problems/types.js";
 import type { TrainingSample } from "../src/datasets/types.js";
 import { buildRuleRegressionCases } from "../src/rules/test-cases.js";
+import { partitionProblemReviewRecords } from "../src/pipeline/reviews.js";
 
 type JsonObject = Record<string, unknown>;
 const outputDir = "pipeline/current";
@@ -70,7 +71,11 @@ for (const name of reviewFiles) {
     }
   }
 }
-const teacherReviews = [...latestReviews.values()]
+const currentProblemIds = new Set(problems.map((problem) => problem.problemId));
+const partitionedReviews = partitionProblemReviewRecords([...latestReviews.values()], currentProblemIds);
+const teacherReviews = partitionedReviews.active
+  .sort((a, b) => String(a.problemId).localeCompare(String(b.problemId)));
+const orphanedTeacherReviews = partitionedReviews.orphaned
   .sort((a, b) => String(a.problemId).localeCompare(String(b.problemId)));
 
 const ruleTestCases: JsonObject[] = buildRuleRegressionCases(problems)
@@ -171,6 +176,7 @@ for (const row of evolutionV4Inference) {
 const artifacts: Record<string, { recordCount: number; sha256: string }> = {};
 const outputs: Array<[string, JsonObject[]]> = [
   ["teacher-reviews.jsonl", teacherReviews],
+  ["orphaned-review-records.jsonl", orphanedTeacherReviews],
   ["concept-tags.jsonl", conceptTags],
   ["training-samples.jsonl", trainingSamples],
   ["rule-checks.jsonl", ruleChecks],
@@ -204,6 +210,8 @@ const manifest = {
   },
   sourceProblemCount: problems.length,
   reviewedProblemCount: teacherReviews.length,
+  orphanedReviewRecordCount: orphanedTeacherReviews.length,
+  orphanedReviewProblemIds: orphanedTeacherReviews.map((row) => String(row.problemId)),
   evaluationReferenceProblemCount: evaluationReferences.length,
   ruleTestCaseCount: ruleTestCases.length,
   inferenceContainsTeacherLabels: false,

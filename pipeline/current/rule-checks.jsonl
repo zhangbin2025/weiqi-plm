@@ -1676,6 +1676,11 @@
 {"problemId":"plm-wqbot-1156fb9c6230a930d8436869f3ca1c9d","revision":1,"checkId":"variation:variation-0012:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-1156fb9c6230a930d8436869f3ca1c9d","revision":1,"checkId":"variation:variation-0013:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-1156fb9c6230a930d8436869f3ca1c9d","revision":1,"checkId":"variation:variation-0014:legal","tag":null,"status":"passed","evidence":"6 moves replayed independently from the root position (alternative)"}
+{"problemId":"plm-wqbot-11aacfca2a56ae8d894ca9caded5b4e2","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
+{"problemId":"plm-wqbot-11aacfca2a56ae8d894ca9caded5b4e2","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
+{"problemId":"plm-wqbot-11aacfca2a56ae8d894ca9caded5b4e2","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-11aacfca2a56ae8d894ca9caded5b4e2","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
+{"problemId":"plm-wqbot-11aacfca2a56ae8d894ca9caded5b4e2","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (incorrect)"}
 {"problemId":"plm-wqbot-11acd1c38f283b7b5e1f2b106fb9dcfa","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-11acd1c38f283b7b5e1f2b106fb9dcfa","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-11acd1c38f283b7b5e1f2b106fb9dcfa","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
@@ -2251,6 +2256,10 @@
 {"problemId":"plm-wqbot-2f40b216c2692cc2032122094e97e76f","revision":1,"checkId":"variation:variation-0004:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-2f40b216c2692cc2032122094e97e76f","revision":1,"checkId":"variation:variation-0005:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-2f40b216c2692cc2032122094e97e76f","revision":1,"checkId":"variation:variation-0006:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (alternative)"}
+{"problemId":"plm-wqbot-2f7ff727335371ab5a1166d54e9fb86f","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
+{"problemId":"plm-wqbot-2f7ff727335371ab5a1166d54e9fb86f","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
+{"problemId":"plm-wqbot-2f7ff727335371ab5a1166d54e9fb86f","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-2f7ff727335371ab5a1166d54e9fb86f","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-3068c8f3ac4728b136d9835bf6337fab","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"5 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-3068c8f3ac4728b136d9835bf6337fab","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-3068c8f3ac4728b136d9835bf6337fab","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}

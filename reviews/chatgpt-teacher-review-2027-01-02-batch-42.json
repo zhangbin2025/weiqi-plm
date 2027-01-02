@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-42",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T07:40:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "6572e28c479180e053180c8c4edf52b0253f4382",
+  "reviewedCount": 4,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-02d5ab700365e74aa34cdce99fa40dc0",
+      "verdict": "approved",
+      "primaryConcept": "连环打吃",
+      "secondaryConcepts": [
+        "打吃",
+        "提子"
+      ],
+      "tags": [
+        "连环打吃",
+        "打吃",
+        "提子"
+      ],
+      "evidence": [
+        "正解B[dg]-W[ef]-B[eg]-W[ff]-B[fg]-W[gf]-B[gg]中，B[dg]使白棋cf/df两子群只剩eg一口气；B[eg]后该白棋群扩展为cf/df/ef三子，仍只剩fg一口气；B[fg]后扩展为cf/df/ef/ff四子，仍只剩gg一口气。",
+        "最后B[gg]实际提掉白棋cf、df、ef、ff、gf共5子。"
+      ],
+      "variationReview": "逐手回放全部7手正解。三次黑棋着手连续对同一白棋群制造打吃，白棋每次以延伸应对，最终B[gg]提掉5子。",
+      "tagEvidence": [
+        {
+          "tag": "连环打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            2,
+            4
+          ],
+          "points": [
+            "dg",
+            "eg",
+            "fg"
+          ],
+          "opponentResponseMoveIndices": [
+            1,
+            3,
+            5
+          ],
+          "evidence": "B[dg]、B[eg]、B[fg]依次将扩大的同一白棋群压至一口气。"
+        },
+        {
+          "tag": "打吃",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            2,
+            4
+          ],
+          "points": [
+            "dg",
+            "eg",
+            "fg"
+          ],
+          "evidence": "三次着手分别使白棋群只剩eg、fg、gg一口气。"
+        },
+        {
+          "tag": "提子",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            6
+          ],
+          "points": [
+            "gg"
+          ],
+          "evidence": "B[gg]实际提掉白棋cf/df/ef/ff/gf共5子。"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-03183be45b27ba0477e97f271d5ff4f4",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [
+        "打吃",
+        "提子"
+      ],
+      "tags": [
+        "连接",
+        "打吃",
+        "提子"
+      ],
+      "evidence": [
+        "正解B[gd]-W[ee]-B[hd]中，B[gd]先使白棋fe/ge/gf三子群只剩ee一口气。",
+        "随后B[hd]与先前B[gd]及原有B[he]正交相连，连接两处黑棋。",
+        "替代变化B[gd]-W[hd]-B[ee]中，最后B[ee]实际提掉白棋fe/ge/gf三子。"
+      ],
+      "variationReview": "核验正解及替代变化。正解的关键事实是先打吃、后连接；替代变化也有明确的三子提取。",
+      "tagEvidence": [
+        {
+          "tag": "打吃",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gd"
+          ],
+          "evidence": "B[gd]后，白棋fe/ge/gf群只剩ee一口气。"
+        },
+        {
+          "tag": "连接",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            2
+          ],
+          "points": [
+            "hd"
+          ],
+          "evidence": "B[hd]同时与本变化B[gd]及原有B[he]正交相邻，形成两处黑棋的连接。"
+        },
+        {
+          "tag": "提子",
+          "role": "supporting",
+          "variationId": "variation-0002",
+          "moveIndices": [
+            2
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "替代变化中B[ee]实际提掉白棋fe/ge/gf三子。"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-033e5a92ba88cca9af60fbe7423be91c",
+      "verdict": "approved",
+      "primaryConcept": "连环打吃",
+      "secondaryConcepts": [
+        "打吃",
+        "提子"
+      ],
+      "tags": [
+        "连环打吃",
+        "打吃",
+        "提子"
+      ],
+      "evidence": [
+        "正解中B[ce]使白棋cd单子只剩dd一口气；W[dd]连接后，B[de]又使cd/dd两子群只剩ed一口气。",
+        "W[ed]继续连接后，B[fd]将cd/dd/ed三子群压至ee一口气；W[ee]再延伸后，B[ef]提掉cd/dd/ed/ee共4子。"
+      ],
+      "variationReview": "完整核验7手正解。B[ce]、B[de]、B[fd]形成连续打吃，白棋逐次连接/延伸，最后B[ef]提掉4子。B[fd]后白棋仍有ee一气，因此该手是打吃而非提子。",
+      "tagEvidence": [
+        {
+          "tag": "连环打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            2,
+            4
+          ],
+          "points": [
+            "ce",
+            "de",
+            "fd"
+          ],
+          "opponentResponseMoveIndices": [
+            1,
+            3,
+            5
+          ],
+          "evidence": "三次黑棋落点分别将白棋cd、cd/dd、cd/dd/ed群压至一口气。"
+        },
+        {
+          "tag": "打吃",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            2,
+            4
+          ],
+          "points": [
+            "ce",
+            "de",
+            "fd"
+          ],
+          "evidence": "B[ce]、B[de]、B[fd]之后，目标白棋群均保留且只剩一口气。"
+        },
+        {
+          "tag": "提子",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            6
+          ],
+          "points": [
+            "ef"
+          ],
+          "evidence": "B[ef]实际提掉白棋cd、dd、ed、ee共4子。"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-02c77eaf64ea7e8acd99f5db4fbe2b88",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "唯一正解B[fb]与白棋fc正交相邻，贴靠由ec/fc/gc/hc组成的白棋群。",
+        "B[fb]落下后，该白棋群的气数由六口减为五口；仍有多口气，不构成打吃或提子。"
+      ],
+      "variationReview": "只审核一手正解B[fb]。可确认靠与减气，不将来源题型“死活”直接转成做眼、杀棋等棋理标签。",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "fb"
+          ],
+          "evidence": "B[fb]与W[fc]正交相邻。"
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "fb"
+          ],
+          "evidence": "B[fb]使白棋ec/fc/gc/hc群气数从6减至5。"
+        }
+      ]
+    }
+  ]
+}

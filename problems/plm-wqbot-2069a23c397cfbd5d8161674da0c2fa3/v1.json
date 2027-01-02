@@ -7,7 +7,12 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_14K+"
+    "source_rank_14K+",
+    "打吃",
+    "挤",
+    "切断",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#94996。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[W]AW[fb]AW[gb]AW[hb]AW[ib]AW[jb]AW[fc]AB[gc]AB[hc]AB[ic]AW[jc]AW[fd]AB[gd]AB[id]AW[jd]AW[fe]AB[ge]AB[he]AB[ie]AW[je]AW[ff]AB[gf]AB[if]AW[jf]AW[fg]AB[gg]AB[ig]AW[jg]AW[fh]AW[gh]AB[hh]AW[ih]AW[jh]AW[gi]AW[ii](;C[正解图];W[hg])(;C[变化图];W[hg];B[hf];W[hi])(;C[失败图];W[hi];B[hg]))",
@@ -75,15 +80,113 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "1 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:挤",
+        "status": "passed",
+        "evidence": "1 moves reduced liberties of at least two adjacent enemy groups at once"
+      },
+      {
+        "id": "tag:切断",
+        "status": "passed",
+        "evidence": "1 moves were played adjacent to at least two distinct enemy groups without capturing"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:50:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：挤、切断、靠、紧气",
+      "On the 13x13 board, W[hg] contacts the large black group around gg/ig and the separate black stone at hh. It reduces both groups' liberties and leaves the hh stone in atari.",
+      "Reviewed the correct move W[hg], the alternative continuation W[hg]-B[hf]-W[hi], and the failed W[hi]-B[hg] branch. The supported facts are the initial squeeze and atari; no capture is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "挤",
+      "切断",
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hg"
+        ],
+        "evidence": "W[hg] leaves the adjacent black stone at hh with exactly one liberty."
+      },
+      {
+        "tag": "挤",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hg"
+        ],
+        "evidence": "W[hg] reduces liberties of both the large black group and the separate stone at hh."
+      },
+      {
+        "tag": "切断",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hg"
+        ],
+        "evidence": "W[hg] is adjacent to two separate black groups without capturing either."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hg"
+        ],
+        "evidence": "W[hg] is in direct contact with the black groups on both sides."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hg"
+        ],
+        "evidence": "The move reduces liberties of the adjacent black groups."
+      }
+    ]
   },
   "humanReview": {
     "events": []

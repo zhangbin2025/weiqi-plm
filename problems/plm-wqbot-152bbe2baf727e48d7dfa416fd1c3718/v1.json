@@ -7,7 +7,11 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_14K"
+    "source_rank_14K",
+    "倒脱靴",
+    "提子",
+    "打吃",
+    "靠"
   ],
   "designGoal": "来源题型：死活；原题：#73116。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[gb]AB[hb]AB[ib]AB[dc]AB[ec]AB[gc]AW[hc]AW[ic]AB[dd]AW[ed]AW[gd]AW[ee]AW[he]AB[ie]AW[ef]AW[hf](;C[正解图];B[hd];W[id];B[hd])(;C[正解图];B[hd];W[if];B[id]))",
@@ -66,15 +70,105 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:倒脱靴",
+        "status": "passed",
+        "evidence": "1 answer sequences sacrifice a stone and immediately recapture a larger group"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "7 stones captured by the answer"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "4 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "3 answer moves were played in direct contact with an enemy group"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:50:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：倒脱靴",
+      "次要棋理/效果：提子、打吃、靠",
+      "In the correct line B[hd]-W[id]-B[hd], White captures the offered black stone at hd, then Black immediately recaptures three white stones at the same point: a snapback/倒脱靴 sequence.",
+      "Reviewed both supplied correct continuations B[hd]-W[id]-B[hd] and B[hd]-W[if]-B[id]. The first branch demonstrates the snapback because the initial black stone is captured and the recapture at hd removes three white stones; the second branch is a different continuation and is not used as snapback evidence."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "倒脱靴",
+      "提子",
+      "打吃",
+      "靠"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "倒脱靴",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "hd"
+        ],
+        "evidence": "W[id] captures the first B[hd]; the immediate B[hd] recapture removes three white stones.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "hd"
+        ],
+        "evidence": "The second B[hd] captures three white stones."
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hd"
+        ],
+        "evidence": "The initial B[hd] creates the forcing liberty threat that induces W[id].",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hd"
+        ],
+        "evidence": "B[hd] is played in direct contact with the surrounding white groups.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

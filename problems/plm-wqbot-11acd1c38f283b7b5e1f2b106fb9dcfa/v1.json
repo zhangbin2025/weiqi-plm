@@ -7,7 +7,11 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_11K+"
+    "source_rank_11K+",
+    "挤",
+    "连接",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#89842。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[fc]AW[gc]AB[fe]AW[ge](;C[正解图];B[gd];W[hd];B[fd]))",
@@ -52,15 +56,104 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:挤",
+        "status": "passed",
+        "evidence": "1 moves reduced liberties of at least two adjacent enemy groups at once"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "2 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:50:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：连接、靠、紧气",
+      "B[gd] is played between the separate white stones at gc and ge, reducing liberties of both groups. Later B[fd] joins the previously separate black groups at fc and fe.",
+      "Reviewed the full supplied line B[gd]-W[hd]-B[fd]. The first move is a squeeze between two white groups; the final black move joins the two friendly groups at fc and fe."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "连接",
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "挤",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gd"
+        ],
+        "evidence": "B[gd] reduces liberties of both adjacent white groups at gc and ge.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gd"
+        ],
+        "evidence": "B[gd] directly contacts the white groups at gc and ge.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gd"
+        ],
+        "evidence": "Both adjacent white groups lose a liberty after B[gd].",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "连接",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "fd"
+        ],
+        "evidence": "B[fd] joins the previously separate black groups at fc and fe."
+      }
+    ]
   },
   "humanReview": {
     "events": []

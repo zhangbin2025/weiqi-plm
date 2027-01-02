@@ -27,7 +27,6 @@ export function extractTrainingSamples(problem: ProblemRecord): TrainingSample[]
       designGoal: problem.designGoal,
       variations: problem.variations.map((variation) => ({
         id: variation.id,
-        purpose: variation.purpose,
         moves: [...variation.moves],
       })),
     },

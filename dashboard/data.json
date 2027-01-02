@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T04:09:57.532Z",
-  "sourceCommit": "2c342b39cf0ae4f9722b9d49ecfc427b639b69fb",
+  "generatedAt": "2027-01-02T04:11:51.830Z",
+  "sourceCommit": "0f2a5835929add164b1a47175439473821ecd217",
   "sourceProblemCount": 357,
   "readableProblemCount": 357,
   "humanSelection": {
@@ -296,9 +296,9 @@
       "靠": 14
     },
     "datasetSha256": "2626df61f3bf3eb429fb0750d40d5d6f149851c0623aea008d80e5ada31fa7b5",
-    "trainedAt": "2027-01-02T04:08:42.576Z",
+    "trainedAt": "2027-01-02T04:10:41.383Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T04:08:42.961Z",
+    "evaluatedAt": "2027-01-02T04:10:41.728Z",
     "devProblemCount": 25,
     "challengeProblemCount": 25,
     "evaluationReferenceProblemCount": 50,
@@ -5390,10 +5390,10 @@
     },
     {
       "tag": "延伸",
-      "problemCount": 70,
+      "problemCount": 71,
       "ruleStats": {
         "passed": 70,
-        "failed": 0,
+        "failed": 1,
         "pending": 0,
         "problems": [
           {
@@ -6280,6 +6280,19 @@
             ]
           },
           {
+            "problemId": "plm-wqbot-083682e70c68bf7930a84a26f336366a",
+            "title": "#82843",
+            "difficulty": "9K",
+            "status": "failed",
+            "evidence": "variation-0001 moves [2]: 0 answer moves extended one existing friendly group without bridging two separate groups",
+            "teacherEvidence": [
+              "主旨棋理：打吃",
+              "次要棋理/效果：靠、紧气、延伸",
+              "B[ef] directly contacts W[ee] and leaves the white group at de/ee with one liberty. After W[dc] captures the separate black group at dd/ed, B[df] extends the black group at cf and directly contacts W[de].",
+              "Reviewed the full line B[ef]-W[dc]-B[df]. The first move creates an atari on the white group at de/ee; White's reply captures a separate black group that was already in atari; the final black move is an extension/contact against W[de]. No Black capture is claimed."
+            ]
+          },
+          {
             "problemId": "plm-wqbot-070a239ef52266d3ef90b177f605eff9",
             "title": "#50106",
             "difficulty": "9K+",
@@ -6297,7 +6310,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 0,
           "bad": 0,
-          "unassessed": 70,
+          "unassessed": 71,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -6853,6 +6866,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-083682e70c68bf7930a84a26f336366a",
+              "revision": 1,
+              "title": "#82843",
+              "difficulty": "9K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-070a239ef52266d3ef90b177f605eff9",
               "revision": 1,
               "title": "#50106",
@@ -6865,7 +6886,7 @@
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 1,
-          "unassessed": 69,
+          "unassessed": 70,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -7421,6 +7442,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-083682e70c68bf7930a84a26f336366a",
+              "revision": 1,
+              "title": "#82843",
+              "difficulty": "9K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-070a239ef52266d3ef90b177f605eff9",
               "revision": 1,
               "title": "#50106",
@@ -7433,7 +7462,7 @@
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 0,
-          "unassessed": 70,
+          "unassessed": 71,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -7989,6 +8018,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-083682e70c68bf7930a84a26f336366a",
+              "revision": 1,
+              "title": "#82843",
+              "difficulty": "9K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-070a239ef52266d3ef90b177f605eff9",
               "revision": 1,
               "title": "#50106",
@@ -8001,7 +8038,7 @@
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 1,
-          "unassessed": 69,
+          "unassessed": 70,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -8557,6 +8594,14 @@
               "assessedAt": null
             },
             {
+              "problemId": "plm-wqbot-083682e70c68bf7930a84a26f336366a",
+              "revision": 1,
+              "title": "#82843",
+              "difficulty": "9K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
               "problemId": "plm-wqbot-070a239ef52266d3ef90b177f605eff9",
               "revision": 1,
               "title": "#50106",
@@ -8569,7 +8614,7 @@
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 0,
-          "unassessed": 70,
+          "unassessed": 71,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -9120,6 +9165,14 @@
               "problemId": "plm-wqbot-12b8d9fa3969f2bee74316285c92f42b",
               "revision": 1,
               "title": "#10881",
+              "difficulty": "9K",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-083682e70c68bf7930a84a26f336366a",
+              "revision": 1,
+              "title": "#82843",
               "difficulty": "9K",
               "status": "unassessed",
               "assessedAt": null
@@ -12455,9 +12508,9 @@
             "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 2 adjacent groups were put in atari by the answer",
             "teacherEvidence": [
               "主旨棋理：打吃",
-              "次要棋理/效果：靠、紧气、连接",
-              "B[ef] directly contacts W[ee] and leaves the white group at de/ee with one liberty. After W[dc] captures the separate black group at dd/ed, B[df] bridges the previously separate black groups at cf and ef.",
-              "Corrected the final-move label. B[df] is not a simple extension of one black group: before it is played, the black group at cf and the separate black stone at ef are disconnected; B[df] joins them. Replace 延伸 with 连接. The atari, contact, and liberty-reduction evidence remains valid; no Black capture is claimed."
+              "次要棋理/效果：靠、紧气、延伸",
+              "B[ef] directly contacts W[ee] and leaves the white group at de/ee with one liberty. After W[dc] captures the separate black group at dd/ed, B[df] extends the black group at cf and directly contacts W[de].",
+              "Reviewed the full line B[ef]-W[dc]-B[df]. The first move creates an atari on the white group at de/ee; White's reply captures a separate black group that was already in atari; the final black move is an extension/contact against W[de]. No Black capture is claimed."
             ]
           }
         ]
@@ -23800,9 +23853,9 @@
             "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2]: 2 answer moves reduced liberties of adjacent enemy groups",
             "teacherEvidence": [
               "主旨棋理：打吃",
-              "次要棋理/效果：靠、紧气、连接",
-              "B[ef] directly contacts W[ee] and leaves the white group at de/ee with one liberty. After W[dc] captures the separate black group at dd/ed, B[df] bridges the previously separate black groups at cf and ef.",
-              "Corrected the final-move label. B[df] is not a simple extension of one black group: before it is played, the black group at cf and the separate black stone at ef are disconnected; B[df] joins them. Replace 延伸 with 连接. The atari, contact, and liberty-reduction evidence remains valid; no Black capture is claimed."
+              "次要棋理/效果：靠、紧气、延伸",
+              "B[ef] directly contacts W[ee] and leaves the white group at de/ee with one liberty. After W[dc] captures the separate black group at dd/ed, B[df] extends the black group at cf and directly contacts W[de].",
+              "Reviewed the full line B[ef]-W[dc]-B[df]. The first move creates an atari on the white group at de/ee; White's reply captures a separate black group that was already in atari; the final black move is an extension/contact against W[de]. No Black capture is claimed."
             ]
           }
         ]
@@ -30865,11 +30918,11 @@
     },
     {
       "tag": "连接",
-      "problemCount": 49,
+      "problemCount": 48,
       "ruleStats": {
         "passed": 48,
         "failed": 0,
-        "pending": 1,
+        "pending": 0,
         "problems": [
           {
             "problemId": "plm-wqbot-0010775b62ae4363b3fdf81a137b06bf",
@@ -31537,19 +31590,6 @@
               "B[ge] fills the point between the existing black stones at gd and gf, joining them, and directly contacts the white group at fd/fe to reduce its liberties.",
               "Reviewed the only supplied correct move. The connection of the black stones at gd/gf and the contact/liberty reduction against the adjacent white group are directly verifiable; no capture is claimed."
             ]
-          },
-          {
-            "problemId": "plm-wqbot-083682e70c68bf7930a84a26f336366a",
-            "title": "#82843",
-            "difficulty": "9K",
-            "status": "pending",
-            "evidence": "规则引擎尚未覆盖此标签",
-            "teacherEvidence": [
-              "主旨棋理：打吃",
-              "次要棋理/效果：靠、紧气、连接",
-              "B[ef] directly contacts W[ee] and leaves the white group at de/ee with one liberty. After W[dc] captures the separate black group at dd/ed, B[df] bridges the previously separate black groups at cf and ef.",
-              "Corrected the final-move label. B[df] is not a simple extension of one black group: before it is played, the black group at cf and the separate black stone at ef are disconnected; B[df] joins them. Replace 延伸 with 连接. The atari, contact, and liberty-reduction evidence remains valid; no Black capture is claimed."
-            ]
           }
         ]
       },
@@ -31557,7 +31597,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 7,
           "bad": 0,
-          "unassessed": 42,
+          "unassessed": 41,
           "masteryStatus": "good",
           "problems": [
             {
@@ -31943,21 +31983,13 @@
               "difficulty": "10K+",
               "status": "unassessed",
               "assessedAt": null
-            },
-            {
-              "problemId": "plm-wqbot-083682e70c68bf7930a84a26f336366a",
-              "revision": 1,
-              "title": "#82843",
-              "difficulty": "9K",
-              "status": "unassessed",
-              "assessedAt": null
             }
           ]
         },
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 2,
-          "unassessed": 47,
+          "unassessed": 46,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -32341,14 +32373,6 @@
               "revision": 1,
               "title": "#54740",
               "difficulty": "10K+",
-              "status": "unassessed",
-              "assessedAt": null
-            },
-            {
-              "problemId": "plm-wqbot-083682e70c68bf7930a84a26f336366a",
-              "revision": 1,
-              "title": "#82843",
-              "difficulty": "9K",
               "status": "unassessed",
               "assessedAt": null
             }
@@ -32357,7 +32381,7 @@
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 6,
-          "unassessed": 43,
+          "unassessed": 42,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -32741,14 +32765,6 @@
               "revision": 1,
               "title": "#54740",
               "difficulty": "10K+",
-              "status": "unassessed",
-              "assessedAt": null
-            },
-            {
-              "problemId": "plm-wqbot-083682e70c68bf7930a84a26f336366a",
-              "revision": 1,
-              "title": "#82843",
-              "difficulty": "9K",
               "status": "unassessed",
               "assessedAt": null
             }
@@ -32757,7 +32773,7 @@
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 2,
-          "unassessed": 47,
+          "unassessed": 46,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -33141,14 +33157,6 @@
               "revision": 1,
               "title": "#54740",
               "difficulty": "10K+",
-              "status": "unassessed",
-              "assessedAt": null
-            },
-            {
-              "problemId": "plm-wqbot-083682e70c68bf7930a84a26f336366a",
-              "revision": 1,
-              "title": "#82843",
-              "difficulty": "9K",
               "status": "unassessed",
               "assessedAt": null
             }
@@ -33157,7 +33165,7 @@
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 2,
-          "unassessed": 47,
+          "unassessed": 46,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -33541,14 +33549,6 @@
               "revision": 1,
               "title": "#54740",
               "difficulty": "10K+",
-              "status": "unassessed",
-              "assessedAt": null
-            },
-            {
-              "problemId": "plm-wqbot-083682e70c68bf7930a84a26f336366a",
-              "revision": 1,
-              "title": "#82843",
-              "difficulty": "9K",
               "status": "unassessed",
               "assessedAt": null
             }
@@ -36707,9 +36707,9 @@
             "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2]: 3 answer moves were played in direct contact with an enemy group",
             "teacherEvidence": [
               "主旨棋理：打吃",
-              "次要棋理/效果：靠、紧气、连接",
-              "B[ef] directly contacts W[ee] and leaves the white group at de/ee with one liberty. After W[dc] captures the separate black group at dd/ed, B[df] bridges the previously separate black groups at cf and ef.",
-              "Corrected the final-move label. B[df] is not a simple extension of one black group: before it is played, the black group at cf and the separate black stone at ef are disconnected; B[df] joins them. Replace 延伸 with 连接. The atari, contact, and liberty-reduction evidence remains valid; no Black capture is claimed."
+              "次要棋理/效果：靠、紧气、延伸",
+              "B[ef] directly contacts W[ee] and leaves the white group at de/ee with one liberty. After W[dc] captures the separate black group at dd/ed, B[df] extends the black group at cf and directly contacts W[de].",
+              "Reviewed the full line B[ef]-W[dc]-B[df]. The first move creates an atari on the white group at de/ee; White's reply captures a separate black group that was already in atari; the final black move is an extension/contact against W[de]. No Black capture is claimed."
             ]
           }
         ]

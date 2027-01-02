@@ -205,7 +205,7 @@ const manifest = {
   preprocessingVersion: "counterfactual-rule-features-v5",
   featureCount: 191,
   concepts,
-  source: "retained PLM problems with approved teacher tagEvidence",
+  source: "retained PLM problems with approved teacher tagEvidence and reviewed variation outcomes",
   conceptOntology: {
     referenceRepository: ontology.referenceVocabulary.repository,
     referenceModelVersion: ontology.referenceVocabulary.modelVersion,
@@ -226,6 +226,9 @@ const manifest = {
     {
       sequenceCount: outputs[split].length,
       problemCount: new Set(outputs[split].map((row) => row.problemId)).size,
+      variationOutcomeSupport: Object.fromEntries((["works", "fails", "unresolved"] as const).map((outcome) => [
+        outcome, outputs[split].filter((row) => row.variationOutcome === outcome).length,
+      ])),
       conceptSupport: Object.fromEntries(concepts.map((concept) => [
         concept, outputs[split].filter((row) =>
           row.targets.some((target) => target.concept === concept) || row.untypedTargets.includes(concept),

@@ -83,6 +83,22 @@ jobs:
             --dataset-dir dist/dataset/v4-purpose-supervision \
             --output-dir models/plm-v4-purpose/current \
             --epochs 200 --patience 25 --seed 42
+      - name: Verify deterministic PLM V4 checkpoint and ONNX export
+        env:
+          PYTHONHASHSEED: "42"
+          ATEN_CPU_CAPABILITY: "default"
+          MKL_CBWR: "COMPATIBLE"
+          MKL_DYNAMIC: "FALSE"
+          OMP_DYNAMIC: "FALSE"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          python scripts/train-plm-v4-purpose.py \
+            --dataset-dir dist/dataset/v4-purpose-supervision \
+            --output-dir /tmp/plm-v4-purpose-reproduction \
+            --epochs 200 --patience 25 --seed 42
+          diff -r models/plm-v4-purpose/current /tmp/plm-v4-purpose-reproduction
       - run: npm run train:concepts
       - run: npm run evaluate:concepts
       - run: npm run infer:evolution-v4

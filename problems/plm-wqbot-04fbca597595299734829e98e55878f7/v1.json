@@ -9,7 +9,6 @@
     "source_type_手筋",
     "source_rank_13K+",
     "靠",
-    "延伸",
     "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#82291。请重新核验棋盘事实、正解与全部变化。",
@@ -39,7 +38,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -72,11 +71,6 @@
         "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
       },
       {
-        "id": "tag:延伸",
-        "status": "failed",
-        "evidence": "variation-0001 moves [0]: 0 answer moves extended one existing friendly group without bridging two separate groups"
-      },
-      {
         "id": "tag:紧气",
         "status": "passed",
         "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
@@ -85,16 +79,15 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T06:02:00.000Z",
+    "reviewedAt": "2027-01-02T06:08:00.000Z",
     "findings": [
       "主旨棋理：靠",
-      "次要棋理/效果：延伸、紧气",
-      "B[fc] extends the existing black group at gc and directly contacts the white group at fa/fb, reducing its liberties.",
-      "Reviewed both supplied correct continuations B[fc] and B[fc]-W[fd]-B[ec]. The move joins the black stone at gc and contacts the adjacent white group; the white group retains two liberties, so no atari or capture is claimed."
+      "次要棋理/效果：紧气",
+      "B[fc] directly contacts the white groups at fa/fb and gc, reducing their liberties. The neighboring point gc is White, not Black, so this move does not extend an existing black group.",
+      "Corrected the over-assigned 延伸 label after checking the actual setup colors. B[fc] is adjacent to white stones at fb and gc; there is no orthogonally adjacent black group to extend. Retain only contact and liberty reduction."
     ],
     "verifiedTags": [
       "靠",
-      "延伸",
       "紧气"
     ],
     "candidateTags": [],
@@ -109,19 +102,7 @@
         "points": [
           "fc"
         ],
-        "evidence": "B[fc] is orthogonally adjacent to the white group at fa/fb."
-      },
-      {
-        "tag": "延伸",
-        "role": "supporting",
-        "variationId": "variation-0001",
-        "moveIndices": [
-          0
-        ],
-        "points": [
-          "fc"
-        ],
-        "evidence": "B[fc] extends the existing black group at gc."
+        "evidence": "B[fc] is directly adjacent to the white stones at fb and gc."
       },
       {
         "tag": "紧气",
@@ -133,7 +114,7 @@
         "points": [
           "fc"
         ],
-        "evidence": "B[fc] removes a liberty from the adjacent white group at fa/fb."
+        "evidence": "B[fc] removes liberties from the adjacent white groups."
       }
     ]
   },

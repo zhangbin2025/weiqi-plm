@@ -7,7 +7,12 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "连环打吃",
+    "打吃",
+    "靠",
+    "延伸",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#88702。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[dc]AB[ec]AB[dd]AW[ed]AB[fd]AW[ee]AW[fe]AB[ge]AB[ff](;C[正解图];B[de];W[ef];B[eg])(;C[失败图];B[ef];W[de]))",
@@ -65,15 +70,127 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连环打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,1]: 2 solver moves created new atari pressure at indices [0,2]; repeated forcing sequence=true"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,1]: 2 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2]: 3 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2]: 3 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:42:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连环打吃",
+      "次要棋理/效果：打吃、靠、延伸、紧气",
+      "In B[de]-W[ef]-B[eg], B[de] first leaves a white group with one liberty; after W[ef], B[eg] creates a second atari threat on a separate white group.",
+      "Reviewed the correct line B[de]-W[ef]-B[eg] and the failed B[ef]-W[de]. The two black moves create successive atari threats separated by White's reply; no capture is shown."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连环打吃",
+      "打吃",
+      "靠",
+      "延伸",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连环打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "de",
+          "eg"
+        ],
+        "evidence": "B[de] and B[eg] each create a new atari on a white group, separated by W[ef].",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "de",
+          "eg"
+        ],
+        "evidence": "The correct line contains two successive black atari threats.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "de",
+          "eg"
+        ],
+        "evidence": "B[de] contacts W[ee], and B[eg] contacts W[ef]."
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] extends the existing black group at dd."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "de",
+          "eg"
+        ],
+        "evidence": "Both black moves reduce liberties of the adjacent white groups."
+      }
+    ]
   },
   "humanReview": {
     "events": []

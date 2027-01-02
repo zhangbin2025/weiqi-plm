@@ -7,7 +7,11 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_15K"
+    "source_rank_15K",
+    "连接",
+    "靠",
+    "紧气",
+    "延伸"
   ],
   "designGoal": "来源题型：手筋；原题：#44135。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ha]AW[fb]AW[dc]AW[fc]AB[gc]AB[hc]AB[ic]AB[fd]AW[gd]AW[hd]AW[id]AB[de]AB[fe]AB[gf](;C[正解图];B[ge];W[gb];B[he])(;C[正解图];B[he];W[gb];B[ie])(;C[正解图];B[ie];W[gb];B[he])(;C[变化图];B[gb];W[ga])(;C[变化图];B[ga];W[gb])(;C[变化图];B[ib];W[gb]))",
@@ -119,15 +123,99 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves joined at least two previously separate friendly groups"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2]: 3 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2]: 3 answer moves reduced liberties of adjacent enemy groups"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [2]: 2 answer moves extended one existing friendly group without bridging two separate groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:42:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "次要棋理/效果：靠、紧气、延伸",
+      "B[ge] joins the previously separate black groups at fe and gf, while directly contacting W[gd]. Later B[he] extends the connected black group and contacts W[hd].",
+      "Reviewed all three supplied correct continuations B[ge]-W[gb]-B[he], B[he]-W[gb]-B[ie], and B[ie]-W[gb]-B[he], plus the three alternative continuations. The selected first branch verifies the connection at ge and extension/contact at he."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接",
+      "靠",
+      "紧气",
+      "延伸"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连接",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ge"
+        ],
+        "evidence": "B[ge] bridges the previously separate black groups at fe and gf."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "ge",
+          "he"
+        ],
+        "evidence": "B[ge] directly contacts W[gd], and B[he] directly contacts W[hd]."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "ge",
+          "he"
+        ],
+        "evidence": "Both black moves reduce liberties of the adjacent white groups."
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "he"
+        ],
+        "evidence": "B[he] extends the connected black group through ge."
+      }
+    ]
   },
   "humanReview": {
     "events": []

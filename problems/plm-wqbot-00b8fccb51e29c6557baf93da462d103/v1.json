@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "连接"
   ],
   "designGoal": "来源题型：死活；原题：#47108。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[W]AW[ea]AW[ga]AB[ha]AW[ja]AW[bb]AW[db]AB[eb]AW[fb]AB[gb]AB[hb]AW[jb]AW[dc]AB[ec]AB[fc]AB[gc]AW[hc]AW[ic]AW[dd]AW[ed]AW[fd]AW[gd]AW[hd](;C[正解图];W[fa];B[da];W[fa]))",
@@ -52,15 +53,43 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 1 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:42:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "White W[fa] joins the previously separate white stones at ea, ga, and fb into one connected group.",
+      "Reviewed the correct sequence W[fa]-B[da]-W[fa]. The first white move connects the separated friendly stones; Black then captures the connected group at da, and White reoccupies fa. No snapback or capture by the solver is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连接",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fa"
+        ],
+        "evidence": "W[fa] is orthogonally adjacent to the previously separate white stones at ea, ga, and fb.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

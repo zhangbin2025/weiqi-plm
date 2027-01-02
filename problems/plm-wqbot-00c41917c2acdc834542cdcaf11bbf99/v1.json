@@ -7,7 +7,14 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K+"
+    "source_rank_12K+",
+    "挤",
+    "切断",
+    "打吃",
+    "提子",
+    "靠",
+    "延伸",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#80117。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[ib]AW[jb]AW[kb]AW[gc]AW[hc]AB[ic]AB[jc]AB[kc]AW[lc]AB[id]AB[kd]AW[ld]AW[ge]AW[je]AB[ke]AW[le]AW[gf]AW[if]AB[jf]AW[kf]AW[gg]AB[hg]AB[ig]AB[jg]AW[kg]AW[gh]AB[hh]AB[jh]AW[kh]AW[gi]AB[ii]AB[ji]AW[ki]AW[hj]AW[ij]AW[jj](;C[正解图];B[hf];W[ie];B[he];W[hd];B[jd])(;C[变化图];B[hf];W[he];B[ie])(;C[失败图];B[ie];W[hf]))",
@@ -83,15 +90,149 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:挤",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 moves reduced liberties of at least two adjacent enemy groups at once"
+      },
+      {
+        "id": "tag:切断",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 moves were played adjacent to at least two distinct enemy groups without capturing"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [4]: 3 stones captured by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:42:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：切断、打吃、提子、靠、延伸、紧气",
+      "On the 13x13 board, B[hf] is played between separate white groups at gf and if, reducing liberties of both and leaving one in atari. It extends the black group at hg. After the forcing replies W[ie] and W[hd], B[jd] captures three white stones.",
+      "Reviewed the correct line B[hf]-W[ie]-B[he]-W[hd]-B[jd], the alternative continuation B[hf]-W[he]-B[ie], and the failed B[ie]-W[hf]. The initial move creates squeeze/atari pressure; the final B[jd] makes the verified three-stone capture."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "切断",
+      "打吃",
+      "提子",
+      "靠",
+      "延伸",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "挤",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf] reduces liberties of the separate white groups at gf and if."
+      },
+      {
+        "tag": "切断",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf] is adjacent to two separate white groups without capturing either."
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf] leaves one adjacent white group with exactly one liberty."
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          4
+        ],
+        "points": [
+          "jd"
+        ],
+        "evidence": "B[jd] captures the three white stones around id/ie/if."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf] directly contacts the white groups at gf and if."
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf] extends the existing black group at hg."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hf"
+        ],
+        "evidence": "B[hf] removes liberties from both adjacent white groups."
+      }
+    ]
   },
   "humanReview": {
     "events": []

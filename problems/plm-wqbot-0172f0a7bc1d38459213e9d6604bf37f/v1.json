@@ -7,7 +7,11 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "靠",
+    "延伸",
+    "紧气",
+    "提子"
   ],
   "designGoal": "来源题型：死活；原题：#73055。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ea]AW[fa]AW[ha]AB[eb]AW[fb]AW[gb]AW[hb]AB[ib]AB[ec]AW[fc]AB[gc]AB[ed]AW[fd]AW[gd]AW[hd]AB[id]AB[ee]AB[fe]AB[ge]AB[he](;C[正解图];B[hc];W[ic];B[hc])(;C[变化图];B[hc];W[ia];B[ga])(;C[失败图];B[ic];W[hc]))",
@@ -79,15 +83,95 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [2]: 3 stones captured by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:42:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：延伸、紧气、提子",
+      "B[hc] extends the existing black group at gc and directly contacts the surrounding white group. After W[ic] captures two black stones, B[hc] captures the white stone at ic.",
+      "Reviewed the correct sequence B[hc]-W[ic]-B[hc], the alternative continuation B[hc]-W[ia]-B[ga], and the failed B[ic]-W[hc]. The final move captures one white stone; because Black recaptures fewer stones than White took, this is not labelled as snapback."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "延伸",
+      "紧气",
+      "提子"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "B[hc] is directly adjacent to the white group at hb/hd."
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "B[hc] extends the existing black group at gc."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "B[hc] removes a liberty from the adjacent white group."
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "hc"
+        ],
+        "evidence": "The final B[hc] captures the white stone at ic."
+      }
+    ]
   },
   "humanReview": {
     "events": []

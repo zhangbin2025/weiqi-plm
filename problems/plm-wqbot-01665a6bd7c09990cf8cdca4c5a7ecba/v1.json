@@ -7,7 +7,13 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K"
+    "source_rank_13K",
+    "挤",
+    "切断",
+    "打吃",
+    "靠",
+    "延伸",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#91494。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ba]AB[ca]AB[ea]AW[ga]AW[ha]AB[bb]AW[cb]AW[db]AW[eb]AW[fb]AB[gb]AW[hb]AB[cc]AB[dc]AB[ec]AB[fc]AB[gc]AW[hc]AW[gd]AW[he](;C[正解图];B[fa];W[da];B[fa]))",
@@ -52,15 +58,131 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:挤",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 moves reduced liberties of at least two adjacent enemy groups at once"
+      },
+      {
+        "id": "tag:切断",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 moves were played adjacent to at least two distinct enemy groups without capturing"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:42:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：切断、打吃、靠、延伸、紧气",
+      "B[fa] is played between the separate white groups at ga and fb, reducing liberties of both and putting one group into atari. It also extends the black group at ea.",
+      "Reviewed the only supplied correct sequence B[fa]-W[da]-B[fa]. The first move is a squeeze/cutting contact and extension; White captures the two-stone black group at da, and the final B[fa] reoccupies the point without capturing a white stone. No sacrifice compensation or snapback is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "切断",
+      "打吃",
+      "靠",
+      "延伸",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "挤",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fa"
+        ],
+        "evidence": "B[fa] reduces liberties of the separate white groups at ga and fb."
+      },
+      {
+        "tag": "切断",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fa"
+        ],
+        "evidence": "B[fa] is adjacent to two separate enemy groups without capturing either."
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fa"
+        ],
+        "evidence": "B[fa] leaves one adjacent white group with exactly one liberty."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fa"
+        ],
+        "evidence": "B[fa] directly contacts the white groups at ga and fb."
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fa"
+        ],
+        "evidence": "B[fa] extends the existing black group at ea."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fa"
+        ],
+        "evidence": "B[fa] removes liberties from both adjacent white groups."
+      }
+    ]
   },
   "humanReview": {
     "events": []

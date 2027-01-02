@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "打吃",
+    "延伸"
   ],
   "designGoal": "来源题型：死活；原题：#79270。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[bc]AW[dc]AW[fc]AW[gc]AW[cd]AB[dd]AW[ed]AB[fd]AW[hd]AW[be]AB[fe]AW[ge]AW[he]AB[bf]AB[cf]AW[df]AW[ef]AW[ff]AB[gf]AB[hf]AB[ag]AW[bg]AW[cg]AB[dg]AB[eg]AB[fg]AB[gg]AW[ch](;C[正解图];B[de];W[ee];B[ec])(;C[正解图];B[de];W[ec];B[ee])(;C[失败图];B[ee];W[de])(;C[失败图];B[ce];W[de]))",
@@ -92,15 +94,62 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 3 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves extended one existing friendly group without bridging two separate groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:16:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：延伸",
+      "B[de] extends the existing black group at dd and leaves the white group at df/ef/ff with only one liberty at ee.",
+      "Reviewed both correct continuations B[de]-W[ee]-B[ec] and B[de]-W[ec]-B[ee], plus failed B[ee]-W[de] and B[ce]-W[de]. The first move is a friendly extension that creates an atari on the white group at df/ef/ff; the later moves continue the forcing line."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "延伸"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] leaves the white group at df/ef/ff with only one liberty at ee.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "de"
+        ],
+        "evidence": "B[de] is orthogonally adjacent to the existing black group at dd."
+      }
+    ]
   },
   "humanReview": {
     "events": []

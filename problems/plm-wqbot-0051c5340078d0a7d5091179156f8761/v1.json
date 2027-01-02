@@ -7,7 +7,12 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "挤",
+    "切断",
+    "靠",
+    "延伸",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#87065。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[cb]AB[db]AB[eb]AB[fb]AB[bc]AW[cc]AW[dc]AW[fc]AB[gc]AB[bd]AW[cd]AB[dd]AW[gd]AB[hd]AB[be]AW[ce]AW[de]AW[fe]AW[ge]AB[he]AB[cf]AW[df]AW[ff]AB[gf]AB[cg]AW[dg]AW[eg]AB[fg]AB[gg]AB[dh]AB[eh](;C[正解图];B[ed];W[ec];B[ee])(;C[失败图];B[ec];W[ed]))",
@@ -65,15 +70,115 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:挤",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [2]: 2 moves reduced liberties of at least two adjacent enemy groups at once"
+      },
+      {
+        "id": "tag:切断",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [2]: 2 moves were played adjacent to at least two distinct enemy groups without capturing"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [2]: 2 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2]: 2 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [2]: 2 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:42:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：切断、靠、延伸、紧气",
+      "B[ed] extends the existing black group at dd. Later B[ee] is played between the separate white groups at de and fe, reducing liberties of both without capturing either.",
+      "Reviewed the correct line B[ed]-W[ec]-B[ee] and the failed B[ec]-W[ed]. The first move is a friendly extension; the final move is the squeeze/cutting point between two separate white groups. No capture is shown."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "切断",
+      "靠",
+      "延伸",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "挤",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "B[ee] reduces liberties of both separate white groups at de and fe."
+      },
+      {
+        "tag": "切断",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "B[ee] is adjacent to two separate enemy groups without capturing either."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "B[ee] directly contacts the white groups at de and fe."
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "ed",
+          "ee"
+        ],
+        "evidence": "B[ed] extends B[dd], and B[ee] extends the connected black group through ed."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "Both adjacent white groups lose liberties after B[ee]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

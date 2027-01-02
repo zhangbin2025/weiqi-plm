@@ -1,0 +1,4563 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "a4a51cb8d773aede397c31ef27ab7c0cf99cc13d",
+  "workflowRunId": "53270802615",
+  "snapshotPath": "pipeline/runs/53270802615",
+  "modelVersion": "plm-concepts-6ecaa3cc3620",
+  "plmV4PurposeModel": {
+    "available": true,
+    "modelVersion": "plm-v4-purpose-749d60f191cb",
+    "architecture": "weiqi-evolution GoPurposeUnderstandingV4 bidirectional GRU + attention",
+    "featureCount": 191,
+    "bestEpoch": 110,
+    "bestDevelopmentScore": 0.6271651769822295,
+    "splits": {
+      "train": {
+        "sequenceCount": 288,
+        "problemCount": 267
+      },
+      "dev": {
+        "sequenceCount": 60,
+        "problemCount": 57
+      },
+      "challenge": {
+        "sequenceCount": 65,
+        "problemCount": 58
+      }
+    },
+    "training": {
+      "problemCount": 267,
+      "conceptRolePrecision": 0.8129019292604501,
+      "conceptRoleRecall": 0.982989064398542,
+      "conceptRoleMicroF1": 0.8898911010889892,
+      "conceptRoleMetrics": [
+        {
+          "concept": "三间跳",
+          "role": "primary",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "三间跳",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "三间跳",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "二间跳",
+          "role": "primary",
+          "support": 15,
+          "predictedPositive": 16,
+          "precision": 0.9375,
+          "recall": 1,
+          "f1": 0.967741935483871
+        },
+        {
+          "concept": "二间跳",
+          "role": "supporting",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "二间跳",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "倒脱靴",
+          "role": "primary",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "倒脱靴",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "倒脱靴",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "做眼",
+          "role": "primary",
+          "support": 4,
+          "predictedPositive": 4,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "做眼",
+          "role": "supporting",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "做眼",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "先手官子",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "先手官子",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "先手官子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "切断",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "切断",
+          "role": "supporting",
+          "support": 9,
+          "predictedPositive": 10,
+          "precision": 0.9,
+          "recall": 1,
+          "f1": 0.9473684210526316
+        },
+        {
+          "concept": "切断",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "刺",
+          "role": "primary",
+          "support": 2,
+          "predictedPositive": 2,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "刺",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "刺",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "双打",
+          "role": "primary",
+          "support": 6,
+          "predictedPositive": 6,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "双打",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "双打",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小尖",
+          "role": "primary",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "小尖",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小尖",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小飞",
+          "role": "primary",
+          "support": 6,
+          "predictedPositive": 7,
+          "precision": 0.8571428571428571,
+          "recall": 1,
+          "f1": 0.923076923076923
+        },
+        {
+          "concept": "小飞",
+          "role": "supporting",
+          "support": 6,
+          "predictedPositive": 12,
+          "precision": 0.5,
+          "recall": 1,
+          "f1": 0.6666666666666666
+        },
+        {
+          "concept": "小飞",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "延伸",
+          "role": "primary",
+          "support": 22,
+          "predictedPositive": 22,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "延伸",
+          "role": "supporting",
+          "support": 29.5,
+          "predictedPositive": 30.5,
+          "precision": 0.8688524590163934,
+          "recall": 0.8983050847457628,
+          "f1": 0.8833333333333333
+        },
+        {
+          "concept": "延伸",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子",
+          "role": "primary",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "弃子",
+          "role": "supporting",
+          "support": 2,
+          "predictedPositive": 8.5,
+          "precision": 0.23529411764705882,
+          "recall": 1,
+          "f1": 0.38095238095238093
+        },
+        {
+          "concept": "弃子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子引征",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子引征",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子引征",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取提子",
+          "role": "primary",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "弃子换取提子",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取提子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取连接",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取连接",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取连接",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "征子",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "征子",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "征子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打入",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打入",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打入",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打劫",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打劫",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打劫",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打吃",
+          "role": "primary",
+          "support": 31.5,
+          "predictedPositive": 41.53333333333333,
+          "precision": 0.7584269662921349,
+          "recall": 1,
+          "f1": 0.8626198083067094
+        },
+        {
+          "concept": "打吃",
+          "role": "supporting",
+          "support": 19,
+          "predictedPositive": 27.166666666666668,
+          "precision": 0.6993865030674846,
+          "recall": 1,
+          "f1": 0.8231046931407942
+        },
+        {
+          "concept": "打吃",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "扳",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "扳",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "扳",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挖",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挖",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挖",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挤",
+          "role": "primary",
+          "support": 8,
+          "predictedPositive": 9,
+          "precision": 0.8888888888888888,
+          "recall": 1,
+          "f1": 0.9411764705882353
+        },
+        {
+          "concept": "挤",
+          "role": "supporting",
+          "support": 4,
+          "predictedPositive": 5,
+          "precision": 0.8,
+          "recall": 1,
+          "f1": 0.888888888888889
+        },
+        {
+          "concept": "挤",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "提子",
+          "role": "primary",
+          "support": 5,
+          "predictedPositive": 5,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "提子",
+          "role": "supporting",
+          "support": 18.5,
+          "predictedPositive": 19.833333333333332,
+          "precision": 0.9327731092436975,
+          "recall": 1,
+          "f1": 0.9652173913043478
+        },
+        {
+          "concept": "提子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "收气",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "收气",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "收气",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "直接提子",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "直接提子",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "直接提子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "紧气",
+          "role": "primary",
+          "support": 5,
+          "predictedPositive": 5,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "紧气",
+          "role": "supporting",
+          "support": 86,
+          "predictedPositive": 110.66666666666667,
+          "precision": 0.7590361445783133,
+          "recall": 0.9767441860465116,
+          "f1": 0.8542372881355932
+        },
+        {
+          "concept": "紧气",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "虎",
+          "role": "primary",
+          "support": 2,
+          "predictedPositive": 2,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "虎",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "虎",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "补断",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "补断",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "补断",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "连接",
+          "role": "primary",
+          "support": 20,
+          "predictedPositive": 22,
+          "precision": 0.9090909090909091,
+          "recall": 1,
+          "f1": 0.9523809523809523
+        },
+        {
+          "concept": "连接",
+          "role": "supporting",
+          "support": 8,
+          "predictedPositive": 8.2,
+          "precision": 0.9756097560975611,
+          "recall": 1,
+          "f1": 0.9876543209876544
+        },
+        {
+          "concept": "连接",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "连环打吃",
+          "role": "primary",
+          "support": 6,
+          "predictedPositive": 6,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "连环打吃",
+          "role": "supporting",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "连环打吃",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "逃出",
+          "role": "primary",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "逃出",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "逃出",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "长气",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "长气",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "长气",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "防止连接",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "防止连接",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "防止连接",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "靠",
+          "role": "primary",
+          "support": 46,
+          "predictedPositive": 54,
+          "precision": 0.8518518518518519,
+          "recall": 1,
+          "f1": 0.92
+        },
+        {
+          "concept": "靠",
+          "role": "supporting",
+          "support": 42,
+          "predictedPositive": 54.2,
+          "precision": 0.7380073800738007,
+          "recall": 0.9523809523809523,
+          "f1": 0.8316008316008316
+        },
+        {
+          "concept": "靠",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ],
+      "conceptPresencePrecision": 0.8766588602654176,
+      "conceptPresenceRecall": 0.9876868953386104,
+      "conceptPresenceMicroF1": 0.9288668320926387,
+      "conceptPresenceMetrics": [
+        {
+          "concept": "三间跳",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "二间跳",
+          "support": 16,
+          "predictedPositive": 17,
+          "precision": 0.9411764705882353,
+          "recall": 1,
+          "f1": 0.9696969696969697
+        },
+        {
+          "concept": "倒脱靴",
+          "support": 2,
+          "predictedPositive": 2,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "做眼",
+          "support": 5,
+          "predictedPositive": 5,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "先手官子",
+          "support": 2,
+          "predictedPositive": 2,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "切断",
+          "support": 11,
+          "predictedPositive": 12,
+          "precision": 0.9166666666666666,
+          "recall": 1,
+          "f1": 0.9565217391304348
+        },
+        {
+          "concept": "刺",
+          "support": 2,
+          "predictedPositive": 2,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "双打",
+          "support": 11,
+          "predictedPositive": 11,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "小尖",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "小飞",
+          "support": 12,
+          "predictedPositive": 19,
+          "precision": 0.631578947368421,
+          "recall": 1,
+          "f1": 0.7741935483870968
+        },
+        {
+          "concept": "延伸",
+          "support": 52.5,
+          "predictedPositive": 53.7,
+          "precision": 0.9217877094972067,
+          "recall": 0.9428571428571428,
+          "f1": 0.9322033898305084
+        },
+        {
+          "concept": "弃子",
+          "support": 10.000000000000002,
+          "predictedPositive": 16.5,
+          "precision": 0.6060606060606062,
+          "recall": 1,
+          "f1": 0.7547169811320755
+        },
+        {
+          "concept": "弃子引征",
+          "support": 2,
+          "predictedPositive": 2,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "弃子换取提子",
+          "support": 2,
+          "predictedPositive": 2,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "弃子换取连接",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "征子",
+          "support": 2,
+          "predictedPositive": 2,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "打入",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "打劫",
+          "support": 2,
+          "predictedPositive": 2,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "打吃",
+          "support": 89.49999999999999,
+          "predictedPositive": 101.89999999999998,
+          "precision": 0.8783120706575074,
+          "recall": 1,
+          "f1": 0.93521421107628
+        },
+        {
+          "concept": "扳",
+          "support": 1,
+          "predictedPositive": 2,
+          "precision": 0.5,
+          "recall": 1,
+          "f1": 0.6666666666666666
+        },
+        {
+          "concept": "挖",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "挤",
+          "support": 15,
+          "predictedPositive": 17,
+          "precision": 0.8823529411764706,
+          "recall": 1,
+          "f1": 0.9375
+        },
+        {
+          "concept": "提子",
+          "support": 33.5,
+          "predictedPositive": 35.333333333333336,
+          "precision": 0.9481132075471698,
+          "recall": 1,
+          "f1": 0.973365617433414
+        },
+        {
+          "concept": "收气",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "直接提子",
+          "support": 4,
+          "predictedPositive": 4,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "紧气",
+          "support": 125.00000000000003,
+          "predictedPositive": 145.66666666666669,
+          "precision": 0.8443935926773456,
+          "recall": 0.984,
+          "f1": 0.9088669950738917
+        },
+        {
+          "concept": "虎",
+          "support": 2,
+          "predictedPositive": 2,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "补断",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "连接",
+          "support": 45,
+          "predictedPositive": 46.2,
+          "precision": 0.974025974025974,
+          "recall": 1,
+          "f1": 0.9868421052631579
+        },
+        {
+          "concept": "连环打吃",
+          "support": 8,
+          "predictedPositive": 8,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "逃出",
+          "support": 2,
+          "predictedPositive": 2,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "长气",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "防止连接",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "靠",
+          "support": 103,
+          "predictedPositive": 119.2,
+          "precision": 0.8473154362416108,
+          "recall": 0.9805825242718447,
+          "f1": 0.9090909090909091
+        }
+      ],
+      "primaryConceptAccuracy": 0.994579945799458,
+      "primaryConceptMetrics": [
+        {
+          "concept": "三间跳",
+          "support": 1,
+          "correct": 1,
+          "accuracy": 1
+        },
+        {
+          "concept": "二间跳",
+          "support": 15,
+          "correct": 14,
+          "accuracy": 0.9333333333333333
+        },
+        {
+          "concept": "倒脱靴",
+          "support": 1,
+          "correct": 1,
+          "accuracy": 1
+        },
+        {
+          "concept": "做眼",
+          "support": 4,
+          "correct": 4,
+          "accuracy": 1
+        },
+        {
+          "concept": "先手官子",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "切断",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "刺",
+          "support": 2,
+          "correct": 2,
+          "accuracy": 1
+        },
+        {
+          "concept": "双打",
+          "support": 6,
+          "correct": 6,
+          "accuracy": 1
+        },
+        {
+          "concept": "小尖",
+          "support": 1,
+          "correct": 1,
+          "accuracy": 1
+        },
+        {
+          "concept": "小飞",
+          "support": 6,
+          "correct": 6,
+          "accuracy": 1
+        },
+        {
+          "concept": "延伸",
+          "support": 22,
+          "correct": 22,
+          "accuracy": 1
+        },
+        {
+          "concept": "弃子",
+          "support": 1,
+          "correct": 1,
+          "accuracy": 1
+        },
+        {
+          "concept": "弃子引征",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "弃子换取提子",
+          "support": 1,
+          "correct": 1,
+          "accuracy": 1
+        },
+        {
+          "concept": "弃子换取连接",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "征子",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "打入",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "打劫",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "打吃",
+          "support": 31.5,
+          "correct": 31.5,
+          "accuracy": 1
+        },
+        {
+          "concept": "扳",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "挖",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "挤",
+          "support": 8,
+          "correct": 8,
+          "accuracy": 1
+        },
+        {
+          "concept": "提子",
+          "support": 5,
+          "correct": 5,
+          "accuracy": 1
+        },
+        {
+          "concept": "收气",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "直接提子",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "紧气",
+          "support": 5,
+          "correct": 5,
+          "accuracy": 1
+        },
+        {
+          "concept": "虎",
+          "support": 2,
+          "correct": 2,
+          "accuracy": 1
+        },
+        {
+          "concept": "补断",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "连接",
+          "support": 20,
+          "correct": 20,
+          "accuracy": 1
+        },
+        {
+          "concept": "连环打吃",
+          "support": 6,
+          "correct": 6,
+          "accuracy": 1
+        },
+        {
+          "concept": "逃出",
+          "support": 1,
+          "correct": 1,
+          "accuracy": 1
+        },
+        {
+          "concept": "长气",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "防止连接",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "靠",
+          "support": 46,
+          "correct": 46,
+          "accuracy": 1
+        }
+      ],
+      "primaryEvaluatedProblemCount": 185,
+      "unseenTeacherRoleTargetCount": 0,
+      "unseenTeacherRoleTargets": [],
+      "unseenTeacherConceptPresenceCount": 0,
+      "unseenTeacherConceptPresenceTargets": [],
+      "unseenPrimaryTargetCount": 0,
+      "unseenPrimaryTargets": [],
+      "variationSequenceCount": 288
+    },
+    "development": {
+      "problemCount": 57,
+      "conceptRolePrecision": 0.4656716417910448,
+      "conceptRoleRecall": 0.5909090909090909,
+      "conceptRoleMicroF1": 0.5208681135225376,
+      "conceptRoleMetrics": [
+        {
+          "concept": "三间跳",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "三间跳",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "三间跳",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "二间跳",
+          "role": "primary",
+          "support": 3,
+          "predictedPositive": 3,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        },
+        {
+          "concept": "二间跳",
+          "role": "supporting",
+          "support": 2,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "二间跳",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "倒脱靴",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "倒脱靴",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "倒脱靴",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "做眼",
+          "role": "primary",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "做眼",
+          "role": "supporting",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "做眼",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "先手官子",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "先手官子",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "先手官子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "切断",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "切断",
+          "role": "supporting",
+          "support": 2,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "切断",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "刺",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "刺",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "刺",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "双打",
+          "role": "primary",
+          "support": 2,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "双打",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "双打",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小尖",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小尖",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小尖",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小飞",
+          "role": "primary",
+          "support": 4,
+          "predictedPositive": 3,
+          "precision": 0.3333333333333333,
+          "recall": 0.25,
+          "f1": 0.28571428571428575
+        },
+        {
+          "concept": "小飞",
+          "role": "supporting",
+          "support": 3,
+          "predictedPositive": 3,
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "f1": 0.3333333333333333
+        },
+        {
+          "concept": "小飞",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "延伸",
+          "role": "primary",
+          "support": 3,
+          "predictedPositive": 3,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        },
+        {
+          "concept": "延伸",
+          "role": "supporting",
+          "support": 6,
+          "predictedPositive": 3,
+          "precision": 0.3333333333333333,
+          "recall": 0.16666666666666666,
+          "f1": 0.2222222222222222
+        },
+        {
+          "concept": "延伸",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子引征",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子引征",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子引征",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取提子",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取提子",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取提子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取连接",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取连接",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取连接",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "征子",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "征子",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "征子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打入",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打入",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打入",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打劫",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打劫",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打劫",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打吃",
+          "role": "primary",
+          "support": 4,
+          "predictedPositive": 12,
+          "precision": 0.3333333333333333,
+          "recall": 1,
+          "f1": 0.5
+        },
+        {
+          "concept": "打吃",
+          "role": "supporting",
+          "support": 5,
+          "predictedPositive": 7.333333333333333,
+          "precision": 0.4090909090909091,
+          "recall": 0.6,
+          "f1": 0.4864864864864865
+        },
+        {
+          "concept": "打吃",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "扳",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "扳",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "扳",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挖",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挖",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挖",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挤",
+          "role": "primary",
+          "support": 2,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        {
+          "concept": "挤",
+          "role": "supporting",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挤",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "提子",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 2.333333333333333,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "提子",
+          "role": "supporting",
+          "support": 2,
+          "predictedPositive": 5,
+          "precision": 0.2,
+          "recall": 0.5,
+          "f1": 0.28571428571428575
+        },
+        {
+          "concept": "提子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "收气",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "收气",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "收气",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "直接提子",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "直接提子",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "直接提子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "紧气",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "紧气",
+          "role": "supporting",
+          "support": 19,
+          "predictedPositive": 26,
+          "precision": 0.6153846153846154,
+          "recall": 0.8421052631578947,
+          "f1": 0.7111111111111111
+        },
+        {
+          "concept": "紧气",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "虎",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "虎",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "虎",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "补断",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "补断",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "补断",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "连接",
+          "role": "primary",
+          "support": 5,
+          "predictedPositive": 4,
+          "precision": 1,
+          "recall": 0.8,
+          "f1": 0.888888888888889
+        },
+        {
+          "concept": "连接",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "连接",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "连环打吃",
+          "role": "primary",
+          "support": 3,
+          "predictedPositive": 2,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1": 0.4
+        },
+        {
+          "concept": "连环打吃",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "连环打吃",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "逃出",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "逃出",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "逃出",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "长气",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "长气",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "长气",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "防止连接",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "防止连接",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "防止连接",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "靠",
+          "role": "primary",
+          "support": 12,
+          "predictedPositive": 13,
+          "precision": 0.7692307692307693,
+          "recall": 0.8333333333333334,
+          "f1": 0.8
+        },
+        {
+          "concept": "靠",
+          "role": "supporting",
+          "support": 8,
+          "predictedPositive": 11,
+          "precision": 0.36363636363636365,
+          "recall": 0.5,
+          "f1": 0.4210526315789474
+        },
+        {
+          "concept": "靠",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ],
+      "conceptPresencePrecision": 0.6397984886649873,
+      "conceptPresenceRecall": 0.6773333333333333,
+      "conceptPresenceMicroF1": 0.6580310880829014,
+      "conceptPresenceMetrics": [
+        {
+          "concept": "三间跳",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "二间跳",
+          "support": 5,
+          "predictedPositive": 3,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.7499999999999999
+        },
+        {
+          "concept": "倒脱靴",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "做眼",
+          "support": 2,
+          "predictedPositive": 1,
+          "precision": 1,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        {
+          "concept": "先手官子",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "切断",
+          "support": 3,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "刺",
+          "support": 0,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "双打",
+          "support": 3,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小尖",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小飞",
+          "support": 7,
+          "predictedPositive": 6,
+          "precision": 0.5,
+          "recall": 0.42857142857142855,
+          "f1": 0.4615384615384615
+        },
+        {
+          "concept": "延伸",
+          "support": 9,
+          "predictedPositive": 6,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1": 0.4
+        },
+        {
+          "concept": "弃子",
+          "support": 1,
+          "predictedPositive": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子引征",
+          "support": 0,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取提子",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取连接",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "征子",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打入",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打劫",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打吃",
+          "support": 19,
+          "predictedPositive": 25.333333333333332,
+          "precision": 0.75,
+          "recall": 1,
+          "f1": 0.8571428571428571
+        },
+        {
+          "concept": "扳",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挖",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挤",
+          "support": 5,
+          "predictedPositive": 4,
+          "precision": 1,
+          "recall": 0.8,
+          "f1": 0.888888888888889
+        },
+        {
+          "concept": "提子",
+          "support": 6,
+          "predictedPositive": 10.333333333333332,
+          "precision": 0.38709677419354843,
+          "recall": 0.6666666666666666,
+          "f1": 0.4897959183673469
+        },
+        {
+          "concept": "收气",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "直接提子",
+          "support": 0,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "紧气",
+          "support": 27,
+          "predictedPositive": 34,
+          "precision": 0.6764705882352942,
+          "recall": 0.8518518518518519,
+          "f1": 0.7540983606557378
+        },
+        {
+          "concept": "虎",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "补断",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "连接",
+          "support": 9,
+          "predictedPositive": 7.666666666666666,
+          "precision": 0.7391304347826086,
+          "recall": 0.6296296296296295,
+          "f1": 0.6799999999999999
+        },
+        {
+          "concept": "连环打吃",
+          "support": 4,
+          "predictedPositive": 2,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333333333333333
+        },
+        {
+          "concept": "逃出",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "长气",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "防止连接",
+          "support": 0,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "靠",
+          "support": 23,
+          "predictedPositive": 25,
+          "precision": 0.72,
+          "recall": 0.782608695652174,
+          "f1": 0.7499999999999999
+        }
+      ],
+      "primaryConceptAccuracy": 0.6923076923076923,
+      "primaryConceptMetrics": [
+        {
+          "concept": "三间跳",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "二间跳",
+          "support": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        {
+          "concept": "倒脱靴",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "做眼",
+          "support": 1,
+          "correct": 1,
+          "accuracy": 1
+        },
+        {
+          "concept": "先手官子",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "切断",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "刺",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "双打",
+          "support": 2,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "小尖",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "小飞",
+          "support": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        {
+          "concept": "延伸",
+          "support": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        {
+          "concept": "弃子",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "弃子引征",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "弃子换取提子",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "弃子换取连接",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "征子",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "打入",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "打劫",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "打吃",
+          "support": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        {
+          "concept": "扳",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "挖",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "挤",
+          "support": 2,
+          "correct": 1,
+          "accuracy": 0.5
+        },
+        {
+          "concept": "提子",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "收气",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "直接提子",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "紧气",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "虎",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "补断",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "连接",
+          "support": 5,
+          "correct": 4,
+          "accuracy": 0.8
+        },
+        {
+          "concept": "连环打吃",
+          "support": 3,
+          "correct": 1,
+          "accuracy": 0.3333333333333333
+        },
+        {
+          "concept": "逃出",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "长气",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "防止连接",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "靠",
+          "support": 12,
+          "correct": 10,
+          "accuracy": 0.8333333333333334
+        }
+      ],
+      "primaryEvaluatedProblemCount": 39,
+      "unseenTeacherRoleTargetCount": 0,
+      "unseenTeacherRoleTargets": [],
+      "unseenTeacherConceptPresenceCount": 1,
+      "unseenTeacherConceptPresenceTargets": [
+        {
+          "problemId": "plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f",
+          "concept": "破眼"
+        }
+      ],
+      "unseenPrimaryTargetCount": 0,
+      "unseenPrimaryTargets": [],
+      "variationSequenceCount": 60
+    },
+    "challenge": {
+      "problemCount": 58,
+      "conceptRolePrecision": 0.430416068866571,
+      "conceptRoleRecall": 0.5714285714285714,
+      "conceptRoleMicroF1": 0.4909983633387889,
+      "conceptRoleMetrics": [
+        {
+          "concept": "三间跳",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "三间跳",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "三间跳",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "二间跳",
+          "role": "primary",
+          "support": 2,
+          "predictedPositive": 2,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "concept": "二间跳",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "二间跳",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "倒脱靴",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "倒脱靴",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "倒脱靴",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "做眼",
+          "role": "primary",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "做眼",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "做眼",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "先手官子",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "先手官子",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "先手官子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "切断",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "切断",
+          "role": "supporting",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "切断",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "刺",
+          "role": "primary",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "刺",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "刺",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "双打",
+          "role": "primary",
+          "support": 1,
+          "predictedPositive": 0.5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "双打",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "双打",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小尖",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小尖",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小尖",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小飞",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0.3333333333333333,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小飞",
+          "role": "supporting",
+          "support": 3,
+          "predictedPositive": 2,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1": 0.4
+        },
+        {
+          "concept": "小飞",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "延伸",
+          "role": "primary",
+          "support": 4,
+          "predictedPositive": 2,
+          "precision": 1,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        {
+          "concept": "延伸",
+          "role": "supporting",
+          "support": 4,
+          "predictedPositive": 5.333333333333334,
+          "precision": 0.37499999999999994,
+          "recall": 0.5,
+          "f1": 0.4285714285714285
+        },
+        {
+          "concept": "延伸",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子",
+          "role": "primary",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子引征",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子引征",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 1.3333333333333333,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子引征",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取提子",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取提子",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取提子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取连接",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取连接",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取连接",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "征子",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "征子",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "征子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打入",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打入",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打入",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打劫",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打劫",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打劫",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打吃",
+          "role": "primary",
+          "support": 6,
+          "predictedPositive": 18,
+          "precision": 0.2222222222222222,
+          "recall": 0.6666666666666666,
+          "f1": 0.3333333333333333
+        },
+        {
+          "concept": "打吃",
+          "role": "supporting",
+          "support": 4.5,
+          "predictedPositive": 9.5,
+          "precision": 0.3157894736842105,
+          "recall": 0.6666666666666666,
+          "f1": 0.42857142857142855
+        },
+        {
+          "concept": "打吃",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "扳",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 1.3333333333333333,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "扳",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "扳",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挖",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挖",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挖",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挤",
+          "role": "primary",
+          "support": 1,
+          "predictedPositive": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挤",
+          "role": "supporting",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挤",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "提子",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 1.5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "提子",
+          "role": "supporting",
+          "support": 5.5,
+          "predictedPositive": 6.833333333333333,
+          "precision": 0.5121951219512195,
+          "recall": 0.6363636363636364,
+          "f1": 0.5675675675675675
+        },
+        {
+          "concept": "提子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "收气",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "收气",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "收气",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "直接提子",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "直接提子",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "直接提子",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "紧气",
+          "role": "primary",
+          "support": 1,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "紧气",
+          "role": "supporting",
+          "support": 21,
+          "predictedPositive": 27,
+          "precision": 0.6666666666666666,
+          "recall": 0.8571428571428571,
+          "f1": 0.75
+        },
+        {
+          "concept": "紧气",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "虎",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "虎",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "虎",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "补断",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "补断",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "补断",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "连接",
+          "role": "primary",
+          "support": 1.5,
+          "predictedPositive": 2.5,
+          "precision": 0.2,
+          "recall": 0.3333333333333333,
+          "f1": 0.25
+        },
+        {
+          "concept": "连接",
+          "role": "supporting",
+          "support": 3,
+          "predictedPositive": 4,
+          "precision": 0.5,
+          "recall": 0.6666666666666666,
+          "f1": 0.5714285714285715
+        },
+        {
+          "concept": "连接",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "连环打吃",
+          "role": "primary",
+          "support": 3,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "连环打吃",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "连环打吃",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "逃出",
+          "role": "primary",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "逃出",
+          "role": "supporting",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "逃出",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "长气",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "长气",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "长气",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "防止连接",
+          "role": "primary",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "防止连接",
+          "role": "supporting",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "防止连接",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "靠",
+          "role": "primary",
+          "support": 13,
+          "predictedPositive": 15,
+          "precision": 0.7333333333333333,
+          "recall": 0.8461538461538461,
+          "f1": 0.7857142857142856
+        },
+        {
+          "concept": "靠",
+          "role": "supporting",
+          "support": 7,
+          "predictedPositive": 8,
+          "precision": 0.125,
+          "recall": 0.14285714285714285,
+          "f1": 0.13333333333333333
+        },
+        {
+          "concept": "靠",
+          "role": "incidental",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ],
+      "conceptPresencePrecision": 0.6275510204081634,
+      "conceptPresenceRecall": 0.6533864541832669,
+      "conceptPresenceMicroF1": 0.6402081977878985,
+      "conceptPresenceMetrics": [
+        {
+          "concept": "三间跳",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "二间跳",
+          "support": 3,
+          "predictedPositive": 4,
+          "precision": 0.75,
+          "recall": 1,
+          "f1": 0.8571428571428571
+        },
+        {
+          "concept": "倒脱靴",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "做眼",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "先手官子",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "切断",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "刺",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "双打",
+          "support": 1,
+          "predictedPositive": 1.5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小尖",
+          "support": 0,
+          "predictedPositive": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "小飞",
+          "support": 3,
+          "predictedPositive": 2.333333333333333,
+          "precision": 0.4285714285714286,
+          "recall": 0.3333333333333333,
+          "f1": 0.375
+        },
+        {
+          "concept": "延伸",
+          "support": 9,
+          "predictedPositive": 8.333333333333334,
+          "precision": 0.48,
+          "recall": 0.4444444444444444,
+          "f1": 0.4615384615384615
+        },
+        {
+          "concept": "弃子",
+          "support": 2,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子引征",
+          "support": 0,
+          "predictedPositive": 1.3333333333333333,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取提子",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "弃子换取连接",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "征子",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打入",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打劫",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "打吃",
+          "support": 18.5,
+          "predictedPositive": 31.5,
+          "precision": 0.5714285714285714,
+          "recall": 0.972972972972973,
+          "f1": 0.72
+        },
+        {
+          "concept": "扳",
+          "support": 0,
+          "predictedPositive": 1.3333333333333333,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挖",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "挤",
+          "support": 2,
+          "predictedPositive": 2,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "提子",
+          "support": 6.5,
+          "predictedPositive": 7.833333333333333,
+          "precision": 0.4468085106382979,
+          "recall": 0.5384615384615384,
+          "f1": 0.48837209302325585
+        },
+        {
+          "concept": "收气",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "直接提子",
+          "support": 1,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "紧气",
+          "support": 31.999999999999996,
+          "predictedPositive": 35,
+          "precision": 0.7714285714285715,
+          "recall": 0.84375,
+          "f1": 0.8059701492537314
+        },
+        {
+          "concept": "虎",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "补断",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "连接",
+          "support": 6.5,
+          "predictedPositive": 5.5,
+          "precision": 0.6363636363636364,
+          "recall": 0.5384615384615384,
+          "f1": 0.5833333333333334
+        },
+        {
+          "concept": "连环打吃",
+          "support": 3,
+          "predictedPositive": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "逃出",
+          "support": 2,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "长气",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "防止连接",
+          "support": 0,
+          "predictedPositive": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "concept": "靠",
+          "support": 29.999999999999996,
+          "predictedPositive": 26,
+          "precision": 0.8461538461538461,
+          "recall": 0.7333333333333333,
+          "f1": 0.7857142857142856
+        }
+      ],
+      "primaryConceptAccuracy": 0.5616438356164384,
+      "primaryConceptMetrics": [
+        {
+          "concept": "三间跳",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "二间跳",
+          "support": 2,
+          "correct": 2,
+          "accuracy": 1
+        },
+        {
+          "concept": "倒脱靴",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "做眼",
+          "support": 1,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "先手官子",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "切断",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "刺",
+          "support": 1,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "双打",
+          "support": 1,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "小尖",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "小飞",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "延伸",
+          "support": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        {
+          "concept": "弃子",
+          "support": 1,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "弃子引征",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "弃子换取提子",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "弃子换取连接",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "征子",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "打入",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "打劫",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "打吃",
+          "support": 6,
+          "correct": 4,
+          "accuracy": 0.6666666666666666
+        },
+        {
+          "concept": "扳",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "挖",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "挤",
+          "support": 1,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "提子",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "收气",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "直接提子",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "紧气",
+          "support": 1,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "虎",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "补断",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "连接",
+          "support": 1.5,
+          "correct": 0.5,
+          "accuracy": 0.3333333333333333
+        },
+        {
+          "concept": "连环打吃",
+          "support": 3,
+          "correct": 1,
+          "accuracy": 0.3333333333333333
+        },
+        {
+          "concept": "逃出",
+          "support": 1,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "长气",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "防止连接",
+          "support": 0,
+          "correct": 0,
+          "accuracy": 0
+        },
+        {
+          "concept": "靠",
+          "support": 13,
+          "correct": 11,
+          "accuracy": 0.8461538461538461
+        }
+      ],
+      "primaryEvaluatedProblemCount": 37,
+      "unseenTeacherRoleTargetCount": 0,
+      "unseenTeacherRoleTargets": [],
+      "unseenTeacherConceptPresenceCount": 4,
+      "unseenTeacherConceptPresenceTargets": [
+        {
+          "problemId": "plm-wqbot-01133be49390e3243e72d8ad85109523",
+          "concept": "破眼"
+        },
+        {
+          "problemId": "plm-wqbot-01133be49390e3243e72d8ad85109523",
+          "concept": "角部死活"
+        },
+        {
+          "problemId": "plm-wqbot-0f7d6b0f77e47992922a421c07e26173",
+          "concept": "棋形补强"
+        },
+        {
+          "problemId": "plm-wqbot-0fec86fbbb890b812946c45f47717c54",
+          "concept": "扑"
+        }
+      ],
+      "unseenPrimaryTargetCount": 0,
+      "unseenPrimaryTargets": [],
+      "variationSequenceCount": 65
+    }
+  },
+  "v4PurposeSupervision": {
+    "modelArchitecture": "weiqi-evolution-v4-rule-facts-bidirectional-gru",
+    "preprocessingVersion": "counterfactual-rule-features-v5",
+    "featureCount": 191,
+    "concepts": [
+      "三间跳",
+      "二间跳",
+      "倒脱靴",
+      "做眼",
+      "先手官子",
+      "切断",
+      "刺",
+      "双打",
+      "小尖",
+      "小飞",
+      "延伸",
+      "弃子",
+      "弃子引征",
+      "弃子换取提子",
+      "弃子换取连接",
+      "征子",
+      "打入",
+      "打劫",
+      "打吃",
+      "扳",
+      "挖",
+      "挤",
+      "提子",
+      "收气",
+      "直接提子",
+      "紧气",
+      "虎",
+      "补断",
+      "连接",
+      "连环打吃",
+      "逃出",
+      "长气",
+      "防止连接",
+      "靠"
+    ],
+    "splits": {
+      "train": {
+        "sequenceCount": 288,
+        "problemCount": 267,
+        "conceptSupport": {
+          "三间跳": 1,
+          "二间跳": 16,
+          "倒脱靴": 2,
+          "做眼": 5,
+          "先手官子": 2,
+          "切断": 11,
+          "刺": 2,
+          "双打": 11,
+          "小尖": 1,
+          "小飞": 12,
+          "延伸": 53,
+          "弃子": 13,
+          "弃子引征": 3,
+          "弃子换取提子": 2,
+          "弃子换取连接": 1,
+          "征子": 2,
+          "打入": 1,
+          "打劫": 2,
+          "打吃": 103,
+          "扳": 1,
+          "挖": 1,
+          "挤": 15,
+          "提子": 40,
+          "收气": 5,
+          "直接提子": 4,
+          "紧气": 138,
+          "虎": 2,
+          "补断": 1,
+          "连接": 45,
+          "连环打吃": 9,
+          "逃出": 2,
+          "长气": 1,
+          "防止连接": 1,
+          "靠": 105
+        }
+      },
+      "dev": {
+        "sequenceCount": 60,
+        "problemCount": 57,
+        "conceptSupport": {
+          "三间跳": 0,
+          "二间跳": 5,
+          "倒脱靴": 0,
+          "做眼": 2,
+          "先手官子": 0,
+          "切断": 5,
+          "刺": 0,
+          "双打": 3,
+          "小尖": 0,
+          "小飞": 7,
+          "延伸": 9,
+          "弃子": 1,
+          "弃子引征": 0,
+          "弃子换取提子": 0,
+          "弃子换取连接": 1,
+          "征子": 0,
+          "打入": 0,
+          "打劫": 0,
+          "打吃": 20,
+          "扳": 0,
+          "挖": 0,
+          "挤": 5,
+          "提子": 6,
+          "收气": 1,
+          "直接提子": 0,
+          "紧气": 27,
+          "虎": 0,
+          "补断": 0,
+          "连接": 12,
+          "连环打吃": 4,
+          "逃出": 0,
+          "长气": 0,
+          "防止连接": 0,
+          "靠": 23
+        }
+      },
+      "challenge": {
+        "sequenceCount": 65,
+        "problemCount": 58,
+        "conceptSupport": {
+          "三间跳": 0,
+          "二间跳": 3,
+          "倒脱靴": 0,
+          "做眼": 1,
+          "先手官子": 0,
+          "切断": 1,
+          "刺": 1,
+          "双打": 1,
+          "小尖": 0,
+          "小飞": 3,
+          "延伸": 9,
+          "弃子": 3,
+          "弃子引征": 0,
+          "弃子换取提子": 0,
+          "弃子换取连接": 1,
+          "征子": 1,
+          "打入": 0,
+          "打劫": 0,
+          "打吃": 23,
+          "扳": 0,
+          "挖": 1,
+          "挤": 2,
+          "提子": 7,
+          "收气": 0,
+          "直接提子": 1,
+          "紧气": 34,
+          "虎": 0,
+          "补断": 0,
+          "连接": 7,
+          "连环打吃": 3,
+          "逃出": 2,
+          "长气": 0,
+          "防止连接": 0,
+          "靠": 33
+        }
+      }
+    },
+    "skippedVariationCount": 0,
+    "primaryTargetMaskedSequenceCount": 152,
+    "problemSharedSequenceCount": 150,
+    "untypedTagTargetCount": 296
+  },
+  "comparisonModels": {
+    "evolutionV4": {
+      "available": true,
+      "model": {
+        "modelId": "weiqi-explainer-v4-purpose",
+        "version": "0.5.23-purpose-eye-focused-loss-r53069506453",
+        "sourceRepository": "zhangbin2025/weiqi-evolution",
+        "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+        "modelAssetPath": "models/evolution-v4/onnx/"
+      },
+      "successfulPredictionCount": 115,
+      "errorCount": 0
+    }
+  },
+  "sourceProblemCount": 383,
+  "reviewedProblemCount": 383,
+  "orphanedReviewRecordCount": 0,
+  "orphanedReviewProblemIds": [],
+  "evaluationReferenceProblemCount": 115,
+  "ruleTestCaseCount": 827,
+  "inferenceContainsTeacherLabels": false,
+  "artifacts": {
+    "teacher-reviews.jsonl": {
+      "recordCount": 383,
+      "sha256": "657f805d266bd19ba66da7fb769bf4df3b6e248b9d808c68c18cafbff849aa13"
+    },
+    "orphaned-review-records.jsonl": {
+      "recordCount": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "concept-tags.jsonl": {
+      "recordCount": 831,
+      "sha256": "70c201f7eb4d65b2f1a27c468b7c13077befdb3b87292ca1a4ea87942695f847"
+    },
+    "training-samples.jsonl": {
+      "recordCount": 827,
+      "sha256": "f546008d2721bb9e5df89e8bf62a79727e05c194d25a66b7436faea42463754b"
+    },
+    "v4-purpose-supervision-train.jsonl": {
+      "recordCount": 288,
+      "sha256": "c5d3ca0f8d517d198310b0fe0c1a4abddb7f5466959f0256e67513b40ef82200"
+    },
+    "v4-purpose-supervision-dev.jsonl": {
+      "recordCount": 60,
+      "sha256": "db6b35b3023f524d2ec22483df725ea4da5dc4af409c272ed055a2b0d595a457"
+    },
+    "v4-purpose-supervision-challenge.jsonl": {
+      "recordCount": 65,
+      "sha256": "45867e53512d9a3a7d85a29ff1cbbf2c402e0b50c3e7bf0d09e5558b65f517e5"
+    },
+    "v4-purpose-supervision-skipped.jsonl": {
+      "recordCount": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "plm-v4-purpose-challenge-predictions.jsonl": {
+      "recordCount": 65,
+      "sha256": "e61f1a16c336ffce823f5513f988fc22b50d749e061630183019a6a285eb9cd8"
+    },
+    "rule-checks.jsonl": {
+      "recordCount": 2889,
+      "sha256": "147199409e5199fb095babba9513b2ee964d2bfc15f88f81a78eb998a4465663"
+    },
+    "rule-test-cases.jsonl": {
+      "recordCount": 827,
+      "sha256": "00d8bacb2e6bda821ba3ba198498dd11ec967b39de3f6b98258115ec11ba5785"
+    },
+    "model-inference.jsonl": {
+      "recordCount": 115,
+      "sha256": "ac0bc35ad2f6f46ff9aee4463112ab32c72aab4f2880565bc69aa238b8605e8a"
+    },
+    "evaluation-references.jsonl": {
+      "recordCount": 115,
+      "sha256": "61833bfc17bc0da6f58b88556860e1576e3b1578ac7fcd4e226d103e095ce396"
+    },
+    "evolution-v4-inference.jsonl": {
+      "recordCount": 115,
+      "sha256": "6477ffa3b53eed55ee021c94af832d53f2e52c6081c2841a9626bee12972868e"
+    },
+    "model-assessments.jsonl": {
+      "recordCount": 593,
+      "sha256": "42d84189e61ad1930ebf1306dde714b715bc5af8845b840ed3a36d0b9a4f1a1f"
+    },
+    "model-comparison.jsonl": {
+      "recordCount": 115,
+      "sha256": "1f6c4cbbc75a24345ebc792efb1fd1f5cfdc4a3ddc51880f46c6e1be0b68f27c"
+    },
+    "plm-v4-purpose-training-report.json": {
+      "recordCount": 1,
+      "sha256": "1d8c3fea85df4995195ea55c3518469638f2086b0200689dbac9f9e7caa9070e"
+    }
+  }
+}

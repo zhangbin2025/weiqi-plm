@@ -1666,7 +1666,7 @@ export function createExplainerV4({ assetBaseUrl = '', maxTokens: _unused = 0 } 
         const roles = output.concept_roles?.data;
         const primary = output.primary_concept?.data;
         const outcome = output.variation_outcome?.data;
-        if (!roles || !primary || !outcome || outcome.length !== 2 || roles.length !== state.manifest.conceptNames.length * 3
+        if (!roles || !primary || roles.length !== state.manifest.conceptNames.length * 3
           || primary.length !== state.manifest.conceptNames.length) {
           throw new Error('V4 purpose model returned an unexpected output shape');
         }
@@ -1675,7 +1675,7 @@ export function createExplainerV4({ assetBaseUrl = '', maxTokens: _unused = 0 } 
           isCorrect: variation.role === 'correct',
           roleLogits: Array.from(roles),
           primaryLogits: Array.from(primary),
-          outcomeLogits: Array.from(outcome),
+          outcomeLogits: outcome?.length === 2 ? Array.from(outcome) : null,
         });
       }
       if (!variationOutputs.length) throw new Error('No non-empty variation could be encoded for V4 inference');
@@ -1730,8 +1730,8 @@ export function createExplainerV4({ assetBaseUrl = '', maxTokens: _unused = 0 } 
         },
         variationAnalyses: variationOutputs.map(item => {
           const hypothesis = decodePurpose(item.roleLogits, item.primaryLogits);
-          const outcomeScores = softmax(item.outcomeLogits);
-          const outcomeIndex = outcomeScores[0] >= outcomeScores[1] ? 0 : 1;
+          const outcomeScores = item.outcomeLogits ? softmax(item.outcomeLogits) : null;
+          const outcomeIndex = outcomeScores ? (outcomeScores[0] >= outcomeScores[1] ? 0 : 1) : -1;
           return {
             variationId: item.variationId,
             assessment: 'unresolved',
@@ -1740,8 +1740,8 @@ export function createExplainerV4({ assetBaseUrl = '', maxTokens: _unused = 0 } 
               primaryConcept: hypothesis.primaryConcept,
               confidence: Number(hypothesis.confidence.toFixed(5)),
               conceptRoles: hypothesis.conceptRoles,
-              variationOutcome: outcomeIndex === 0 ? 'works' : 'fails',
-              variationOutcomeConfidence: Number(outcomeScores[outcomeIndex].toFixed(5)),
+              variationOutcome: outcomeIndex === 0 ? 'works' : outcomeIndex === 1 ? 'fails' : 'unresolved',
+              variationOutcomeConfidence: outcomeScores ? Number(outcomeScores[outcomeIndex].toFixed(5)) : 0,
             },
             limitation: 'Model prediction only; no teacher-verified variation judgment is available for this branch.',
           };

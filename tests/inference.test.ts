@@ -88,6 +88,28 @@ describe("PLM browser inference", () => {
     await plm.dispose();
   });
 
+
+  it("preserves pass turns when building PLM sequence features", async () => {
+    fixtures();
+    const plm = createPlm({ assetBaseUrl: "https://example.test/model/" });
+    const withPass = {
+      ...problem,
+      variations: [{
+        id: "correct-with-pass",
+        role: "correct" as const,
+        moves: [
+          { color: "black" as const, kind: "play" as const, x: 4, y: 4 },
+          { color: "white" as const, kind: "pass" as const },
+          { color: "black" as const, kind: "play" as const, x: 5, y: 4 },
+        ],
+      }],
+    };
+    await expect(plm.infer(withPass)).resolves.toMatchObject({
+      understanding: { schemaVersion: "plm-1.0.0" },
+    });
+    await plm.dispose();
+  });
+
   it("rejects variations whose move colors do not alternate from the player to move", async () => {
     fixtures();
     const plm = createPlm({ assetBaseUrl: "https://example.test/model/" });

@@ -9,6 +9,7 @@
     "source_type_手筋",
     "source_rank_15K",
     "concept_tesuji",
+    "刺",
     "挤",
     "紧气"
   ],
@@ -83,32 +84,75 @@
         "evidence": "1 legal answer moves from the root position"
       },
       {
+        "id": "tag:刺",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 solver moves occupy a shared point between two distinct enemy groups on opposite sides"
+      },
+      {
         "id": "tag:挤",
         "status": "passed",
-        "evidence": "1 moves reduced liberties of at least two adjacent enemy groups at once"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 moves reduced liberties of at least two adjacent enemy groups at once"
       },
       {
         "id": "tag:紧气",
         "status": "passed",
-        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T00:09:55.143Z",
+    "reviewedAt": "2027-01-02T09:22:00.000Z",
     "findings": [
-      "主旨棋理：挤",
-      "次要棋理/效果：紧气",
-      "B[fh] is played into the narrow space between the white groups around eg-eh and gh, contacting both sides.",
-      "The move removes a liberty from each adjacent white group (the eg-eh group falls from three liberties to two; the gh stone from three to two). Neither is yet in atari.",
-      "Reviewed alternatives ei-fh-hh-di-ci-ai and hh-di as separate branches. The main concept is the squeezing contact play, not a capture."
+      "主旨棋理：刺",
+      "次要棋理/效果：挤、紧气",
+      "B[fh] occupies the shared point between the separate white groups at eh/eg and gh, peeping between them while reducing liberties on both sides.",
+      "Second-pass tactical refinement: the move is not only a squeeze. It is played at the shared cutting point between distinct enemy groups on opposite sides, the specific peep/刺 pattern."
     ],
     "verifiedTags": [
+      "刺",
       "挤",
       "紧气"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "刺",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fh"
+        ],
+        "evidence": "The white groups at eh/eg and gh are separate and lie on opposite sides of B[fh]; B[fh] occupies their shared gap."
+      },
+      {
+        "tag": "挤",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fh"
+        ],
+        "evidence": "B[fh] reduces liberties of both adjacent white groups at eh/eg and gh."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fh"
+        ],
+        "evidence": "B[fh] reduces liberties of the adjacent white groups."
+      }
+    ]
   },
   "humanReview": {
     "events": [

@@ -9,6 +9,7 @@
     "source_type_手筋",
     "source_rank_15K",
     "concept_tesuji",
+    "刺",
     "连接"
   ],
   "designGoal": "来源题型：手筋；原题：#47420。请重新核验棋盘事实、正解与全部变化。",
@@ -52,25 +53,57 @@
         "evidence": "1 legal answer moves from the root position"
       },
       {
+        "id": "tag:刺",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 solver moves occupy a shared point between two distinct enemy groups on opposite sides"
+      },
+      {
         "id": "tag:连接",
         "status": "passed",
-        "evidence": "1 answer moves joined at least two previously separate friendly groups"
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-01T23:59:06.714Z",
+    "reviewedAt": "2027-01-02T09:22:00.000Z",
     "findings": [
-      "主旨棋理：连接",
-      "B[ff] fills the gap between black fe and fg, joining the upper and lower black sections.",
-      "No immediate capture or atari is produced.",
-      "Only the correct one-move line is supplied."
+      "主旨棋理：刺",
+      "次要棋理/效果：连接",
+      "B[ff] occupies the shared point between the separate white stones at ef and gf, while also joining the previously separate black groups at fe and fg.",
+      "Second-pass tactical refinement: B[ff] is a peep/刺 at the shared gap between two distinct white groups, and the same move connects two separate friendly groups. Both effects are directly verifiable in the root position."
     ],
     "verifiedTags": [
+      "刺",
       "连接"
     ],
-    "candidateTags": []
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "刺",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ff"
+        ],
+        "evidence": "W[ef] and W[gf] are separate groups on opposite sides of B[ff]; B[ff] occupies their shared gap."
+      },
+      {
+        "tag": "连接",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ff"
+        ],
+        "evidence": "B[ff] joins the previously separate black groups at fe and fg."
+      }
+    ]
   },
   "humanReview": {
     "events": [

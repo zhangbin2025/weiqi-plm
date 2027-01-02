@@ -42,8 +42,11 @@ function singlePointEyeMap(board: GoBoard, color: StoneColor): Map<string, Singl
       for (const next of orthogonal) {
         if (!board.isOnBoard(next) || board.get(next) !== color) continue;
         const group = board.groupAt(next);
-        const first = group.stones[0];
-        if (first) adjacentGroups.add(`${first.x},${first.y}`);
+        const groupKey = group.stones
+          .map((stone) => `${stone.x},${stone.y}`)
+          .sort()
+          .join("|");
+        if (groupKey) adjacentGroups.add(groupKey);
       }
       // A shared eye between separate friendly groups is not counted as either group's eye.
       if (adjacentGroups.size !== 1) continue;

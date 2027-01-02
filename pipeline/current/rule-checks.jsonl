@@ -560,6 +560,10 @@
 {"problemId":"plm-wqbot-04b0163cb5bff3b16f8aaf36ee07e0f7","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-04b0163cb5bff3b16f8aaf36ee07e0f7","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (alternative)"}
 {"problemId":"plm-wqbot-04b0163cb5bff3b16f8aaf36ee07e0f7","revision":1,"checkId":"variation:variation-0003:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (alternative)"}
+{"problemId":"plm-wqbot-04b0b695c2a43df37d499ce1f6c82266","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
+{"problemId":"plm-wqbot-04b0b695c2a43df37d499ce1f6c82266","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
+{"problemId":"plm-wqbot-04b0b695c2a43df37d499ce1f6c82266","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-04b0b695c2a43df37d499ce1f6c82266","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-04bdf901f2e40c3fca85bc62e19a15c9","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"5 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-04bdf901f2e40c3fca85bc62e19a15c9","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 13x13 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-04bdf901f2e40c3fca85bc62e19a15c9","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
@@ -1523,6 +1527,10 @@
 {"problemId":"plm-wqbot-2bc10a0f9ff6d3dba9a01e89648751a0","revision":1,"checkId":"tag:靠","tag":"靠","status":"passed","evidence":"3 answer moves were played in direct contact with an enemy group"}
 {"problemId":"plm-wqbot-2bc10a0f9ff6d3dba9a01e89648751a0","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"3 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-2bc10a0f9ff6d3dba9a01e89648751a0","revision":1,"checkId":"variation:variation-0002:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (incorrect)"}
+{"problemId":"plm-wqbot-2cc30935cc5bb6996f2bddb3da6429e1","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
+{"problemId":"plm-wqbot-2cc30935cc5bb6996f2bddb3da6429e1","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
+{"problemId":"plm-wqbot-2cc30935cc5bb6996f2bddb3da6429e1","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-2cc30935cc5bb6996f2bddb3da6429e1","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-2eaa2800a22ceecfdc0ab8a17d9745cb","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"5 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-2eaa2800a22ceecfdc0ab8a17d9745cb","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-2eaa2800a22ceecfdc0ab8a17d9745cb","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}

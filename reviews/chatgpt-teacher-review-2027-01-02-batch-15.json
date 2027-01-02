@@ -77,11 +77,14 @@
     {
       "problemId": "plm-wqbot-0ceb8eac8910222f8f4fd55019c4c0f4",
       "verdict": "uncertain",
-      "primaryConcept": "待进一步判定",
+      "primaryConcept": "打入",
       "secondaryConcepts": [],
-      "tags": [],
+      "tags": [
+        "打入"
+      ],
       "evidence": [
-        "B[ib] is a legal invasion/placement in open space with no immediate adjacency to either color, no capture, and no atari. The intended life-and-death purpose (eye destruction, connection preparation, or another strategic invasion) is not established by the one-move line alone."
+        "B[ib] is a legal invasion/placement in open space with no immediate adjacency to either color, no capture, and no atari. The intended life-and-death purpose (eye destruction, connection preparation, or another strategic invasion) is not established by the one-move line alone.",
+        "B[ib] is played into open space in the local 9x9 position, away from immediate contact, capture, or atari. This is retained only as a candidate 打入 classification; the intended life/death purpose is not established."
       ],
       "variationReview": "Reviewed the correct one-move line and the long failed branch independently. The failed line does not establish a sufficiently clear concept label."
     },

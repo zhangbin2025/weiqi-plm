@@ -19,7 +19,7 @@ export function toEvolutionV4Problem(problem: ProblemRecord) {
     boardSize: position.size,
     nextPlayer: replayed.toPlay === "B" ? "black" as const : "white" as const,
     stones,
-    variations: problem.variations.map((variation) => {
+    variations: problem.variations.filter((variation) => variation.purpose === "correct").map((variation) => {
       let color: "black" | "white" = replayed.toPlay === "B" ? "black" : "white";
       const moves = variation.moves.map((coordinate) => {
         if (coordinate === "" || coordinate === "tt") {
@@ -44,8 +44,8 @@ export function toEvolutionV4Problem(problem: ProblemRecord) {
       });
       return {
         id: variation.id,
-        // V4 uses this only to select the supplied answer branch; role is not
-        // encoded in the per-move feature tensor.
+        // Only teacher/source-designated answer lines are evaluated. This role
+        // selects the answer branch and is not encoded in the feature tensor.
         role: ROLES.has(variation.purpose) ? variation.purpose : "unknown",
         moves,
       };

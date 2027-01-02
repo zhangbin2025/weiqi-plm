@@ -1,41 +1,37 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "0028be25979c79e9e51e0e5fae349265bd2116c4",
-  "workflowRunId": "53244610371",
-  "snapshotPath": "pipeline/runs/53244610371",
+  "sourceCommit": "c65cd5fd40972099f51903a7e41a5237e13fff69",
+  "workflowRunId": "53244703363",
+  "snapshotPath": "pipeline/runs/53244703363",
   "modelVersion": "plm-concepts-2626df61f3bf",
   "comparisonModels": {
     "evolutionV4": {
-      "available": true,
-      "model": {
-        "modelId": "weiqi-explainer-v4-purpose",
-        "version": "0.5.23-purpose-eye-focused-loss-r53069506453"
-      },
-      "successfulPredictionCount": 125,
+      "available": false,
+      "successfulPredictionCount": 0,
       "errorCount": 0
     }
   },
-  "sourceProblemCount": 343,
-  "reviewedProblemCount": 313,
+  "sourceProblemCount": 346,
+  "reviewedProblemCount": 328,
   "evaluationReferenceProblemCount": 50,
   "ruleTestCaseCount": 246,
   "inferenceContainsTeacherLabels": false,
   "artifacts": {
     "teacher-reviews.jsonl": {
-      "recordCount": 313,
-      "sha256": "d7cab0bbbb1257e930b490ef380f074eca354fb63938cec1fa168b535eb71405"
+      "recordCount": 328,
+      "sha256": "64692a463236712da123ef5004d809ad90f50e45686330765ee8e40eb527c865"
     },
     "concept-tags.jsonl": {
-      "recordCount": 664,
-      "sha256": "e79bc99cfa3aa612d8c745c55d6f56b1f751f6680b6b3f231074a2fa6c9b33ab"
+      "recordCount": 714,
+      "sha256": "0b5563b3baf014841b573c094d601d7839bececafa6ee66860fd37a0db0402ee"
     },
     "training-samples.jsonl": {
       "recordCount": 246,
       "sha256": "69cbbdc1bfb27c282449a036d68c31c36b131983d2bda7c48e2c2cb214bad528"
     },
     "rule-checks.jsonl": {
-      "recordCount": 2445,
-      "sha256": "088b619df366255c5f381e75fb66e963c075bcf75f066fb0b1f92066e54614ac"
+      "recordCount": 2508,
+      "sha256": "bb20dfad53bec905eaa2a3571474d30eb43a57638281ac82cf1de46e57aecb33"
     },
     "rule-test-cases.jsonl": {
       "recordCount": 246,
@@ -43,15 +39,15 @@
     },
     "model-inference.jsonl": {
       "recordCount": 50,
-      "sha256": "4c29266974b11a6c77b613c3873959596c539d6d9b31220f30baa573c553b96a"
+      "sha256": "87ba3022f00437a2c5b6c16b4da9983b37b53bef7dce1b69fa35d8539009026e"
     },
     "evaluation-references.jsonl": {
       "recordCount": 50,
       "sha256": "d69b2d98b9e257e34c1a50a57fc625121c1e27683911b1d411905d161c37d9a6"
     },
     "evolution-v4-inference.jsonl": {
-      "recordCount": 125,
-      "sha256": "26f53094c26f06fbd85315e5bceaf595f67d3b2c214d085322ac9fe8f1d32718"
+      "recordCount": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "model-assessments.jsonl": {
       "recordCount": 461,

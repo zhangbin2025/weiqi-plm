@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "1891fa55037bd42392a1dc8755ba395462d084b5",
-  "workflowRunId": "53268663693",
-  "snapshotPath": "pipeline/runs/53268663693",
+  "sourceCommit": "93cbf0fd350d4ad583d47021963c3606b39000a2",
+  "workflowRunId": "53268880748",
+  "snapshotPath": "pipeline/runs/53268880748",
   "modelVersion": "plm-concepts-6ecaa3cc3620",
   "v4PurposeSupervision": {
     "modelArchitecture": "weiqi-evolution-v4-rule-facts-bidirectional-gru",
@@ -114,7 +114,8 @@
         }
       }
     },
-    "skippedVariationCount": 4
+    "skippedVariationCount": 4,
+    "primaryTargetMaskedSequenceCount": 0
   },
   "comparisonModels": {
     "evolutionV4": {
@@ -180,7 +181,7 @@
     },
     "model-inference.jsonl": {
       "recordCount": 115,
-      "sha256": "0720d64a3a09b769f3afc890b275f852ec2b6706b32572928edde20b80d1c16d"
+      "sha256": "187977a17016440b05000990cfb556de2a8ff73f4180fd758d9ebaf73b71a79e"
     },
     "evaluation-references.jsonl": {
       "recordCount": 115,
@@ -188,7 +189,7 @@
     },
     "evolution-v4-inference.jsonl": {
       "recordCount": 115,
-      "sha256": "aaebfb1989cf83cf47110d0f0bf889ae084d76fb88596bbb4897ac0aa0dd1be6"
+      "sha256": "d3208a9c7642554519f0818f725edaad7e0185a7cf6db447daa256985b82cdd1"
     },
     "model-assessments.jsonl": {
       "recordCount": 593,

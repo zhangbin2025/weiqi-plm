@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CONCEPT_FEATURE_NAMES } from "../src/training/concept-classifier.js";
 import { createPlm } from "../inference/src/index.mjs";
@@ -67,6 +68,23 @@ describe("PLM browser inference", () => {
       concepts: [],
     });
     expect((result.understanding["rankedConcepts"] as unknown[])).toHaveLength(10);
+    await plm.dispose();
+  });
+
+
+  it("runs inference with the published current PLM weights", async () => {
+    const manifest = JSON.parse(await readFile("models/plm-concepts/current/manifest.json", "utf8"));
+    const model = JSON.parse(await readFile("models/plm-concepts/current/model.json", "utf8"));
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(
+      JSON.stringify(String(url).endsWith("manifest.json") ? manifest : model),
+      { status: 200, headers: { "content-type": "application/json" } },
+    )));
+    const plm = createPlm({ assetBaseUrl: "https://example.test/current/" });
+    const result = await plm.infer(problem);
+    expect(result.model.version).toBe(manifest.modelVersion);
+    const ranked = result.understanding["rankedConcepts"] as Array<{ probability: number }>;
+    expect(ranked).toHaveLength(10);
+    expect(ranked.every(item => Number.isFinite(item.probability))).toBe(true);
     await plm.dispose();
   });
 

@@ -61,6 +61,8 @@ jobs:
       - run: npm run train:concepts
       - run: npm run evaluate:concepts
       - run: npm run infer:evolution-v4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Persist PLM concept model and predictions
         if: github.event_name != 'pull_request'
         run: |

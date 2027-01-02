@@ -33,6 +33,38 @@ describe("problem records", () => {
     expect(validateProblem(problem)).toEqual([]);
   });
 
+  it("validates per-tag evidence against the exact variation and move", () => {
+    const problem: ProblemRecord = {
+      ...baseProblem,
+      variations: [{ id: "correct-1", purpose: "correct", moves: ["ee", "ff"] }],
+      teacherReview: {
+        ...baseProblem.teacherReview,
+        tagEvidence: [{
+          tag: "eye_making", role: "primary", variationId: "correct-1",
+          moveIndices: [0], opponentResponseMoveIndices: [1],
+          points: ["ee"], evidence: "The move creates a distinct eye point.",
+        }],
+      },
+    };
+    expect(validateProblem(problem)).toEqual([]);
+    const invalid = {
+      ...problem,
+      teacherReview: {
+        ...problem.teacherReview,
+        tagEvidence: [{
+          tag: "eye_making", role: "primary" as const, variationId: "missing",
+          moveIndices: [4], points: ["zz"], evidence: "",
+        }],
+      },
+    };
+    expect(validateProblem(invalid)).toEqual(expect.arrayContaining([
+      "tag evidence references an unknown variation: missing",
+      "tag evidence has invalid move indices: eye_making",
+      "tag evidence requires an explanation: eye_making",
+      "tag evidence has invalid board points: eye_making",
+    ]));
+  });
+
   it("tracks model mastery only against teacher-verified dynamic knowledge tags", () => {
     const problem: ProblemRecord = {
       ...baseProblem,

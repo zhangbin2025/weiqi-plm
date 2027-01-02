@@ -86,7 +86,7 @@
       {
         "id": "tag:弃子换取连接",
         "status": "passed",
-        "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: root position lost 1 stone(s) to opponent move 1; initial=[]; compensation=[pressure,connection] at [2]"
+        "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeConnection: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[pressure,connection] at [2]"
       },
       {
         "id": "tag:打吃",

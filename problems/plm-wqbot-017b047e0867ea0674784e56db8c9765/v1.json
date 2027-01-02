@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_10K"
+    "source_rank_10K",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#79779。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[dc]AB[dd]AW[ed]AW[fd]AW[gd]AB[ee]AB[fe]AB[ge](;C[正解图];B[cc]))",
@@ -48,15 +50,59 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:40:50.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[cc]与W[dc]正交相邻，直接贴靠并占据该白棋的一口气；该白棋仍有多口气，不构成打吃。",
+      "仅提供正解B[cc]，没有后续变化。审核只确认直接接触和紧气，不推断提子或后续攻击结果。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "cc"
+        ],
+        "evidence": "B[cc]与W[dc]正交相邻，属于直接贴靠。"
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "cc"
+        ],
+        "evidence": "B[cc]占据W[dc]的一口气；该白棋仍有其他气，因此不是打吃。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

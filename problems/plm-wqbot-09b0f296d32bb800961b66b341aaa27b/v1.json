@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_10K+"
+    "source_rank_10K+",
+    "延伸"
   ],
   "designGoal": "来源题型：棋理；原题：#63106。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]PL[B]AW[gc]AB[jc]AB[oc]AW[pc]AW[dd]AW[od]AW[pe](;C[正解图];B[nc]))",
@@ -48,15 +49,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:40:50.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：延伸",
+      "19路棋盘上，B[nc]与己方B[oc]正交相邻，向左延伸该黑棋群；该手没有直接接触白棋。",
+      "仅提供正解B[nc]，没有后续变化。审核只确认黑棋群的正交延伸，不将其推断为打入、靠或对W[pc]的直接紧气。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "延伸"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "延伸",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "nc"
+        ],
+        "evidence": "B[nc]与B[oc]正交相邻，形成己方棋群的延伸。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

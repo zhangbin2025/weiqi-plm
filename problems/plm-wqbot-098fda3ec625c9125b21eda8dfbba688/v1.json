@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_10K"
+    "source_rank_10K",
+    "靠",
+    "延伸",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#49876。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fb]AB[bc]AW[dc]AW[ec]AB[fc]AB[gc]AB[ed]AB[ge](;C[正解图];B[dd]))",
@@ -48,15 +51,77 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:40:50.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：延伸、紧气",
+      "B[dd]与白棋群W[cc]/W[cd]/W[ce]/W[dc]/W[ec]相邻接触，同时与己方B[ed]正交相邻；该手减少白棋群气，但白棋仍有多口气。",
+      "仅提供正解B[dd]，没有后续变化。审核只记录棋盘上可直接确认的接触、己方延伸和紧气；不把该点进一步解释为断、刺或杀棋，因为没有变化证明这些战术目的。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "延伸",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "dd"
+        ],
+        "evidence": "B[dd]与W[dc]及W[cd]正交相邻，直接接触对方棋群。"
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "dd"
+        ],
+        "evidence": "B[dd]与己方B[ed]正交相邻，延伸该黑棋群。"
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "dd"
+        ],
+        "evidence": "B[dd]占据相邻白棋群的一口气，但没有形成打吃。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_10K"
+    "source_rank_10K",
+    "延伸"
   ],
   "designGoal": "来源题型：棋理；原题：#64477。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cc]AB[dc]AB[ec]AW[cd]AW[dd]AB[ed]AB[gd]AW[ce]AB[de](;C[正解图];B[df]))",
@@ -48,15 +49,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:40:50.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：延伸",
+      "B[df]与己方B[de]正交相邻，是沿同一纵线向外延伸的一手；该着没有正交接触白棋，也没有直接提子。",
+      "仅提供正解B[df]，没有后续变化。审核只确认与B[de]的正交连接及延伸，不推断征子、枷吃或其他后续战术。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "延伸"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "延伸",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "df"
+        ],
+        "evidence": "B[df]与B[de]正交相邻，延伸现有黑棋群。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

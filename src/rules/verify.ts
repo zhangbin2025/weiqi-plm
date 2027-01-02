@@ -284,11 +284,23 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
           for (const kind of forcingKinds) event.compensationKinds.add(kind);
           if (forcingKinds.size > 0) event.compensationMoveIndices.push(moveIndex);
         }
-        const ownGroupAfter = result.board.groupAt(move);
-        if (ownGroupAfter.liberties.length === 1) {
+        const atariGroupKey = (stones: Point[]) => stones
+          .map((stone) => `${stone.x},${stone.y}`)
+          .sort()
+          .join("|");
+        const atariBefore = new Set(board.groups(solverColor)
+          .filter((group) => group.liberties.length === 1)
+          .map((group) => atariGroupKey(group.stones)));
+        const atariAfter = result.board.groups(solverColor)
+          .filter((group) => group.liberties.length === 1);
+        for (const group of atariAfter) {
+          const key = atariGroupKey(group.stones);
+          const newlyAtari = !atariBefore.has(key);
+          if (!newlyAtari && forcingKinds.size === 0) continue;
+          if (vulnerableSolverGroups.some((candidate) => atariGroupKey(candidate.stones) === key)) continue;
           vulnerableSolverGroups.push({
             moveIndex,
-            stones: ownGroupAfter.stones.map((stone) => ({ ...stone })),
+            stones: group.stones.map((stone) => ({ ...stone })),
             forcingKinds: [...forcingKinds],
           });
         }

@@ -1564,7 +1564,8 @@ export function createExplainerV4({ assetBaseUrl = '', maxTokens: _unused = 0 } 
         || !/^rule-conditioned-(?:(?:attention-|branch-consistent-)?sequence-purpose-classifier|bidirectional-gru-purpose-classifier)$/.test(manifest.modelType || '')
         || !featureContractSupported
         || manifest.runtime !== 'onnxruntime-web'
-        || !Array.isArray(manifest.inputFeatureNames)
+        || (manifest.inputFeatureNames !== undefined && (!Array.isArray(manifest.inputFeatureNames)
+          || manifest.inputFeatureNames.length !== manifest.inputFeatureCount))
         || !Array.isArray(manifest.conceptNames) || !manifest.conceptNames.length
         || !Array.isArray(manifest.roleNames)
         || manifest.roleNames.join(',') !== ROLE_NAMES.join(',')

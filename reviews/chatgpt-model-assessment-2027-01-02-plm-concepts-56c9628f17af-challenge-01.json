@@ -1,0 +1,895 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-model-assessment-2027-01-02-plm-concepts-56c9628f17af-challenge-01",
+  "reviewer": "ChatGPT",
+  "modelVersion": "plm-concepts-56c9628f17af",
+  "assessedAt": "2027-01-02T10:05:00.000Z",
+  "problems": [
+    {
+      "problemId": "plm-wqbot-00171ed9259a831491676241959541a6",
+      "assessments": [
+        {
+          "tag": "弃子",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.500382，训练题支持数=7），但只提供线性特征贡献：sequence_answer_pressure_events(-1.093793)、adjacent_enemy_groups(0.830386)、adjacent_enemy_stones(0.830386)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+        },
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.661961，训练题支持数=33），但只提供线性特征贡献：first_move_edge_distance(-0.512719)、sequence_answer_contact_events(0.504012)、new_atari_groups(0.385552)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“靠”；模型概率=0.278203，predicted=false，未识别该棋理。训练题支持数=15。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-00fc06de368ccc72762aee1464a20267",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.745488，训练题支持数=33），但只提供线性特征贡献：new_atari_groups(0.96388)、sequence_answer_contact_events(0.504012)、first_move_x(0.349761)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-00fc06de368ccc72762aee1464a20267"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.371691，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-00fc06de368ccc72762aee1464a20267"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“靠”；模型概率=0.19576，predicted=false，未识别该棋理。训练题支持数=15。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-00fc06de368ccc72762aee1464a20267"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01133be49390e3243e72d8ad85109523",
+      "assessments": [
+        {
+          "tag": "破眼",
+          "status": "bad",
+          "evidence": "教师审核确认该题包含“破眼”，但当前模型词表没有该标签，模型无法输出该概念。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.364983，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        },
+        {
+          "tag": "角部死活",
+          "status": "bad",
+          "evidence": "教师审核确认该题包含“角部死活”，但当前模型词表没有该标签，模型无法输出该概念。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01d0fe195c929a4f7f9e9d1ce6bf0ec3",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.407638，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-01d0fe195c929a4f7f9e9d1ce6bf0ec3"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“靠”；模型概率=0.210208，predicted=false，未识别该棋理。训练题支持数=15。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-01d0fe195c929a4f7f9e9d1ce6bf0ec3"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01d8b95b5cdface0801c3509800f3459",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.745511，训练题支持数=33），但只提供线性特征贡献：new_atari_groups(0.96388)、sequence_answer_contact_events(0.504012)、first_move_x(0.399727)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-01d8b95b5cdface0801c3509800f3459"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.480283，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-01d8b95b5cdface0801c3509800f3459"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-064534e58c27a8e6660aad606159dd2d",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.613517，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、first_move_x(0.33116)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-064534e58c27a8e6660aad606159dd2d"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.636628，训练题支持数=15），但只提供线性特征贡献：sequence_answer_pressure_events(0.917881)、sequence_answer_contact_events(0.631372)、first_move_y(-0.594011)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-064534e58c27a8e6660aad606159dd2d"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0800e70924812db0e94d0d6bf9c0d102",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.790489，训练题支持数=33），但只提供线性特征贡献：new_atari_groups(0.642586)、first_move_x(0.349761)、sequence_answer_contact_events(0.336008)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0800e70924812db0e94d0d6bf9c0d102"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.401846，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0800e70924812db0e94d0d6bf9c0d102"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-08d4a4fcafb6f385527dc57253dc083b",
+      "assessments": [
+        {
+          "tag": "连接",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.908879，训练题支持数=17），但只提供线性特征贡献：sequence_answer_connection_events(2.730085)、adjacent_friendly_groups(0.598657)、adjacent_friendly_stones(0.598657)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-08d4a4fcafb6f385527dc57253dc083b"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“靠”；模型概率=0.250453，predicted=false，未识别该棋理。训练题支持数=15。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-08d4a4fcafb6f385527dc57253dc083b"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-09a0d397fbb467bcdb255b6ad523d45f",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“打吃”；模型概率=0.400436，predicted=false，未识别该棋理。训练题支持数=33。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-09a0d397fbb467bcdb255b6ad523d45f"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.413128，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-09a0d397fbb467bcdb255b6ad523d45f"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0a896202e534e51fa8d92bcfd88adddf",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.622423，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、first_move_center_distance(-0.333898)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0a896202e534e51fa8d92bcfd88adddf"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“靠”；模型概率=0.44397，predicted=false，未识别该棋理。训练题支持数=15。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0a896202e534e51fa8d92bcfd88adddf"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07",
+      "assessments": [
+        {
+          "tag": "挖",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“挖”；模型概率=0.080149，predicted=false，未识别该棋理。训练题支持数=1。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“靠”；模型概率=0.338139，predicted=false，未识别该棋理。训练题支持数=15。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0d2a301370967f26593fc3516489bb1a",
+      "assessments": [
+        {
+          "tag": "延伸",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“延伸”；模型概率=0.068043，predicted=false，未识别该棋理。训练题支持数=1。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0d2a301370967f26593fc3516489bb1a"
+        },
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.551088，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、first_move_center_distance(-0.333898)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0d2a301370967f26593fc3516489bb1a"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.672445，训练题支持数=33），但只提供线性特征贡献：sequence_answer_contact_events(0.504012)、first_move_x(0.399727)、new_atari_groups(0.321293)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f"
+        },
+        {
+          "tag": "破眼",
+          "status": "bad",
+          "evidence": "教师审核确认该题包含“破眼”，但当前模型词表没有该标签，模型无法输出该概念。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0eb85688c9016b9a99f324ae616c9c22",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.644648，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、first_move_edge_distance(0.451895)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0eb85688c9016b9a99f324ae616c9c22"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.648717，训练题支持数=15），但只提供线性特征贡献：first_move_edge_distance(0.977234)、sequence_answer_pressure_events(0.917881)、sequence_answer_contact_events(0.631372)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0eb85688c9016b9a99f324ae616c9c22"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0f7d6b0f77e47992922a421c07e26173",
+      "assessments": [
+        {
+          "tag": "二间跳",
+          "status": "bad",
+          "evidence": "教师审核确认该题包含“二间跳”，但当前模型词表没有该标签，模型无法输出该概念。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
+        },
+        {
+          "tag": "棋形补强",
+          "status": "bad",
+          "evidence": "教师审核确认该题包含“棋形补强”，但当前模型词表没有该标签，模型无法输出该概念。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0fb1c1c1ce97f013b11ec5a21240a6a5",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“打吃”；模型概率=0.435776，predicted=false，未识别该棋理。训练题支持数=33。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0fb1c1c1ce97f013b11ec5a21240a6a5"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0fec86fbbb890b812946c45f47717c54",
+      "assessments": [
+        {
+          "tag": "扑",
+          "status": "bad",
+          "evidence": "教师审核确认该题包含“扑”，但当前模型词表没有该标签，模型无法输出该概念。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0fec86fbbb890b812946c45f47717c54"
+        },
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.715781，训练题支持数=33），但只提供线性特征贡献：sequence_answer_contact_events(0.504012)、first_move_center_distance(0.404019)、first_move_x(0.349761)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0fec86fbbb890b812946c45f47717c54"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-12b51b707ba17e2cbba872585717cc1b",
+      "assessments": [
+        {
+          "tag": "征子",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“征子”；模型概率=0.14164，predicted=false，未识别该棋理。训练题支持数=2。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-12b51b707ba17e2cbba872585717cc1b"
+        },
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.67412，训练题支持数=33），但只提供线性特征贡献：sequence_answer_move_count(0.525519)、sequence_answer_contact_events(0.504012)、first_move_edge_distance(-0.384539)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-12b51b707ba17e2cbba872585717cc1b"
+        },
+        {
+          "tag": "提子",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.529065，训练题支持数=8），但只提供线性特征贡献：first_move_edge_distance(-0.859005)、resulting_liberties(-0.646584)、sequence_answer_move_count(0.52656)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-12b51b707ba17e2cbba872585717cc1b"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1e49d3c14be559c0ce9d2f8cbe05f4fc",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“打吃”；模型概率=0.427855，predicted=false，未识别该棋理。训练题支持数=33。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-1e49d3c14be559c0ce9d2f8cbe05f4fc"
+        },
+        {
+          "tag": "连接",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.731907，训练题支持数=17），但只提供线性特征贡献：sequence_answer_connection_events(0.910028)、adjacent_friendly_groups(0.598657)、adjacent_friendly_stones(0.598657)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-1e49d3c14be559c0ce9d2f8cbe05f4fc"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1ede5de6e44fb4f71bce1b62547e2784",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.688851，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、adjacent_empty_points(0.377766)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-1ede5de6e44fb4f71bce1b62547e2784"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.834107，训练题支持数=15），但只提供线性特征贡献：sequence_answer_pressure_events(0.917881)、adjacent_empty_points(0.737743)、sequence_answer_contact_events(0.631372)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-1ede5de6e44fb4f71bce1b62547e2784"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-2559426aef8be1fbf70f7ed4504d32c3",
+      "assessments": [
+        {
+          "tag": "直接提子",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“直接提子”；模型概率=0.098808，predicted=false，未识别该棋理。训练题支持数=3。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-2559426aef8be1fbf70f7ed4504d32c3"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-2806e239d59310b351cd7b837416c28a",
+      "assessments": [
+        {
+          "tag": "弃子换取连接",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“弃子换取连接”；模型概率=0.054279，predicted=false，未识别该棋理。训练题支持数=1。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-2806e239d59310b351cd7b837416c28a"
+        },
+        {
+          "tag": "连接",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“连接”；模型概率=0.131772，predicted=false，未识别该棋理。训练题支持数=17。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-2806e239d59310b351cd7b837416c28a"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-2bc10a0f9ff6d3dba9a01e89648751a0",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.602882，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、adjacent_empty_points(0.377766)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-2bc10a0f9ff6d3dba9a01e89648751a0"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.654622，训练题支持数=15），但只提供线性特征贡献：sequence_answer_pressure_events(0.917881)、adjacent_empty_points(0.737743)、first_move_edge_distance(0.651489)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-2bc10a0f9ff6d3dba9a01e89648751a0"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-358944eacab599b610f5f860bf69657a",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.670731，训练题支持数=33），但只提供线性特征贡献：new_atari_groups(0.96388)、first_move_edge_distance(-0.512719)、sequence_answer_opponent_response_moves(0.457758)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-358944eacab599b610f5f860bf69657a"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“靠”；模型概率=0.386043，predicted=false，未识别该棋理。训练题支持数=15。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-358944eacab599b610f5f860bf69657a"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-3a1a12ceb915e7c9abb730524562d610",
+      "assessments": [
+        {
+          "tag": "弃子换取连接",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“弃子换取连接”；模型概率=0.082057，predicted=false，未识别该棋理。训练题支持数=1。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-3a1a12ceb915e7c9abb730524562d610"
+        },
+        {
+          "tag": "连接",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“连接”；模型概率=0.225248，predicted=false，未识别该棋理。训练题支持数=17。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-3a1a12ceb915e7c9abb730524562d610"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.694099，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、first_move_edge_distance(0.451895)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
+        },
+        {
+          "tag": "虎",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“虎”；模型概率=0.198701，predicted=false，未识别该棋理。训练题支持数=1。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.832512，训练题支持数=15），但只提供线性特征贡献：first_move_edge_distance(0.977234)、sequence_answer_pressure_events(0.917881)、adjacent_empty_points(0.737743)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-00d0e117cda37843476e728c7d15182c",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.783337，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、first_move_edge_distance(0.602527)、to_play_black(-0.495941)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-00d0e117cda37843476e728c7d15182c"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.893405，训练题支持数=15），但只提供线性特征贡献：first_move_edge_distance(1.302979)、sequence_answer_pressure_events(0.917881)、sequence_answer_contact_events(0.631372)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-00d0e117cda37843476e728c7d15182c"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261",
+      "assessments": [
+        {
+          "tag": "切断",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“切断”；模型概率=0.068513，predicted=false，未识别该棋理。训练题支持数=2。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261"
+        },
+        {
+          "tag": "连接",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.795821，训练题支持数=17），但只提供线性特征贡献：sequence_answer_connection_events(2.730085)、adjacent_friendly_groups(0.598657)、adjacent_friendly_stones(0.598657)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01bda33c3ebf7229ec5ed6d7a45b3e8c",
+      "assessments": [
+        {
+          "tag": "连接",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.958139，训练题支持数=17），但只提供线性特征贡献：sequence_answer_connection_events(2.730085)、first_move_y(0.814397)、adjacent_friendly_groups(0.598657)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-01bda33c3ebf7229ec5ed6d7a45b3e8c"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0265d23f0852c518771532b3766ec889",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.679563，训练题支持数=33），但只提供线性特征贡献：new_atari_groups(0.48194)、sequence_answer_opponent_response_moves(0.457758)、resulting_liberties(-0.417621)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0265d23f0852c518771532b3766ec889"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.297483，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0265d23f0852c518771532b3766ec889"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-026fd95d575f37fd195e371a425a6879",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.694483，训练题支持数=33），但只提供线性特征贡献：sequence_answer_contact_events(0.504012)、new_atari_groups(0.48194)、sequence_answer_move_count(0.315312)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-026fd95d575f37fd195e371a425a6879"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-02a1d9a9e0f6f53385a8150276e3e97a",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.710278，训练题支持数=33），但只提供线性特征贡献：new_atari_groups(0.642586)、first_move_x(0.349761)、sequence_answer_contact_events(0.336008)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-02a1d9a9e0f6f53385a8150276e3e97a"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.302597，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-02a1d9a9e0f6f53385a8150276e3e97a"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-03bc9f869956d9a84938a5fd1316cae3",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.677238，训练题支持数=33），但只提供线性特征贡献：sequence_answer_move_count(0.525519)、resulting_liberties(-0.417621)、first_move_center_distance(0.404019)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-03bc9f869956d9a84938a5fd1316cae3"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.430337，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-03bc9f869956d9a84938a5fd1316cae3"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-042bc3c8b90bc2f72f91e828f47aa803",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.729154，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、adjacent_empty_points(0.377766)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-042bc3c8b90bc2f72f91e828f47aa803"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.797522，训练题支持数=15），但只提供线性特征贡献：sequence_answer_pressure_events(0.917881)、first_move_y(-0.891016)、adjacent_empty_points(0.737743)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-042bc3c8b90bc2f72f91e828f47aa803"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-04cdf389f753787fb7e0e40360cc471f",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.895637，训练题支持数=33），但只提供线性特征贡献：new_atari_groups(0.642586)、sequence_answer_contact_events(0.504012)、first_move_x(0.399727)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-04cdf389f753787fb7e0e40360cc471f"
+        },
+        {
+          "tag": "提子",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.654621，训练题支持数=8），但只提供线性特征贡献：resulting_liberties(-0.646584)、first_move_x(-0.448819)、sequence_answer_connection_events(0.361616)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-04cdf389f753787fb7e0e40360cc471f"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.318935，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-04cdf389f753787fb7e0e40360cc471f"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-051301cabb1d2920cc98a0b0026d7a64",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.702814，训练题支持数=33），但只提供线性特征贡献：sequence_answer_contact_events(0.504012)、new_atari_groups(0.48194)、alternative_branch_count(-0.337643)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-051301cabb1d2920cc98a0b0026d7a64"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.310159，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-051301cabb1d2920cc98a0b0026d7a64"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0863913a21be5605e4adfdd287ab5263",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.757668，训练题支持数=33），但只提供线性特征贡献：new_atari_groups(0.48194)、sequence_answer_contact_events(0.336008)、sequence_answer_move_count(0.315312)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0863913a21be5605e4adfdd287ab5263"
+        },
+        {
+          "tag": "提子",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.617669，训练题支持数=8），但只提供线性特征贡献：resulting_liberties(-0.646584)、sequence_answer_connection_events(0.361616)、first_move_x(-0.336614)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0863913a21be5605e4adfdd287ab5263"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f",
+      "assessments": [
+        {
+          "tag": "弃子",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“弃子”；模型概率=0.248185，predicted=false，未识别该棋理。训练题支持数=7。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f"
+        },
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.85843，训练题支持数=33），但只提供线性特征贡献：new_atari_groups(0.96388)、sequence_answer_contact_events(0.504012)、sequence_answer_opponent_response_moves(0.457758)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-08c0367fc1eb3fc42df2a51b29f5deea",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.577069，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、first_move_edge_distance(0.301263)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-08c0367fc1eb3fc42df2a51b29f5deea"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.526279，训练题支持数=15），但只提供线性特征贡献：sequence_answer_pressure_events(0.917881)、first_move_edge_distance(0.651489)、sequence_answer_contact_events(0.631372)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-08c0367fc1eb3fc42df2a51b29f5deea"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.643173，训练题支持数=33），但只提供线性特征贡献：resulting_liberties(-0.835242)、new_atari_groups(0.642586)、sequence_answer_contact_events(0.504012)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171"
+        },
+        {
+          "tag": "提子",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“提子”；模型概率=0.128655，predicted=false，未识别该棋理。训练题支持数=8。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171"
+        },
+        {
+          "tag": "收气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“收气”；模型概率=0.031647，predicted=false，未识别该棋理。训练题支持数=1。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0c230450c8050e1bd2aa701da7372889",
+      "assessments": [
+        {
+          "tag": "双打",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“双打”；模型概率=0.245972，predicted=false，未识别该棋理。训练题支持数=4。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0c230450c8050e1bd2aa701da7372889"
+        },
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.884307，训练题支持数=33），但只提供线性特征贡献：new_atari_groups(1.927759)、first_move_edge_distance(-0.512719)、sequence_answer_contact_events(0.504012)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0c230450c8050e1bd2aa701da7372889"
+        },
+        {
+          "tag": "提子",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“提子”；模型概率=0.422544，predicted=false，未识别该棋理。训练题支持数=8。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0c230450c8050e1bd2aa701da7372889"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0ef0b44adb1eabd5240056449cec29cf",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.79824，训练题支持数=33），但只提供线性特征贡献：new_atari_groups(0.642586)、sequence_answer_move_count(0.525519)、sequence_answer_contact_events(0.504012)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0ef0b44adb1eabd5240056449cec29cf"
+        },
+        {
+          "tag": "提子",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.669055，训练题支持数=8），但只提供线性特征贡献：resulting_liberties(-0.646584)、sequence_answer_move_count(0.52656)、first_move_edge_distance(-0.286335)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0ef0b44adb1eabd5240056449cec29cf"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.447876，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0ef0b44adb1eabd5240056449cec29cf"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0fbe6a5d9593f87d476bd417506dbc8a",
+      "assessments": [
+        {
+          "tag": "直接提子",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“直接提子”；模型概率=0.062257，predicted=false，未识别该棋理。训练题支持数=3。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-0fbe6a5d9593f87d476bd417506dbc8a"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d",
+      "assessments": [
+        {
+          "tag": "双打",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“双打”；模型概率=0.217422，predicted=false，未识别该棋理。训练题支持数=4。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
+        },
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.876474，训练题支持数=33），但只提供线性特征贡献：new_atari_groups(0.771104)、sequence_answer_contact_events(0.504012)、sequence_answer_opponent_response_moves(0.366206)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
+        },
+        {
+          "tag": "提子",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.670401，训练题支持数=8），但只提供线性特征贡献：resulting_liberties(-0.646584)、sequence_answer_move_count(0.364542)、first_move_x(-0.299213)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1087c1c2e49fbd315131fe3d13c5ca20",
+      "assessments": [
+        {
+          "tag": "挤",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.558839，训练题支持数=4），但只提供线性特征贡献：sequence_answer_squeeze_events(2.348503)、answer_matches_correct_branch(-0.524525)、first_move_y(0.373288)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-1087c1c2e49fbd315131fe3d13c5ca20"
+        },
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.642125，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、first_move_edge_distance(0.451895)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-1087c1c2e49fbd315131fe3d13c5ca20"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-10b8d211ade7209469e77817494d704a",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.700913，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、adjacent_empty_points(0.377766)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-10b8d211ade7209469e77817494d704a"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.862211，训练题支持数=15），但只提供线性特征贡献：sequence_answer_pressure_events(0.917881)、adjacent_empty_points(0.737743)、first_move_edge_distance(0.651489)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-10b8d211ade7209469e77817494d704a"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-10dcd2cf1881a31c73c5fa096c1716b1",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.798456，训练题支持数=33），但只提供线性特征贡献：sequence_answer_move_count(0.735727)、sequence_answer_contact_events(0.504012)、sequence_answer_opponent_response_moves(0.392364)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-10dcd2cf1881a31c73c5fa096c1716b1"
+        },
+        {
+          "tag": "提子",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.692576，训练题支持数=8），但只提供线性特征贡献：sequence_answer_move_count(0.737184)、resulting_liberties(-0.646584)、first_move_edge_distance(-0.57267)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-10dcd2cf1881a31c73c5fa096c1716b1"
+        },
+        {
+          "tag": "连环打吃",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“连环打吃”；模型概率=0.093822，predicted=false，未识别该棋理。训练题支持数=1。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-10dcd2cf1881a31c73c5fa096c1716b1"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-137992a1f4a8ad80933c856d9125b40b",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.686859，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、adjacent_empty_points(0.377766)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-137992a1f4a8ad80933c856d9125b40b"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.74741，训练题支持数=15），但只提供线性特征贡献：sequence_answer_pressure_events(0.917881)、adjacent_empty_points(0.737743)、sequence_answer_contact_events(0.631372)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-137992a1f4a8ad80933c856d9125b40b"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“紧气”；模型概率=0.324253，predicted=false，未识别该棋理。训练题支持数=31。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292"
+        },
+        {
+          "tag": "连接",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.940959，训练题支持数=17），但只提供线性特征贡献：sequence_answer_connection_events(2.730085)、adjacent_friendly_groups(0.598657)、adjacent_friendly_stones(0.598657)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-635e4fbb557a2f15df75da2b66d37120",
+      "assessments": [
+        {
+          "tag": "挤",
+          "status": "bad",
+          "evidence": "独立 challenge 题教师确认标签为“挤”；模型概率=0.422686，predicted=false，未识别该棋理。训练题支持数=4。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-635e4fbb557a2f15df75da2b66d37120"
+        },
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型输出标签命中（概率=0.692595，训练题支持数=31），但只提供线性特征贡献：sequence_answer_pressure_events(1.134331)、to_play_black(-0.495941)、first_move_edge_distance(0.301263)；没有生成棋理解释、变化推演或反事实依据。标签命中不足以证明理解，因此不评为 good，记为 unassessed。",
+          "outputRef": "pipeline/runs/53248701350/model-inference.jsonl#plm-wqbot-635e4fbb557a2f15df75da2b66d37120"
+        }
+      ]
+    }
+  ]
+}

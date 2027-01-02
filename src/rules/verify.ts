@@ -5,7 +5,7 @@ import type { SgfPosition } from "./sgf.js";
 
 type RuleConcept = "atari" | "doubleAtari" | "capture" | "connection" | "extension" | "escape"
   | "cutting" | "pressure" | "squeeze" | "contact" | "ko" | "snapback" | "jump" | "captureOrPressure" | "eyeMaking"
-  | "sacrifice" | "sacrificeCapture" | "sacrificeConnection" | "sacrificeAtari" | "sequentialAtari" | "smallKnight";
+  | "sacrifice" | "sacrificeCapture" | "sacrificeConnection" | "sacrificeAtari" | "sequentialAtari" | "smallKnight" | "threeSpaceJump";
 const ruleConceptByTag = new Map<string, RuleConcept>([
   ["atari", "atari"], ["打吃", "atari"],
   ["双打", "doubleAtari"],
@@ -18,7 +18,7 @@ const ruleConceptByTag = new Map<string, RuleConcept>([
   ["收气", "captureOrPressure"],
   ["弃子", "sacrifice"], ["弃子换取提子", "sacrificeCapture"],
   ["弃子换取连接", "sacrificeConnection"], ["弃子引征", "sacrificeAtari"],
-  ["连环打吃", "sequentialAtari"], ["小飞", "smallKnight"],
+  ["连环打吃", "sequentialAtari"], ["小飞", "smallKnight"], ["三间跳", "threeSpaceJump"],
   ["做眼", "eyeMaking"], ["eye_making", "eyeMaking"],
 ]);
 const isSourceMetadata = (tag: string): boolean =>
@@ -129,6 +129,22 @@ function isTwoSpaceJump(board: GoBoard, move: Move): boolean {
   }));
 }
 
+function isThreeSpaceJump(board: GoBoard, move: Move): boolean {
+  return board.groups(move.color).some((group) => group.stones.some((stone) => {
+    if (stone.y === move.y && Math.abs(stone.x - move.x) === 3) {
+      const direction = Math.sign(move.x - stone.x);
+      return board.get({ x: stone.x + direction, y: move.y }) === null
+        && board.get({ x: stone.x + direction * 2, y: move.y }) === null;
+    }
+    if (stone.x === move.x && Math.abs(stone.y - move.y) === 3) {
+      const direction = Math.sign(move.y - stone.y);
+      return board.get({ x: move.x, y: stone.y + direction }) === null
+        && board.get({ x: move.x, y: stone.y + direction * 2 }) === null;
+    }
+    return false;
+  }));
+}
+
 type VerifiableProblem = Pick<ProblemRecord, "sgf" | "answer" | "tags">
   & Partial<Pick<ProblemRecord, "variations">>
   & { teacherReview?: Pick<ProblemRecord["teacherReview"], "tagEvidence"> };
@@ -215,6 +231,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
   let snapbackFacts = 0;
   let jumpFacts = 0;
   let smallKnightFacts = 0;
+  let threeSpaceJumpFacts = 0;
   const eyeMakingFacts: { moveIndex: number; move: Move; createdPoints: Point[] }[] = [];
   const vulnerableSolverGroups: { moveIndex: number; stones: Point[]; forcingKinds: string[] }[] = [];
   const sacrificeEvents: {
@@ -244,6 +261,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
         group.liberties.length === 1 && samePoint(group.liberties[0]!, move));
       const jumpBefore = isTwoSpaceJump(board, move);
       const smallKnightBefore = isSmallKnightMove(board, move);
+      const threeSpaceJumpBefore = isThreeSpaceJump(board, move);
       const eyesBefore = toPlay === solverColor ? singlePointEyeMap(board, solverColor) : undefined;
       const beforeMove = board;
       const result = board.play(move);
@@ -278,8 +296,9 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       if (reducedEnemyGroups.length > 0) pressureFacts++;
       if (reducedEnemyGroups.length >= 2) squeezeFacts++;
       if (adjacentEnemyBefore.length > 0) contactFacts++;
-      if (jumpBefore) jumpFacts++;
+      if (move.color === solverColor && jumpBefore) jumpFacts++;
       if (move.color === solverColor && smallKnightBefore) smallKnightFacts++;
+      if (move.color === solverColor && threeSpaceJumpBefore) threeSpaceJumpFacts++;
       if (isSimpleKo(board, move, result.board, result.captured)) koFacts++;
       if (move.color === solverColor && previousOpponentCapture
           && previousOpponentCapture.moveIndex === moveIndex - 1
@@ -411,6 +430,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       case "snapback": passed = snapbackFacts > 0; evidence = `${snapbackFacts} sequences immediately recapture the opponent's capturing stone after it captures a solver group`; break;
       case "jump": passed = jumpFacts > 0; evidence = `${jumpFacts} answer moves make a two-space jump from an existing friendly stone`; break;
       case "smallKnight": passed = smallKnightFacts > 0; evidence = `${smallKnightFacts} answer moves use a 2-by-1 knight-move offset from an existing friendly stone`; break;
+      case "threeSpaceJump": passed = threeSpaceJumpFacts > 0; evidence = `${threeSpaceJumpFacts} solver moves make a straight three-space jump with two empty intermediate points from an existing friendly stone`; break;
       case "captureOrPressure": passed = captures > 0 || pressureFacts > 0; evidence = `${captures} stones captured; ${pressureFacts} moves reduced adjacent enemy liberties`; break;
       case "eyeMaking": {
         passed = eyeMakingFacts.length > 0;

@@ -113,8 +113,9 @@ describe("PLM V4 Purpose browser inference", () => {
     });
     expect(result.understanding["conceptRoles"]).toHaveLength(10);
     expect(result.understanding["verifiedVariationFacts"]).toHaveLength(2);
-    expect(result.understanding["variationAnalyses"]).toHaveLength(2);
-    expect(result.understanding["variationAnalyses"][0]).toMatchObject({
+    const variationAnalyses = result.understanding["variationAnalyses"] as Array<Record<string, unknown>>;
+    expect(variationAnalyses).toHaveLength(2);
+    expect(variationAnalyses[0]).toMatchObject({
       assessment: "unresolved",
       modelHypothesis: { primaryConcept: "做眼", variationOutcome: "works" },
     });

@@ -56,8 +56,8 @@
     "selectionMetric": "V4 default threshold; dev calibration retained as experiment"
   },
   "modelFile": "purpose-v4.onnx",
-  "modelSha256": "de3981f0cd49c4b6c1756dd98845f2d3d30f6e5c4935e8bf19e25e3edff952e0",
-  "checkpointSha256": "20043c3be9e01559792d0d5f4f2a3160d31c80cd7fe0264681bf8fe34247b8f1",
+  "modelSha256": "5fdb19e9f24993f9c0c0a9ddf3084bb24b31cf4d67c64bcfb2ad6808b68b9063",
+  "checkpointSha256": "cbe65ddfd529801011a4925cc0dfa29fdbc8c39bad69fe0e367d16cad888df46",
   "datasetSha256": "749d60f191cb1b6767acaac3565bdd9d281e522c2484b759112ba21d02e2ea6a",
   "runtime": "onnxruntime-web",
   "experimental": true

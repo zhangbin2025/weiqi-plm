@@ -66,6 +66,12 @@ export function validateProblem(problem: ProblemRecord): string[] {
       assessmentTags.add(assessment.tag);
       if (!["good", "bad", "unassessed"].includes(assessment.status)) errors.push(`invalid model assessment status for tag: ${assessment.tag}`);
       if (assessment.status !== "unassessed" && !assessment.evidence?.trim()) errors.push(`model assessment requires evidence for ${assessment.tag}`);
+      if (assessment.status === "good" && !assessment.modelEvidence?.trim()) {
+        errors.push(`good assessment requires model-generated reasoning evidence for ${assessment.tag}`);
+      }
+      if (assessment.status === "good" && !assessment.outputRef?.trim()) {
+        errors.push(`good assessment requires a traceable model output reference for ${assessment.tag}`);
+      }
     }
     const key = `${record.modelVersion}@${record.assessedAt}`;
     if (modelAssessmentKeys.has(key)) errors.push(`duplicate model assessment record: ${key}`);

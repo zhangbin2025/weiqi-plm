@@ -1,5 +1,7 @@
 /** V4 inference adapted from weiqi-evolution for Node/CI comparison runs. */
 import * as ort from 'onnxruntime-web';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 const BOARD_LIMIT = 19;
 const ROLE_NAMES = ['primary', 'supporting', 'incidental'];
 
@@ -15,6 +17,14 @@ async function sha256(bytes) {
 }
 
 async function fetchBytes(url) {
+  if (url.startsWith('file://')) {
+    const path = fileURLToPath(url);
+    if (path.endsWith('.onnx')) {
+      const encoded = (await readFile(path + '.base64', 'utf8')).replace(/\\s+/g, '');
+      return new Uint8Array(Buffer.from(encoded, 'base64'));
+    }
+    return new Uint8Array(await readFile(path));
+  }
   const headers = { Accept: 'application/vnd.github.raw' };
   if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
   const response = await fetch(url, { headers });

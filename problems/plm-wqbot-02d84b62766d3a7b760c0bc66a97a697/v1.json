@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K"
+    "source_rank_12K",
+    "双打",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#92900。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[fa]AW[ha]AB[ia]AW[eb]AB[fb]AB[ib]AW[kb]AW[dc]AW[hc]AB[ic]AW[kc]AW[ed]AW[fd]AB[gd]AB[hd]AB[id]AW[kd]AW[fe]AW[ge]AW[he]AW[ie]AW[je](;C[正解图];B[hb])(;C[变化图];B[hb];W[gc];B[fc])(;C[失败图];B[fc];W[hb])(;C[失败图];B[gc];W[hb])(;C[失败图];B[gb];W[hb]))",
@@ -60,7 +62,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -101,15 +103,32 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:双打",
+        "status": "failed",
+        "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:56:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：双打",
+      "次要棋理/效果：打吃",
+      "B[hb] simultaneously puts two separate white groups into atari while maintaining a safe connected black group. This is a clear double-atari tactic.",
+      "Reviewed the correct one-move branch, the supplied alternative continuation after B[hb]-W[gc]-B[fc], and all three failed first moves independently."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "双打",
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

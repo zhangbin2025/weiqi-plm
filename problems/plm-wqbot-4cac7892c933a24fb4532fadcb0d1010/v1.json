@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K+"
+    "source_rank_12K+",
+    "打吃",
+    "弃子"
   ],
   "designGoal": "来源题型：死活；原题：#81939。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[di]AW[dj]AB[ej]AB[fj]AB[gj]AB[hj]AB[ck]AB[dk]AW[ek]AW[fk]AW[gk]AB[hk]AW[ik]AB[cl]AW[dl]AW[el]AW[hl]AB[il]AW[jl]AB[dm](;C[正解图];B[gl];W[im];B[em])(;C[正解图];B[gl];W[im];B[fl])(;C[正解图];B[gl];W[im];B[fm])(;C[失败图];B[gl];W[im];B[gm];W[fm]))",
@@ -59,7 +61,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -95,15 +97,32 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:弃子",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:56:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：弃子",
+      "B[gl] puts a white group under atari pressure. W[im] captures one black stone; B[em] then creates a second atari threat. This is a forcing sacrifice followed by continued liberty pressure.",
+      "Reviewed all three correct continuations after B[gl]-W[im] and the failed branch B[gl]-W[im]-B[gm]-W[fm] separately."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "弃子"
+    ]
   },
   "humanReview": {
     "events": [

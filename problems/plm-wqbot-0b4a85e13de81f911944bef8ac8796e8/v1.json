@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_对杀",
-    "source_rank_12K+"
+    "source_rank_12K+",
+    "打吃",
+    "紧气"
   ],
   "designGoal": "来源题型：对杀；原题：#87889。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ga]AW[fb]AB[gb]AB[hb]AW[ib]AW[fc]AB[gc]AW[ic]AW[fd]AB[gd]AW[hd]AW[id]AW[fe]AB[ge]AB[he]AB[ie]AB[ef]AB[ff]AW[gf]AW[hf]AW[if]AW[gg]AB[eh]AB[fh]AB[hh](;C[正解图];B[ha]))",
@@ -27,7 +29,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -48,15 +50,32 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "failed",
+        "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:56:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：对杀、紧气",
+      "B[ha] puts the adjacent white group into atari in the capturing-race position. The move is a forcing liberty play; no immediate capture is claimed.",
+      "Only one correct move is supplied. The annotation is limited to the atari fact visible after B[ha]."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

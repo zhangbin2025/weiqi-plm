@@ -70,8 +70,11 @@
   },
   "teacherReview": {
     "status": "pending",
+    "reviewedAt": "2027-01-02T00:56:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：待进一步判定",
+      "B[ib] is a legal invasion/placement in open space with no immediate adjacency to either color, no capture, and no atari. The intended life-and-death purpose (eye destruction, connection preparation, or another strategic invasion) is not established by the one-move line alone.",
+      "Reviewed the correct one-move line and the long failed branch independently. The failed line does not establish a sufficiently clear concept label."
     ],
     "verifiedTags": []
   },

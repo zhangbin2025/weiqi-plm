@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_12K"
+    "source_rank_12K",
+    "打吃",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#52134。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[db]AB[fb]AW[dc]AB[fc]AB[gc]AW[hc]AW[dd]AB[ed]AB[fd]AW[gd]AB[hd]AW[de]AB[ee]AW[fe]AW[ge]AW[df]AB[ef]AB[ff]AW[gf]AB[hf]AW[dg]AW[fg]AW[hg]AW[eh]AW[fh]AW[gh](;C[正解图];B[he];W[gg];B[hb])(;C[正解图];B[he];W[gg];B[ic];W[hb];B[ib])(;C[失败图];B[hb];W[he];B[ic]))",
@@ -51,7 +53,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -82,15 +84,32 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "failed",
+        "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:56:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：紧气",
+      "B[he] puts an adjacent white group in atari; after W[gg], B[hb] creates another forcing atari threat. The key is repeated liberty pressure in the local life-and-death fight.",
+      "Reviewed both correct branches, including the longer alternative continuation, and the failed B[hb]-W[he]-B[ic] branch independently."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

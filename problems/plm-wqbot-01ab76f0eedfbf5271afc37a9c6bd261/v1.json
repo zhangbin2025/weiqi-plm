@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K+"
+    "source_rank_12K+",
+    "切断",
+    "连接"
   ],
   "designGoal": "来源题型：死活；原题：#89112。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ea]AB[ga]AW[ha]AB[eb]AW[fb]AW[hb]AB[ib]AB[ec]AW[fc]AB[gc]AB[ic]AB[ed]AW[fd]AW[gd]AW[hd]AW[id]AB[ee]AB[fe]AB[ge]AB[he]AB[ie](;C[正解图];B[gb])(;C[正解图];B[gb];W[hc];B[fa])(;C[正解图];B[gb];W[fa];B[hc])(;C[失败图];B[fa];W[gb]))",
@@ -53,7 +55,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -89,15 +91,32 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:切断",
+        "status": "failed",
+        "evidence": "0 moves were played adjacent to at least two distinct enemy groups without capturing"
+      },
+      {
+        "id": "tag:连接",
+        "status": "failed",
+        "evidence": "0 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:56:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：切断",
+      "次要棋理/效果：连接",
+      "B[gb] is played between two white groups while also linking two nearby black groups. It cuts the white groups' connection and strengthens Black's own connection; the move is a cut/connection shape technique rather than a capture.",
+      "Reviewed all three correct continuations and the supplied failed B[fa]-W[gb] branch independently. The alternatives after B[gb] are retained as correct source variations."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "切断",
+      "连接"
+    ]
   },
   "humanReview": {
     "events": [

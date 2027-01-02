@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_官子",
-    "source_rank_12K"
+    "source_rank_12K",
+    "先手官子",
+    "打吃"
   ],
   "designGoal": "来源题型：官子；原题：#5090。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]PL[B]AB[aa]AB[ba]AW[ca]AB[ab]AB[bb]AW[cb]AB[ac]AB[bc]AW[cc]AB[ad]AB[bd]AW[cd]AB[ae]AB[be]AW[ce]AB[af]AB[bf]AW[cf]AB[ag]AB[bg]AW[cg]AB[ah]AB[bh]AW[ch]AB[ai]AB[bi]AW[ci]AB[aj]AB[bj]AW[cj]AB[ak]AB[bk]AW[ck]AB[al]AB[bl]AW[cl]AB[am]AB[bm]AW[cm]AB[an]AB[bn]AW[cn]AB[ao]AB[bo]AW[co]AW[bp]AW[dp]AB[aq]AB[bq]AB[cq]AW[dq]AB[br]AB[cr]AW[dr]AB[as]AB[cs]AW[ds](;C[正解图];B[ap];W[cp])(;C[变化图];B[cp];W[ap];B[bo];W[bn];B[an];W[am];B[ao]))",
@@ -42,7 +44,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -68,15 +70,32 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "2 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:先手官子",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:56:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：先手官子",
+      "次要棋理/效果：打吃",
+      "B[ap] is a forcing endgame move on the left edge that puts the adjacent white group into atari while connecting/strengthening nearby black stones. W[cp] answers the threat. The concrete feature is a sente endgame atari, not an unsupported territory estimate.",
+      "Reviewed the correct two-move line and the long supplied alternative branch separately. The alternative sequence is a counterplay line and is not merged into the correct endgame result."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "先手官子",
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

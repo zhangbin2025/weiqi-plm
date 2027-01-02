@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-16",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T10:10:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "8944987372ee018ab68ed15fe44c1e80395896b4",
+  "reviewedCount": 9,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-01f75df3aabb0fa74abeede3294e05bb",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [],
+      "tags": [
+        "靠"
+      ],
+      "verifiedTags": [
+        "靠"
+      ],
+      "candidateTags": [],
+      "evidence": [
+        "正解 B[hd] 与根局面白棋 W[gd] 正交相邻，同时与黑棋 B[he] 相邻。靠是可直接观察的局部接触事实；夹、断、连接等更大目的不在单手变化中推断。"
+      ],
+      "variationReview": "Promote only the directly observable contact shape. The wider clamp/cut/connection purpose remains outside this label.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hd"
+          ],
+          "evidence": "B[hd] is orthogonally adjacent to W[gd] and B[he]; direct contact is present."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0313c15f476bcc97c4e7440f71555393",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [],
+      "tags": [
+        "靠"
+      ],
+      "verifiedTags": [
+        "靠"
+      ],
+      "candidateTags": [],
+      "evidence": [
+        "正解首手 W[jc] 与根局面黑棋 B[ic] 正交相邻，靠的局部事实成立。后续死活结果不影响该局部棋形标签。"
+      ],
+      "variationReview": "Approve the local contact tag only; do not infer unconditional life/death from the short line.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "jc"
+          ],
+          "evidence": "W[jc] is orthogonally adjacent to the pre-existing black stone B[ic]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0326b1c8ba395dfe21d610f9eac529ee",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [],
+      "tags": [
+        "连接"
+      ],
+      "verifiedTags": [
+        "连接"
+      ],
+      "candidateTags": [],
+      "evidence": [
+        "正解首手 B[fc] 同时连接根局面中原本分离的黑棋 B[ec] 与 B[fd]，占据两块棋之间的正交桥接点。"
+      ],
+      "variationReview": "Approve the directly verifiable connection fact; keep the larger tactical objective separate.",
+      "tagEvidence": [
+        {
+          "tag": "连接",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "fc"
+          ],
+          "evidence": "B[fc] joins the previously separate black groups containing B[ec] and B[fd]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-04b0163cb5bff3b16f8aaf36ee07e0f7",
+      "verdict": "approved",
+      "primaryConcept": "二间跳",
+      "secondaryConcepts": [],
+      "tags": [
+        "二间跳"
+      ],
+      "verifiedTags": [
+        "二间跳"
+      ],
+      "candidateTags": [],
+      "evidence": [
+        "正解首手 B[ff] 与既有 B[fd] 在同一直线上相隔两格，中间点 B[fe] 为空，二间跳棋形成立。此前误加的打吃标签已撤回。"
+      ],
+      "variationReview": "Approve the geometric two-space jump as a local shape label; no atari label is inferred.",
+      "tagEvidence": [
+        {
+          "tag": "二间跳",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ff"
+          ],
+          "evidence": "B[ff] is two grid points from B[fd] on the same line, with B[fe] empty."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-05d876be715b4c039ab97fce61c7e694",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [],
+      "tags": [
+        "打吃"
+      ],
+      "verifiedTags": [
+        "打吃"
+      ],
+      "candidateTags": [],
+      "evidence": [
+        "正解首手 B[fd] 落下后，相邻白棋块的气从两口减少到一口，打吃成立。"
+      ],
+      "variationReview": "Approve the immediate atari fact; do not require the short line to establish the eventual capture or life/death result.",
+      "tagEvidence": [
+        {
+          "tag": "打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "fd"
+          ],
+          "evidence": "After B[fd], the adjacent white group has one remaining liberty; it is in atari."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1156fb9c6230a930d8436869f3ca1c9d",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [],
+      "tags": [
+        "靠"
+      ],
+      "verifiedTags": [
+        "靠"
+      ],
+      "candidateTags": [],
+      "evidence": [
+        "正解 W[ba] 与根局面黑棋 B[bb] 正交相邻，靠的局部接触关系成立。"
+      ],
+      "variationReview": "Approve only the direct contact fact; the broader edge/endgame purpose remains unassessed.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ba"
+          ],
+          "evidence": "W[ba] is orthogonally adjacent to the pre-existing black stone B[bb]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-011f52264874dafc7cb0f5dbb9f8cb21",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [],
+      "tags": [
+        "延伸"
+      ],
+      "verifiedTags": [
+        "延伸"
+      ],
+      "candidateTags": [],
+      "evidence": [
+        "正解首手 B[me] 与既有黑棋 B[le] 正交相邻，延长同一棋链；没有连接两个原本分离棋块的证据，因此撤回连接标签并改为延伸。"
+      ],
+      "variationReview": "Correct the concept from connection to extension: B[me] extends the existing chain at B[le] and does not bridge two separate groups.",
+      "tagEvidence": [
+        {
+          "tag": "延伸",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "me"
+          ],
+          "evidence": "B[me] is orthogonally adjacent to B[le], extending the same existing chain; it does not join two separate groups."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-199f637fd0529c57efd9b6f84031521f",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [],
+      "tags": [
+        "延伸"
+      ],
+      "verifiedTags": [
+        "延伸"
+      ],
+      "candidateTags": [],
+      "evidence": [
+        "正解 B[kb] 与根局面黑棋 B[ka] 正交相邻，是沿边延伸既有棋链；没有连接两个分离棋块的证据。"
+      ],
+      "variationReview": "Correct the candidate from connection to extension based on the directly visible adjacency and resulting chain extension.",
+      "tagEvidence": [
+        {
+          "tag": "延伸",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "kb"
+          ],
+          "evidence": "B[kb] is orthogonally adjacent to B[ka], extending the existing edge chain."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1281044a1cb754f17e929bf5dd4c720a",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [],
+      "tags": [
+        "打吃"
+      ],
+      "verifiedTags": [
+        "打吃"
+      ],
+      "candidateTags": [
+        "提子"
+      ],
+      "evidence": [
+        "正解 variation-0001 中，白棋 W[ia] 提掉四颗黑棋后，黑棋 B[hc] 将相邻白棋群压至一气，打吃事实成立。此前审核把被提棋子的颜色说反，提子不能作为黑方本题的已确认目标标签；保留为候选供后续重新判断弃子/交换目的。"
+      ],
+      "variationReview": "Approve the later atari at B[hc]. The intervening white move W[ia] captures four black stones, so the capture itself must not be mislabeled as a black solver capture.",
+      "tagEvidence": [
+        {
+          "tag": "打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            4
+          ],
+          "points": [
+            "hc"
+          ],
+          "evidence": "After W[ia] captures four black stones, B[hc] leaves the adjacent white group with one liberty."
+        }
+      ]
+    }
+  ]
+}

@@ -309,6 +309,7 @@ const manifest = {
     featureCount: plmV4PurposeReport.featureCount ?? null,
     bestEpoch: plmV4PurposeReport.bestEpoch ?? null,
     bestDevelopmentScore: plmV4PurposeReport.bestDevelopmentScore ?? null,
+    decisionThresholds: plmV4PurposeReport.decisionThresholds ?? plmV4PurposeManifest.decisionThresholds ?? null,
     splits: plmV4PurposeReport.splits ?? {},
     training: plmV4PurposeReport.training ?? {},
     development: plmV4PurposeReport.development ?? {},

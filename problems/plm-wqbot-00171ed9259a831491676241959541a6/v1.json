@@ -8,8 +8,6 @@
     "imported_from_weiqi_bot",
     "source_type_棋理",
     "source_rank_13K",
-    "弃子换取连接",
-    "连接",
     "弃子",
     "靠",
     "打吃"
@@ -71,16 +69,6 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
-      },
-      {
-        "id": "tag:弃子换取连接",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
-      },
-      {
-        "id": "tag:连接",
-        "status": "passed",
-        "evidence": "2 answer moves joined at least two previously separate friendly groups"
       },
       {
         "id": "tag:弃子",

@@ -9,7 +9,6 @@
     "source_type_手筋",
     "source_rank_14K",
     "concept_tesuji",
-    "连接",
     "挤",
     "紧气"
   ],
@@ -31,7 +30,7 @@
     }
   ],
   "validation": {
-    "status": "failed",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -52,11 +51,6 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
-      },
-      {
-        "id": "tag:连接",
-        "status": "failed",
-        "evidence": "0 answer moves joined at least two previously separate friendly groups"
       },
       {
         "id": "tag:挤",

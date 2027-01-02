@@ -255,6 +255,7 @@ for (const prediction of modelInference) {
             variationId: prediction.variationId,
             primaryConcept: prediction.predictedPrimaryConcept ?? null,
             conceptRoles: prediction.predictedConceptRoles ?? [],
+            conceptPresence: prediction.predictedConceptPresence ?? [],
           })),
         } : null;
       })(),

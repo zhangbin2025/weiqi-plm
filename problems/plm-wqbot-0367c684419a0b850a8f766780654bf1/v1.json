@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_14K+"
+    "source_rank_14K+",
+    "连接"
   ],
   "designGoal": "来源题型：手筋；原题：#64992。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[eb]AW[dc]AB[ec]AW[fc]AW[gc]AB[hc]AB[fd]AB[gd](;C[正解图];B[ed]))",
@@ -48,15 +49,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:35:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "B[ed] bridges the existing black groups at ec and fd/gd, joining them into one connected group.",
+      "Reviewed the only supplied correct move. B[ed] is orthogonally adjacent to the existing black groups at ec and fd/gd, joining them; no adjacent white group is put in atari."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连接",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ed"
+        ],
+        "evidence": "B[ed] is orthogonally adjacent to both the black group at ec and the group at fd/gd, joining them."
+      }
+    ]
   },
   "humanReview": {
     "events": []

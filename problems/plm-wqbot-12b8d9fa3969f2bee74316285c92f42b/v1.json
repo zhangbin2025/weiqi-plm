@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_9K"
+    "source_rank_9K",
+    "延伸",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#10881。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ec]AB[fc]AW[gc]AW[bd]AW[dd]AW[hd]AB[ee]AW[ge](;C[正解图];B[fe])(;C[失败图];B[fd]))",
@@ -34,15 +37,103 @@
     }
   ],
   "validation": {
-    "status": "pending",
-    "checks": []
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF root position; variations kept separate"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:variation-0001:legal",
+        "status": "passed",
+        "evidence": "1 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "variation:variation-0002:legal",
+        "status": "passed",
+        "evidence": "1 moves replayed independently from the root position (incorrect)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
+      }
+    ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:46:00.000Z",
     "findings": [
-      "来源题目已导入，必须重新进行独立教师审核。"
+      "主旨棋理：延伸",
+      "次要棋理/效果：靠、紧气",
+      "B[fe] extends the existing black group at ee, directly contacts W[ge], and reduces that white stone's liberties.",
+      "Reviewed the correct move B[fe] and failed alternative B[fd]. The correct point extends the black group at ee and contacts the white stone at ge; the failed alternative does not achieve the same local result."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "延伸",
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "延伸",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fe"
+        ],
+        "evidence": "B[fe] is orthogonally adjacent to the existing black group at ee."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fe"
+        ],
+        "evidence": "B[fe] is orthogonally adjacent to W[ge]."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fe"
+        ],
+        "evidence": "B[fe] removes a liberty from W[ge]."
+      }
+    ]
   },
   "humanReview": {
     "events": []
@@ -57,5 +148,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T03:56:30.568Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

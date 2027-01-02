@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_14K"
+    "source_rank_14K",
+    "双打",
+    "打吃",
+    "提子"
   ],
   "designGoal": "来源题型：死活；原题：#35919。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[da]AW[ea]AW[ga]AB[db]AW[eb]AW[hb]AW[ib]AB[ec]AW[fc]AW[gc]AB[hc]AB[dd]AB[fd]AB[gd]AB[hd](;C[正解图];B[fb];W[gb];B[fa])(;C[变化图];B[fa];W[fb])(;C[变化图];B[gb];W[fb]))",
@@ -78,15 +81,83 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:双打",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 1 answer moves put at least two distinct enemy groups in atari simultaneously"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 3 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [2]: 2 stones captured by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:35:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：双打",
+      "次要棋理/效果：打吃、提子",
+      "B[fb] simultaneously leaves the separate white groups at ea/eb and fc/gc in atari. After W[gb], B[fa] captures the two white stones at ea/eb.",
+      "Reviewed the correct line B[fb]-W[gb]-B[fa] and both alternatives B[fa]-W[fb] and B[gb]-W[fb]. The first move is a double-atari against two separate white groups; the correct continuation captures two stones, while the alternatives do not reproduce the same sequence."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "双打",
+      "打吃",
+      "提子"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "双打",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fb"
+        ],
+        "evidence": "B[fb] leaves both separate white groups at ea/eb and fc/gc with one liberty each.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fb"
+        ],
+        "evidence": "Both adjacent white groups are put in atari by B[fb].",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "fa"
+        ],
+        "evidence": "B[fa] captures the two white stones at ea/eb after W[gb]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

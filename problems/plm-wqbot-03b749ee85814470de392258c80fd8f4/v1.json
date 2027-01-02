@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "连环打吃",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#61731。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[ia]AW[ja]AB[ka]AB[ib]AW[jb]AB[kb]AB[lb]AB[ic]AW[jc]AW[kc]AB[lc]AB[mc]AB[id]AW[jd]AW[kd]AW[ld]AB[md]AB[je]AW[ke]AW[le]AW[me]AB[kf]AW[mg]AW[li]AW[mi](;C[正解图];B[mf];W[lf];B[lg])(;C[失败图];B[lf];W[mf]))",
@@ -65,15 +67,67 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连环打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,1]: 2 solver moves created new atari pressure at indices [0,2]; repeated forcing sequence=true"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,1]: 3 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:35:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连环打吃",
+      "次要棋理/效果：打吃",
+      "In B[mf]-W[lf]-B[lg], B[mf] puts the large white group around ja/jb/jc/jd/kc/kd/ke/ld/le/me in atari; after W[lf] captures the offered black stone, B[lg] re-establishes the atari with sole liberty mf.",
+      "Reviewed the correct line and failed B[lf]-W[mf]. The correct sequence is a repeated forcing atari: B[mf] leaves the large white group with one liberty at lf; W[lf] captures the isolated black stone; B[lg] then leaves the same white group with one liberty at mf. No final capture is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连环打吃",
+      "打吃"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连环打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "mf"
+        ],
+        "evidence": "B[mf] and then B[lg] successively leave the same large white group with one liberty, first at lf and then at mf.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "lg"
+        ],
+        "evidence": "Both black moves create atari threats against the same connected white group.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

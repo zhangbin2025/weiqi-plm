@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "连环打吃",
+    "打吃",
+    "提子"
   ],
   "designGoal": "来源题型：死活；原题：#98616。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[db]AB[fb]AW[gb]AB[ec]AW[fc]AW[hc]AB[dd]AW[ed]AB[de]AW[ee]AW[ge]AB[df]AB[eg]AW[fg](;C[正解图];B[fd];W[gc];B[fe];W[ef];B[ff])(;C[正解图];B[fd];W[fe];B[gc])(;C[正解图];B[fd];W[gd];B[gc])(;C[正解图];B[fd];W[gc];B[fe];W[ff];B[ef])(;C[失败图];B[gc];W[gd]))",
@@ -113,15 +116,87 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连环打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,1,3]: 2 solver moves created new atari pressure at indices [0,2]; repeated forcing sequence=true"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,1,3]: 2 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [4]: 3 stones captured by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:35:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连环打吃",
+      "次要棋理/效果：打吃、提子",
+      "In B[fd]-W[gc]-B[fe]-W[ef]-B[ff], B[fd] first puts W[fc] in atari, B[fe] then puts the white group at ed/ee in atari, and B[ff] captures three white stones.",
+      "Reviewed all four correct continuations and the failed B[gc]-W[gd] branch. The main line contains successive atari threats against different white groups, followed by the three-stone capture at ff. The other correct lines preserve the same first atari and force White's response."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连环打吃",
+      "打吃",
+      "提子"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连环打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "fd"
+        ],
+        "evidence": "B[fd] and then B[fe] create successive atari threats, separated by W[gc].",
+        "opponentResponseMoveIndices": [
+          1,
+          3
+        ]
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "fe"
+        ],
+        "evidence": "Both black moves leave adjacent white groups with one liberty.",
+        "opponentResponseMoveIndices": [
+          1,
+          3
+        ]
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          4
+        ],
+        "points": [
+          "ff"
+        ],
+        "evidence": "B[ff] captures the three white stones at ed/ee/ef after W[ef]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

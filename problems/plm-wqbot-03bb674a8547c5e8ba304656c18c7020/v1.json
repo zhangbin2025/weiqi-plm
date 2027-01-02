@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "连环打吃",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#59934。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[da]AW[cb]AW[eb]AB[fb]AW[dc]AB[ec]AW[fc]AB[ed](;C[正解图];B[gc];W[fd];B[fe];W[gd];B[hd]))",
@@ -56,15 +58,71 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连环打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,4,1,3]: 3 solver moves created new atari pressure at indices [0,2,4]; repeated forcing sequence=true"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,4,1,3]: 3 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:35:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连环打吃",
+      "次要棋理/效果：打吃",
+      "In B[gc]-W[fd]-B[fe]-W[gd]-B[hd], Black repeatedly puts the connected white group around fc/fd/gd into atari, shifting the sole liberty from fd to gd and then ge.",
+      "Reviewed the full supplied correct five-move line. B[gc] first leaves W[fc] in atari; after W[fd], B[fe] renews the atari on the connected group at fc/fd; after W[gd], B[hd] creates the next atari at ge. No capture is shown."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连环打吃",
+      "打吃"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连环打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2,
+          4
+        ],
+        "points": [
+          "gc"
+        ],
+        "evidence": "B[gc], B[fe], and B[hd] create successive atari threats on the connected white group, separated by W[fd] and W[gd].",
+        "opponentResponseMoveIndices": [
+          1,
+          3
+        ]
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2,
+          4
+        ],
+        "points": [
+          "fe"
+        ],
+        "evidence": "Each black forcing move leaves the connected white group with one liberty.",
+        "opponentResponseMoveIndices": [
+          1,
+          3
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

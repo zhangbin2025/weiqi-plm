@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_10K+"
+    "source_rank_10K+",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#53072。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[bb]AW[cb]AW[gb]AB[cc]AW[dc]AW[ec]AW[fc]AB[gc]AB[cd]AB[dd]AW[ed]AB[fd]AB[ee]AB[ge](;C[正解图];B[hb])(;C[变化图];B[hb];W[hc];B[gd];W[fb])(;C[变化图];B[hb];W[hc];B[gd];W[ha];B[fb];W[ib];B[db]))",
@@ -81,15 +83,59 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:46:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[hb] directly contacts the white stone at gb and reduces its liberties from three to two.",
+      "Reviewed the correct move B[hb] and both supplied alternative continuations. The direct contact and liberty reduction are concrete; the adjacent white stone retains two liberties, so no atari or capture is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hb"
+        ],
+        "evidence": "B[hb] is orthogonally adjacent to W[gb]."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "hb"
+        ],
+        "evidence": "B[hb] removes one liberty from W[gb], leaving two liberties."
+      }
+    ]
   },
   "humanReview": {
     "events": []

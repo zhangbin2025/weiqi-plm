@@ -40,7 +40,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
+    "status": "pending",
     "checks": [
       {
         "id": "sgf_parse",
@@ -66,6 +66,16 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:二间跳",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet"
+      },
+      {
+        "id": "tag:棋形补强",
+        "status": "pending",
+        "evidence": "no dedicated rule verifier yet"
       }
     ]
   },

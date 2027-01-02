@@ -1,16 +1,16 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T03:23:50.324Z",
-  "sourceCommit": "4a988a589baad62d3fdac938bd6865430773f106",
-  "sourceProblemCount": 308,
-  "readableProblemCount": 308,
+  "generatedAt": "2027-01-02T03:24:13.974Z",
+  "sourceCommit": "9b51c41bfb7f4fa50bd71416b9cbdcc15c8a3446",
+  "sourceProblemCount": 309,
+  "readableProblemCount": 309,
   "humanSelection": {
     "retained": 139,
-    "pending": 169
+    "pending": 170
   },
   "teacherReview": {
     "approved": 197,
-    "pending": 97,
+    "pending": 98,
     "uncertain": 10,
     "needs_revision": 4
   },

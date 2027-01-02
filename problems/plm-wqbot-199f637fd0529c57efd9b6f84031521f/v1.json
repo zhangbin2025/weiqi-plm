@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-199f637fd0529c57efd9b6f84031521f",
+  "revision": 1,
+  "createdAt": "2027-01-02T00:16:38.201Z",
+  "difficultyKyu": 12,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_官子",
+    "source_rank_12K+"
+  ],
+  "designGoal": "来源题型：官子；原题：#54303。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[ka]AW[la]AB[hb]AB[ib]AW[lb]AB[ec]AB[gc]AW[ic]AB[jc]AB[kc]AW[lc]AW[id]AW[jd]AW[kd](;C[正解图];B[kb]))",
+  "answer": {
+    "moves": [
+      "kb"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "kb"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/199f637fd0529c57efd9b6f84031521f",
+    "sourceProblemId": "wqbot-199f637fd0529c57efd9b6f84031521f",
+    "title": "#54303",
+    "puzzleType": "官子",
+    "difficulty": "12K+",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T00:16:38.201Z",
+    "answerRole": "correct"
+  }
+}

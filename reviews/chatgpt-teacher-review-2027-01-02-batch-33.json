@@ -33,7 +33,7 @@
           "points": [
             "ef"
           ],
-          "evidence": "B[ef]后，包含W[ee]、W[ed]的白棋群只剩一口气。"
+          "evidence": "In the first correct variation, B[ef] leaves the white group with one liberty; in the second correct variation, B[dd] likewise leaves the white group with one liberty."
         },
         {
           "tag": "紧气",
@@ -45,31 +45,7 @@
           "points": [
             "ef"
           ],
-          "evidence": "B[ef]占据白棋群气点，将其气数压至一口。"
-        },
-        {
-          "tag": "打吃",
-          "role": "primary",
-          "variationId": "variation-0002",
-          "moveIndices": [
-            4
-          ],
-          "points": [
-            "dd"
-          ],
-          "evidence": "第二条正解变化中，B[dd]落下后白棋群只剩一口气。"
-        },
-        {
-          "tag": "紧气",
-          "role": "supporting",
-          "variationId": "variation-0002",
-          "moveIndices": [
-            4
-          ],
-          "points": [
-            "dd"
-          ],
-          "evidence": "B[dd]占据白棋群气点，将其气数压至一口。"
+          "evidence": "B[ef] occupies a liberty point and reduces the connected white group to one liberty; the second correct variation's B[dd] produces the same liberty reduction."
         }
       ]
     },

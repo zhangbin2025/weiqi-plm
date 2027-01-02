@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-02d84b62766d3a7b760c0bc66a97a697",
+  "revision": 1,
+  "createdAt": "2027-01-02T00:12:10.946Z",
+  "difficultyKyu": 12,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_死活",
+    "source_rank_12K"
+  ],
+  "designGoal": "来源题型：死活；原题：#92900。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[fa]AW[ha]AB[ia]AW[eb]AB[fb]AB[ib]AW[kb]AW[dc]AW[hc]AB[ic]AW[kc]AW[ed]AW[fd]AB[gd]AB[hd]AB[id]AW[kd]AW[fe]AW[ge]AW[he]AW[ie]AW[je](;C[正解图];B[hb])(;C[变化图];B[hb];W[gc];B[fc])(;C[失败图];B[fc];W[hb])(;C[失败图];B[gc];W[hb])(;C[失败图];B[gb];W[hb]))",
+  "answer": {
+    "moves": [
+      "hb"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "hb"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "alternative",
+      "moves": [
+        "hb",
+        "gc",
+        "fc"
+      ]
+    },
+    {
+      "id": "variation-0003",
+      "purpose": "incorrect",
+      "moves": [
+        "fc",
+        "hb"
+      ]
+    },
+    {
+      "id": "variation-0004",
+      "purpose": "incorrect",
+      "moves": [
+        "gc",
+        "hb"
+      ]
+    },
+    {
+      "id": "variation-0005",
+      "purpose": "incorrect",
+      "moves": [
+        "gb",
+        "hb"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/02d84b62766d3a7b760c0bc66a97a697",
+    "sourceProblemId": "wqbot-02d84b62766d3a7b760c0bc66a97a697",
+    "title": "#92900",
+    "puzzleType": "死活",
+    "difficulty": "12K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T00:12:10.946Z",
+    "answerRole": "correct"
+  }
+}

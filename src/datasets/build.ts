@@ -98,8 +98,13 @@ export function buildDataset(problems: ProblemRecord[]): DatasetBuildResult {
       problems: group.sort((a, b) => a.problemId.localeCompare(b.problemId)),
     }));
   if (orderedGroups.length < 3) return emptyDataset(problems.length);
-  const trainGroupCount = Math.max(1, Math.floor(orderedGroups.length * 0.6));
-  const devGroupCount = Math.max(1, Math.floor(orderedGroups.length * 0.2));
+  // Once the dataset is large enough, allocate 70% to training and keep
+  // independent 15% dev / 15% challenge holdouts. Small fixtures retain the
+  // conservative 60/20/20 split so all three partitions remain populated.
+  const trainRatio = orderedGroups.length >= 10 ? 0.7 : 0.6;
+  const devRatio = orderedGroups.length >= 10 ? 0.15 : 0.2;
+  const trainGroupCount = Math.max(1, Math.floor(orderedGroups.length * trainRatio));
+  const devGroupCount = Math.max(1, Math.floor(orderedGroups.length * devRatio));
   if (trainGroupCount + devGroupCount >= orderedGroups.length) return emptyDataset(problems.length);
 
   const assignment: Record<string, DatasetSplit> = {};

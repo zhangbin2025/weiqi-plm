@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_棋理",
     "source_rank_14K",
-    "concept_go_principles"
+    "concept_go_principles",
+    "打吃",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#55489。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[fc]AW[gc]AW[hc]AW[ic]AB[jc]AB[kc]AB[gd]AB[hd]AB[id]AW[jd]AB[kd]AB[he]AW[ie]AW[je]AW[ke]AB[le]AB[hf]AW[if]AW[kf]AB[lf]AB[hg]AB[ig]AW[jg]AW[ih]AW[jh]AB[kh]AW[jj](;C[正解图];B[kg];W[jf]))",
@@ -55,11 +57,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:14:06.615Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：紧气",
+      "The six-stone white group jd-ie-je-ke-if-kf has two liberties, jf and kg, before the move.",
+      "B[kg] occupies one liberty and leaves jf as the sole liberty, putting the group in atari.",
+      "Only the correct two-move line kg-jf is supplied."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

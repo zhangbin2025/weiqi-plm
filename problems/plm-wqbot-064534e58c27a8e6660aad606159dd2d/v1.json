@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_棋理",
     "source_rank_14K",
-    "concept_go_principles"
+    "concept_go_principles",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#57442。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fc]AB[gc]AW[fd]AB[gd]AW[fe]AW[ge]AW[ef]AB[ff]AB[hf]AB[fg](;C[正解图];B[he])(;C[失败图];B[gf];W[he]))",
@@ -66,11 +68,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:15:01.012Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[he] is a contact play against the white group around ge-fe-fd and extends the black group from hf.",
+      "The four-stone white group loses liberty he (six to five); no capture or atari occurs.",
+      "Reviewed correct one-move he and failed alternative gf-he independently."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

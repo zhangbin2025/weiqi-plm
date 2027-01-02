@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_棋理",
     "source_rank_13K",
-    "concept_go_principles"
+    "concept_go_principles",
+    "二间跳",
+    "棋形补强"
   ],
   "designGoal": "来源题型：棋理；原题：#67369。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[gb]AB[fc]AW[gc]AB[ed]AW[fd]AW[gd](;C[正解图];B[eb])(;C[失败图];B[dc];W[fb];B[ec];W[hb]))",
@@ -68,11 +70,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:15:01.012Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：二间跳",
+      "次要棋理/效果：棋形补强",
+      "B[eb] creates a two-line jump from the existing black stone at ed, leaving the intervening point ec as the one-point gap.",
+      "This is a shape/extension move; it does not immediately capture or reduce the liberties of the nearby white group. The competing B[dc] line does not make the same efficient extension.",
+      "Reviewed correct one-move eb and failed branch dc-fb-ec-hb independently; the annotation is limited to the visible shape principle."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "二间跳",
+      "棋形补强"
+    ]
   },
   "humanReview": {
     "events": [

@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_14K+",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#69480。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cb]AB[eb]AB[fb]AB[gb]AW[bc]AW[ec]AW[fc]AW[gc]AB[hc]AW[bd]AB[fd]AW[gd]AB[hd]AW[ce]AB[ee]AW[fe]AW[ge]AB[he]AB[ff]AB[gf](;C[正解图];B[dc];W[ed];B[dd])(;C[失败图];B[ed];W[dc]))",
@@ -70,11 +72,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:14:06.615Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[dc] is a contact play against the six-stone white group ec-fc-gc-gd-fe-ge.",
+      "It reduces that group's liberties from three to two; the supplied W[ed]-B[dd] continuation continues the local pressure without an immediate capture.",
+      "Reviewed the correct dc-ed-dd line and failed alternative ed-dc independently."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

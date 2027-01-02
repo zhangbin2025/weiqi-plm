@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_14K+",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "征子",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#73317。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[dc]AW[ec]AB[fc]AW[hc]AW[cd]AB[ed]AW[fd]AB[ee]AW[fe]AB[ff](;C[正解图];B[gd];W[ge];B[he];W[gf];B[gg]))",
@@ -61,11 +63,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:14:06.615Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：征子",
+      "次要棋理/效果：打吃",
+      "B[gd] takes one liberty from the white group fd-fe; the continuation W[ge]-B[he]-W[gf]-B[gg] repeatedly presses the group's liberties.",
+      "The sequence is a ladder chase; after the supplied final move the white group is still on the board, so no capture is claimed.",
+      "The full five-move line gd-ge-he-gf-gg was replayed; no further continuation is inferred."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "征子",
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_棋理",
     "source_rank_13K",
-    "concept_go_principles"
+    "concept_go_principles",
+    "打吃"
   ],
   "designGoal": "来源题型：棋理；原题：#72766。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[bc]AW[dc]AW[fc]AB[hc]AB[cd]AB[dd]AW[ed]AB[fd]AB[gd](;C[正解图];B[ee]))",
@@ -53,11 +54,17 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:15:01.012Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "The white stone ed has two liberties, ec and ee, before the move.",
+      "B[ee] occupies one liberty and leaves ec as the sole liberty, putting the white stone in atari.",
+      "Only the correct one-move line is supplied."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

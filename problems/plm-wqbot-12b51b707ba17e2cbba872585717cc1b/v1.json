@@ -8,7 +8,10 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_14K+",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "征子",
+    "打吃",
+    "提子"
   ],
   "designGoal": "来源题型：死活；原题：#94928。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[bc]AW[ec]AW[fc]AW[hc]AB[gd]AB[ce]AB[de]AW[ee]AB[he]AB[bf]AB[cf]AW[df]AB[ef]AB[ff]AW[cg]AW[dg]AW[gg]AW[dh]AW[fh](;C[正解图];B[ed];W[fe];B[fd];W[ge];B[gf]))",
@@ -61,11 +64,20 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:14:06.615Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：征子",
+      "次要棋理/效果：打吃、提子",
+      "B[ed] puts the white stone ee in atari; the continuation W[fe]-B[fd]-W[ge]-B[gf] successively removes liberties.",
+      "B[gf] captures the chased white chain ee-fe-ge. This is a ladder-like capture sequence (征子), not a one-move capture.",
+      "The complete supplied sequence ed-fe-fd-ge-gf was replayed as one branch; no alternative branch is present."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "征子",
+      "打吃",
+      "提子"
+    ]
   },
   "humanReview": {
     "events": [

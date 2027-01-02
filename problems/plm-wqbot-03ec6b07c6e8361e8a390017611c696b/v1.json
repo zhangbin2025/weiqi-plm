@@ -89,9 +89,14 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "needs_revision",
+    "reviewedAt": "2027-01-02T00:14:06.615Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃（候选）",
+      "次要棋理/效果：征子（候选）",
+      "B[ce] reduces the seven-stone white group fc-ed-fd-de-ee-fe-ef from two liberties (ce,df) to one (df), so the first move is atari.",
+      "However, the supplied 'correct' continuation contains W[dg] while dg is already occupied by a black stone in the root position. That move is illegal. The other incorrect branch also plays W[dg] on the occupied point.",
+      "The correct line ce-df-cf-dg-cg and the third branch both attempt W[dg] on an occupied root stone. The source branch must be corrected before this problem can be approved; no verified training tags are released."
     ],
     "verifiedTags": []
   },

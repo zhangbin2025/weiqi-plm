@@ -2,12 +2,10 @@ import { getHumanReviewStatus, type ProblemRecord } from "../problems/types.js";
 import type { TrainingSample } from "./types.js";
 
 function validationAllowsTraining(problem: ProblemRecord): boolean {
-  return problem.validation.status === "passed"
-    || (problem.validation.status === "pending"
-      && problem.validation.checks.length > 0
-      && problem.validation.checks.every((check) =>
-        check.status === "passed" || (check.status === "pending" && check.id.startsWith("tag:")),
-      ));
+  return problem.validation.checks.length > 0
+    && problem.validation.checks
+      .filter((check) => !check.id.startsWith("tag:"))
+      .every((check) => check.status === "passed");
 }
 
 export function extractTrainingSamples(problem: ProblemRecord): TrainingSample[] {

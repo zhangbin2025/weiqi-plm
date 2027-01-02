@@ -130,7 +130,8 @@ function isTwoSpaceJump(board: GoBoard, move: Move): boolean {
 }
 
 type VerifiableProblem = Pick<ProblemRecord, "sgf" | "answer" | "tags">
-  & Partial<Pick<ProblemRecord, "variations">>;
+  & Partial<Pick<ProblemRecord, "variations">>
+  & { teacherReview?: Pick<ProblemRecord["teacherReview"], "tagEvidence"> };
 
 export function verifyProblemFacts(problem: VerifiableProblem): {
   status: "passed" | "failed" | "pending";
@@ -350,6 +351,43 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
 
   for (const tag of problem.tags) {
     if (isSourceMetadata(tag)) continue;
+    const teacherEvidence = problem.teacherReview?.tagEvidence?.filter((entry) => entry.tag === tag) ?? [];
+    if (teacherEvidence.length > 0) {
+      const evidenceResults = teacherEvidence.map((entry) => {
+        const variation = problem.variations?.find((candidate) => candidate.id === entry.variationId);
+        if (!variation) {
+          return { status: "pending" as const, evidence: `teacher evidence references missing variation ${entry.variationId}` };
+        }
+        const referencedIndices = [...entry.moveIndices, ...(entry.opponentResponseMoveIndices ?? [])];
+        if (referencedIndices.some((index) => !Number.isInteger(index) || index < 0 || index >= variation.moves.length)) {
+          return { status: "pending" as const, evidence: `teacher evidence references out-of-range moves in ${entry.variationId}` };
+        }
+        const lastReferencedIndex = referencedIndices.length > 0 ? Math.max(...referencedIndices) : variation.moves.length - 1;
+        const branch = verifyProblemFacts({
+          sgf: problem.sgf,
+          answer: { ...problem.answer, moves: variation.moves.slice(0, lastReferencedIndex + 1) },
+          tags: [tag],
+          variations: [],
+        });
+        const check = branch.checks.find((candidate) => candidate.id === `tag:${tag}`);
+        return {
+          status: check?.status ?? "pending" as const,
+          evidence: `${entry.variationId} moves [${referencedIndices.join(",")}]: ${check?.evidence ?? "no tag-specific check returned"}`,
+        };
+      });
+      const successful = evidenceResults.filter((result) => result.status === "passed");
+      if (successful.length > 0) {
+        checks.push({ id: `tag:${tag}`, status: "passed", evidence: `verified on teacher-cited variation evidence: ${successful.map((result) => result.evidence).join("; ")}` });
+        continue;
+      }
+      const pendingEvidence = evidenceResults.filter((result) => result.status === "pending");
+      if (pendingEvidence.length > 0) {
+        checks.push({ id: `tag:${tag}`, status: "pending", evidence: pendingEvidence.map((result) => result.evidence).join("; ") });
+        continue;
+      }
+      checks.push({ id: `tag:${tag}`, status: "failed", evidence: evidenceResults.map((result) => result.evidence).join("; ") });
+      continue;
+    }
     const concept = ruleConceptByTag.get(tag);
     if (!concept) {
       checks.push({ id: `tag:${tag}`, status: "pending", evidence: "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction" });

@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_15K"
+    "source_rank_15K",
+    "挤",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#44641。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[da]AW[ea]AW[fa]AW[ga]AB[ha]AB[db]AB[hb]AB[dc]AW[fc]AB[gc]AB[hc]AW[fd]AW[gd]AW[hd]AB[id]AW[hf](;C[正解图];B[fb];W[eb];B[ec];W[gb];B[fb])(;C[变化图];B[eb];W[fb])(;C[变化图];B[gb];W[ec])(;C[变化图];B[ib];W[ec]))",
@@ -95,15 +98,86 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:挤",
+        "status": "passed",
+        "evidence": "3 moves reduced liberties of at least two adjacent enemy groups at once"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "5 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "5 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T04:49:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：靠、紧气",
+      "B[fb] is played between the separate white groups at ea/fa/ga and fc/fd/gd/hd, contacting both and reducing liberties. The continuation B[fb]-W[eb]-B[ec]-W[gb]-B[fb] reinforces the forcing sequence.",
+      "Reviewed the correct five-move line and all three alternatives B[eb]-W[fb], B[gb]-W[ec], and B[ib]-W[ec]. The first move is a squeeze/contact move between two white groups; the alternatives do not reproduce the same sequence."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "挤",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fb"
+        ],
+        "evidence": "B[fb] is played between and reduces liberties of the separate white groups at ea/fa/ga and fc/fd/gd/hd.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fb"
+        ],
+        "evidence": "B[fb] directly contacts the white groups at fa and fc.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fb"
+        ],
+        "evidence": "B[fb] removes liberties from both adjacent white groups.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

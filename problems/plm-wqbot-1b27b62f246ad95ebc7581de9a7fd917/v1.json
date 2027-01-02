@@ -8,8 +8,6 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_13K",
-    "倒脱靴",
-    "弃子",
     "提子"
   ],
   "designGoal": "来源题型：死活；原题：#91243。请重新核验棋盘事实、正解与全部变化。",
@@ -86,16 +84,6 @@
         "evidence": "3 legal answer moves from the root position"
       },
       {
-        "id": "tag:倒脱靴",
-        "status": "passed",
-        "evidence": "1 sequences immediately recapture the opponent's capturing stone after it captures a solver group"
-      },
-      {
-        "id": "tag:弃子",
-        "status": "passed",
-        "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: root position lost 2 stone(s) to opponent move 1; initial=[]; compensation=[pressure,capture] at [2]"
-      },
-      {
         "id": "tag:提子",
         "status": "passed",
         "evidence": "3 stones captured by the answer"
@@ -104,60 +92,28 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T04:20:00.000Z",
+    "reviewedAt": "2027-01-02T04:41:00.000Z",
     "findings": [
-      "主旨棋理：倒脱靴",
-      "次要棋理/效果：弃子、提子",
-      "In B[ea]-W[eb]-B[ec], White captures two black stones at ec/ed after the throw-in, then Black immediately recaptures the white stone at eb with B[ec].",
-      "Reviewed the correct line and the longer alternative B[ea]-W[eb]-B[ec]-W[ed]-B[eb]. The first three moves show the snapback/倒脱靴 pattern: White takes the offered two-stone group, and Black recaptures the capturing white stone at the vacated point. The failed B[eb]-W[ea] branch does not reproduce this sequence."
+      "主旨棋理：提子",
+      "In B[ea]-W[eb]-B[ec], White captures the two black stones at ec/ed, then B[ec] captures the single white stone at eb. The correct answer supports a capture label, but does not demonstrate a snapback/倒脱靴 or a sacrificed black stone.",
+      "Corrected the previous over-assignment. B[ea] is not captured; W[eb] captures the black stones at ec/ed, and B[ec] captures W[eb]. Black does not recapture a larger group, and no black solver group is sacrificed. The unsupported tags 倒脱靴 and 弃子 are withdrawn; only 提子 is retained."
     ],
     "verifiedTags": [
-      "倒脱靴",
-      "弃子",
       "提子"
     ],
     "candidateTags": [],
     "tagEvidence": [
       {
-        "tag": "倒脱靴",
+        "tag": "提子",
         "role": "primary",
         "variationId": "variation-0001",
         "moveIndices": [
-          0,
-          1,
           2
         ],
         "points": [
           "ec"
         ],
-        "evidence": "W[eb] captures the two black stones at ec/ed; B[ec] immediately recaptures the white stone at eb.",
-        "opponentResponseMoveIndices": [
-          1
-        ]
-      },
-      {
-        "tag": "弃子",
-        "role": "supporting",
-        "variationId": "variation-0001",
-        "moveIndices": [
-          0
-        ],
-        "points": [
-          "ea"
-        ],
-        "evidence": "B[ea] is the throw-in that induces W[eb] to take the two black stones."
-      },
-      {
-        "tag": "提子",
-        "role": "supporting",
-        "variationId": "variation-0001",
-        "moveIndices": [
-          2
-        ],
-        "points": [
-          "ec"
-        ],
-        "evidence": "B[ec] captures the white stone at eb."
+        "evidence": "B[ec] captures the white stone at eb after W[eb]."
       }
     ]
   },

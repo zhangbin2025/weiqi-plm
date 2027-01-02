@@ -64,9 +64,7 @@ for (const item of index.problems) {
         && item.humanReviewDecision === "retained") {
       problem.humanReview = { events: [{ decision: "retained", decidedAt: problem.source.importedAt, reason: "用户在 PLM 中明确收录来源题目。" }] };
     }
-    const result = processProblemForBatch(problem);
-    if (result.errors.length) throw new Error(result.errors.join("; "));
-    const teacher = reviews.get(result.problem.problemId);
+    const teacher = reviews.get(problem.problemId);
     if (teacher) {
       const { entry, reviewedAt } = teacher;
       const status = entry.verdict === "approved" ? "approved"
@@ -76,8 +74,8 @@ for (const item of index.problems) {
       if (status === "approved" && (!entry.primaryConcept.trim() || !verifiedTags.length)) {
         throw new Error("approved teacher review requires a primary concept and tags");
       }
-      result.problem.tags = [...new Set([...result.problem.tags, ...verifiedTags])];
-      result.problem.teacherReview = {
+      problem.tags = [...new Set([...problem.tags, ...verifiedTags])];
+      problem.teacherReview = {
         status, reviewedAt,
         findings: [
           `主旨棋理：${entry.primaryConcept}`,
@@ -89,14 +87,16 @@ for (const item of index.problems) {
     } else {
       // The former 85-problem manifest only confirmed broad source puzzle types.
       // It is not accepted as fine-grained Go-concept teacher review.
-      result.problem.teacherReview = {
+      problem.teacherReview = {
         status: "pending",
         findings: ["等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"],
         verifiedTags: [],
       };
     }
-    const errors = validateProblem(result.problem);
-    if (errors.length) throw new Error(errors.join("; "));
+    // Apply teacher tags before machine verification so every new concept gets
+    // an explicit passed/failed/pending rule check in the same persisted record.
+    const result = processProblemForBatch(problem);
+    if (result.errors.length) throw new Error(result.errors.join("; "));
     counts[result.machineStatus]++;
     if (getHumanReviewStatus(result.problem) === "retained") counts.retained++;
     if (result.problem.teacherReview.status === "approved") counts.teacherApproved++;

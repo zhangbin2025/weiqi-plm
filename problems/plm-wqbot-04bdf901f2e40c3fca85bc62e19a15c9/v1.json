@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "靠"
   ],
   "designGoal": "来源题型：手筋；原题：#45964。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[ch]AW[di]AW[bj]AW[cj]AB[dj]AB[ej]AB[gj]AB[ij]AW[ak]AB[bk]AB[ck]AW[dk]AB[ek]AW[al]AB[bl]AW[cl]AW[dl]AW[el]AB[fl]AB[bm](;C[正解图];B[em];W[aj];B[dm];W[am];B[cm])(;C[正解图];B[cm];W[aj];B[dm];W[am];B[em])(;C[正解图];B[dm];W[em];B[fm];W[cm];B[dm])(;C[变化图];B[fm];W[cm]))",
@@ -102,23 +103,28 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "4 answer moves were played in direct contact with an enemy group"
       }
     ]
   },
   "teacherReview": {
-    "status": "needs_revision",
-    "reviewedAt": "2027-01-02T00:06:04.637Z",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T10:00:00.000Z",
     "findings": [
       "主旨棋理：靠",
-      "The correct branches begin with different edge points (em, cm, dm, fm); the move sequence suggests an edge tesuji, but the complete tactical purpose should not be overclaimed from the source labels alone.",
-      "Variation 0003 B[dm]-W[em]-B[fm]-W[cm]-B[dm] repeats B[dm] while the original black stone remains on the point, making the branch illegal.",
-      "B[em] is directly adjacent to W[el] on the edge, establishing a local contact/靠 fact. The overall edge tesuji remains needs_revision because one supplied branch is illegal.",
-      "Variations 0001, 0002 and 0004 are distinct supplied branches; variation 0003 is illegal due to repeated occupied point. Keep the whole problem out of approved training until the source branch is corrected or removed."
+      "正解 variation-0001 首手 B[em] 与根局面白棋 W[el] 正交相邻，靠的局部棋形事实成立。",
+      "此前指出 variation-0003 末手重复落在 B[dm] 的判断错误：该变化中 W[cm] 已提掉此前 B[dm]，末手重新落子合法。全部四条变化均通过独立合法性重放。",
+      "只确认可直接证明的靠，不对整个边上手筋的战略目的作过度推断。",
+      "The repeated B[dm] in variation-0003 is legal because W[cm] captures the earlier stone before the recapture. Approve the directly evidenced contact tag only."
     ],
-    "verifiedTags": [],
-    "candidateTags": [
+    "verifiedTags": [
       "靠"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [

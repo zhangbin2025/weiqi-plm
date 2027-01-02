@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "打吃"
   ],
   "designGoal": "来源题型：手筋；原题：#43253。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[be]AW[ee]AW[bf]AB[cf]AB[df]AW[ef]AW[bg]AB[cg]AW[dg]AB[eg]AB[fg]AW[bh]AB[ch]AW[dh]AW[eh]AB[fh]AW[ci](;C[正解图];B[ei];W[de];B[di])(;C[正解图];B[di];W[ei];B[fi];W[ce];B[di])(;C[正解图];B[bi];W[ai];B[ei])(;C[变化图];B[ce];W[cd])(;C[变化图];B[de];W[dd])(;C[变化图];B[dd];W[de])(;C[变化图];B[cd];W[ce]))",
@@ -135,23 +136,27 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "3 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "needs_revision",
-    "reviewedAt": "2027-01-02T00:06:04.637Z",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T10:00:00.000Z",
     "findings": [
       "主旨棋理：打吃",
-      "B[ei] occupies one of the two liberties (di, ei) of the white three-stone group dg-dh-eh, leaving it in atari.",
-      "Variation 0002 B[di]-W[ei]-B[fi]-W[ce]-B[di] repeats B[di] at the end while the original stone remains on the board; this is an illegal branch.",
-      "B[ei] occupies one of the two liberties of the white group at dg-dh-eh, leaving it in atari; this local fact is established even though an alternative branch is illegal.",
-      "The correct branches 0001 and 0003 support the atari concept, but variation 0002 is illegal. Keep the whole problem needs_revision until the branch is corrected or removed; no verified training tag is released."
+      "正解 variation-0001 首手 B[ei] 占据白棋 dg-dh-eh 三子棋块两口气之一，使其仅余一口气，打吃成立。",
+      "variation-0002 末手 B[di] 并非非法重复落子：此前 W[ei] 提掉了首手 B[di]，该点随后重新空出。全部七条变化均通过独立合法性重放。",
+      "Correct the earlier branch legality claim. Approve the directly verified atari label; do not infer further strategic concepts."
     ],
-    "verifiedTags": [],
-    "candidateTags": [
+    "verifiedTags": [
       "打吃"
-    ]
+    ],
+    "candidateTags": []
   },
   "humanReview": {
     "events": [

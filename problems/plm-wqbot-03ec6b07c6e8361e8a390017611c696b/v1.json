@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_14K+",
-    "concept_life_and_death"
+    "concept_life_and_death",
+    "打吃"
   ],
   "designGoal": "来源题型：死活；原题：#91503。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AB[fb]AW[gb]AW[hb]AB[ec]AW[fc]AB[gc]AB[dd]AW[ed]AW[fd]AB[gd]AW[be]AW[de]AW[ee]AW[fe]AB[ge]AW[ef]AB[ff]AW[gf]AW[hf]AW[bg]AB[eg]AB[fg]AB[dh](;C[正解图];B[ce];W[df];B[cf];W[dg];B[cg])(;C[失败图];B[df];W[ce])(;C[失败图];B[ce];W[df];B[dg];W[cf]))",
@@ -85,22 +86,28 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "3 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "needs_revision",
-    "reviewedAt": "2027-01-02T00:14:06.615Z",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T10:00:00.000Z",
     "findings": [
-      "主旨棋理：打吃（候选）",
-      "次要棋理/效果：征子（候选）",
-      "B[ce] reduces the seven-stone white group fc-ed-fd-de-ee-fe-ef from two liberties (ce,df) to one (df), so the first move is atari.",
-      "However, the supplied 'correct' continuation contains W[dg] while dg is already occupied by a black stone in the root position. That move is illegal. The other incorrect branch also plays W[dg] on the occupied point.",
-      "The correct line ce-df-cf-dg-cg and the third branch both attempt W[dg] on an occupied root stone. The source branch must be corrected before this problem can be approved; no verified training tags are released."
+      "主旨棋理：打吃",
+      "在正解 variation-0001 的 B[ce] 后，白棋 fc-ed-fd-de-ee-fe-ef 大块从两口气减为一口气，打吃成立。",
+      "重新按 SGF 坐标逐点核对，W[dg] 不等于根局面中的 B[gd]；此前把坐标顺序误读，错误判为占点。该正解变化的五手均通过独立合法性重放。",
+      "征子虽有阶梯追击迹象，但本轮未完成完整征子成立条件核验，保留候选，不进入训练。",
+      "Corrected the coordinate-reading error. Approve only the directly verified atari tag; retain 征子 as candidate pending a full ladder verification."
     ],
-    "verifiedTags": [],
+    "verifiedTags": [
+      "打吃"
+    ],
     "candidateTags": [
-      "打吃",
       "征子"
     ]
   },

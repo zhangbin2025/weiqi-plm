@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import type { ProblemRecord } from "../src/problems/types.js";
 import type { TrainingSample } from "../src/datasets/types.js";
+import { buildRuleRegressionCases } from "../src/rules/test-cases.js";
 
 type JsonObject = Record<string, unknown>;
 const outputDir = "pipeline/current";
@@ -71,6 +72,9 @@ for (const name of reviewFiles) {
 }
 const teacherReviews = [...latestReviews.values()]
   .sort((a, b) => String(a.problemId).localeCompare(String(b.problemId)));
+
+const ruleTestCases: JsonObject[] = buildRuleRegressionCases(problems)
+  .map((row) => row as unknown as JsonObject);
 
 const conceptTags: JsonObject[] = [];
 const ruleChecks: JsonObject[] = [];
@@ -170,6 +174,7 @@ const outputs: Array<[string, JsonObject[]]> = [
   ["concept-tags.jsonl", conceptTags],
   ["training-samples.jsonl", trainingSamples],
   ["rule-checks.jsonl", ruleChecks],
+  ["rule-test-cases.jsonl", ruleTestCases],
   ["model-inference.jsonl", modelInference],
   ["evaluation-references.jsonl", evaluationReferences],
   ["evolution-v4-inference.jsonl", evolutionV4Inference],
@@ -200,6 +205,7 @@ const manifest = {
   sourceProblemCount: problems.length,
   reviewedProblemCount: teacherReviews.length,
   evaluationReferenceProblemCount: evaluationReferences.length,
+  ruleTestCaseCount: ruleTestCases.length,
   inferenceContainsTeacherLabels: false,
   artifacts,
 };

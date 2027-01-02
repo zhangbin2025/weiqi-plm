@@ -37,7 +37,7 @@ export interface ConceptExample {
 }
 
 export interface ConceptClassifierModel {
-  schemaVersion: 1;
+  schemaVersion: 2;
   modelType: "multilabel-go-concept-sequence-classifier";
   modelVersion: string;
   featureNames: string[];
@@ -422,7 +422,7 @@ export function trainConceptClassifier(
     }
   });
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     modelType: "multilabel-go-concept-sequence-classifier",
     modelVersion: options.modelVersion,
     featureNames: [...CONCEPT_FEATURE_NAMES],
@@ -443,7 +443,8 @@ export function predictConcepts(
   features: number[],
   threshold = 0.5,
 ): ConceptPrediction[] {
-  if (model.featureNames.join("|") !== CONCEPT_FEATURE_NAMES.join("|")
+  if (model.schemaVersion !== 2 || !model.conceptSupport
+    || model.featureNames.join("|") !== CONCEPT_FEATURE_NAMES.join("|")
     || features.length !== CONCEPT_FEATURE_NAMES.length
     || model.weights.length !== model.concepts.length
     || model.biases.length !== model.concepts.length) {

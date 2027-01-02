@@ -318,55 +318,28 @@
     {
       "problemId": "plm-wqbot-2864ddd792026f84ed32641f9cd4dc19",
       "verdict": "approved",
-      "primaryConcept": "连接",
-      "secondaryConcepts": [
-        "打吃",
-        "提子"
-      ],
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [],
       "tags": [
-        "连接",
-        "打吃",
-        "提子"
+        "打吃"
       ],
       "verifiedTags": [
-        "连接",
-        "打吃",
-        "提子"
+        "打吃"
       ],
       "candidateTags": [],
       "evidence": [
-        "B[hc] joins two black groups.",
-        "B[ha] puts an adjacent white group into atari.",
-        "After W[ia], B[ia] captures one white stone and leaves another white group in atari."
+        "B[ha] puts an adjacent white group into atari. The later W[ia] captures a black stone, so no black capture label is added."
       ],
       "variationReview": "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。",
       "tagEvidence": [
         {
-          "tag": "连接",
-          "role": "primary",
-          "variationId": "variation-0001",
-          "moveIndices": [
-            1
-          ],
-          "evidence": "B[hc] joins two black groups."
-        },
-        {
           "tag": "打吃",
-          "role": "supporting",
+          "role": "primary",
           "variationId": "variation-0001",
           "moveIndices": [
             2
           ],
-          "evidence": "B[ha] puts an adjacent white group into atari."
-        },
-        {
-          "tag": "提子",
-          "role": "supporting",
-          "variationId": "variation-0001",
-          "moveIndices": [
-            3
-          ],
-          "evidence": "After W[ia], B[ia] captures one white stone and leaves another white group in atari."
+          "evidence": "B[ha] puts an adjacent white group into atari. The later W[ia] captures a black stone, so no black capture label is added."
         }
       ]
     },
@@ -375,44 +348,23 @@
       "verdict": "approved",
       "primaryConcept": "双打",
       "secondaryConcepts": [
-        "打吃",
-        "连接",
-        "逃出",
         "提子"
       ],
       "tags": [
-        "打吃",
         "双打",
-        "连接",
-        "逃出",
         "提子"
       ],
       "verifiedTags": [
-        "打吃",
         "双打",
-        "连接",
-        "逃出",
         "提子"
       ],
       "candidateTags": [],
       "evidence": [
-        "B[hd] puts a white stone into atari.",
         "B[he] simultaneously puts two distinct white groups into atari.",
-        "B[if] joins two black groups.",
-        "B[if] also extends the endangered black group from its last liberty.",
         "B[hc] captures one white stone."
       ],
       "variationReview": "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。",
       "tagEvidence": [
-        {
-          "tag": "打吃",
-          "role": "supporting",
-          "variationId": "variation-0001",
-          "moveIndices": [
-            3
-          ],
-          "evidence": "B[hd] puts a white stone into atari."
-        },
         {
           "tag": "双打",
           "role": "primary",
@@ -421,24 +373,6 @@
             4
           ],
           "evidence": "B[he] simultaneously puts two distinct white groups into atari."
-        },
-        {
-          "tag": "连接",
-          "role": "supporting",
-          "variationId": "variation-0001",
-          "moveIndices": [
-            5
-          ],
-          "evidence": "B[if] joins two black groups."
-        },
-        {
-          "tag": "逃出",
-          "role": "supporting",
-          "variationId": "variation-0001",
-          "moveIndices": [
-            5
-          ],
-          "evidence": "B[if] also extends the endangered black group from its last liberty."
         },
         {
           "tag": "提子",
@@ -482,27 +416,23 @@
     {
       "problemId": "plm-wqbot-06f50e978266c206ac7041b2407f4a12",
       "verdict": "approved",
-      "primaryConcept": "打吃",
+      "primaryConcept": "连接",
       "secondaryConcepts": [
-        "连接",
         "逃出",
         "提子"
       ],
       "tags": [
-        "打吃",
         "连接",
         "逃出",
         "提子"
       ],
       "verifiedTags": [
-        "打吃",
         "连接",
         "逃出",
         "提子"
       ],
       "candidateTags": [],
       "evidence": [
-        "B[he] and later B[ib] put white groups into atari.",
         "B[id] and B[ib] each join previously separate black groups.",
         "B[id] and B[ib] each occupy the last liberty of an endangered black group and extend it.",
         "B[ia] captures one white stone."
@@ -510,18 +440,8 @@
       "variationReview": "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。",
       "tagEvidence": [
         {
-          "tag": "打吃",
-          "role": "primary",
-          "variationId": "variation-0001",
-          "moveIndices": [
-            3,
-            5
-          ],
-          "evidence": "B[he] and later B[ib] put white groups into atari."
-        },
-        {
           "tag": "连接",
-          "role": "supporting",
+          "role": "primary",
           "variationId": "variation-0001",
           "moveIndices": [
             4,
@@ -639,24 +559,20 @@
       "verdict": "approved",
       "primaryConcept": "双打",
       "secondaryConcepts": [
-        "打吃",
-        "提子"
+        "打吃"
       ],
       "tags": [
         "打吃",
-        "双打",
-        "提子"
+        "双打"
       ],
       "verifiedTags": [
         "打吃",
-        "双打",
-        "提子"
+        "双打"
       ],
       "candidateTags": [],
       "evidence": [
         "B[ec] puts an adjacent white group into atari.",
-        "B[fa] puts two distinct white groups into atari in the same move.",
-        "B[ga] captures one white stone after W[fa]."
+        "B[fa] puts two distinct white groups into atari in the same move."
       ],
       "variationReview": "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。",
       "tagEvidence": [
@@ -677,45 +593,32 @@
             4
           ],
           "evidence": "B[fa] puts two distinct white groups into atari in the same move."
-        },
-        {
-          "tag": "提子",
-          "role": "supporting",
-          "variationId": "variation-0001",
-          "moveIndices": [
-            5
-          ],
-          "evidence": "B[ga] captures one white stone after W[fa]."
         }
       ]
     },
     {
       "problemId": "plm-wqbot-1334cef424140faf890aa37e98562b46",
       "verdict": "approved",
-      "primaryConcept": "打吃",
+      "primaryConcept": "逃出",
       "secondaryConcepts": [
         "紧气",
-        "逃出",
         "连接"
       ],
       "tags": [
         "紧气",
-        "打吃",
         "逃出",
         "连接"
       ],
       "verifiedTags": [
         "紧气",
-        "打吃",
         "逃出",
         "连接"
       ],
       "candidateTags": [],
       "evidence": [
         "B[lf] reduces liberties of two adjacent white groups.",
-        "B[lg] puts an adjacent white stone into atari.",
         "B[mf] saves the endangered black group by occupying its last liberty.",
-        "B[ke] joins two black groups."
+        "B[me] and B[mg] each join previously separate black groups."
       ],
       "variationReview": "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。",
       "tagEvidence": [
@@ -729,17 +632,8 @@
           "evidence": "B[lf] reduces liberties of two adjacent white groups."
         },
         {
-          "tag": "打吃",
-          "role": "primary",
-          "variationId": "variation-0001",
-          "moveIndices": [
-            1
-          ],
-          "evidence": "B[lg] puts an adjacent white stone into atari."
-        },
-        {
           "tag": "逃出",
-          "role": "supporting",
+          "role": "primary",
           "variationId": "variation-0001",
           "moveIndices": [
             2
@@ -751,9 +645,10 @@
           "role": "supporting",
           "variationId": "variation-0001",
           "moveIndices": [
-            3
+            4,
+            6
           ],
-          "evidence": "B[ke] joins two black groups."
+          "evidence": "B[me] and B[mg] each join previously separate black groups."
         }
       ]
     },
@@ -765,29 +660,20 @@
         "紧气"
       ],
       "tags": [
-        "紧气",
-        "连接"
+        "连接",
+        "紧气"
       ],
       "verifiedTags": [
-        "紧气",
-        "连接"
+        "连接",
+        "紧气"
       ],
       "candidateTags": [],
       "evidence": [
-        "B[fc] reduces liberties of an adjacent white group.",
-        "B[fb] joins two black groups."
+        "B[fb] joins two black groups.",
+        "B[fb] also reduces liberties of an adjacent white group."
       ],
       "variationReview": "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。",
       "tagEvidence": [
-        {
-          "tag": "紧气",
-          "role": "supporting",
-          "variationId": "variation-0001",
-          "moveIndices": [
-            1
-          ],
-          "evidence": "B[fc] reduces liberties of an adjacent white group."
-        },
         {
           "tag": "连接",
           "role": "primary",
@@ -796,6 +682,15 @@
             2
           ],
           "evidence": "B[fb] joins two black groups."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            2
+          ],
+          "evidence": "B[fb] also reduces liberties of an adjacent white group."
         }
       ]
     },
@@ -845,21 +740,16 @@
       "problemId": "plm-wqbot-0f9b2ae99c003dcc34c29ab2e46a8a75",
       "verdict": "approved",
       "primaryConcept": "打吃",
-      "secondaryConcepts": [
-        "提子"
-      ],
+      "secondaryConcepts": [],
       "tags": [
-        "打吃",
-        "提子"
+        "打吃"
       ],
       "verifiedTags": [
-        "打吃",
-        "提子"
+        "打吃"
       ],
       "candidateTags": [],
       "evidence": [
-        "B[fb], B[hc], B[gb], and B[he] successively put white groups into atari.",
-        "B[da] captures one white stone after W[da]."
+        "B[fb], B[hc], and B[he] successively put white groups into atari. W[da] is an opponent reply, not a black capture."
       ],
       "variationReview": "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。",
       "tagEvidence": [
@@ -870,51 +760,37 @@
           "moveIndices": [
             0,
             2,
-            3,
             4
           ],
-          "evidence": "B[fb], B[hc], B[gb], and B[he] successively put white groups into atari."
-        },
-        {
-          "tag": "提子",
-          "role": "supporting",
-          "variationId": "variation-0001",
-          "moveIndices": [
-            1
-          ],
-          "evidence": "B[da] captures one white stone after W[da]."
+          "evidence": "B[fb], B[hc], and B[he] successively put white groups into atari. W[da] is an opponent reply, not a black capture."
         }
       ]
     },
     {
       "problemId": "plm-wqbot-03bc880f8fac78d42547826ddbbf4ecc",
       "verdict": "approved",
-      "primaryConcept": "打吃",
+      "primaryConcept": "逃出",
       "secondaryConcepts": [
-        "逃出",
-        "紧气"
+        "打吃"
       ],
       "tags": [
         "逃出",
-        "紧气",
         "打吃"
       ],
       "verifiedTags": [
         "逃出",
-        "紧气",
         "打吃"
       ],
       "candidateTags": [],
       "evidence": [
         "B[db] occupies the last liberty of an endangered black group and extends it to three liberties.",
-        "B[cb] reduces liberties of an adjacent white group.",
         "B[eb] puts a white group into atari."
       ],
       "variationReview": "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。",
       "tagEvidence": [
         {
           "tag": "逃出",
-          "role": "supporting",
+          "role": "primary",
           "variationId": "variation-0001",
           "moveIndices": [
             0
@@ -922,17 +798,8 @@
           "evidence": "B[db] occupies the last liberty of an endangered black group and extends it to three liberties."
         },
         {
-          "tag": "紧气",
-          "role": "supporting",
-          "variationId": "variation-0001",
-          "moveIndices": [
-            1
-          ],
-          "evidence": "B[cb] reduces liberties of an adjacent white group."
-        },
-        {
           "tag": "打吃",
-          "role": "primary",
+          "role": "supporting",
           "variationId": "variation-0001",
           "moveIndices": [
             2
@@ -945,29 +812,16 @@
       "problemId": "plm-wqbot-062ce3d8e6cc3cf2aa1d90f6e32655d3",
       "verdict": "approved",
       "primaryConcept": "打吃",
-      "secondaryConcepts": [
-        "连接",
-        "逃出",
-        "提子"
-      ],
+      "secondaryConcepts": [],
       "tags": [
-        "打吃",
-        "连接",
-        "逃出",
-        "提子"
+        "打吃"
       ],
       "verifiedTags": [
-        "打吃",
-        "连接",
-        "逃出",
-        "提子"
+        "打吃"
       ],
       "candidateTags": [],
       "evidence": [
-        "B[ic], B[jc], and B[gc] successively put white groups into atari.",
-        "B[jc] joins two black groups.",
-        "B[jc] also saves an endangered black group by extending from its last liberty.",
-        "B[ib] captures one white stone."
+        "B[ic] and B[gc] put white groups into atari."
       ],
       "variationReview": "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。",
       "tagEvidence": [
@@ -977,37 +831,9 @@
           "variationId": "variation-0001",
           "moveIndices": [
             0,
-            1,
             2
           ],
-          "evidence": "B[ic], B[jc], and B[gc] successively put white groups into atari."
-        },
-        {
-          "tag": "连接",
-          "role": "supporting",
-          "variationId": "variation-0001",
-          "moveIndices": [
-            1
-          ],
-          "evidence": "B[jc] joins two black groups."
-        },
-        {
-          "tag": "逃出",
-          "role": "supporting",
-          "variationId": "variation-0001",
-          "moveIndices": [
-            1
-          ],
-          "evidence": "B[jc] also saves an endangered black group by extending from its last liberty."
-        },
-        {
-          "tag": "提子",
-          "role": "supporting",
-          "variationId": "variation-0001",
-          "moveIndices": [
-            3
-          ],
-          "evidence": "B[ib] captures one white stone."
+          "evidence": "B[ic] and B[gc] put white groups into atari."
         }
       ]
     },
@@ -1053,7 +879,7 @@
       ],
       "candidateTags": [],
       "evidence": [
-        "B[fb] reduces liberties of two adjacent white groups."
+        "B[fb] and B[ea] reduce liberties of adjacent white groups."
       ],
       "variationReview": "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。",
       "tagEvidence": [
@@ -1062,9 +888,10 @@
           "role": "primary",
           "variationId": "variation-0001",
           "moveIndices": [
-            0
+            0,
+            2
           ],
-          "evidence": "B[fb] reduces liberties of two adjacent white groups."
+          "evidence": "B[fb] and B[ea] reduce liberties of adjacent white groups."
         }
       ]
     },
@@ -1081,7 +908,7 @@
       ],
       "candidateTags": [],
       "evidence": [
-        "B[gb] puts the adjacent white group into atari; W[ea] then captures one black stone in the supplied line."
+        "W[gb] puts the adjacent black group into atari; this problem starts with White to play."
       ],
       "variationReview": "逐手复核来源标注的正解主线；机器回放检查各分支合法性。只把主线中可直接证明的棋盘事实标为 verified，不从未提供的后续手数推断胜负。",
       "tagEvidence": [
@@ -1092,7 +919,7 @@
           "moveIndices": [
             0
           ],
-          "evidence": "B[gb] puts the adjacent white group into atari; W[ea] then captures one black stone in the supplied line."
+          "evidence": "W[gb] puts the adjacent black group into atari; this problem starts with White to play."
         }
       ]
     }

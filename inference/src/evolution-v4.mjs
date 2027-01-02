@@ -1491,6 +1491,25 @@ export function encodeMoveComparisonV5(state, move) {
   for (let i = 0; i < 45; i++) result[146 + i] = playedAfter[i] - passedAfter[i];
   return result;
 }
+
+/** Encode a teacher-evidenced prefix using the exact V4.5 rule-fact contract. */
+export function encodeVariationSequenceV5(problem, variationId, lastMoveIndex) {
+  const variation = problem.variations.find(item => item.id === variationId);
+  if (!variation) throw new Error('V4 variation not found: ' + variationId);
+  if (!Number.isInteger(lastMoveIndex) || lastMoveIndex < 0 || lastMoveIndex >= variation.moves.length) {
+    throw new Error('V4 evidence move index is outside the variation');
+  }
+  let state = stateFromProblem(problem);
+  const features = [];
+  for (let index = 0; index <= lastMoveIndex; index++) {
+    const move = variation.moves[index];
+    if (!move) throw new Error('V4 variation move is missing at index ' + index);
+    if (move.color !== state.nextPlayer) throw new Error('V4 variation turn order is invalid');
+    features.push(Array.from(encodeMoveComparisonV5(state, move)));
+    state = applyMove(state, move).state;
+  }
+  return features;
+}
 export function encodeMoveComparisonV2(state, move) {
   if (move.color !== state.nextPlayer) throw new Error('Move color does not match next player');
   const played = analyzeMove(state, move);

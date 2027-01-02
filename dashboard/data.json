@@ -1,16 +1,16 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T02:49:43.677Z",
-  "sourceCommit": "a3a30955e0596d1fd1165e4ed4e2bb50cd9b35c7",
-  "sourceProblemCount": 250,
-  "readableProblemCount": 250,
+  "generatedAt": "2027-01-02T02:51:25.295Z",
+  "sourceCommit": "948b44ab1b256579ac72a4df9480061c1a086259",
+  "sourceProblemCount": 252,
+  "readableProblemCount": 252,
   "humanSelection": {
     "retained": 139,
-    "pending": 111
+    "pending": 113
   },
   "teacherReview": {
     "approved": 133,
-    "pending": 103,
+    "pending": 105,
     "uncertain": 10,
     "needs_revision": 4
   },
@@ -295,9 +295,9 @@
       "靠": 14
     },
     "datasetSha256": "2626df61f3bf3eb429fb0750d40d5d6f149851c0623aea008d80e5ada31fa7b5",
-    "trainedAt": "2027-01-02T02:48:05.820Z",
+    "trainedAt": "2027-01-02T02:50:10.156Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T02:48:06.336Z",
+    "evaluatedAt": "2027-01-02T02:50:11.074Z",
     "devProblemCount": 25,
     "challengeProblemCount": 25,
     "evaluationReferenceProblemCount": 50,
@@ -2080,16 +2080,16 @@
       "tag": "弃子",
       "problemCount": 9,
       "ruleStats": {
-        "passed": 0,
+        "passed": 4,
         "failed": 0,
-        "pending": 9,
+        "pending": 5,
         "problems": [
           {
             "problemId": "plm-wqbot-00171ed9259a831491676241959541a6",
             "title": "#60827",
             "difficulty": "13K",
             "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
             "teacherEvidence": [
               "主旨棋理：弃子",
               "次要棋理/效果：靠、打吃",
@@ -2101,8 +2101,8 @@
             "problemId": "plm-wqbot-005964cffbb56c01ea4b90f98d135ae6",
             "title": "#8367",
             "difficulty": "12K",
-            "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "status": "passed",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
             "teacherEvidence": [
               "主旨棋理：弃子",
               "次要棋理/效果：打吃",
@@ -2115,7 +2115,7 @@
             "title": "#25564",
             "difficulty": "11K",
             "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
             "teacherEvidence": [
               "主旨棋理：弃子",
               "次要棋理/效果：打吃",
@@ -2128,7 +2128,7 @@
             "title": "#89506",
             "difficulty": "12K+",
             "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
             "teacherEvidence": [
               "主旨棋理：打吃",
               "次要棋理/效果：弃子",
@@ -2141,7 +2141,7 @@
             "title": "#36518",
             "difficulty": "14K",
             "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
             "teacherEvidence": [
               "主旨棋理：弃子",
               "次要棋理/效果：紧气",
@@ -2154,8 +2154,8 @@
             "problemId": "plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d",
             "title": "#65914",
             "difficulty": "11K",
-            "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "status": "passed",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
             "teacherEvidence": [
               "主旨棋理：先手官子",
               "次要棋理/效果：打吃、弃子",
@@ -2167,8 +2167,8 @@
             "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
             "title": "#33741",
             "difficulty": "11K+",
-            "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "status": "passed",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure,capture] at [2]",
             "teacherEvidence": [
               "主旨棋理：弃子",
               "次要棋理/效果：提子、打吃",
@@ -2180,8 +2180,8 @@
             "problemId": "plm-wqbot-173b08760eae500c35d7740d1b2fd42e",
             "title": "#97335",
             "difficulty": "12K+",
-            "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "status": "passed",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
             "teacherEvidence": [
               "主旨棋理：弃子",
               "次要棋理/效果：打吃",
@@ -2194,7 +2194,7 @@
             "title": "#81939",
             "difficulty": "12K+",
             "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
             "teacherEvidence": [
               "主旨棋理：打吃",
               "次要棋理/效果：弃子",
@@ -2611,16 +2611,16 @@
       "tag": "弃子引征",
       "problemCount": 2,
       "ruleStats": {
-        "passed": 0,
+        "passed": 1,
         "failed": 0,
-        "pending": 2,
+        "pending": 1,
         "problems": [
           {
             "problemId": "plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b",
             "title": "#68210",
             "difficulty": "11K",
             "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
             "teacherEvidence": [
               "主旨棋理：弃子引征",
               "次要棋理/效果：打吃",
@@ -2632,8 +2632,8 @@
             "problemId": "plm-wqbot-0e8ab279c88b17c61fd28a6069c75909",
             "title": "#86843",
             "difficulty": "12K",
-            "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "status": "passed",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeAtari: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
             "teacherEvidence": [
               "主旨棋理：弃子引征",
               "次要棋理/效果：打吃",
@@ -2770,16 +2770,16 @@
       "tag": "弃子换取提子",
       "problemCount": 1,
       "ruleStats": {
-        "passed": 0,
+        "passed": 1,
         "failed": 0,
-        "pending": 1,
+        "pending": 0,
         "problems": [
           {
             "problemId": "plm-wqbot-08c16483a46b86f73a497c3ce8e5ae0b",
             "title": "#43564",
             "difficulty": "15K",
-            "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "status": "passed",
+            "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeCapture: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[pressure,capture] at [2]",
             "teacherEvidence": [
               "主旨棋理：倒脱靴",
               "次要棋理/效果：弃子换取提子",
@@ -2887,7 +2887,7 @@
             "title": "#63400",
             "difficulty": "12K+",
             "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
             "teacherEvidence": [
               "主旨棋理：弃子换取连接",
               "次要棋理/效果：连接",
@@ -2900,7 +2900,7 @@
             "title": "#85506",
             "difficulty": "12K",
             "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
             "teacherEvidence": [
               "主旨棋理：弃子换取连接",
               "次要棋理/效果：打吃、连接",
@@ -2913,7 +2913,7 @@
             "title": "#86628",
             "difficulty": "12K",
             "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
             "teacherEvidence": [
               "主旨棋理：弃子换取连接",
               "次要棋理/效果：连接",
@@ -17057,16 +17057,16 @@
           "tag": "弃子",
           "problemCount": 7,
           "ruleStats": {
-            "passed": 0,
+            "passed": 4,
             "failed": 0,
-            "pending": 7,
+            "pending": 3,
             "problems": [
               {
                 "problemId": "plm-wqbot-005964cffbb56c01ea4b90f98d135ae6",
                 "title": "#8367",
                 "difficulty": "12K",
-                "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "status": "passed",
+                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
                 "teacherEvidence": [
                   "主旨棋理：弃子",
                   "次要棋理/效果：打吃",
@@ -17079,7 +17079,7 @@
                 "title": "#89506",
                 "difficulty": "12K+",
                 "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
                 "teacherEvidence": [
                   "主旨棋理：打吃",
                   "次要棋理/效果：弃子",
@@ -17092,7 +17092,7 @@
                 "title": "#36518",
                 "difficulty": "14K",
                 "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
                 "teacherEvidence": [
                   "主旨棋理：弃子",
                   "次要棋理/效果：紧气",
@@ -17105,8 +17105,8 @@
                 "problemId": "plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d",
                 "title": "#65914",
                 "difficulty": "11K",
-                "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "status": "passed",
+                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
                 "teacherEvidence": [
                   "主旨棋理：先手官子",
                   "次要棋理/效果：打吃、弃子",
@@ -17118,8 +17118,8 @@
                 "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
                 "title": "#33741",
                 "difficulty": "11K+",
-                "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "status": "passed",
+                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure,capture] at [2]",
                 "teacherEvidence": [
                   "主旨棋理：弃子",
                   "次要棋理/效果：提子、打吃",
@@ -17131,8 +17131,8 @@
                 "problemId": "plm-wqbot-173b08760eae500c35d7740d1b2fd42e",
                 "title": "#97335",
                 "difficulty": "12K+",
-                "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "status": "passed",
+                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrifice: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
                 "teacherEvidence": [
                   "主旨棋理：弃子",
                   "次要棋理/效果：打吃",
@@ -17145,7 +17145,7 @@
                 "title": "#81939",
                 "difficulty": "12K+",
                 "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
                 "teacherEvidence": [
                   "主旨棋理：打吃",
                   "次要棋理/效果：弃子",
@@ -17482,16 +17482,16 @@
           "tag": "弃子引征",
           "problemCount": 2,
           "ruleStats": {
-            "passed": 0,
+            "passed": 1,
             "failed": 0,
-            "pending": 2,
+            "pending": 1,
             "problems": [
               {
                 "problemId": "plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b",
                 "title": "#68210",
                 "difficulty": "11K",
                 "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
                 "teacherEvidence": [
                   "主旨棋理：弃子引征",
                   "次要棋理/效果：打吃",
@@ -17503,8 +17503,8 @@
                 "problemId": "plm-wqbot-0e8ab279c88b17c61fd28a6069c75909",
                 "title": "#86843",
                 "difficulty": "12K",
-                "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "status": "passed",
+                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeAtari: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[atari,pressure] at [2]",
                 "teacherEvidence": [
                   "主旨棋理：弃子引征",
                   "次要棋理/效果：打吃",
@@ -17641,16 +17641,16 @@
           "tag": "弃子换取提子",
           "problemCount": 1,
           "ruleStats": {
-            "passed": 0,
+            "passed": 1,
             "failed": 0,
-            "pending": 1,
+            "pending": 0,
             "problems": [
               {
                 "problemId": "plm-wqbot-08c16483a46b86f73a497c3ce8e5ae0b",
                 "title": "#43564",
                 "difficulty": "15K",
-                "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "status": "passed",
+                "evidence": "1 vulnerable solver group(s) were captured; 1 had compensation matching sacrificeCapture: solver move 0 lost 1 stone(s) to opponent move 1; initial=[atari,pressure]; compensation=[pressure,capture] at [2]",
                 "teacherEvidence": [
                   "主旨棋理：倒脱靴",
                   "次要棋理/效果：弃子换取提子",
@@ -17758,7 +17758,7 @@
                 "title": "#85506",
                 "difficulty": "12K",
                 "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
                 "teacherEvidence": [
                   "主旨棋理：弃子换取连接",
                   "次要棋理/效果：打吃、连接",
@@ -25574,7 +25574,7 @@
                 "title": "#25564",
                 "difficulty": "11K",
                 "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
                 "teacherEvidence": [
                   "主旨棋理：弃子",
                   "次要棋理/效果：打吃",
@@ -28995,7 +28995,7 @@
                 "title": "#60827",
                 "difficulty": "13K",
                 "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
                 "teacherEvidence": [
                   "主旨棋理：弃子",
                   "次要棋理/效果：靠、打吃",
@@ -29101,7 +29101,7 @@
                 "title": "#63400",
                 "difficulty": "12K+",
                 "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
                 "teacherEvidence": [
                   "主旨棋理：弃子换取连接",
                   "次要棋理/效果：连接",
@@ -29114,7 +29114,7 @@
                 "title": "#86628",
                 "difficulty": "12K",
                 "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "evidence": "no vulnerable solver group was captured in the supplied line; tracked one-liberty candidates=0; intentional sacrifice remains unproven",
                 "teacherEvidence": [
                   "主旨棋理：弃子换取连接",
                   "次要棋理/效果：连接",

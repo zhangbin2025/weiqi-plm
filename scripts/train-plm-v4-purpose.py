@@ -306,7 +306,7 @@ def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_
         "schemaVersion": "4.0.0",
         "modelId": "weiqi-plm-v4-purpose",
         "version": "plm-v4-purpose-" + dataset_sha[:12],
-        "modelType": "rule-conditioned-branch-consistent-bidirectional-gru",
+        "modelType": "rule-conditioned-bidirectional-gru-purpose-classifier",
         "sourceRepository": "zhangbin2025/weiqi-evolution",
         "architecture": "GoPurposeUnderstandingV4",
         "preprocessingVersion": "counterfactual-rule-features-v5",

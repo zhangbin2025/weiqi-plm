@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T01:52:33.791Z",
-  "sourceCommit": "33956aa6db649537619a9ceebb03f332d5bb3ed3",
+  "generatedAt": "2027-01-02T01:54:01.034Z",
+  "sourceCommit": "7fdd21e8f3fafd69cb0b04f37d49dbe3c1d9f2ab",
   "sourceProblemCount": 205,
   "readableProblemCount": 205,
   "humanSelection": {
@@ -212,10 +212,10 @@
   "conceptModel": {
     "schemaVersion": 1,
     "modelVersion": "plm-concepts-e2c84a33f087",
-    "modelType": "multilabel-go-concept-classifier",
+    "modelType": "multilabel-go-concept-sequence-classifier",
     "trainingProblemCount": 75,
     "conceptCount": 27,
-    "featureCount": 28,
+    "featureCount": 59,
     "concepts": [
       "倒脱靴",
       "先手官子",
@@ -246,9 +246,9 @@
       "靠"
     ],
     "datasetSha256": "e2c84a33f087d4d3b96bd30011e9da075c554c1116c80a604d7a128a59899f7d",
-    "trainedAt": "2027-01-02T01:51:20.480Z",
+    "trainedAt": "2027-01-02T01:52:59.159Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T01:51:20.811Z",
+    "evaluatedAt": "2027-01-02T01:52:59.539Z",
     "devProblemCount": 25,
     "challengeProblemCount": 26
   },

@@ -10,6 +10,7 @@ describe("Evolution V4 comparison input", () => {
       sgf: "(;SZ[9]PL[B]AB[aa]AW[bb])",
       variations: [
         { id: "answer", purpose: "correct", moves: ["cc", "dd"] },
+        { id: "alternative", purpose: "alternative", moves: ["gg", "hh"] },
         { id: "failed", purpose: "incorrect", moves: ["ee", "ff"] },
       ],
       tags: ["做眼"],
@@ -19,6 +20,8 @@ describe("Evolution V4 comparison input", () => {
     const input = toEvolutionV4Problem(problem);
     expect(input.variations).toHaveLength(1);
     expect(input.variations[0]?.id).toBe("answer");
+    const trainingInput = toEvolutionV4Problem(problem, { includeAlternative: true });
+    expect(trainingInput.variations.map((variation) => variation.id)).toEqual(["answer", "alternative"]);
     expect(input.variations[0]?.moves).toEqual([
       { kind: "play", x: 2, y: 2, color: "black" },
       { kind: "play", x: 3, y: 3, color: "white" },

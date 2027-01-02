@@ -42,6 +42,8 @@ export interface ConceptClassifierModel {
   modelVersion: string;
   featureNames: string[];
   concepts: string[];
+  /** Number of independent teacher-labelled training problems per concept. */
+  conceptSupport: Record<string, number>;
   weights: number[][];
   biases: number[];
   trainingProblemCount: number;
@@ -55,6 +57,7 @@ export interface ConceptPrediction {
   concept: string;
   probability: number;
   predicted: boolean;
+  trainingProblemCount: number;
 }
 
 export interface ConceptProblemPrediction {
@@ -389,6 +392,9 @@ export function trainConceptClassifier(
   if (!options.modelVersion.trim() || !Number.isInteger(epochs) || epochs < 1 || learningRate <= 0 || l2 < 0) {
     throw new Error("invalid concept classifier training options");
   }
+  const conceptSupport = Object.fromEntries(concepts.map((concept) => [
+    concept, examples.filter((example) => example.labels.includes(concept)).length,
+  ]));
   const weights = concepts.map(() => Array<number>(CONCEPT_FEATURE_NAMES.length).fill(0));
   const biases = concepts.map(() => 0);
   concepts.forEach((concept, conceptIndex) => {
@@ -421,6 +427,7 @@ export function trainConceptClassifier(
     modelVersion: options.modelVersion,
     featureNames: [...CONCEPT_FEATURE_NAMES],
     concepts,
+    conceptSupport,
     weights,
     biases,
     trainingProblemCount: examples.length,
@@ -447,7 +454,12 @@ export function predictConcepts(
       + features.reduce((sum, value, featureIndex) =>
         sum + value * (model.weights[index]?.[featureIndex] ?? 0), 0);
     const probability = sigmoid(score);
-    return { concept, probability: Number(probability.toFixed(6)), predicted: probability >= threshold };
+    return {
+      concept,
+      probability: Number(probability.toFixed(6)),
+      predicted: probability >= threshold,
+      trainingProblemCount: model.conceptSupport[concept] ?? 0,
+    };
   }).sort((a, b) => b.probability - a.probability || a.concept.localeCompare(b.concept));
 }
 

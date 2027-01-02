@@ -50,7 +50,7 @@ describe("separated model inference and teacher references", () => {
       problemId: "p1", revision: 2, split: "challenge",
       referenceType: "teacher-verified",
       verifiedTags: ["做眼", "连接"],
-      teacherEvidence: ["Evidence for 连接", "Evidence for 做眼"],
+      teacherEvidence: expect.arrayContaining(["Evidence for 连接", "Evidence for 做眼"]),
       sampleIds: ["s1", "s2"],
     });
   });

@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "双打"
   ],
   "designGoal": "来源题型：死活；原题：#94347。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fa]AW[ga]AW[ia]AW[eb]AB[fb]AB[gb]AW[hb]AW[ec]AB[fc]AB[hc]AW[ed]AB[fd]AB[hd]AB[id]AW[fe]AB[ge]AB[he]AB[ie]AW[ff]AW[gf]AW[hf](;C[正解图];B[ib];W[ic])(;C[变化图];B[ib];W[ic];B[ea];W[da];B[ib]))",
@@ -66,15 +67,43 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "2 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:双打",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,1]: 1 answer moves put at least two distinct enemy groups in atari simultaneously"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:22:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：双打",
+      "B[ib] simultaneously leaves the separate white stones at hb and ia with one liberty each. W[ic] captures the isolated black stone at ib, but the two white atari threats remain.",
+      "Reviewed the correct line B[ib]-W[ic] and the longer correct continuation B[ib]-W[ic]-B[ea]-W[da]-B[ib], plus the failed B[ea]-W[da]-B[ib] alternatives. The first move is a double-atari against W[hb] and W[ia]; no black capture is claimed in the short line."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "双打"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "双打",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ib"
+        ],
+        "evidence": "B[ib] leaves both separate white stones at hb and ia with exactly one liberty at ha.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

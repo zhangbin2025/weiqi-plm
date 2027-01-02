@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_15K"
+    "source_rank_15K",
+    "打吃"
   ],
   "designGoal": "来源题型：手筋；原题：#45894。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[da]AB[ea]AW[fa]AB[ha]AB[ia]AB[db]AW[eb]AW[fb]AW[gb]AB[ib]AB[dc]AB[ec]AB[fc]AB[gc]AW[hc]AW[ic]AW[gd]AW[he](;C[正解图];B[hb];W[ga];B[hb])(;C[变化图];B[ga];W[hb])(;C[变化图];B[hd];W[hb])(;C[变化图];B[id];W[hb]))",
@@ -91,15 +92,44 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,1]: 3 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:22:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "In B[hb]-W[ga]-B[hb], the first B[hb] leaves the white group at eb/fa/fb/gb with one liberty at ga; after W[ga] captures the four-stone black group, the recapture at B[hb] renews the atari on the white group.",
+      "Reviewed the correct line B[hb]-W[ga]-B[hb] and the alternatives B[ga]-W[hb], B[hd]-W[hb], and B[id]-W[hb]. The correct sequence is a forcing atari followed by a white capture and a black return to hb that leaves the white group in atari. No snapback or final white capture is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2
+        ],
+        "points": [
+          "hb"
+        ],
+        "evidence": "The first and final B[hb] moves leave the white group at eb/fa/fb/gb with one liberty, first at ga and then at ha.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      }
+    ]
   },
   "humanReview": {
     "events": []

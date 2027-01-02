@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_15K"
+    "source_rank_15K",
+    "打吃"
   ],
   "designGoal": "来源题型：手筋；原题：#46760。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fd]AW[de]AW[fe]AB[ge]AW[af]AW[bf]AW[cf]AW[ef]AB[ff]AB[ag]AB[bg]AB[cg]AW[dg]AB[eg]AB[gg]AB[ch]AW[dh]AB[eh](;C[正解图];B[di])(;C[变化图];B[bi];W[di])(;C[变化图];B[ci];W[di])(;C[变化图];B[ah];W[di])(;C[变化图];B[ei];W[di]))",
@@ -100,15 +101,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:22:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "B[di] leaves the connected white group at dg/dh with exactly one liberty at df.",
+      "Reviewed the correct move B[di] and all four supplied alternatives B[bi], B[ci], B[ah], and B[ei], each followed by W[di]. The correct point at di creates the immediate atari on the white group at dg/dh; the alternatives do not."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "di"
+        ],
+        "evidence": "B[di] leaves the white group at dg/dh with only one liberty at df."
+      }
+    ]
   },
   "humanReview": {
     "events": []

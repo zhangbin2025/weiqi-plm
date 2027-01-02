@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "打吃",
+    "提子",
+    "延伸"
   ],
   "designGoal": "来源题型：死活；原题：#60077。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ca]AW[ea]AW[fa]AW[bb]AB[cb]AB[db]AB[eb]AW[fb]AB[gb]AW[bc]AW[dc]AW[ec]AB[fc]AB[fd]AB[ge](;C[正解图];B[ga])(;C[变化图];B[ga];W[da];B[ba])(;C[失败图];B[da];W[cc]))",
@@ -75,15 +78,80 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0002 moves [0,1]: 2 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0002 moves [2]: 5 stones captured by the answer"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves extended one existing friendly group without bridging two separate groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T05:22:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：提子、延伸",
+      "In B[ga]-W[da]-B[ba], B[ga] puts the white group at ea/fa/fb into atari with sole liberty da; the later B[ba] captures five white stones.",
+      "Reviewed the correct move B[ga], the continuation B[ga]-W[da]-B[ba], and failed B[da]-W[cc]. B[ga] extends the existing black group at gb and creates the atari; after W[da], B[ba] captures five white stones. The failed branch does not achieve the same sequence."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "提子",
+      "延伸"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "primary",
+        "variationId": "variation-0002",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ga"
+        ],
+        "evidence": "B[ga] leaves the white group at ea/fa/fb with only one liberty at da.",
+        "opponentResponseMoveIndices": [
+          1
+        ]
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0002",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "ba"
+        ],
+        "evidence": "B[ba] captures five white stones after W[da]."
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ga"
+        ],
+        "evidence": "B[ga] extends the existing black group at gb."
+      }
+    ]
   },
   "humanReview": {
     "events": []

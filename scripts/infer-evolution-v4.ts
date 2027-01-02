@@ -28,7 +28,7 @@ const explainer = createExplainerV4({ assetBaseUrl: modelBaseUrl });
 const model = await explainer.initialize();
 const predictions: Array<Record<string, unknown>> = [];
 try {
-  for (const reference of references) {
+  for (const [index, reference] of references.entries()) {
     const problem = problems.get(reference.problemId);
     if (!problem) {
       predictions.push({
@@ -48,6 +48,9 @@ try {
         problemId: problem.problemId, revision: problem.revision, split: reference.split,
         status: "error", error: error instanceof Error ? error.message : String(error),
       });
+    }
+    if ((index + 1) % 10 === 0 || index + 1 === references.length) {
+      process.stdout.write("V4 inference progress: " + (index + 1) + "/" + references.length + "\\n");
     }
   }
 } finally {

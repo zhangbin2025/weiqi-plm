@@ -4,7 +4,7 @@ import { GoBoard, type Move, type Point, type StoneColor } from "./board.js";
 import type { SgfPosition } from "./sgf.js";
 
 type RuleConcept = "atari" | "doubleAtari" | "capture" | "connection" | "extension" | "escape"
-  | "cutting" | "pressure" | "squeeze" | "contact" | "ko" | "snapback" | "jump" | "captureOrPressure";
+  | "cutting" | "pressure" | "squeeze" | "contact" | "ko" | "snapback" | "jump" | "captureOrPressure" | "eyeMaking";
 const ruleConceptByTag = new Map<string, RuleConcept>([
   ["atari", "atari"], ["打吃", "atari"],
   ["双打", "doubleAtari"],
@@ -15,6 +15,7 @@ const ruleConceptByTag = new Map<string, RuleConcept>([
   ["紧气", "pressure"], ["挤", "squeeze"], ["靠", "contact"],
   ["打劫", "ko"], ["倒脱靴", "snapback"], ["二间跳", "jump"],
   ["收气", "captureOrPressure"],
+  ["做眼", "eyeMaking"], ["eye_making", "eyeMaking"],
 ]);
 const isSourceMetadata = (tag: string): boolean =>
   tag === "imported_from_weiqi_bot" || tag.startsWith("source_type_")
@@ -22,6 +23,56 @@ const isSourceMetadata = (tag: string): boolean =>
 const samePoint = (a: Point, b: Point): boolean => a.x === b.x && a.y === b.y;
 const adjacent = (a: Point, b: Point): boolean =>
   Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1;
+
+type SinglePointEyeStatus = "true_eye" | "false_eye";
+
+function singlePointEyeMap(board: GoBoard, color: StoneColor): Map<string, SinglePointEyeStatus> {
+  const enemy: StoneColor = color === "B" ? "W" : "B";
+  const result = new Map<string, SinglePointEyeStatus>();
+  for (let y = 0; y < board.size; y++) {
+    for (let x = 0; x < board.size; x++) {
+      const point = { x, y };
+      if (board.get(point) !== null) continue;
+      const orthogonal = [
+        { x: x - 1, y }, { x: x + 1, y },
+        { x, y: y - 1 }, { x, y: y + 1 },
+      ];
+      if (orthogonal.some((next) => board.isOnBoard(next) && board.get(next) !== color)) continue;
+      const adjacentGroups = new Set<string>();
+      for (const next of orthogonal) {
+        if (!board.isOnBoard(next) || board.get(next) !== color) continue;
+        const group = board.groupAt(next);
+        const first = group.stones[0];
+        if (first) adjacentGroups.add(`${first.x},${first.y}`);
+      }
+      // A shared eye between separate friendly groups is not counted as either group's eye.
+      if (adjacentGroups.size !== 1) continue;
+      const diagonals = [
+        { x: x - 1, y: y - 1 }, { x: x + 1, y: y - 1 },
+        { x: x - 1, y: y + 1 }, { x: x + 1, y: y + 1 },
+      ];
+      const enemyDiagonals = diagonals.filter((next) =>
+        board.isOnBoard(next) && board.get(next) === enemy).length;
+      const onEdge = x === 0 || y === 0 || x === board.size - 1 || y === board.size - 1;
+      const falseThreshold = onEdge ? 1 : 2;
+      result.set(`${x},${y}`, enemyDiagonals >= falseThreshold ? "false_eye" : "true_eye");
+    }
+  }
+  return result;
+}
+
+function createdTrueEyes(
+  before: Map<string, SinglePointEyeStatus>,
+  after: Map<string, SinglePointEyeStatus>,
+): Point[] {
+  const created: Point[] = [];
+  for (const [key, status] of after) {
+    if (status !== "true_eye" || before.get(key) === "true_eye") continue;
+    const [x, y] = key.split(",").map(Number);
+    created.push({ x: x ?? 0, y: y ?? 0 });
+  }
+  return created;
+}
 
 function sameBoard(left: GoBoard, right: GoBoard): boolean {
   if (left.size !== right.size) return false;
@@ -146,6 +197,8 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
   let koFacts = 0;
   let snapbackFacts = 0;
   let jumpFacts = 0;
+  const eyeMakingFacts: { moveIndex: number; move: Move; createdPoints: Point[] }[] = [];
+  const solverColor = baseToPlay;
   let firstMove: Move | undefined;
   let firstMoveWasCaptured = false;
   let previousAnswerBoard: GoBoard | undefined;
@@ -164,8 +217,13 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       const endangeredFriendly = board.groups(toPlay).filter((group) =>
         group.liberties.length === 1 && samePoint(group.liberties[0]!, move));
       const jumpBefore = isTwoSpaceJump(board, move);
+      const eyesBefore = toPlay === solverColor ? singlePointEyeMap(board, solverColor) : undefined;
       const beforeMove = board;
       const result = board.play(move);
+      if (eyesBefore) {
+        const createdPoints = createdTrueEyes(eyesBefore, singlePointEyeMap(result.board, solverColor));
+        if (createdPoints.length) eyeMakingFacts.push({ moveIndex, move, createdPoints });
+      }
       if (previousAnswerBoard && sameBoard(result.board, previousAnswerBoard)) {
         throw new Error("illegal immediate ko recapture");
       }
@@ -233,6 +291,13 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       case "snapback": passed = snapbackFacts > 0; evidence = `${snapbackFacts} answer sequences sacrifice a stone and immediately recapture a larger group`; break;
       case "jump": passed = jumpFacts > 0; evidence = `${jumpFacts} answer moves make a two-space jump from an existing friendly stone`; break;
       case "captureOrPressure": passed = captures > 0 || pressureFacts > 0; evidence = `${captures} stones captured; ${pressureFacts} moves reduced adjacent enemy liberties`; break;
+      case "eyeMaking": {
+        passed = eyeMakingFacts.length > 0;
+        const points = eyeMakingFacts.flatMap((fact) => fact.createdPoints)
+          .map((point) => String.fromCharCode(97 + point.x) + String.fromCharCode(97 + point.y));
+        evidence = `${eyeMakingFacts.length} solver moves created verified single-point true-eye(s): ${points.join(", ") || "none"}; shared eyes are excluded`;
+        break;
+      }
     }
     checks.push({ id: `tag:${tag}`, status: passed ? "passed" : "failed", evidence });
   }

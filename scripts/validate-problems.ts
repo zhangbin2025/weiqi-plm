@@ -18,6 +18,9 @@ interface ReviewEntry {
   evidence: string[];
   variationReview: string;
   tagEvidence?: TeacherTagEvidence[];
+  /** Explicit per-tag adjudication allows verified and candidate tags to coexist. */
+  verifiedTags?: string[];
+  candidateTags?: string[];
 }
 interface ReviewBatch {
   schemaVersion: 1; reviewId: string; reviewer: "ChatGPT"; reviewedAt: string;
@@ -73,8 +76,13 @@ for (const item of index.problems) {
         : entry.verdict === "needs_revision" ? "needs_revision"
           : entry.verdict === "rejected" ? "rejected" : "uncertain";
       const reviewedTags = [...new Set(entry.tags.map((tag) => tag.trim()).filter(Boolean))];
-      const verifiedTags = entry.verdict === "approved" ? reviewedTags : [];
-      const candidateTags = entry.verdict === "approved" ? [] : reviewedTags;
+      const verifiedTags = [...new Set((entry.verifiedTags
+        ?? (entry.verdict === "approved" ? reviewedTags : [])).map((tag) => tag.trim()).filter(Boolean))];
+      const candidateTags = [...new Set((entry.candidateTags
+        ?? (entry.verdict === "approved" ? [] : reviewedTags)).map((tag) => tag.trim()).filter(Boolean))];
+      if (verifiedTags.some((tag) => candidateTags.includes(tag))) {
+        throw new Error("a teacher tag cannot be both verified and candidate");
+      }
       if (status === "approved" && (!entry.primaryConcept.trim() || !verifiedTags.length)) {
         throw new Error("approved teacher review requires a primary concept and tags");
       }

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-00a300234d24a3f7eaeb2446e4feead5",
+  "revision": 1,
+  "createdAt": "2027-01-02T00:47:54.158Z",
+  "difficultyKyu": 14,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_对杀",
+    "source_rank_14K"
+  ],
+  "designGoal": "来源题型：对杀；原题：#74698。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[gc]AW[fe]AW[ge]AW[he]AW[ff]AB[gf]AB[hf]AB[dg]AB[eg]AB[fg]AW[gg]AB[dh]AW[eh]AW[fh]AW[gh]AB[di]AB[ei]AW[fi]AW[gi](;C[正解图];B[hg];W[hh];B[ih];W[if];B[hi]))",
+  "answer": {
+    "moves": [
+      "hg",
+      "hh",
+      "ih",
+      "if",
+      "hi"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "hg",
+        "hh",
+        "ih",
+        "if",
+        "hi"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/00a300234d24a3f7eaeb2446e4feead5",
+    "sourceProblemId": "wqbot-00a300234d24a3f7eaeb2446e4feead5",
+    "title": "#74698",
+    "puzzleType": "对杀",
+    "difficulty": "14K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T00:47:54.158Z",
+    "answerRole": "correct"
+  }
+}

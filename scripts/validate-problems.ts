@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import { processProblemForBatch } from "../src/problems/batch.js";
 import { getHumanReviewStatus, type ProblemRecord } from "../src/problems/types.js";
 import { validateProblem } from "../src/problems/validate.js";
@@ -6,135 +6,113 @@ import { validateProblem } from "../src/problems/validate.js";
 interface ProblemIndex {
   schemaVersion: 1;
   updatedAt: string;
-  problems: Array<{
-    problemId: string;
-    revision: number;
-    path: string;
-    humanReviewDecision?: string;
-    machineValidationStatus?: string;
-    teacherReviewStatus?: string;
-  }>;
+  problems: Array<{ problemId: string; revision: number; path: string; humanReviewDecision?: string; machineValidationStatus?: string; teacherReviewStatus?: string }>;
+}
+interface ReviewEntry {
+  problemId: string;
+  verdict: "approved" | "needs_revision" | "rejected" | "uncertain";
+  primaryConcept: string;
+  secondaryConcepts: string[];
+  tags: string[];
+  evidence: string[];
+  variationReview: string;
+}
+interface ReviewBatch {
+  schemaVersion: 1; reviewId: string; reviewer: "ChatGPT"; reviewedAt: string;
+  sourceRepository: string; sourceRevision: string; reviewedCount: number; problems: ReviewEntry[];
 }
 
-const reviewManifest = JSON.parse(await readFile("reviews/chatgpt-teacher-review-2027-01-02.json", "utf8")) as {
-  reviewedAt: string;
-  approvedProblemIds: string[];
-  needsRevisionProblemIds: string[];
-  findingsByPuzzleType: Record<string, string>;
-  verifiedTagsByProblemId?: Record<string, string[]>;
-  findingsByProblemId?: Record<string, string>;
-  needsRevisionFinding: string;
-};
-const approvedIds = new Set(reviewManifest.approvedProblemIds);
-const needsRevisionIds = new Set(reviewManifest.needsRevisionProblemIds);
+const files = (await readdir("reviews"))
+  .filter((name) => /^chatgpt-teacher-review-.*-batch-\d+\.json$/.test(name)).sort();
+const reviews = new Map<string, { entry: ReviewEntry; reviewedAt: string }>();
+for (const name of files) {
+  const batch = JSON.parse(await readFile(`reviews/${name}`, "utf8")) as ReviewBatch;
+  if (batch.schemaVersion !== 1 || !batch.reviewId || batch.reviewer !== "ChatGPT"
+      || batch.sourceRepository !== "zhangbin2025/weiqi-plm"
+      || !/^[a-fA-F0-9]{40}$/.test(batch.sourceRevision)
+      || !Number.isFinite(Date.parse(batch.reviewedAt))
+      || batch.reviewedCount !== batch.problems.length) throw new Error(`invalid ChatGPT review batch: ${name}`);
+  for (const entry of batch.problems) {
+    if (!entry.problemId || !entry.primaryConcept || !Array.isArray(entry.tags)
+        || !Array.isArray(entry.secondaryConcepts) || !Array.isArray(entry.evidence)
+        || !entry.variationReview || !["approved", "needs_revision", "rejected", "uncertain"].includes(entry.verdict)) {
+      throw new Error(`invalid teacher review entry in ${name}`);
+    }
+    const previous = reviews.get(entry.problemId);
+    if (!previous || Date.parse(batch.reviewedAt) > Date.parse(previous.reviewedAt)) {
+      reviews.set(entry.problemId, { entry, reviewedAt: batch.reviewedAt });
+    }
+  }
+}
 
 const indexPath = "problems/index.json";
 const index = JSON.parse(await readFile(indexPath, "utf8")) as ProblemIndex;
-if (index.schemaVersion !== 1 || !Array.isArray(index.problems)) {
-  throw new Error("problems/index.json has an unsupported schema");
-}
-const seenPaths = new Set<string>();
+if (index.schemaVersion !== 1 || !Array.isArray(index.problems)) throw new Error("unsupported problems index");
+const seen = new Set<string>();
 const failures: string[] = [];
-const counts = { passed: 0, pending: 0, failed: 0, changed: 0, retained: 0, teacherApproved: 0, needsRevision: 0 };
-for (const entry of index.problems) {
-  if (!/^problems\/[a-zA-Z0-9_-]+\/v[1-9][0-9]*\.json$/.test(entry.path)) {
-    failures.push(`${entry.problemId}: invalid index path ${entry.path}`);
-    continue;
+const counts = { passed: 0, pending: 0, failed: 0, changed: 0, retained: 0, teacherApproved: 0, needsRevision: 0, teacherPending: 0 };
+for (const item of index.problems) {
+  if (!/^problems\/[a-zA-Z0-9_-]+\/v[1-9][0-9]*\.json$/.test(item.path) || seen.has(item.path)) {
+    failures.push(`${item.problemId}: invalid or duplicate path ${item.path}`); continue;
   }
-  if (seenPaths.has(entry.path)) {
-    failures.push(`${entry.problemId}: duplicate index path ${entry.path}`);
-    continue;
-  }
-  seenPaths.add(entry.path);
+  seen.add(item.path);
   try {
-    const original = await readFile(entry.path, "utf8");
+    const original = await readFile(item.path, "utf8");
     const problem = JSON.parse(original) as ProblemRecord;
-    if (problem.problemId !== entry.problemId || problem.revision !== entry.revision) {
-      throw new Error("index identity does not match problem record");
-    }
-
-    // The source provider is written only by the explicit PLM "收录" action.
-    // Backfill that user curation event for historical imports. ChatGPT review
-    // decisions are applied only for IDs explicitly listed in the review manifest.
+    if (problem.problemId !== item.problemId || problem.revision !== item.revision) throw new Error("index identity mismatch");
     if (problem.source?.provider === "weiqi-bot-builtin-library" && problem.humanReview.events.length === 0) {
-      problem.humanReview = {
-        events: [{
-          decision: "retained",
-          decidedAt: problem.source.importedAt,
-          reason: "用户在 PLM 中明确收录来源题目。",
-        }],
-      };
+      problem.humanReview = { events: [{ decision: "retained", decidedAt: problem.source.importedAt, reason: "用户在 PLM 中明确收录来源题目。" }] };
     }
-
     const result = processProblemForBatch(problem);
-    if (result.errors.length) {
-      failures.push(`${entry.path}: ${result.errors.join("; ")}`);
-      continue;
-    }
-    if (needsRevisionIds.has(result.problem.problemId)) {
+    if (result.errors.length) throw new Error(result.errors.join("; "));
+    const teacher = reviews.get(result.problem.problemId);
+    if (teacher) {
+      const { entry, reviewedAt } = teacher;
+      const status = entry.verdict === "approved" ? "approved"
+        : entry.verdict === "needs_revision" ? "needs_revision"
+          : entry.verdict === "rejected" ? "rejected" : "pending";
+      const verifiedTags = entry.verdict === "approved" ? [...new Set(entry.tags)] : [];
+      if (status === "approved" && (!entry.primaryConcept.trim() || !verifiedTags.length)) {
+        throw new Error("approved teacher review requires a primary concept and tags");
+      }
+      result.problem.tags = [...new Set([...result.problem.tags, ...verifiedTags])];
       result.problem.teacherReview = {
-        status: "needs_revision",
-        findings: [reviewManifest.needsRevisionFinding],
+        status, reviewedAt,
+        findings: [
+          `主旨棋理：${entry.primaryConcept}`,
+          ...(entry.secondaryConcepts.length ? [`次要棋理/效果：${entry.secondaryConcepts.join("、")}`] : []),
+          ...entry.evidence, entry.variationReview,
+        ],
+        verifiedTags,
+      };
+    } else {
+      // The former 85-problem manifest only confirmed broad source puzzle types.
+      // It is not accepted as fine-grained Go-concept teacher review.
+      result.problem.teacherReview = {
+        status: "pending",
+        findings: ["等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"],
         verifiedTags: [],
       };
-    } else if (approvedIds.has(result.problem.problemId)) {
-      const reviewedTags = reviewManifest.verifiedTagsByProblemId?.[result.problem.problemId]
-        ?? result.problem.teacherReview.verifiedTags;
-      if (result.machineStatus === "passed"
-          && result.problem.source?.answerRole === "correct"
-          && reviewedTags.length > 0) {
-        for (const tag of reviewedTags) {
-          if (!result.problem.tags.includes(tag)) result.problem.tags.push(tag);
-        }
-        result.problem.teacherReview = {
-          status: "approved",
-          reviewedAt: reviewManifest.reviewedAt,
-          findings: [reviewManifest.findingsByProblemId?.[result.problem.problemId]
-            ?? reviewManifest.findingsByPuzzleType[result.problem.source.puzzleType]
-            ?? "ChatGPT逐题审核已确认对应棋理标签。"],
-          verifiedTags: reviewedTags,
-        };
-      } else {
-        result.problem.teacherReview = {
-          status: "pending",
-          findings: ["ChatGPT暂不批准：来源答案角色、基础题型或机器事实核验未满足审核条件。"],
-          verifiedTags: [],
-        };
-      }
     }
-
-    const reviewErrors = validateProblem(result.problem);
-    if (reviewErrors.length) {
-      failures.push(`${entry.path}: ${reviewErrors.join("; ")}`);
-      continue;
-    }
-
+    const errors = validateProblem(result.problem);
+    if (errors.length) throw new Error(errors.join("; "));
     counts[result.machineStatus]++;
     if (getHumanReviewStatus(result.problem) === "retained") counts.retained++;
     if (result.problem.teacherReview.status === "approved") counts.teacherApproved++;
-    if (result.problem.teacherReview.status === "needs_revision") counts.needsRevision++;
+    else if (result.problem.teacherReview.status === "needs_revision") counts.needsRevision++;
+    else counts.teacherPending++;
     const updated = JSON.stringify(result.problem, null, 2) + "\n";
-    if (updated !== original) {
-      await writeFile(entry.path, updated);
-      counts.changed++;
-    }
-    entry.humanReviewDecision = getHumanReviewStatus(result.problem);
-    entry.machineValidationStatus = result.machineStatus;
-    entry.teacherReviewStatus = result.problem.teacherReview.status;
+    if (updated !== original) { await writeFile(item.path, updated); counts.changed++; }
+    item.humanReviewDecision = getHumanReviewStatus(result.problem);
+    item.machineValidationStatus = result.machineStatus;
+    item.teacherReviewStatus = result.problem.teacherReview.status;
   } catch (error) {
-    failures.push(`${entry.path}: ${error instanceof Error ? error.message : String(error)}`);
+    failures.push(`${item.path}: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
-if (counts.changed > 0) {
+if (counts.changed) {
   index.updatedAt = new Date().toISOString();
   await writeFile(indexPath, JSON.stringify(index, null, 2) + "\n");
 }
-process.stdout.write(
-  `Processed ${index.problems.length} indexed problems: `
-  + `passed=${counts.passed}, pending=${counts.pending}, failed=${counts.failed}, `
-  + `retained=${counts.retained}, changed=${counts.changed}.\n`,
-);
-if (failures.length) {
-  for (const failure of failures) process.stderr.write(failure + "\n");
-  process.exitCode = 1;
-}
+process.stdout.write(`Processed ${index.problems.length}: passed=${counts.passed}, pending=${counts.pending}, failed=${counts.failed}, retained=${counts.retained}, teacherApproved=${counts.teacherApproved}, needsRevision=${counts.needsRevision}, teacherPending=${counts.teacherPending}, changed=${counts.changed}.\n`);
+if (failures.length) { for (const failure of failures) process.stderr.write(failure + "\n"); process.exitCode = 1; }

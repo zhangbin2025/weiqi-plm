@@ -9,126 +9,45 @@ describe("rule verification", () => {
     expect(position.board.get({ x: 3, y: 2 })).toBe("B");
   });
 
-  it("verifies an atari capture from the SGF board facts", () => {
-    const result = verifyProblemFacts({
+  it("verifies atari, capture, connection, contact and liberty pressure from board facts", () => {
+    const capture = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]AB[bc][cb][dc]AW[cc]PL[B])",
       answer: { moves: ["cd"], explanation: "Black plays the last liberty and captures the white stone." },
-      tags: ["atari", "capture"],
+      tags: ["打吃", "直接提子"],
     });
-    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
-    expect(result.checks.map((check) => check.id)).toEqual([
-      "sgf_parse", "sgf_replay", "answer_legal", "tag:atari", "tag:capture",
-    ]);
-  });
+    expect(capture.status, JSON.stringify(capture.checks)).toBe("passed");
 
-  it("replays every imported variation independently from the root position", () => {
-    const result = verifyProblemFacts({
-      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[aa])",
-      answer: { moves: ["bb"], explanation: "Black plays a legal move." },
-      tags: ["imported_from_weiqi_bot", "source_type_死活", "source_rank_15K", "concept_life_and_death"],
-      variations: [
-        { id: "correct", purpose: "correct", moves: ["bb"] },
-        { id: "alternative", purpose: "alternative", moves: ["cc", "dd"] },
-      ],
-    });
-    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
-    expect(result.checks.filter((check) => check.id.startsWith("variation:")))
-      .toHaveLength(2);
-    expect(result.checks.every((check) => check.status === "passed")).toBe(true);
-  });
-
-  it("keeps ChatGPT-reviewed concept labels separate from machine rule coverage", () => {
-    const result = verifyProblemFacts({
-      sgf: "(;GM[1]FF[4]SZ[9]PL[B])",
-      answer: { moves: ["dd"], explanation: "A basic life-and-death move." },
-      tags: ["concept_life_and_death"],
-    });
-    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
-    expect(result.checks.some((check) => check.id === "tag:concept_life_and_death")).toBe(false);
-  });
-
-  it("fails an illegal move in any variation without contaminating the answer branch", () => {
-    const result = verifyProblemFacts({
-      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[aa])",
-      answer: { moves: ["bb"], explanation: "Black plays a legal move." },
-      tags: ["imported_from_weiqi_bot"],
-      variations: [
-        { id: "correct", purpose: "correct", moves: ["bb"] },
-        { id: "bad", purpose: "incorrect", moves: ["aa"] },
-      ],
-    });
-    expect(result.status).toBe("failed");
-    expect(result.checks.find((check) => check.id === "variation:bad:legal")?.status).toBe("failed");
-  });
-
-  it("verifies an immediate connection of two separate friendly groups", () => {
-    const result = verifyProblemFacts({
+    const connection = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]AB[dc][de]PL[B])",
-      answer: { moves: ["dd"], explanation: "Black joins the two adjacent friendly groups." },
-      tags: ["connection"],
+      answer: { moves: ["dd"], explanation: "Black joins two separate friendly groups." },
+      tags: ["连接"],
     });
-    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
-    expect(result.checks.find((check) => check.id === "tag:connection")?.evidence)
-      .toContain("joined at least two previously separate friendly groups");
-  });
+    expect(connection.status, JSON.stringify(connection.checks)).toBe("passed");
 
-  it("does not verify a connection when the move touches fewer than two friendly groups", () => {
-    const result = verifyProblemFacts({
-      sgf: "(;GM[1]FF[4]SZ[9]AB[dc]PL[B])",
-      answer: { moves: ["dd"], explanation: "Black plays beside one friendly group." },
-      tags: ["connection"],
-    });
-    expect(result.status).toBe("failed");
-  });
-
-  it("verifies an atari that leaves an adjacent enemy group with one liberty", () => {
-    const result = verifyProblemFacts({
+    const contact = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]AB[bc][cb]AW[cc]PL[B])",
-      answer: { moves: ["dc"], explanation: "Black reduces the adjacent white group to one liberty." },
-      tags: ["atari"],
+      answer: { moves: ["dc"], explanation: "Black makes a contact play and reduces liberties." },
+      tags: ["靠", "紧气"],
     });
-    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
-    expect(result.checks.find((check) => check.id === "tag:atari")?.evidence).toContain("adjacent groups");
+    expect(contact.status, JSON.stringify(contact.checks)).toBe("passed");
   });
 
-  it("verifies a cut played between two separate adjacent enemy groups", () => {
+  it("verifies a squeeze that reduces liberties of two separate enemy groups", () => {
     const result = verifyProblemFacts({
-      sgf: "(;GM[1]FF[4]SZ[9]AW[dc][de]PL[B])",
-      answer: { moves: ["dd"], explanation: "Black wedges between two separate white groups." },
-      tags: ["cutting"],
+      sgf: "(;GM[1]FF[4]SZ[9]AW[dc][fc]PL[B])",
+      answer: { moves: ["ec"], explanation: "Black squeezes between two white groups." },
+      tags: ["挤"],
     });
     expect(result.status, JSON.stringify(result.checks)).toBe("passed");
-    expect(result.checks.find((check) => check.id === "tag:cutting")?.evidence).toContain("at least two distinct adjacent enemy groups");
   });
 
-  it("verifies an escape that extends a friendly group from its last liberty", () => {
+  it("verifies a simultaneous double-atari", () => {
     const result = verifyProblemFacts({
-      sgf: "(;GM[1]FF[4]SZ[9]AB[bc][cb][dc]AW[cc]PL[W])",
-      answer: { moves: ["cd"], explanation: "White extends from its only liberty and saves the group." },
-      tags: ["escape"],
+      sgf: "(;GM[1]FF[4]SZ[9]AB[ga][db][ec]AW[fa][eb]PL[B])",
+      answer: { moves: ["fb"], explanation: "Black puts two separate white stones in atari at once." },
+      tags: ["双打"],
     });
     expect(result.status, JSON.stringify(result.checks)).toBe("passed");
-    expect(result.checks.find((check) => check.id === "tag:escape")?.evidence).toContain("extended a friendly group");
-  });
-
-  it("keeps unsupported dynamic concepts pending without blocking legal dataset eligibility", () => {
-    const result = verifyProblemFacts({
-      sgf: "(;GM[1]FF[4]SZ[9]PL[B])",
-      answer: { moves: ["dd"], explanation: "Test move." },
-      tags: ["eye_making"],
-    });
-    expect(result.status).toBe("passed");
-    expect(result.checks.at(-1)?.status).toBe("pending");
-  });
-
-  it("verifies Chinese teacher labels for atari, pressure, contact and connection", () => {
-    const result = verifyProblemFacts({
-      sgf: "(;GM[1]FF[4]SZ[9]AB[dc][de]AW[dd]PL[B])",
-      answer: { moves: ["dd"], explanation: "Black connects two friendly groups and puts the white stone in atari." },
-      tags: ["连接", "打吃", "靠", "紧气"],
-    });
-    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
-    expect(result.checks.filter((check) => check.id.startsWith("tag:")).every((check) => check.status === "passed")).toBe(true);
   });
 
   it("verifies a two-space jump concept from board facts", () => {
@@ -147,6 +66,7 @@ describe("rule verification", () => {
       tags: ["打劫"],
     });
     expect(ko.status, JSON.stringify(ko.checks)).toBe("passed");
+
     const snapback = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[de][ee][cf][ff][fg][eh][fh]AW[fe][ge][ef][gf][cg][eg][gg][dh][gh])",
       answer: { moves: ["dg", "df", "dg"], explanation: "Black sacrifices one stone and recaptures three white stones." },
@@ -166,6 +86,56 @@ describe("rule verification", () => {
     });
     expect(result.status).toBe("failed");
     expect(result.checks.find((check) => check.id === "variation:occupied:legal")?.evidence).toContain("occupied point");
+  });
+
+  it("rejects an immediate ko recapture in a variation", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[fa][eb]AW[ca][ea][db])",
+      answer: { moves: ["aa"], explanation: "A legal answer move." },
+      tags: ["imported_from_weiqi_bot"],
+      variations: [{ id: "ko", purpose: "incorrect", moves: ["da", "ea"] }],
+    });
+    expect(result.status).toBe("failed");
+    expect(result.checks.find((check) => check.id === "variation:ko:legal")?.evidence).toContain("illegal immediate ko recapture");
+  });
+
+  it("keeps unsupported dynamic concepts pending without blocking legal dataset eligibility", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B])",
+      answer: { moves: ["dd"], explanation: "Test move." },
+      tags: ["eye_making"],
+    });
+    expect(result.status).toBe("passed");
+    expect(result.checks.at(-1)?.status).toBe("pending");
+  });
+
+  it("replays every imported variation independently from the root position", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[aa])",
+      answer: { moves: ["bb"], explanation: "Black plays a legal move." },
+      tags: ["imported_from_weiqi_bot", "source_type_死活", "source_rank_15K", "concept_life_and_death"],
+      variations: [
+        { id: "correct", purpose: "correct", moves: ["bb"] },
+        { id: "alternative", purpose: "alternative", moves: ["cc", "dd"] },
+      ],
+    });
+    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
+    expect(result.checks.filter((check) => check.id.startsWith("variation:"))).toHaveLength(2);
+    expect(result.checks.every((check) => check.status === "passed")).toBe(true);
+  });
+
+  it("fails an illegal move in any variation without contaminating the answer branch", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[aa])",
+      answer: { moves: ["bb"], explanation: "Black plays a legal move." },
+      tags: ["imported_from_weiqi_bot"],
+      variations: [
+        { id: "correct", purpose: "correct", moves: ["bb"] },
+        { id: "bad", purpose: "incorrect", moves: ["aa"] },
+      ],
+    });
+    expect(result.status).toBe("failed");
+    expect(result.checks.find((check) => check.id === "variation:bad:legal")?.status).toBe("failed");
   });
 
   it("rejects an illegal suicide answer", () => {

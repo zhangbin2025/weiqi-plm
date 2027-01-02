@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-1127496927975af3d31009445e5f8f4c",
+  "revision": 1,
+  "createdAt": "2027-01-02T02:34:32.935Z",
+  "difficultyKyu": 14,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_死活",
+    "source_rank_14K+"
+  ],
+  "designGoal": "来源题型：死活；原题：#85021。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[fe]AW[df]AW[ef]AB[ff]AW[dg]AB[eg]AW[fg]AB[eh](;C[正解图];B[gg]))",
+  "answer": {
+    "moves": [
+      "gg"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "gg"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/1127496927975af3d31009445e5f8f4c",
+    "sourceProblemId": "wqbot-1127496927975af3d31009445e5f8f4c",
+    "title": "#85021",
+    "puzzleType": "死活",
+    "difficulty": "14K+",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T02:34:32.935Z",
+    "answerRole": "correct"
+  }
+}

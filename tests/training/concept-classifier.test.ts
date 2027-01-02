@@ -3,6 +3,7 @@ import type { TrainingSample } from "../../src/datasets/types.js";
 import {
   CONCEPT_FEATURE_NAMES,
   createConceptExamples,
+  extractConceptFeatures,
   evaluateConceptClassifier,
   predictConcepts,
   trainConceptClassifier,
@@ -32,6 +33,21 @@ describe("dynamic Go-concept classifier", () => {
     expect(examples).toHaveLength(2);
     expect(examples[0]?.labels).toEqual(["打吃", "挖"]);
     expect(examples[0]?.features).toHaveLength(CONCEPT_FEATURE_NAMES.length);
+  });
+
+  it("uses later answer moves and alternative branches, not only the first move", () => {
+    const shortLine = sample("p1", "打吃", ["cd"]);
+    const longerLine = sample("p2", "打吃", ["cd", "de"]);
+    const withAlternative = sample("p3", "打吃", ["cd"], [
+      { id: "bad", purpose: "incorrect", moves: ["aa", "bb"] },
+    ]);
+    const shortFeatures = extractConceptFeatures(shortLine);
+    const longerFeatures = extractConceptFeatures(longerLine);
+    const alternativeFeatures = extractConceptFeatures(withAlternative);
+    const moveCountIndex = CONCEPT_FEATURE_NAMES.indexOf("sequence_answer_move_count");
+    const incorrectCountIndex = CONCEPT_FEATURE_NAMES.indexOf("incorrect_branch_count");
+    expect(longerFeatures[moveCountIndex]).toBeGreaterThan(shortFeatures[moveCountIndex]!);
+    expect(alternativeFeatures[incorrectCountIndex]).toBeGreaterThan(shortFeatures[incorrectCountIndex]!);
   });
 
   it("trains and predicts arbitrary teacher-created tags without a fixed label enum", () => {

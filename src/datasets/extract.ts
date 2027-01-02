@@ -37,6 +37,9 @@ export function extractTrainingSamples(problem: ProblemRecord): TrainingSample[]
       explanation: problem.answer.explanation,
       teacherEvidence: [...problem.teacherReview.findings],
       allVerifiedTags: [...problem.teacherReview.verifiedTags],
+      tagEvidence: (problem.teacherReview.tagEvidence ?? [])
+        .filter((item) => item.tag === concept)
+        .map((item) => ({ ...item, moveIndices: [...item.moveIndices] })),
     },
     split: "unassigned",
   }));

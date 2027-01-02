@@ -152,8 +152,18 @@ def metrics(model, rows, concepts, device, role_threshold=0.5, presence_threshol
             batch = rows[offset:offset + 8]
             sequences, lengths, roles, primary, role_mask, untyped, presence, presence_mask, outcomes = collate(batch, concepts, device)
             output = model(sequences, lengths)
-            probabilities = output["concept_roles"].sigmoid().cpu().numpy()
-            primary_logits = output["primary_concept"].cpu().numpy()
+            role_supported = {
+                target["concept"] for row in rows["train"] for target in row["targets"]
+            }
+            role_mask = torch.zeros((len(concepts), len(PURPOSE_ROLE_NAMES)), dtype=torch.bool, device=device)
+            for name in role_supported:
+                role_mask[concepts.index(name), :] = True
+            primary_supported = {row["primaryConcept"] for row in rows["train"] if row.get("primaryConcept") is not None}
+            primary_mask = torch.tensor([name in primary_supported for name in concepts], dtype=torch.bool, device=device)
+            role_logits = output["concept_roles"].masked_fill(~role_mask.unsqueeze(0), -1.0e4)
+            primary_logits = output["primary_concept"].masked_fill(~primary_mask.unsqueeze(0), -1.0e4)
+            probabilities = role_logits.sigmoid().cpu().numpy()
+            primary_logits = primary_logits.cpu().numpy()
             outcome_logits = output["variation_outcome"].cpu().numpy()
             outcome_targets = outcomes.cpu().numpy()
             role_targets = roles.cpu().numpy()
@@ -379,11 +389,20 @@ def calibrate_thresholds(dev_predictions, concepts):
     }
 
 
-def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_sha: str, model_version: str, thresholds, supervised_concepts, primary_concepts, negative_concepts):
+def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_sha: str, model_version: str, thresholds, role_supported_concepts, primary_concepts, supervised_concepts, negative_concepts):
     import onnx
     import onnxruntime as ort
 
-    wrapper = ExportablePurposeModel(model.cpu().eval()).eval()
+    concept_index = {name: index for index, name in enumerate(concepts)}
+    role_mask = torch.zeros((len(concepts), len(PURPOSE_ROLE_NAMES)), dtype=torch.bool)
+    for name in role_supported_concepts:
+        role_mask[concept_index[name], :] = True
+    primary_mask = torch.zeros(len(concepts), dtype=torch.bool)
+    for name in primary_concepts:
+        primary_mask[concept_index[name]] = True
+    wrapper = ExportablePurposeModel(
+        model.cpu().eval(), role_mask, primary_mask,
+    ).eval()
     model_path = output_dir / "purpose-v4.onnx"
     sample = torch.zeros((1, 3, INPUT_FEATURE_COUNT), dtype=torch.float32)
     torch.onnx.export(
@@ -425,6 +444,7 @@ def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_
         "preprocessingVersion": "counterfactual-rule-features-v5",
         "inputFeatureCount": INPUT_FEATURE_COUNT,
         "conceptNames": concepts,
+        "roleSupportedConceptNames": sorted(role_supported_concepts),
         "supervisedConceptNames": sorted(supervised_concepts),
         "primarySupportedConceptNames": sorted(primary_concepts),
         "explicitlyNegativeConceptNames": sorted(negative_concepts),
@@ -628,14 +648,13 @@ def main():
     challenge_report = metrics(model, rows["challenge"], concepts, device)
     train_report = metrics(model, rows["train"], concepts, device)
     checkpoint_sha = hashlib.sha256(checkpoint_path.read_bytes()).hexdigest()
-    supervised_concepts = {
-        target["concept"] for row in rows["train"] for target in row["targets"]
-    } | {tag for row in rows["train"] for tag in row.get("untypedTargets", [])}
+    role_supported_concepts = {target["concept"] for row in rows["train"] for target in row["targets"]}
+    supervised_concepts = role_supported_concepts | {tag for row in rows["train"] for tag in row.get("untypedTargets", [])}
     primary_concepts = {row["primaryConcept"] for row in rows["train"] if row.get("primaryConcept") is not None}
     negative_concepts = {tag for row in rows["train"] for tag in row.get("negativeTargets", [])}
     manifest = export_onnx(
         model, concepts, output_dir, dataset_sha, checkpoint_sha, model_version, thresholds,
-        supervised_concepts, primary_concepts, negative_concepts,
+        role_supported_concepts, primary_concepts, supervised_concepts, negative_concepts,
     )
     report = {
         "schemaVersion": 1,

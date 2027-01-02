@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T04:03:33.254Z",
-  "sourceCommit": "044ecfbf4f4c10ca2af04d13655826ec39ce6094",
+  "generatedAt": "2027-01-02T04:04:25.986Z",
+  "sourceCommit": "3dc5b26d93195ded14766a5c333602fafdd831a0",
   "sourceProblemCount": 357,
   "readableProblemCount": 357,
   "humanSelection": {
@@ -9,15 +9,14 @@
     "pending": 218
   },
   "teacherReview": {
-    "approved": 342,
+    "approved": 343,
     "uncertain": 10,
-    "needs_revision": 4,
-    "pending": 1
+    "needs_revision": 4
   },
   "reviewCoverage": {
-    "reviewed": 356,
-    "approved": 342,
-    "approvedWithTags": 342,
+    "reviewed": 357,
+    "approved": 343,
+    "approvedWithTags": 343,
     "reviewedWithoutTags": 14,
     "missingTagProblems": [
       {
@@ -183,6 +182,7 @@
     ]
   },
   "knowledgePointTags": [
+    "三间跳",
     "二间跳",
     "倒脱靴",
     "做眼",
@@ -296,15 +296,120 @@
       "靠": 14
     },
     "datasetSha256": "2626df61f3bf3eb429fb0750d40d5d6f149851c0623aea008d80e5ada31fa7b5",
-    "trainedAt": "2027-01-02T04:02:46.086Z",
+    "trainedAt": "2027-01-02T04:04:12.664Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T04:02:46.595Z",
+    "evaluatedAt": "2027-01-02T04:04:13.216Z",
     "devProblemCount": 25,
     "challengeProblemCount": 25,
     "evaluationReferenceProblemCount": 50,
     "inferenceContainsTeacherLabels": false
   },
   "globalKnowledgePoints": [
+    {
+      "tag": "三间跳",
+      "problemCount": 1,
+      "ruleStats": {
+        "passed": 1,
+        "failed": 0,
+        "pending": 0,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-0cc33d384331eaaf5efaf9c27f65eda7",
+            "title": "#51253",
+            "difficulty": "9K",
+            "status": "passed",
+            "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 solver moves make a straight three-space jump with two empty intermediate points from an existing friendly stone",
+            "teacherEvidence": [
+              "主旨棋理：三间跳",
+              "On the 13x13 board, B[jg] is a straight three-point jump from the existing black stone at jd, with je and jf empty.",
+              "Reviewed the only supplied correct move. The point jg is three grid points from the existing black stone jd on the same line, with two intervening empty points je/jf. No enemy group is orthogonally adjacent, so no contact, atari, or capture label is inferred."
+            ]
+          }
+        ]
+      },
+      "modelStats": {
+        "0.5.23-purpose-eye-focused-loss-r53069506453": {
+          "good": 0,
+          "bad": 0,
+          "unassessed": 1,
+          "masteryStatus": "unassessed",
+          "problems": [
+            {
+              "problemId": "plm-wqbot-0cc33d384331eaaf5efaf9c27f65eda7",
+              "revision": 1,
+              "title": "#51253",
+              "difficulty": "9K",
+              "status": "unassessed",
+              "assessedAt": null
+            }
+          ]
+        },
+        "plm-concepts-2626df61f3bf": {
+          "good": 0,
+          "bad": 0,
+          "unassessed": 1,
+          "masteryStatus": "unassessed",
+          "problems": [
+            {
+              "problemId": "plm-wqbot-0cc33d384331eaaf5efaf9c27f65eda7",
+              "revision": 1,
+              "title": "#51253",
+              "difficulty": "9K",
+              "status": "unassessed",
+              "assessedAt": null
+            }
+          ]
+        },
+        "plm-concepts-729c56c835c8": {
+          "good": 0,
+          "bad": 0,
+          "unassessed": 1,
+          "masteryStatus": "unassessed",
+          "problems": [
+            {
+              "problemId": "plm-wqbot-0cc33d384331eaaf5efaf9c27f65eda7",
+              "revision": 1,
+              "title": "#51253",
+              "difficulty": "9K",
+              "status": "unassessed",
+              "assessedAt": null
+            }
+          ]
+        },
+        "plm-concepts-760c56da0505": {
+          "good": 0,
+          "bad": 0,
+          "unassessed": 1,
+          "masteryStatus": "unassessed",
+          "problems": [
+            {
+              "problemId": "plm-wqbot-0cc33d384331eaaf5efaf9c27f65eda7",
+              "revision": 1,
+              "title": "#51253",
+              "difficulty": "9K",
+              "status": "unassessed",
+              "assessedAt": null
+            }
+          ]
+        },
+        "plm-concepts-e2c84a33f087": {
+          "good": 0,
+          "bad": 0,
+          "unassessed": 1,
+          "masteryStatus": "unassessed",
+          "problems": [
+            {
+              "problemId": "plm-wqbot-0cc33d384331eaaf5efaf9c27f65eda7",
+              "revision": 1,
+              "title": "#51253",
+              "difficulty": "9K",
+              "status": "unassessed",
+              "assessedAt": null
+            }
+          ]
+        }
+      }
+    },
     {
       "tag": "二间跳",
       "problemCount": 23,

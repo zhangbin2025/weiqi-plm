@@ -76,18 +76,10 @@ def collate(rows, concepts, device):
     for i, row in enumerate(rows):
         features = np.asarray(row["features"], dtype=np.float32)
         sequences[i, :len(features)] = features
-        reviewed = set(row.get("reviewedConcepts", []))
-        # A reviewed problem's absent tags are valid negatives; unreviewed vocabulary
-        # and reviewed tags on other branches remain unknown for this sequence.
-        for concept in reviewed:
-            if concept in concept_index and concept not in {
-                item["concept"] for item in row["targets"]
-            } and concept not in row.get("untypedTargets", []):
-                continue
-        for concept in concepts:
-            if concept not in reviewed:
-                continue
-            if concept not in {item["concept"] for item in row["targets"]} and concept not in row.get("untypedTargets", []):
+        # Only teacher-explicit exclusions are negative labels. Everything else
+        # remains unknown; missing tags are never inferred as negatives.
+        for concept in row.get("negativeTargets", []):
+            if concept in concept_index:
                 ci = concept_index[concept]
                 role_mask[i, ci, :] = 1.0
                 presence_mask[i, ci] = 1.0
@@ -645,6 +637,7 @@ def main():
         "conceptNames": concepts,
         "supervisedConceptNames": sorted({target["concept"] for row in rows["train"] for target in row["targets"]} | {tag for row in rows["train"] for tag in row.get("untypedTargets", [])}),
         "unsupportedConceptNames": sorted(set(concepts) - ({target["concept"] for row in rows["train"] for target in row["targets"]} | {tag for row in rows["train"] for tag in row.get("untypedTargets", [])})),
+        "explicitlyNegativeConceptNames": sorted({tag for row in rows["train"] for tag in row.get("negativeTargets", [])}),
         "primaryTargetMaskedSequenceCount": sum(row.get("primaryConcept") is None for split in SPLITS for row in rows[split]),
         "problemSharedSequenceCount": sum(row.get("evidenceScope") == "problem-shared" for split in SPLITS for row in rows[split]),
         "untypedTagTargetCount": sum(len(row.get("untypedTargets", [])) for split in SPLITS for row in rows[split]),

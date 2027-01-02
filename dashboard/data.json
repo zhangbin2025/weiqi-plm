@@ -1,17 +1,17 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T05:21:55.358Z",
-  "sourceCommit": "eecf5cbabceb77618ee71b8cd474f03939eb4406",
-  "sourceProblemCount": 374,
-  "readableProblemCount": 374,
+  "generatedAt": "2027-01-02T05:24:27.283Z",
+  "sourceCommit": "b3e4c1af1f80f9acc4890212998877e69c213c7e",
+  "sourceProblemCount": 379,
+  "readableProblemCount": 379,
   "humanSelection": {
     "retained": 139,
-    "pending": 235
+    "pending": 240
   },
   "teacherReview": {
     "approved": 357,
     "uncertain": 1,
-    "pending": 16
+    "pending": 21
   },
   "reviewCoverage": {
     "reviewed": 358,
@@ -157,9 +157,9 @@
       "靠": 17
     },
     "datasetSha256": "6adc9603da693ffb98dfe3219838cf28bf93e289cdd0985c77b8affa19a6c840",
-    "trainedAt": "2027-01-02T05:20:33.911Z",
+    "trainedAt": "2027-01-02T05:22:30.598Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T05:20:34.284Z",
+    "evaluatedAt": "2027-01-02T05:22:31.087Z",
     "devProblemCount": 27,
     "challengeProblemCount": 29,
     "evaluationReferenceProblemCount": 56,

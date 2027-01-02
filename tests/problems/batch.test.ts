@@ -31,10 +31,10 @@ describe("daily problem batch", () => {
   });
 
   it("keeps unsupported concepts pending rather than inventing a verified label", () => {
-    const result = processProblemForBatch(problem("eye_making"));
+    const result = processProblemForBatch(problem("弃子"));
     expect(result.machineStatus).toBe("pending");
     expect(result.problem.validation.status).toBe("pending");
-    expect(result.problem.validation.checks.find((check) => check.id === "tag:eye_making")?.status)
+    expect(result.problem.validation.checks.find((check) => check.id === "tag:弃子")?.status)
       .toBe("pending");
     expect(result.problem.teacherReview.verifiedTags).toEqual([]);
   });

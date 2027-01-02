@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "plm-concepts-b466aacab0c5",
-  "evaluatedAt": "2027-01-02T07:11:15.346Z",
+  "modelVersion": "plm-concepts-6ecaa3cc3620",
+  "evaluatedAt": "2027-01-02T07:34:26.473Z",
   "dev": {
     "problemCount": 57,
     "perTag": [
@@ -98,11 +98,11 @@
       {
         "tag": "延伸",
         "support": 9,
-        "predicted": 17,
+        "predicted": 18,
         "truePositive": 6,
-        "precision": 0.35294117647058826,
+        "precision": 0.3333333333333333,
         "recall": 0.6666666666666666,
-        "f1": 0.46153846153846156
+        "f1": 0.4444444444444444
       },
       {
         "tag": "弃子",
@@ -233,11 +233,11 @@
       {
         "tag": "紧气",
         "support": 27,
-        "predicted": 31,
+        "predicted": 32,
         "truePositive": 21,
-        "precision": 0.6774193548387096,
+        "precision": 0.65625,
         "recall": 0.7777777777777778,
-        "f1": 0.7241379310344828
+        "f1": 0.711864406779661
       },
       {
         "tag": "虎",
@@ -305,11 +305,11 @@
       {
         "tag": "靠",
         "support": 23,
-        "predicted": 24,
-        "truePositive": 17,
-        "precision": 0.7083333333333334,
-        "recall": 0.7391304347826086,
-        "f1": 0.723404255319149
+        "predicted": 26,
+        "truePositive": 18,
+        "precision": 0.6923076923076923,
+        "recall": 0.782608695652174,
+        "f1": 0.7346938775510203
       }
     ]
   },
@@ -382,9 +382,9 @@
       {
         "tag": "双打",
         "support": 1,
-        "predicted": 0,
+        "predicted": 1,
         "truePositive": 0,
-        "precision": null,
+        "precision": 0,
         "recall": 0,
         "f1": null
       },
@@ -409,11 +409,11 @@
       {
         "tag": "延伸",
         "support": 9,
-        "predicted": 15,
-        "truePositive": 7,
-        "precision": 0.4666666666666667,
-        "recall": 0.7777777777777778,
-        "f1": 0.5833333333333334
+        "predicted": 16,
+        "truePositive": 8,
+        "precision": 0.5,
+        "recall": 0.8888888888888888,
+        "f1": 0.64
       },
       {
         "tag": "弃子",

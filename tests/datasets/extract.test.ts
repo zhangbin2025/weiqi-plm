@@ -53,7 +53,8 @@ describe("training sample extraction", () => {
     };
     const sample = extractTrainingSamples(enriched)[0]!;
     expect(sample.input.designGoal).toBe("Make an eye.");
-    expect(sample.input.variations).toEqual(enriched.variations);
+    expect(sample.input.variations).toEqual(enriched.variations.map(({ id, moves }) => ({ id, moves })));
+    expect(sample.input.variations.every(variation => !("purpose" in variation))).toBe(true);
     expect(sample.target.teacherEvidence).toEqual(enriched.teacherReview.findings);
     expect(sample.target.allVerifiedTags).toEqual(["eye_making"]);
     expect(sample.target.tagEvidence?.[0]?.variationId).toBe("correct-1");

@@ -73,12 +73,10 @@ export function buildDataset(problems: ProblemRecord[]): DatasetBuildResult {
   }
 
   const eligible = latest.filter((problem) => {
-    const validationAllowsTraining = problem.validation.status === "passed"
-      || (problem.validation.status === "pending"
-        && problem.validation.checks.length > 0
-        && problem.validation.checks.every((check) =>
-          check.status === "passed" || (check.status === "pending" && check.id.startsWith("tag:")),
-        ));
+    const validationAllowsTraining = problem.validation.checks.length > 0
+      && problem.validation.checks
+        .filter((check) => !check.id.startsWith("tag:"))
+        .every((check) => check.status === "passed");
     return getHumanReviewStatus(problem) === "retained"
       && validationAllowsTraining
       && problem.teacherReview.status === "approved"

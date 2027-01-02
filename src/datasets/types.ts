@@ -19,6 +19,7 @@ export interface TrainingSample {
     /** Teacher findings are supervision evidence, not free-form source metadata. */
     teacherEvidence: string[];
     allVerifiedTags: string[];
+    tagEvidence?: import("../problems/types.js").TeacherTagEvidence[];
   };
   split: "unassigned" | "train" | "dev" | "challenge";
 }

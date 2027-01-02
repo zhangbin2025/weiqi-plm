@@ -14,7 +14,8 @@ const output = "models/plm-concepts/current";
 await mkdir(output, { recursive: true });
 await writeFile(`${output}/model.json`, JSON.stringify(model, null, 2) + "\n");
 await writeFile(`${output}/manifest.json`, JSON.stringify({
-  schemaVersion: 1,
+  schemaVersion: 2,
+  modelSchemaVersion: model.schemaVersion,
   modelVersion,
   modelType: model.modelType,
   trainingProblemCount: model.trainingProblemCount,

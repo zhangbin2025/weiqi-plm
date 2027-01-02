@@ -1,9 +1,9 @@
 {
   "schemaVersion": "4.0.0",
   "modelId": "weiqi-plm-v4-purpose",
-  "version": "plm-v4-purpose-dc1b52e6cb07",
-  "trainingAlgorithmVersion": "plm-v4-purpose-regularized-v3-default-thresholds",
-  "modelType": "rule-conditioned-bidirectional-gru-purpose-classifier",
+  "version": "plm-v4-purpose-08958927d0ca",
+  "trainingAlgorithmVersion": "plm-v4-purpose-concept-role-branch-outcome-v4",
+  "modelType": "rule-conditioned-branch-consistent-sequence-purpose-classifier",
   "sourceRepository": "zhangbin2025/weiqi-evolution",
   "architecture": "GoPurposeUnderstandingV4",
   "preprocessingVersion": "counterfactual-rule-features-v5",
@@ -49,6 +49,10 @@
     "supporting",
     "incidental"
   ],
+  "variationOutcomeNames": [
+    "works",
+    "fails"
+  ],
   "decisionThresholds": {
     "conceptRole": 0.5,
     "conceptPresence": 0.5,
@@ -56,9 +60,8 @@
     "selectionMetric": "V4 default threshold; dev calibration retained as experiment"
   },
   "modelFile": "purpose-v4.onnx",
-  "modelSha256": "de3981f0cd49c4b6c1756dd98845f2d3d30f6e5c4935e8bf19e25e3edff952e0",
-  "checkpointSha256": "20043c3be9e01559792d0d5f4f2a3160d31c80cd7fe0264681bf8fe34247b8f1",
-  "datasetSha256": "749d60f191cb1b6767acaac3565bdd9d281e522c2484b759112ba21d02e2ea6a",
-  "runtime": "onnxruntime-web",
-  "experimental": true
+  "modelSha256": "1e3cba7effb0c4535edcb6e9fd4d13b43aa69bda3f51b218477ba0307fe3db19",
+  "checkpointSha256": "8dcb41416b19721a4396c2239b72dcff5bbbcdc574ef92192dbd319d553e79f4",
+  "datasetSha256": "6dec36ef14a82f7098fd88d0158b0aa167053c810e515b15bfe3b70ef0c79814",
+  "runtime": "onnxruntime-web"
 }

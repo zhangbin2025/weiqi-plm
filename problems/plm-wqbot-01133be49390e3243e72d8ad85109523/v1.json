@@ -289,6 +289,33 @@
       ]
     },
     {
+      "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+      "assessedAt": "2027-01-02T05:10:00.000Z",
+      "assessments": [
+        {
+          "tag": "破眼",
+          "status": "bad",
+          "evidence": "教师确认目标为破眼；V4只输出 attack/atari/capture/connection 等通用角色，没有 eye_breaking 角色。变化事实记录连续紧气和最终提子，却没有识别破眼目标，属于明确漏识别。",
+          "modelEvidence": "{\"primaryConcept\":\"attack\",\"predictedConceptRoles\":[{\"concept\":\"attack\",\"role\":\"primary\",\"roleConfidence\":0.8806},{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.9491},{\"concept\":\"capture\",\"role\":\"supporting\",\"roleConfidence\":0.68198}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"ladderSequenceEvidence\":[],\"eyeBreakingRolePresent\":false,\"steps\":[{\"moveIndex\":0,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":2,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":4,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":6,\"capturedStones\":13,\"eyeChanges\":[]}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        },
+        {
+          "tag": "紧气",
+          "status": "good",
+          "evidence": "V4输出 atari supporting 角色（0.9491），逐步事实在正确变化中多次将相邻白棋块压至一气，直接支持紧气识别。",
+          "modelEvidence": "{\"primaryConcept\":\"attack\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.9491},{\"concept\":\"reduce_opponent_liberties\",\"role\":\"supporting\",\"roleConfidence\":0.56069}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"steps\":[{\"moveIndex\":0,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":2,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":4,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        },
+        {
+          "tag": "角部死活",
+          "status": "unassessed",
+          "evidence": "虽然题目属于角部死活场景，但V4没有给出足以证明死活判断的眼形/存活结果或对应概念角色；不把通用攻击预测当作掌握。",
+          "modelEvidence": "{\"primaryConcept\":\"attack\",\"predictedConceptRoles\":[{\"concept\":\"attack\",\"role\":\"primary\",\"roleConfidence\":0.8806}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"groupsWithTwoTrueEyesAfter\":[],\"lifeDeathConclusion\":\"unresolved\"}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        }
+      ]
+    },
+    {
       "modelVersion": "plm-concepts-56c9628f17af",
       "assessedAt": "2027-01-02T10:05:00.000Z",
       "assessments": [

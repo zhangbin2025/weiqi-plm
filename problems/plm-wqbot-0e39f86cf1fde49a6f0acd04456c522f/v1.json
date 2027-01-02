@@ -205,6 +205,26 @@
       ]
     },
     {
+      "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+      "assessedAt": "2027-01-02T05:10:00.000Z",
+      "assessments": [
+        {
+          "tag": "破眼",
+          "status": "bad",
+          "evidence": "教师确认目标为破眼；V4没有 eye_breaking 角色，反而输出 eye_making supporting（0.35921）。逐步事实只记录黑棋形成 false_eye 和打吃，没有证明模型识别了破坏对方眼形的目的，属于方向性混淆。",
+          "modelEvidence": "{\"primaryConcept\":\"atari\",\"predictedConceptRoles\":[{\"concept\":\"life_death\",\"role\":\"primary\",\"roleConfidence\":0.90235},{\"concept\":\"attack\",\"role\":\"primary\",\"roleConfidence\":0.88714},{\"concept\":\"eye_making\",\"role\":\"supporting\",\"roleConfidence\":0.35921},{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.81793}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"steps\":[{\"moveIndex\":0,\"eyeChanges\":[{\"color\":\"black\",\"before\":\"not_eye\",\"after\":\"false_eye\"}],\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]}],\"eyeBreakingRolePresent\":false,\"eyeMakingRolePresent\":true}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f"
+        },
+        {
+          "tag": "打吃",
+          "status": "good",
+          "evidence": "V4输出 atari supporting 角色（0.81793），且首手后相邻白棋块仅余一气，直接支持打吃识别。",
+          "modelEvidence": "{\"primaryConcept\":\"atari\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.81793}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"steps\":[{\"moveIndex\":0,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f"
+        }
+      ]
+    },
+    {
       "modelVersion": "plm-concepts-56c9628f17af",
       "assessedAt": "2027-01-02T10:05:00.000Z",
       "assessments": [

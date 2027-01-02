@@ -125,5 +125,26 @@
     "importedAt": "2027-01-01T15:19:43.290Z",
     "answerRole": "correct"
   },
-  "modelAssessments": []
+  "modelAssessments": [
+    {
+      "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+      "assessedAt": "2027-01-02T05:10:00.000Z",
+      "assessments": [
+        {
+          "tag": "征子",
+          "status": "bad",
+          "evidence": "教师确认征子；V4只输出 atari/attack/connection/capture 等角色，ladder_attack 角色缺失，ladderSequenceEvidence 为空，仅有 atari_chase_candidate，未识别征子结构。",
+          "modelEvidence": "{\"primaryConcept\":\"atari\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"primary\",\"roleConfidence\":0.98415},{\"concept\":\"attack\",\"role\":\"primary\",\"roleConfidence\":0.72839},{\"concept\":\"connection\",\"role\":\"primary\",\"roleConfidence\":0.63451}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"ladderSequenceEvidence\":[],\"atariChaseSequenceEvidence\":[{\"status\":\"atari_chase_candidate\",\"targetCaptured\":false,\"finalLiberties\":1}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-1e32bba32d5ced01fad5dd304873f4c0"
+        },
+        {
+          "tag": "打吃",
+          "status": "good",
+          "evidence": "V4输出 atari primary 角色（0.98415），每次黑棋追击手后都记录白棋块仅余一气，打吃事实识别正确。",
+          "modelEvidence": "{\"primaryConcept\":\"atari\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"primary\",\"roleConfidence\":0.98415}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"steps\":[{\"moveIndex\":0,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":2,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":4,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":6,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-1e32bba32d5ced01fad5dd304873f4c0"
+        }
+      ]
+    }
+  ]
 }

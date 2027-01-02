@@ -240,6 +240,33 @@
       ]
     },
     {
+      "modelVersion": "0.5.23-purpose-eye-focused-loss-r53069506453",
+      "assessedAt": "2027-01-02T05:10:00.000Z",
+      "assessments": [
+        {
+          "tag": "征子",
+          "status": "bad",
+          "evidence": "教师确认征子；V4未输出 ladder_attack 角色或 ladderSequenceEvidence，只识别到 atari_chase_capture_line。识别到追打/提子结果不等于识别征子棋理。",
+          "modelEvidence": "{\"primaryConcept\":\"capture\",\"predictedConceptRoles\":[{\"concept\":\"capture\",\"role\":\"supporting\",\"roleConfidence\":0.89651},{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.93429},{\"concept\":\"cut\",\"role\":\"primary\",\"roleConfidence\":0.43692}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"ladderSequenceEvidence\":[],\"atariChaseSequenceEvidence\":[{\"status\":\"atari_chase_capture_line\",\"targetCaptured\":true,\"finalLiberties\":0}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-12b51b707ba17e2cbba872585717cc1b"
+        },
+        {
+          "tag": "打吃",
+          "status": "good",
+          "evidence": "V4输出 atari supporting 角色（0.93429），前两手黑棋后均将白棋块压至一气，直接事实支持打吃识别。",
+          "modelEvidence": "{\"primaryConcept\":\"capture\",\"predictedConceptRoles\":[{\"concept\":\"atari\",\"role\":\"supporting\",\"roleConfidence\":0.93429}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"steps\":[{\"moveIndex\":0,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]},{\"moveIndex\":2,\"enemyGroupsPutInAtariAfter\":[{\"libertyCount\":1}]}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-12b51b707ba17e2cbba872585717cc1b"
+        },
+        {
+          "tag": "提子",
+          "status": "good",
+          "evidence": "V4输出 capture supporting 角色（0.89651），正确变化最后一手直接提掉三颗白棋，模型识别与棋盘事实一致。",
+          "modelEvidence": "{\"primaryConcept\":\"capture\",\"predictedConceptRoles\":[{\"concept\":\"capture\",\"role\":\"supporting\",\"roleConfidence\":0.89651}],\"verifiedVariationFacts\":[{\"variationId\":\"answer\",\"steps\":[{\"moveIndex\":4,\"capturedStones\":3}]}]}",
+          "outputRef": "pipeline/runs/53251811389/evolution-v4-inference.jsonl#plm-wqbot-12b51b707ba17e2cbba872585717cc1b"
+        }
+      ]
+    },
+    {
       "modelVersion": "plm-concepts-56c9628f17af",
       "assessedAt": "2027-01-02T10:05:00.000Z",
       "assessments": [

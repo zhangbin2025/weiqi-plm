@@ -24,11 +24,19 @@ export function extractTrainingSamples(problem: ProblemRecord): TrainingSample[]
     input: {
       sgf: problem.sgf,
       difficultyKyu: problem.difficultyKyu,
+      designGoal: problem.designGoal,
+      variations: problem.variations.map((variation) => ({
+        id: variation.id,
+        purpose: variation.purpose,
+        moves: [...variation.moves],
+      })),
     },
     target: {
       concept,
       moves: [...problem.answer.moves],
       explanation: problem.answer.explanation,
+      teacherEvidence: [...problem.teacherReview.findings],
+      allVerifiedTags: [...problem.teacherReview.verifiedTags],
     },
     split: "unassigned",
   }));

@@ -57,9 +57,15 @@ class GoPurposeUnderstandingV4(nn.Module):
 class ExportablePurposeModel(nn.Module):
     """ONNX wrapper for a single unpadded sequence."""
 
-    def __init__(self, model: GoPurposeUnderstandingV4) -> None:
+    def __init__(
+        self, model: GoPurposeUnderstandingV4,
+        supported_role_mask: torch.Tensor | None = None,
+        primary_supported_mask: torch.Tensor | None = None,
+    ) -> None:
         super().__init__()
         self.model = model
+        self.register_buffer("supported_role_mask", supported_role_mask)
+        self.register_buffer("primary_supported_mask", primary_supported_mask)
 
     def forward(self, sequences):
         encoded, hidden = self.model.encoder(sequences)
@@ -68,4 +74,9 @@ class ExportablePurposeModel(nn.Module):
         final_state = torch.cat((hidden[-2], hidden[-1]), dim=-1)
         pooled = self.model.dropout(self.model.norm(torch.cat((final_state, attended), dim=-1)))
         roles = self.model.role_head(pooled).view(-1, self.model.concept_count, len(PURPOSE_ROLE_NAMES))
-        return roles, self.model.primary_head(pooled), self.model.variation_outcome_head(pooled)
+        primary = self.model.primary_head(pooled)
+        if self.supported_role_mask is not None:
+            roles = roles.masked_fill(~self.supported_role_mask, -1.0e4)
+        if self.primary_supported_mask is not None:
+            primary = primary.masked_fill(~self.primary_supported_mask, -1.0e4)
+        return roles, primary, self.model.variation_outcome_head(pooled)

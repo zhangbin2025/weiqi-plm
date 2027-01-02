@@ -1,8 +1,8 @@
 {
   "schemaVersion": "4.0.0",
   "modelId": "weiqi-plm-v4-purpose",
-  "version": "plm-v4-purpose-8a51176d62ea",
-  "trainingAlgorithmVersion": "plm-v4-purpose-partial-role-v2-default-thresholds",
+  "version": "plm-v4-purpose-dc1b52e6cb07",
+  "trainingAlgorithmVersion": "plm-v4-purpose-regularized-v3-default-thresholds",
   "modelType": "rule-conditioned-bidirectional-gru-purpose-classifier",
   "sourceRepository": "zhangbin2025/weiqi-evolution",
   "architecture": "GoPurposeUnderstandingV4",
@@ -56,8 +56,8 @@
     "selectionMetric": "V4 default threshold; dev calibration retained as experiment"
   },
   "modelFile": "purpose-v4.onnx",
-  "modelSha256": "3d4a2c39644d0878c43fd6a8af8982f456b3b0627cd645960c7eb6cca8283ddc",
-  "checkpointSha256": "420ae79cafad038093cae2d5fb996910abbe2c9be2a9a55666cc6a2e7d626682",
+  "modelSha256": "5fdb19e9f24993f9c0c0a9ddf3084bb24b31cf4d67c64bcfb2ad6808b68b9063",
+  "checkpointSha256": "cbe65ddfd529801011a4925cc0dfa29fdbc8c39bad69fe0e367d16cad888df46",
   "datasetSha256": "749d60f191cb1b6767acaac3565bdd9d281e522c2484b759112ba21d02e2ea6a",
   "runtime": "onnxruntime-web",
   "experimental": true

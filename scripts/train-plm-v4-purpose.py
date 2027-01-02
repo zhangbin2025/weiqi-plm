@@ -90,6 +90,17 @@ def metrics(model, rows, concepts, device):
     tp = fp = fn = 0
     primary_correct = primary_total = 0
     predictions = []
+    role_totals = np.zeros((len(concepts), len(PURPOSE_ROLE_NAMES), 4), dtype=np.int64)
+    primary_totals = np.zeros((len(concepts), 2), dtype=np.int64)
+    unseen_role_targets = set()
+    unseen_primary_targets = set()
+    known_concepts = set(concepts)
+    for row in rows:
+        for target in row["targets"]:
+            if target["concept"] not in known_concepts:
+                unseen_role_targets.add((row["problemId"], target["concept"], target["role"]))
+        if row.get("primaryConcept") is not None and row["primaryConcept"] not in known_concepts:
+            unseen_primary_targets.add((row["problemId"], row["primaryConcept"]))
     for problem_id, branches in sorted(grouped.items()):
         role_targets = [item["roles"] for item in branches]
         if any(not np.array_equal(role_targets[0], target) for target in role_targets[1:]):
@@ -100,6 +111,12 @@ def metrics(model, rows, concepts, device):
         tp += int(np.logical_and(predicted, actual).sum())
         fp += int(np.logical_and(predicted, np.logical_not(actual)).sum())
         fn += int(np.logical_and(np.logical_not(predicted), actual).sum())
+        for concept_index in range(len(concepts)):
+            for role in range(len(PURPOSE_ROLE_NAMES)):
+                role_totals[concept_index, role, 0] += int(predicted[concept_index, role] and actual[concept_index, role])
+                role_totals[concept_index, role, 1] += int(predicted[concept_index, role] and not actual[concept_index, role])
+                role_totals[concept_index, role, 2] += int(not predicted[concept_index, role] and actual[concept_index, role])
+                role_totals[concept_index, role, 3] += int(actual[concept_index, role])
         primary_targets = {item["primary"] for item in branches}
         if len(primary_targets) != 1:
             raise ValueError(f"{problem_id}: primary targets differ between variations")
@@ -109,6 +126,8 @@ def metrics(model, rows, concepts, device):
         if primary_target >= 0:
             primary_total += 1
             primary_correct += int(primary_prediction == primary_target)
+            primary_totals[primary_target, 0] += 1
+            primary_totals[primary_target, 1] += int(primary_prediction == primary_target)
         predictions.append({
             "problemId": problem_id,
             "variationCount": len(branches),
@@ -128,13 +147,46 @@ def metrics(model, rows, concepts, device):
         })
     precision = tp / max(1, tp + fp)
     recall = tp / max(1, tp + fn)
+    per_concept_roles = []
+    for concept_index, concept in enumerate(concepts):
+        for role_index, role in enumerate(PURPOSE_ROLE_NAMES):
+            role_tp, role_fp, role_fn, support = role_totals[concept_index, role_index].tolist()
+            role_precision = role_tp / max(1, role_tp + role_fp)
+            role_recall = role_tp / max(1, role_tp + role_fn)
+            per_concept_roles.append({
+                "concept": concept, "role": role, "support": support,
+                "predictedPositive": role_tp + role_fp,
+                "precision": role_precision, "recall": role_recall,
+                "f1": 2 * role_precision * role_recall / max(1e-12, role_precision + role_recall),
+            })
+    primary_by_concept = [
+        {
+            "concept": concept,
+            "support": int(primary_totals[index, 0]),
+            "correct": int(primary_totals[index, 1]),
+            "accuracy": float(primary_totals[index, 1] / max(1, primary_totals[index, 0])),
+        }
+        for index, concept in enumerate(concepts)
+    ]
     return {
         "problemCount": len(grouped),
         "conceptRolePrecision": precision,
         "conceptRoleRecall": recall,
         "conceptRoleMicroF1": 2 * precision * recall / max(1e-12, precision + recall),
+        "conceptRoleMetrics": per_concept_roles,
         "primaryConceptAccuracy": primary_correct / max(1, primary_total),
+        "primaryConceptMetrics": primary_by_concept,
         "primaryEvaluatedProblemCount": primary_total,
+        "unseenTeacherRoleTargetCount": len(unseen_role_targets),
+        "unseenTeacherRoleTargets": [
+            {"problemId": problem_id, "concept": concept, "role": role}
+            for problem_id, concept, role in sorted(unseen_role_targets)
+        ],
+        "unseenPrimaryTargetCount": len(unseen_primary_targets),
+        "unseenPrimaryTargets": [
+            {"problemId": problem_id, "concept": concept}
+            for problem_id, concept in sorted(unseen_primary_targets)
+        ],
         "variationSequenceCount": len(rows),
         "predictions": predictions,
     }

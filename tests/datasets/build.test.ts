@@ -77,6 +77,17 @@ describe("dataset builder", () => {
     expect(Object.values(dataset.samples).flat().some((sample) => sample.target.concept === "eye_making")).toBe(true);
   });
 
+  it("keeps teacher-approved samples trainable when a concept rule check is bad", () => {
+    const a = makeProblem("a");
+    a.tags.push("eye_making");
+    a.teacherReview.verifiedTags.push("eye_making");
+    a.validation.status = "failed";
+    a.validation.checks.push({ id: "tag:eye_making", status: "failed" });
+    const dataset = buildDataset([a, makeProblem("b"), makeProblem("c"), makeProblem("d")]);
+    expect(dataset.manifest.eligibleProblemCount).toBe(4);
+    expect(Object.values(dataset.samples).flat().some((sample) => sample.target.concept === "eye_making")).toBe(true);
+  });
+
   it("keeps identical SGF positions together to prevent cross-split leakage", () => {
     const problems = ["a", "b", "c", "d"].map((id) => makeProblem(id));
     const duplicate = makeProblem("e");

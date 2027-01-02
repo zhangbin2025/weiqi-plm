@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "modelVersion": "plm-concepts-760c56da0505",
-  "evaluatedAt": "2027-01-02T02:28:25.199Z",
+  "evaluatedAt": "2027-01-02T02:30:02.303Z",
   "dev": {
     "problemCount": 25,
     "perTag": [
@@ -516,5 +516,10 @@
       }
     ]
   },
-  "qualification": "metrics are internal diagnostics only; ChatGPT must review actual per-problem outputs before good/bad assessment"
+  "evaluationReference": {
+    "problemCount": 50,
+    "labelSource": "teacher-verified",
+    "storedSeparatelyFromModelInference": true
+  },
+  "qualification": "metrics are internal diagnostics only; ChatGPT must review actual per-problem outputs against the separate teacher reference before good/bad assessment"
 }

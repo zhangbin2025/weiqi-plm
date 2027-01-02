@@ -14,6 +14,7 @@ interface EvidenceGroup {
   tags: Map<string, "primary" | "supporting">;
   moveIndices: Set<number>;
   evidenceKeys: Set<string>;
+  untypedTargets: Set<string>;
 }
 interface SupervisionRow {
   schemaVersion: 1;
@@ -24,6 +25,8 @@ interface SupervisionRow {
   features: number[][];
   targets: { concept: string; role: "primary" | "supporting" }[];
   primaryConcept: string | null;
+  untypedTargets: string[];
+  evidenceScope: "move-specific" | "problem-shared";
   evidenceMoveIndices: number[];
 }
 
@@ -59,6 +62,7 @@ for (const split of ["train", "dev", "challenge"] as const) {
         tags: new Map<string, "primary" | "supporting">(),
         moveIndices: new Set<number>(),
         evidenceKeys: new Set<string>(),
+        untypedTargets: new Set<string>(),
       };
       groups.set(evidence.variationId, group);
       const previousRole = group.tags.get(evidence.tag);
@@ -75,6 +79,32 @@ for (const split of ["train", "dev", "challenge"] as const) {
   }
 }
 
+// Legacy approved reviews can have verified problem-level tags without move-specific evidence.
+// Keep those labels as role-unknown presence supervision on each validated correct variation.
+for (const [problemId, split] of splitByProblem) {
+  const problem = problems.get(problemId);
+  if (!problem || problem.teacherReview.status !== "approved") continue;
+  const groups = evidenceByProblem.get(problemId) ?? new Map<string, EvidenceGroup>();
+  const evidencedTags = new Set([...groups.values()].flatMap((group) => [...group.tags.keys()]));
+  const untypedTags = problem.teacherReview.verifiedTags.filter((tag) => !evidencedTags.has(tag));
+  if (!untypedTags.length) continue;
+  const correctVariations = problem.variations.filter((variation) => variation.purpose === "correct" && variation.moves.length > 0);
+  for (const variation of correctVariations) {
+    const key = variation.id + "\\u0000problem-shared";
+    const group = groups.get(key) ?? {
+      variationId: variation.id,
+      tags: new Map<string, "primary" | "supporting">(),
+      moveIndices: new Set<number>(),
+      evidenceKeys: new Set<string>(),
+      untypedTargets: new Set<string>(),
+    };
+    for (const tag of untypedTags) group.untypedTargets.add(tag);
+    groups.set(key, group);
+  }
+  if (groups.size) evidenceByProblem.set(problemId, groups);
+  void split;
+}
+
 const outputs: Record<Split, SupervisionRow[]> = { train: [], dev: [], challenge: [] };
 const skipped: Array<{ problemId: string; variationId: string; reason: string }> = [];
 for (const [problemId, groups] of evidenceByProblem) {
@@ -89,7 +119,15 @@ for (const [problemId, groups] of evidenceByProblem) {
       skipped.push({ problemId, variationId: group.variationId, reason: "multiple primary tags: " + primary.join(", ") });
       continue;
     }
-    const lastMoveIndex = Math.max(...group.moveIndices);
+    if (group.tags.size === 0 && group.untypedTargets.size === 0) continue;
+    const variation = input.variations.find((item) => item.id === group.variationId);
+    if (!variation?.moves.length) {
+      skipped.push({ problemId, variationId: group.variationId, reason: "teacher-evidenced variation has no moves" });
+      continue;
+    }
+    const lastMoveIndex = group.moveIndices.size
+      ? Math.max(...group.moveIndices)
+      : variation.moves.length - 1;
     try {
       const features = encodeVariationSequenceV5(input, group.variationId, lastMoveIndex);
       if (!features.length || features.some((row) => row.length !== 191 || row.some((value) => !Number.isFinite(value)))) {
@@ -105,6 +143,8 @@ for (const [problemId, groups] of evidenceByProblem) {
         targets: [...group.tags].map(([concept, role]) => ({ concept, role }))
           .sort((a, b) => a.concept.localeCompare(b.concept)),
         primaryConcept: primary[0] ?? null,
+        untypedTargets: [...group.untypedTargets].sort((a, b) => a.localeCompare(b)),
+        evidenceScope: group.untypedTargets.size > 0 ? "problem-shared" : "move-specific",
         evidenceMoveIndices: [...group.moveIndices].sort((a, b) => a - b),
       });
     } catch (error) {
@@ -118,8 +158,9 @@ for (const [problemId, groups] of evidenceByProblem) {
 for (const split of ["train", "dev", "challenge"] as const) {
   outputs[split].sort((a, b) => a.problemId.localeCompare(b.problemId) || a.variationId.localeCompare(b.variationId));
 }
-const concepts = [...new Set(outputs.train.flatMap((row) => row.targets.map((target) => target.concept)))]
-  .sort((a, b) => a.localeCompare(b));
+const concepts = [...new Set(outputs.train.flatMap((row) => [
+  ...row.targets.map((target) => target.concept), ...row.untypedTargets,
+]))].sort((a, b) => a.localeCompare(b));
 const outputDir = "dist/dataset/v4-purpose-supervision";
 await mkdir(outputDir, { recursive: true });
 for (const split of ["train", "dev", "challenge"] as const) {
@@ -143,13 +184,19 @@ const manifest = {
       sequenceCount: outputs[split].length,
       problemCount: new Set(outputs[split].map((row) => row.problemId)).size,
       conceptSupport: Object.fromEntries(concepts.map((concept) => [
-        concept, outputs[split].filter((row) => row.targets.some((target) => target.concept === concept)).length,
+        concept, outputs[split].filter((row) =>
+          row.targets.some((target) => target.concept === concept) || row.untypedTargets.includes(concept),
+        ).length,
       ])),
     },
   ])),
   skippedVariationCount: skipped.length,
   primaryTargetMaskedSequenceCount: [...outputs.train, ...outputs.dev, ...outputs.challenge]
     .filter((row) => row.primaryConcept === null).length,
+  problemSharedSequenceCount: [...outputs.train, ...outputs.dev, ...outputs.challenge]
+    .filter((row) => row.evidenceScope === "problem-shared").length,
+  untypedTagTargetCount: [...outputs.train, ...outputs.dev, ...outputs.challenge]
+    .reduce((count, row) => count + row.untypedTargets.length, 0),
   skippedReasons: Object.fromEntries([...new Set(skipped.map((item) => item.reason))].map((reason) => [
     reason, skipped.filter((item) => item.reason === reason).length,
   ])),

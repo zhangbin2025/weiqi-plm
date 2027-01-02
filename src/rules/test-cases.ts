@@ -9,6 +9,7 @@ export interface RuleRegressionCase {
   expected: { tagPresent: true };
   actual: { status: CheckStatus | "missing"; evidence: string | null };
   outcome: "passed" | "mismatch" | "unsupported";
+  humanReviewStatus: "pending" | "retained" | "discarded" | "voided";
   evidenceScope: "tag-specific" | "problem-shared";
   teacherEvidence: TeacherTagEvidence[] | string[];
   input: {
@@ -21,7 +22,9 @@ export interface RuleRegressionCase {
 export function buildRuleRegressionCases(problems: ProblemRecord[]): RuleRegressionCase[] {
   const cases: RuleRegressionCase[] = [];
   for (const problem of problems) {
-    if (getHumanReviewStatus(problem) !== "retained" || problem.teacherReview.status !== "approved") continue;
+    const humanReviewStatus = getHumanReviewStatus(problem);
+    if (problem.teacherReview.status !== "approved"
+        || humanReviewStatus === "discarded" || humanReviewStatus === "voided") continue;
     for (const tag of problem.teacherReview.verifiedTags) {
       const check = problem.validation.checks.find((item) => item.id === `tag:${tag}`);
       const tagEvidence = (problem.teacherReview.tagEvidence ?? []).filter((item) => item.tag === tag);
@@ -35,6 +38,7 @@ export function buildRuleRegressionCases(problems: ProblemRecord[]): RuleRegress
         expected: { tagPresent: true },
         actual: { status, evidence: check?.evidence ?? null },
         outcome: status === "passed" ? "passed" : status === "failed" ? "mismatch" : "unsupported",
+        humanReviewStatus,
         evidenceScope: tagEvidence.length ? "tag-specific" : "problem-shared",
         teacherEvidence: tagEvidence.length ? tagEvidence : problem.teacherReview.findings,
         input: {

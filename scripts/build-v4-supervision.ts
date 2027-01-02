@@ -28,6 +28,7 @@ interface SupervisionRow {
   untypedTargets: string[];
   evidenceScope: "move-specific" | "problem-shared";
   evidenceMoveIndices: number[];
+  variationOutcome: "works" | "fails" | "unresolved";
 }
 
 const index = JSON.parse(await readFile("problems/index.json", "utf8")) as {
@@ -63,6 +64,7 @@ for (const split of ["train", "dev", "challenge"] as const) {
         moveIndices: new Set<number>(),
         evidenceKeys: new Set<string>(),
         untypedTargets: new Set<string>(),
+        variationOutcome: "unresolved",
       };
       groups.set(evidence.variationId, group);
       const previousRole = group.tags.get(evidence.tag);
@@ -97,12 +99,34 @@ for (const [problemId, split] of splitByProblem) {
       moveIndices: new Set<number>(),
       evidenceKeys: new Set<string>(),
       untypedTargets: new Set<string>(),
+      variationOutcome: "unresolved",
     };
     for (const tag of untypedTags) group.untypedTargets.add(tag);
     groups.set(key, group);
   }
   if (groups.size) evidenceByProblem.set(problemId, groups);
   void split;
+}
+
+// Teacher-reviewed branch labels are independent supervision from the user-selected PLM problem set.
+for (const [problemId] of splitByProblem) {
+  const problem = problems.get(problemId);
+  if (!problem || problem.teacherReview.status !== "approved") continue;
+  const groups = evidenceByProblem.get(problemId) ?? new Map<string, EvidenceGroup>();
+  for (const variation of problem.variations) {
+    if (variation.purpose !== "correct" && variation.purpose !== "incorrect") continue;
+    const group = groups.get(variation.id) ?? {
+      variationId: variation.id,
+      tags: new Map<string, "primary" | "supporting">(),
+      moveIndices: new Set<number>(),
+      evidenceKeys: new Set<string>(),
+      untypedTargets: new Set<string>(),
+      variationOutcome: "unresolved" as const,
+    };
+    group.variationOutcome = variation.purpose === "correct" ? "works" : "fails";
+    groups.set(variation.id, group);
+  }
+  if (groups.size) evidenceByProblem.set(problemId, groups);
 }
 
 const outputs: Record<Split, SupervisionRow[]> = { train: [], dev: [], challenge: [] };
@@ -119,7 +143,7 @@ for (const [problemId, groups] of evidenceByProblem) {
       skipped.push({ problemId, variationId: group.variationId, reason: "multiple primary tags: " + primary.join(", ") });
       continue;
     }
-    if (group.tags.size === 0 && group.untypedTargets.size === 0) continue;
+    if (group.tags.size === 0 && group.untypedTargets.size === 0 && group.variationOutcome === "unresolved") continue;
     const variation = input.variations.find((item) => item.id === group.variationId);
     if (!variation?.moves.length) {
       skipped.push({ problemId, variationId: group.variationId, reason: "teacher-evidenced variation has no moves" });
@@ -146,6 +170,7 @@ for (const [problemId, groups] of evidenceByProblem) {
         untypedTargets: [...group.untypedTargets].sort((a, b) => a.localeCompare(b)),
         evidenceScope: group.untypedTargets.size > 0 ? "problem-shared" : "move-specific",
         evidenceMoveIndices: [...group.moveIndices].sort((a, b) => a - b),
+        variationOutcome: group.variationOutcome,
       });
     } catch (error) {
       skipped.push({
@@ -191,6 +216,8 @@ const manifest = {
     dynamicUnknownTagsPreserved: true,
   },
   targetRoles: ["primary", "supporting"],
+  variationOutcomeTargets: ["works", "fails"],
+  variationOutcomeSource: "approved teacher-reviewed variation purpose; alternative branches remain masked",
   inferenceInputsExcludeTeacherTags: true,
   teacherRoleUsage: "supervision targets only; never included in the 191-value feature sequences",
   splits: Object.fromEntries((["train", "dev", "challenge"] as const).map((split) => [

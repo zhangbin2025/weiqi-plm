@@ -102,6 +102,11 @@ const report = {
   sourceCommit: process.env.GITHUB_SHA ?? "local",
   sourceProblemCount: index.problems.length,
   readableProblemCount: records.length,
+  humanSelection: records.reduce<Record<string, number>>((acc, p) => {
+    const status = p.humanReview.events.at(-1)?.decision ?? "pending";
+    acc[status] = (acc[status] ?? 0) + 1;
+    return acc;
+  }, {}),
   teacherReview: records.reduce<Record<string, number>>((acc, p) => {
     acc[p.teacherReview.status] = (acc[p.teacherReview.status] ?? 0) + 1;
     return acc;

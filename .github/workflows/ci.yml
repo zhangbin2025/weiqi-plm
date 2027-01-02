@@ -28,6 +28,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install V4 training and ONNX dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy
+          python -m pip install torch onnx onnxruntime onnxscript --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
       - run: npm install
       - run: npm run typecheck
       - run: npm test
@@ -59,11 +68,48 @@ jobs:
           done
       - run: npm run build:dataset
       - run: npm run build:v4-supervision
+      - name: Train PLM-owned V4 purpose GRU and evaluate isolated challenge
+        env:
+          PYTHONHASHSEED: "42"
+          ATEN_CPU_CAPABILITY: "default"
+          MKL_CBWR: "COMPATIBLE"
+          MKL_DYNAMIC: "FALSE"
+          OMP_DYNAMIC: "FALSE"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          python -m py_compile training/v4_purpose_model.py scripts/train-plm-v4-purpose.py
+          python scripts/train-plm-v4-purpose.py \
+            --dataset-dir dist/dataset/v4-purpose-supervision \
+            --output-dir models/plm-v4-purpose/current \
+            --epochs 200 --patience 25 --seed 42
       - run: npm run train:concepts
       - run: npm run evaluate:concepts
       - run: npm run infer:evolution-v4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Persist PLM-owned V4 purpose model
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/plm-v4-purpose/current
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: persist PLM V4 purpose model and challenge predictions"
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase -X theirs origin/main
+              if git push; then
+                break
+              fi
+              if [ "$attempt" -eq 5 ]; then
+                echo "Could not persist PLM V4 purpose model after five retries."
+                exit 1
+              fi
+              sleep $((attempt * 2))
+            done
+          fi
       - name: Persist PLM concept model and predictions
         if: github.event_name != 'pull_request'
         run: |
@@ -125,6 +171,7 @@ jobs:
             dist/evaluation/
             dist/comparison/
             models/plm-concepts/current/
+            models/plm-v4-purpose/current/
             pipeline/current/
             dashboard/data.json
           if-no-files-found: error

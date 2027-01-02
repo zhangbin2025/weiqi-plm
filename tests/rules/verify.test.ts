@@ -109,6 +109,18 @@ describe("rule verification", () => {
     expect(snapback.checks.find((check) => check.id === "tag:倒脱靴")?.status).toBe("passed");
   });
 
+  it("recognizes snapback after an opponent captures a pre-existing atari group", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ba]AW[ca]AB[bb]AW[cb]AB[db]AB[fb]AB[gb]AW[hb]AW[bc]AW[cc]AW[dc]AB[ec]AW[fc]AW[gc]AW[hc]AW[dd]AB[ed]AW[fd]AW[ee])",
+      answer: { moves: ["ea", "eb", "ec"], explanation: "Black plays a forcing jump; White captures the pre-existing atari group, then Black immediately captures the white capturing stone." },
+      tags: ["倒脱靴", "弃子"],
+      variations: [{ id: "snapback-preexisting", purpose: "correct", moves: ["ea", "eb", "ec"] }],
+    });
+    expect(result.status, JSON.stringify(result.checks)).toBe("passed");
+    expect(result.checks.find((check) => check.id === "tag:倒脱靴")?.status).toBe("passed");
+    expect(result.checks.find((check) => check.id === "tag:弃子")?.status).toBe("passed");
+  });
+
   it("verifies repeated atari pressure across a full alternating sequence", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cc]AW[bd]AW[be]AB[ce]AB[de]AB[af]AB[bf]AW[cf]AW[df]AW[ef]AW[bg]AB[cg]AB[dg]AB[eg]AB[fg]AW[bh]AW[ch]AW[dh]AW[eh])",

@@ -123,6 +123,18 @@ function samePoint(left: Point, right: Point): boolean {
   return left.x === right.x && left.y === right.y;
 }
 
+function isTwoSpaceJump(board: GoBoard, point: Point, color: StoneColor): boolean {
+  return board.groups(color).some((group) => group.stones.some((stone) => {
+    if (stone.y === point.y && Math.abs(stone.x - point.x) === 2) {
+      return board.get({ x: (stone.x + point.x) / 2, y: point.y }) === null;
+    }
+    if (stone.x === point.x && Math.abs(stone.y - point.y) === 2) {
+      return board.get({ x: point.x, y: (stone.y + point.y) / 2 }) === null;
+    }
+    return false;
+  }));
+}
+
 function summarizeSequence(
   startBoard: GoBoard,
   firstPlayer: StoneColor,
@@ -145,7 +157,7 @@ function summarizeSequence(
       group.stones.some((stone) => Math.abs(stone.x - point.x) + Math.abs(stone.y - point.y) === 1));
     const endangeredFriendly = board.groups(toPlay).filter((group) =>
       group.liberties.length === 1 && samePoint(group.liberties[0]!, point));
-    const jumpBefore = isTwoSpaceJump(board, point);
+    const jumpBefore = isTwoSpaceJump(board, point, toPlay);
     const result = board.play({ ...point, color: toPlay });
     const enemyAfter = result.board.groups(enemy);
     const newAtari = enemyAfter.filter((group) => group.liberties.length === 1
@@ -209,8 +221,9 @@ function extractSequenceFeatures(sample: TrainingSample, board: GoBoard, toPlay:
   const correct = byPurpose("correct");
   const incorrect = byPurpose("incorrect");
   const alternative = byPurpose("alternative");
-  const correctWithAnswer = correct.some((row) => row.moveCount === answer.moveCount)
-    ? correct : [answer, ...correct];
+  const answerIsCorrectBranch = sample.input.variations.some((variation) =>
+    variation.purpose === "correct" && variation.moves.join(",") === sample.target.moves.join(","));
+  const correctWithAnswer = answerIsCorrectBranch ? correct : [answer, ...correct];
   const area = board.size * board.size;
   const countScale = 1 / Math.max(1, area);
   const correctFirstMoves = new Set(sample.input.variations

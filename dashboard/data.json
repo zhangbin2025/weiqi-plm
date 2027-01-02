@@ -1,25 +1,32 @@
 {
-  "schemaVersion": 2,
-  "generatedAt": "2027-01-02T00:20:12.271Z",
-  "sourceCommit": "b508b8c22fdf0bc687df953a223bd5ba73092cf3",
-  "sourceProblemCount": 139,
-  "readableProblemCount": 139,
+  "schemaVersion": 3,
+  "generatedAt": "2027-01-02T00:59:22.234Z",
+  "sourceCommit": "50151c4c24f61b21b76228126486e38567ef7dcd",
+  "sourceProblemCount": 205,
+  "readableProblemCount": 205,
   "teacherReview": {
-    "approved": 81,
+    "approved": 126,
     "needs_revision": 4,
-    "pending": 54
+    "pending": 75
   },
   "knowledgePointTags": [
     "二间跳",
     "倒脱靴",
+    "先手官子",
     "切断",
     "双打",
+    "尖",
     "弃子",
+    "弃子引征",
     "弃子换取提子",
+    "弃子换取连接",
     "征子",
+    "扑",
     "打入",
     "打劫",
     "打吃",
+    "扳",
+    "挖",
     "挤",
     "提子",
     "收气",
@@ -27,8 +34,10 @@
     "直接提子",
     "破眼",
     "紧气",
+    "补断",
     "角部死活",
     "连接",
+    "连环打吃",
     "逃出",
     "长气",
     "防止连接",
@@ -40,134 +49,4413 @@
     {
       "tag": "二间跳",
       "problemCount": 1,
+      "ruleStats": {
+        "passed": 1,
+        "failed": 0,
+        "pending": 0,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-0f7d6b0f77e47992922a421c07e26173",
+            "title": "#67369",
+            "difficulty": "13K",
+            "status": "passed",
+            "evidence": "1 answer moves make a two-space jump from an existing friendly stone"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "倒脱靴",
       "problemCount": 1,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 1,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-08c16483a46b86f73a497c3ce8e5ae0b",
+            "title": "#43564",
+            "difficulty": "15K",
+            "status": "pending",
+            "evidence": "规则引擎尚未覆盖此标签"
+          }
+        ]
+      },
+      "modelStats": {}
+    },
+    {
+      "tag": "先手官子",
+      "problemCount": 2,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 2,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d",
+            "title": "#65914",
+            "difficulty": "11K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-16bd28b71669e368f5cf189e66c6fc5f",
+            "title": "#5090",
+            "difficulty": "12K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "切断",
-      "problemCount": 1,
+      "problemCount": 3,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 3,
+        "pending": 0,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-25f0d2dbf9d8f6605a9fd3120ed84321",
+            "title": "#46133",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 moves were played adjacent to at least two distinct enemy groups without capturing"
+          },
+          {
+            "problemId": "plm-wqbot-11c4c7942f8a57784af2e290da2f8455",
+            "title": "#90746",
+            "difficulty": "11K+",
+            "status": "failed",
+            "evidence": "0 moves were played adjacent to at least two distinct enemy groups without capturing"
+          },
+          {
+            "problemId": "plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261",
+            "title": "#89112",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 moves were played adjacent to at least two distinct enemy groups without capturing"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "双打",
-      "problemCount": 2,
+      "problemCount": 6,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 6,
+        "pending": 0,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-52ed7319de462ed95145aa556057d14f",
+            "title": "#71213",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+          },
+          {
+            "problemId": "plm-wqbot-0c1f1476d743b2b3ad21a716897bddcc",
+            "title": "#72267",
+            "difficulty": "14K+",
+            "status": "failed",
+            "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+          },
+          {
+            "problemId": "plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d",
+            "title": "#58420",
+            "difficulty": "11K",
+            "status": "failed",
+            "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+          },
+          {
+            "problemId": "plm-wqbot-02d84b62766d3a7b760c0bc66a97a697",
+            "title": "#92900",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+          },
+          {
+            "problemId": "plm-wqbot-04465b43fdf712dad16f5c0da250f2f7",
+            "title": "#42272",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+          },
+          {
+            "problemId": "plm-wqbot-0c230450c8050e1bd2aa701da7372889",
+            "title": "#8009",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+          }
+        ]
+      },
+      "modelStats": {}
+    },
+    {
+      "tag": "尖",
+      "problemCount": 1,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 1,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-07ffb606073c42df86142535f46c9432",
+            "title": "#60653",
+            "difficulty": "12K+",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "弃子",
-      "problemCount": 1,
+      "problemCount": 9,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 9,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-09d2953df70eb5d3623a4e0610a61bd8",
+            "title": "#36518",
+            "difficulty": "14K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-00171ed9259a831491676241959541a6",
+            "title": "#60827",
+            "difficulty": "13K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
+            "title": "#33741",
+            "difficulty": "11K+",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d",
+            "title": "#65914",
+            "difficulty": "11K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f",
+            "title": "#25564",
+            "difficulty": "11K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-4cac7892c933a24fb4532fadcb0d1010",
+            "title": "#81939",
+            "difficulty": "12K+",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-09ab29e243fece5f3e570e53629747ac",
+            "title": "#89506",
+            "difficulty": "12K+",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-173b08760eae500c35d7740d1b2fd42e",
+            "title": "#97335",
+            "difficulty": "12K+",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-005964cffbb56c01ea4b90f98d135ae6",
+            "title": "#8367",
+            "difficulty": "12K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          }
+        ]
+      },
+      "modelStats": {}
+    },
+    {
+      "tag": "弃子引征",
+      "problemCount": 2,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 2,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-0e8ab279c88b17c61fd28a6069c75909",
+            "title": "#86843",
+            "difficulty": "12K",
+            "status": "pending",
+            "evidence": "规则引擎尚未覆盖此标签"
+          },
+          {
+            "problemId": "plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b",
+            "title": "#68210",
+            "difficulty": "11K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "弃子换取提子",
       "problemCount": 1,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 1,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-08c16483a46b86f73a497c3ce8e5ae0b",
+            "title": "#43564",
+            "difficulty": "15K",
+            "status": "pending",
+            "evidence": "规则引擎尚未覆盖此标签"
+          }
+        ]
+      },
+      "modelStats": {}
+    },
+    {
+      "tag": "弃子换取连接",
+      "problemCount": 3,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 3,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-3a1a12ceb915e7c9abb730524562d610",
+            "title": "#86628",
+            "difficulty": "12K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-2806e239d59310b351cd7b837416c28a",
+            "title": "#63400",
+            "difficulty": "12K+",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-325bdca50b1f846c7f768575c49e36e1",
+            "title": "#85506",
+            "difficulty": "12K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "征子",
       "problemCount": 3,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 3,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-1e32bba32d5ced01fad5dd304873f4c0",
+            "title": "#43683",
+            "difficulty": "15K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-12b51b707ba17e2cbba872585717cc1b",
+            "title": "#94928",
+            "difficulty": "14K+",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-105d17e71ae3753ac300a6361e1fa5d0",
+            "title": "#73317",
+            "difficulty": "14K+",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          }
+        ]
+      },
+      "modelStats": {}
+    },
+    {
+      "tag": "扑",
+      "problemCount": 1,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 1,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-0fec86fbbb890b812946c45f47717c54",
+            "title": "#81796",
+            "difficulty": "11K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "打入",
       "problemCount": 1,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 1,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-55ba11a21f61ae5e6359419fe2492e50",
+            "title": "#77403",
+            "difficulty": "14K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "打劫",
       "problemCount": 2,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 2,
+        "pending": 0,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-110a31a686cd93036fafedf6e42ac8b7",
+            "title": "#37706",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves create a simple ko recapture shape"
+          },
+          {
+            "problemId": "plm-wqbot-20197bbea079330ab5e20bdc03259a3c",
+            "title": "#72400",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves create a simple ko recapture shape"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "打吃",
-      "problemCount": 22,
+      "problemCount": 57,
+      "ruleStats": {
+        "passed": 3,
+        "failed": 51,
+        "pending": 3,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-09dbd254d6c5004426a27632f7c00f4c",
+            "title": "#87822",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-09a0d397fbb467bcdb255b6ad523d45f",
+            "title": "#76159",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-06faf3ae0c9b6bd643daeda27109260b",
+            "title": "#75772",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0181f17c418be7c2e23e847b26cc713a",
+            "title": "#43917",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-051301cabb1d2920cc98a0b0026d7a64",
+            "title": "#44420",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "2 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-20197bbea079330ab5e20bdc03259a3c",
+            "title": "#72400",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-1e32bba32d5ced01fad5dd304873f4c0",
+            "title": "#43683",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-1e49d3c14be559c0ce9d2f8cbe05f4fc",
+            "title": "#46463",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0519de49bbb005bf765362ce6c864ea8",
+            "title": "#43399",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-52ed7319de462ed95145aa556057d14f",
+            "title": "#71213",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-007e45abdac43066842bbd6d2ce6e082",
+            "title": "#43426",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0194423888352195d2a253418e1cf9c5",
+            "title": "#43088",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-09b2054c02a375ee0d32fc9fc55d2403",
+            "title": "#36545",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-04b0163cb5bff3b16f8aaf36ee07e0f7",
+            "title": "#46743",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-026fd95d575f37fd195e371a425a6879",
+            "title": "#42277",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-21e93239520e547bf61697b83d0199ec",
+            "title": "#68482",
+            "difficulty": "14K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0c1f1476d743b2b3ad21a716897bddcc",
+            "title": "#72267",
+            "difficulty": "14K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-12b51b707ba17e2cbba872585717cc1b",
+            "title": "#94928",
+            "difficulty": "14K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-105d17e71ae3753ac300a6361e1fa5d0",
+            "title": "#73317",
+            "difficulty": "14K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0265d23f0852c518771532b3766ec889",
+            "title": "#55489",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0fb1c1c1ce97f013b11ec5a21240a6a5",
+            "title": "#72766",
+            "difficulty": "13K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-00171ed9259a831491676241959541a6",
+            "title": "#60827",
+            "difficulty": "13K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-13c1ae8b7a8cb01de7d96179045c2c1a",
+            "title": "#35768",
+            "difficulty": "13K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171",
+            "title": "#83247",
+            "difficulty": "13K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-04cdf389f753787fb7e0e40360cc471f",
+            "title": "#95103",
+            "difficulty": "13K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0e8ab279c88b17c61fd28a6069c75909",
+            "title": "#86843",
+            "difficulty": "12K",
+            "status": "pending",
+            "evidence": "规则引擎尚未覆盖此标签"
+          },
+          {
+            "problemId": "plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e",
+            "title": "#48871",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-358944eacab599b610f5f860bf69657a",
+            "title": "#72627",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f",
+            "title": "#97323",
+            "difficulty": "11K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0fec86fbbb890b812946c45f47717c54",
+            "title": "#81796",
+            "difficulty": "11K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d",
+            "title": "#58420",
+            "difficulty": "11K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-03bc9f869956d9a84938a5fd1316cae3",
+            "title": "#22846",
+            "difficulty": "11K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
+            "title": "#33741",
+            "difficulty": "11K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-00ef799001f9dc0d6de9a21890239f2e",
+            "title": "#19110",
+            "difficulty": "11K",
+            "status": "pending",
+            "evidence": "规则引擎尚未覆盖此标签"
+          },
+          {
+            "problemId": "plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d",
+            "title": "#65914",
+            "difficulty": "11K",
+            "status": "passed",
+            "evidence": "1 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f",
+            "title": "#25564",
+            "difficulty": "11K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b",
+            "title": "#68210",
+            "difficulty": "11K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-16bd28b71669e368f5cf189e66c6fc5f",
+            "title": "#5090",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0ef0b44adb1eabd5240056449cec29cf",
+            "title": "#79231",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0800e70924812db0e94d0d6bf9c0d102",
+            "title": "#95344",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0b4a85e13de81f911944bef8ac8796e8",
+            "title": "#87889",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-4cac7892c933a24fb4532fadcb0d1010",
+            "title": "#81939",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-02cb39e93fff4b01fa70096c724aaab3",
+            "title": "#52134",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-02d84b62766d3a7b760c0bc66a97a697",
+            "title": "#92900",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-04465b43fdf712dad16f5c0da250f2f7",
+            "title": "#42272",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0f9aa8fb4af755caf22df477ec8d6689",
+            "title": "#43181",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-325bdca50b1f846c7f768575c49e36e1",
+            "title": "#85506",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-09ab29e243fece5f3e570e53629747ac",
+            "title": "#89506",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0c230450c8050e1bd2aa701da7372889",
+            "title": "#8009",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0863913a21be5605e4adfdd287ab5263",
+            "title": "#42548",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-2b4a3ea8d29f8022b0d13595b5d6d80f",
+            "title": "#77342",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-173b08760eae500c35d7740d1b2fd42e",
+            "title": "#97335",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-005964cffbb56c01ea4b90f98d135ae6",
+            "title": "#8367",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-1bf61a7e54aeaf1bfbca5a7ff9aab1c1",
+            "title": "#73151",
+            "difficulty": "12K",
+            "status": "passed",
+            "evidence": "1 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-03cc2075dea615937f3a30a034df5600",
+            "title": "#43953",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-02a1d9a9e0f6f53385a8150276e3e97a",
+            "title": "#80115",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 adjacent groups were put in atari by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-10dcd2cf1881a31c73c5fa096c1716b1",
+            "title": "#68517",
+            "difficulty": "12K",
+            "status": "pending",
+            "evidence": "规则引擎尚未覆盖此标签"
+          }
+        ]
+      },
+      "modelStats": {}
+    },
+    {
+      "tag": "扳",
+      "problemCount": 1,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 1,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-034126e6dfd6d59c735f3866e9ef97bf",
+            "title": "#44243",
+            "difficulty": "12K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          }
+        ]
+      },
+      "modelStats": {}
+    },
+    {
+      "tag": "挖",
+      "problemCount": 2,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 2,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-11c4c7942f8a57784af2e290da2f8455",
+            "title": "#90746",
+            "difficulty": "11K+",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07",
+            "title": "#6383",
+            "difficulty": "11K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "挤",
       "problemCount": 6,
+      "ruleStats": {
+        "passed": 1,
+        "failed": 5,
+        "pending": 0,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-02b19fd107aa3cc15f5e3fbafceab917",
+            "title": "#46172",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 moves reduced liberties of at least two adjacent enemy groups at once"
+          },
+          {
+            "problemId": "plm-wqbot-635e4fbb557a2f15df75da2b66d37120",
+            "title": "#56192",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 moves reduced liberties of at least two adjacent enemy groups at once"
+          },
+          {
+            "problemId": "plm-wqbot-1087c1c2e49fbd315131fe3d13c5ca20",
+            "title": "#45740",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 moves reduced liberties of at least two adjacent enemy groups at once"
+          },
+          {
+            "problemId": "plm-wqbot-012eb09aa3eb3ec6d112ea8a107f21ee",
+            "title": "#43514",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "1 moves reduced liberties of at least two adjacent enemy groups at once"
+          },
+          {
+            "problemId": "plm-wqbot-084a08c683a0b8520dcc7e25f5ce39c3",
+            "title": "#44744",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 moves reduced liberties of at least two adjacent enemy groups at once"
+          },
+          {
+            "problemId": "plm-wqbot-0368bf263550b965e965f8990b12439d",
+            "title": "#82707",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 moves reduced liberties of at least two adjacent enemy groups at once"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "提子",
-      "problemCount": 4,
+      "problemCount": 15,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 14,
+        "pending": 1,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-110a31a686cd93036fafedf6e42ac8b7",
+            "title": "#37706",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-20197bbea079330ab5e20bdc03259a3c",
+            "title": "#72400",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-2eaa2800a22ceecfdc0ab8a17d9745cb",
+            "title": "#46030",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-12b51b707ba17e2cbba872585717cc1b",
+            "title": "#94928",
+            "difficulty": "14K+",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171",
+            "title": "#83247",
+            "difficulty": "13K",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-04cdf389f753787fb7e0e40360cc471f",
+            "title": "#95103",
+            "difficulty": "13K+",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d",
+            "title": "#58420",
+            "difficulty": "11K",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
+            "title": "#33741",
+            "difficulty": "11K+",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0ef0b44adb1eabd5240056449cec29cf",
+            "title": "#79231",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-04465b43fdf712dad16f5c0da250f2f7",
+            "title": "#42272",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0c230450c8050e1bd2aa701da7372889",
+            "title": "#8009",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0863913a21be5605e4adfdd287ab5263",
+            "title": "#42548",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-2b4a3ea8d29f8022b0d13595b5d6d80f",
+            "title": "#77342",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-1bf61a7e54aeaf1bfbca5a7ff9aab1c1",
+            "title": "#73151",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-10dcd2cf1881a31c73c5fa096c1716b1",
+            "title": "#68517",
+            "difficulty": "12K",
+            "status": "pending",
+            "evidence": "规则引擎尚未覆盖此标签"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "收气",
-      "problemCount": 1,
+      "problemCount": 2,
+      "ruleStats": {
+        "passed": 1,
+        "failed": 1,
+        "pending": 0,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-2eaa2800a22ceecfdc0ab8a17d9745cb",
+            "title": "#46030",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "0 stones captured; 1 moves reduced adjacent enemy liberties"
+          },
+          {
+            "problemId": "plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171",
+            "title": "#83247",
+            "difficulty": "13K",
+            "status": "failed",
+            "evidence": "0 stones captured; 0 moves reduced adjacent enemy liberties"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "棋形补强",
       "problemCount": 1,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 1,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-0f7d6b0f77e47992922a421c07e26173",
+            "title": "#67369",
+            "difficulty": "13K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "直接提子",
       "problemCount": 5,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 5,
+        "pending": 0,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-0fbe6a5d9593f87d476bd417506dbc8a",
+            "title": "#70727",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0468bc14dd9787f070cb813ead91070b",
+            "title": "#80961",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-0ac5d61d0430d903f6021e468b53592c",
+            "title": "#76389",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-000f42f1da14d6dbae32953c25459473",
+            "title": "#77639",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          },
+          {
+            "problemId": "plm-wqbot-2559426aef8be1fbf70f7ed4504d32c3",
+            "title": "#80893",
+            "difficulty": "14K+",
+            "status": "failed",
+            "evidence": "0 stones captured by the answer"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "破眼",
-      "problemCount": 1,
+      "problemCount": 2,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 2,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-01133be49390e3243e72d8ad85109523",
+            "title": "#77707",
+            "difficulty": "14K+",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f",
+            "title": "#97323",
+            "difficulty": "11K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "紧气",
-      "problemCount": 43,
+      "problemCount": 56,
+      "ruleStats": {
+        "passed": 29,
+        "failed": 26,
+        "pending": 1,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-01d8b95b5cdface0801c3509800f3459",
+            "title": "#85187",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292",
+            "title": "#43068",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-09a0d397fbb467bcdb255b6ad523d45f",
+            "title": "#76159",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-042bc3c8b90bc2f72f91e828f47aa803",
+            "title": "#53075",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-0b9bdbcaf53d31dae8eb9459b19e7ad1",
+            "title": "#50915",
+            "difficulty": "15K+",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-0af99a826b1429d640870072ca315608",
+            "title": "#88176",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-06dc1d69a1637115b58acc92d0a396b7",
+            "title": "#64538",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-0eb85688c9016b9a99f324ae616c9c22",
+            "title": "#51472",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-019b8132ce84a99f310ea6d9a4699841",
+            "title": "#78837",
+            "difficulty": "15K+",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-0d2a301370967f26593fc3516489bb1a",
+            "title": "#70481",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-2f40b216c2692cc2032122094e97e76f",
+            "title": "#46616",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-051301cabb1d2920cc98a0b0026d7a64",
+            "title": "#44420",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-00d0e117cda37843476e728c7d15182c",
+            "title": "#47412",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-00fc06de368ccc72762aee1464a20267",
+            "title": "#85860",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-07f169304503fd940c1004db49c17ee1",
+            "title": "#43767",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-05c330648b750678ce03df537592ad9c",
+            "title": "#44133",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-01d0fe195c929a4f7f9e9d1ce6bf0ec3",
+            "title": "#45152",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-1e88cabbb8c289ad729ca2cf6450fa09",
+            "title": "#44586",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-19ce80ce823d77983082621b331167f5",
+            "title": "#43085",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-02b19fd107aa3cc15f5e3fbafceab917",
+            "title": "#46172",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-635e4fbb557a2f15df75da2b66d37120",
+            "title": "#56192",
+            "difficulty": "15K+",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-1087c1c2e49fbd315131fe3d13c5ca20",
+            "title": "#45740",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-2eaa2800a22ceecfdc0ab8a17d9745cb",
+            "title": "#46030",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-012eb09aa3eb3ec6d112ea8a107f21ee",
+            "title": "#43514",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-16e8deb45bf390c5b7d2047515df4e73",
+            "title": "#55993",
+            "difficulty": "14K+",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-064383cd1e2a3189d062e26f3c8cb26d",
+            "title": "#96010",
+            "difficulty": "14K",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-084a08c683a0b8520dcc7e25f5ce39c3",
+            "title": "#44744",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-0a896202e534e51fa8d92bcfd88adddf",
+            "title": "#43438",
+            "difficulty": "14K",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-0368bf263550b965e965f8990b12439d",
+            "title": "#82707",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-08c0367fc1eb3fc42df2a51b29f5deea",
+            "title": "#90869",
+            "difficulty": "14K",
+            "status": "passed",
+            "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-2032dfe85477f32dc3cbbd377040aea6",
+            "title": "#78381",
+            "difficulty": "14K+",
+            "status": "passed",
+            "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-10b271c24d052174e6cc478e470acc08",
+            "title": "#91228",
+            "difficulty": "14K",
+            "status": "passed",
+            "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-11203ced2cec961f0a0b9be5a2122759",
+            "title": "#42973",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-09d2953df70eb5d3623a4e0610a61bd8",
+            "title": "#36518",
+            "difficulty": "14K",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-21e93239520e547bf61697b83d0199ec",
+            "title": "#68482",
+            "difficulty": "14K+",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-01133be49390e3243e72d8ad85109523",
+            "title": "#77707",
+            "difficulty": "14K+",
+            "status": "passed",
+            "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-2bc10a0f9ff6d3dba9a01e89648751a0",
+            "title": "#69480",
+            "difficulty": "14K+",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-1ede5de6e44fb4f71bce1b62547e2784",
+            "title": "#62992",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-02d104697c60ad2b3e390f951fffac8e",
+            "title": "#54026",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-137992a1f4a8ad80933c856d9125b40b",
+            "title": "#70209",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-0265d23f0852c518771532b3766ec889",
+            "title": "#55489",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-064534e58c27a8e6660aad606159dd2d",
+            "title": "#57442",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-01e8826dd338e619e06c41e55b2f7079",
+            "title": "#65801",
+            "difficulty": "14K",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-10b8d211ade7209469e77817494d704a",
+            "title": "#57063",
+            "difficulty": "14K+",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-13c1ae8b7a8cb01de7d96179045c2c1a",
+            "title": "#35768",
+            "difficulty": "13K+",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-04cdf389f753787fb7e0e40360cc471f",
+            "title": "#95103",
+            "difficulty": "13K+",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-03bc9f869956d9a84938a5fd1316cae3",
+            "title": "#22846",
+            "difficulty": "11K+",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-00ef799001f9dc0d6de9a21890239f2e",
+            "title": "#19110",
+            "difficulty": "11K",
+            "status": "pending",
+            "evidence": "规则引擎尚未覆盖此标签"
+          },
+          {
+            "problemId": "plm-wqbot-0ef0b44adb1eabd5240056449cec29cf",
+            "title": "#79231",
+            "difficulty": "12K+",
+            "status": "passed",
+            "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-0800e70924812db0e94d0d6bf9c0d102",
+            "title": "#95344",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-0b4a85e13de81f911944bef8ac8796e8",
+            "title": "#87889",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-02cb39e93fff4b01fa70096c724aaab3",
+            "title": "#52134",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-0f9aa8fb4af755caf22df477ec8d6689",
+            "title": "#43181",
+            "difficulty": "12K",
+            "status": "passed",
+            "evidence": "8 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-2b4a3ea8d29f8022b0d13595b5d6d80f",
+            "title": "#77342",
+            "difficulty": "12K+",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-03cc2075dea615937f3a30a034df5600",
+            "title": "#43953",
+            "difficulty": "12K",
+            "status": "passed",
+            "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+          },
+          {
+            "problemId": "plm-wqbot-02a1d9a9e0f6f53385a8150276e3e97a",
+            "title": "#80115",
+            "difficulty": "12K",
+            "status": "passed",
+            "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+          }
+        ]
+      },
+      "modelStats": {}
+    },
+    {
+      "tag": "补断",
+      "problemCount": 1,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 1,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-01d1424445b9a44341ecc590548fa3ad",
+            "title": "#65396",
+            "difficulty": "11K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "角部死活",
       "problemCount": 1,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 1,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-01133be49390e3243e72d8ad85109523",
+            "title": "#77707",
+            "difficulty": "14K+",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "连接",
-      "problemCount": 21,
+      "problemCount": 26,
+      "ruleStats": {
+        "passed": 1,
+        "failed": 25,
+        "pending": 0,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-09dbd254d6c5004426a27632f7c00f4c",
+            "title": "#87822",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-09255a867638411d553f3d424da74026",
+            "title": "#43377",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-2a34ee12f2e4309573a9c2a3d0777db8",
+            "title": "#47342",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-0076f7db19c2b8fced140105cb4406c8",
+            "title": "#47420",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292",
+            "title": "#43068",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-0530f4956c79b7763f7d20ba1f33e887",
+            "title": "#71863",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-140c992fe1a56c6ed49052afdced5064",
+            "title": "#47593",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-01bda33c3ebf7229ec5ed6d7a45b3e8c",
+            "title": "#2315",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-0b9bdbcaf53d31dae8eb9459b19e7ad1",
+            "title": "#50915",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-0d2a301370967f26593fc3516489bb1a",
+            "title": "#70481",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-06faf3ae0c9b6bd643daeda27109260b",
+            "title": "#75772",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-2f40b216c2692cc2032122094e97e76f",
+            "title": "#46616",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-047120503cf705629d26980eea73a8c1",
+            "title": "#43004",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-05c330648b750678ce03df537592ad9c",
+            "title": "#44133",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-028d3bdc11d54088a340b3936c3a5224",
+            "title": "#70393",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-1e49d3c14be559c0ce9d2f8cbe05f4fc",
+            "title": "#46463",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-007e45abdac43066842bbd6d2ce6e082",
+            "title": "#43426",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-16e8deb45bf390c5b7d2047515df4e73",
+            "title": "#55993",
+            "difficulty": "14K+",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-05b27548d2c00e6bffaf8785bb4f376d",
+            "title": "#44201",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-01e8826dd338e619e06c41e55b2f7079",
+            "title": "#65801",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-3a1a12ceb915e7c9abb730524562d610",
+            "title": "#86628",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-01d1424445b9a44341ecc590548fa3ad",
+            "title": "#65396",
+            "difficulty": "11K",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-08d4a4fcafb6f385527dc57253dc083b",
+            "title": "#65717",
+            "difficulty": "11K+",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-2806e239d59310b351cd7b837416c28a",
+            "title": "#63400",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261",
+            "title": "#89112",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 answer moves joined at least two previously separate friendly groups"
+          },
+          {
+            "problemId": "plm-wqbot-325bdca50b1f846c7f768575c49e36e1",
+            "title": "#85506",
+            "difficulty": "12K",
+            "status": "passed",
+            "evidence": "1 answer moves joined at least two previously separate friendly groups"
+          }
+        ]
+      },
+      "modelStats": {}
+    },
+    {
+      "tag": "连环打吃",
+      "problemCount": 2,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 0,
+        "pending": 2,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-0f9aa8fb4af755caf22df477ec8d6689",
+            "title": "#43181",
+            "difficulty": "12K",
+            "status": "pending",
+            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+          },
+          {
+            "problemId": "plm-wqbot-10dcd2cf1881a31c73c5fa096c1716b1",
+            "title": "#68517",
+            "difficulty": "12K",
+            "status": "pending",
+            "evidence": "规则引擎尚未覆盖此标签"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "逃出",
       "problemCount": 1,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 1,
+        "pending": 0,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-19612562dc8b9b3a7c20bbd64f1660da",
+            "title": "#44306",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 moves extended a friendly group from one liberty to more than one without capturing"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "长气",
       "problemCount": 1,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 1,
+        "pending": 0,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-19612562dc8b9b3a7c20bbd64f1660da",
+            "title": "#44306",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 moves extended a friendly group from one liberty to more than one without capturing"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "防止连接",
       "problemCount": 1,
+      "ruleStats": {
+        "passed": 0,
+        "failed": 1,
+        "pending": 0,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-25f0d2dbf9d8f6605a9fd3120ed84321",
+            "title": "#46133",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 moves were played adjacent to at least two distinct enemy groups without capturing"
+          }
+        ]
+      },
       "modelStats": {}
     },
     {
       "tag": "靠",
-      "problemCount": 23,
+      "problemCount": 31,
+      "ruleStats": {
+        "passed": 15,
+        "failed": 16,
+        "pending": 0,
+        "problems": [
+          {
+            "problemId": "plm-wqbot-042bc3c8b90bc2f72f91e828f47aa803",
+            "title": "#53075",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-0b9bdbcaf53d31dae8eb9459b19e7ad1",
+            "title": "#50915",
+            "difficulty": "15K+",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-0af99a826b1429d640870072ca315608",
+            "title": "#88176",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-06dc1d69a1637115b58acc92d0a396b7",
+            "title": "#64538",
+            "difficulty": "15K+",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-0eb85688c9016b9a99f324ae616c9c22",
+            "title": "#51472",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-019b8132ce84a99f310ea6d9a4699841",
+            "title": "#78837",
+            "difficulty": "15K+",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-00d0e117cda37843476e728c7d15182c",
+            "title": "#47412",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-00fc06de368ccc72762aee1464a20267",
+            "title": "#85860",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-07f169304503fd940c1004db49c17ee1",
+            "title": "#43767",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-01d0fe195c929a4f7f9e9d1ce6bf0ec3",
+            "title": "#45152",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-1e88cabbb8c289ad729ca2cf6450fa09",
+            "title": "#44586",
+            "difficulty": "15K",
+            "status": "passed",
+            "evidence": "3 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-19ce80ce823d77983082621b331167f5",
+            "title": "#43085",
+            "difficulty": "15K",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-064383cd1e2a3189d062e26f3c8cb26d",
+            "title": "#96010",
+            "difficulty": "14K",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-0a896202e534e51fa8d92bcfd88adddf",
+            "title": "#43438",
+            "difficulty": "14K",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-08c0367fc1eb3fc42df2a51b29f5deea",
+            "title": "#90869",
+            "difficulty": "14K",
+            "status": "passed",
+            "evidence": "2 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-2032dfe85477f32dc3cbbd377040aea6",
+            "title": "#78381",
+            "difficulty": "14K+",
+            "status": "passed",
+            "evidence": "2 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-10b271c24d052174e6cc478e470acc08",
+            "title": "#91228",
+            "difficulty": "14K",
+            "status": "passed",
+            "evidence": "2 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-11203ced2cec961f0a0b9be5a2122759",
+            "title": "#42973",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-2bc10a0f9ff6d3dba9a01e89648751a0",
+            "title": "#69480",
+            "difficulty": "14K+",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-1ede5de6e44fb4f71bce1b62547e2784",
+            "title": "#62992",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-02d104697c60ad2b3e390f951fffac8e",
+            "title": "#54026",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-137992a1f4a8ad80933c856d9125b40b",
+            "title": "#70209",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-064534e58c27a8e6660aad606159dd2d",
+            "title": "#57442",
+            "difficulty": "14K",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-10b8d211ade7209469e77817494d704a",
+            "title": "#57063",
+            "difficulty": "14K+",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-00171ed9259a831491676241959541a6",
+            "title": "#60827",
+            "difficulty": "13K",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e",
+            "title": "#48871",
+            "difficulty": "12K+",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-07ffb606073c42df86142535f46c9432",
+            "title": "#60653",
+            "difficulty": "12K+",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-358944eacab599b610f5f860bf69657a",
+            "title": "#72627",
+            "difficulty": "12K+",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-08d4a4fcafb6f385527dc57253dc083b",
+            "title": "#65717",
+            "difficulty": "11K+",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07",
+            "title": "#6383",
+            "difficulty": "11K",
+            "status": "passed",
+            "evidence": "1 answer moves were played in direct contact with an enemy group"
+          },
+          {
+            "problemId": "plm-wqbot-034126e6dfd6d59c735f3866e9ef97bf",
+            "title": "#44243",
+            "difficulty": "12K",
+            "status": "failed",
+            "evidence": "0 answer moves were played in direct contact with an enemy group"
+          }
+        ]
+      },
       "modelStats": {}
     }
   ],
   "datasets": [
     {
       "id": "train",
-      "problemCount": 0,
-      "knowledgePoints": []
+      "problemCount": 73,
+      "knowledgePoints": [
+        {
+          "tag": "先手官子",
+          "problemCount": 2,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 2,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d",
+                "title": "#65914",
+                "difficulty": "11K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              },
+              {
+                "problemId": "plm-wqbot-16bd28b71669e368f5cf189e66c6fc5f",
+                "title": "#5090",
+                "difficulty": "12K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "切断",
+          "problemCount": 2,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 2,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-25f0d2dbf9d8f6605a9fd3120ed84321",
+                "title": "#46133",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 moves were played adjacent to at least two distinct enemy groups without capturing"
+              },
+              {
+                "problemId": "plm-wqbot-11c4c7942f8a57784af2e290da2f8455",
+                "title": "#90746",
+                "difficulty": "11K+",
+                "status": "failed",
+                "evidence": "0 moves were played adjacent to at least two distinct enemy groups without capturing"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "双打",
+          "problemCount": 4,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 4,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-52ed7319de462ed95145aa556057d14f",
+                "title": "#71213",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+              },
+              {
+                "problemId": "plm-wqbot-0c1f1476d743b2b3ad21a716897bddcc",
+                "title": "#72267",
+                "difficulty": "14K+",
+                "status": "failed",
+                "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+              },
+              {
+                "problemId": "plm-wqbot-02d84b62766d3a7b760c0bc66a97a697",
+                "title": "#92900",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+              },
+              {
+                "problemId": "plm-wqbot-04465b43fdf712dad16f5c0da250f2f7",
+                "title": "#42272",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "尖",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-07ffb606073c42df86142535f46c9432",
+                "title": "#60653",
+                "difficulty": "12K+",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "弃子",
+          "problemCount": 7,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 7,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-09d2953df70eb5d3623a4e0610a61bd8",
+                "title": "#36518",
+                "difficulty": "14K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              },
+              {
+                "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
+                "title": "#33741",
+                "difficulty": "11K+",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              },
+              {
+                "problemId": "plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d",
+                "title": "#65914",
+                "difficulty": "11K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              },
+              {
+                "problemId": "plm-wqbot-4cac7892c933a24fb4532fadcb0d1010",
+                "title": "#81939",
+                "difficulty": "12K+",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              },
+              {
+                "problemId": "plm-wqbot-09ab29e243fece5f3e570e53629747ac",
+                "title": "#89506",
+                "difficulty": "12K+",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              },
+              {
+                "problemId": "plm-wqbot-173b08760eae500c35d7740d1b2fd42e",
+                "title": "#97335",
+                "difficulty": "12K+",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              },
+              {
+                "problemId": "plm-wqbot-005964cffbb56c01ea4b90f98d135ae6",
+                "title": "#8367",
+                "difficulty": "12K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "弃子引征",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b",
+                "title": "#68210",
+                "difficulty": "11K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "弃子换取连接",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-325bdca50b1f846c7f768575c49e36e1",
+                "title": "#85506",
+                "difficulty": "12K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "征子",
+          "problemCount": 2,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 2,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-1e32bba32d5ced01fad5dd304873f4c0",
+                "title": "#43683",
+                "difficulty": "15K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              },
+              {
+                "problemId": "plm-wqbot-105d17e71ae3753ac300a6361e1fa5d0",
+                "title": "#73317",
+                "difficulty": "14K+",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "打入",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-55ba11a21f61ae5e6359419fe2492e50",
+                "title": "#77403",
+                "difficulty": "14K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "打劫",
+          "problemCount": 2,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 2,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-110a31a686cd93036fafedf6e42ac8b7",
+                "title": "#37706",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves create a simple ko recapture shape"
+              },
+              {
+                "problemId": "plm-wqbot-20197bbea079330ab5e20bdc03259a3c",
+                "title": "#72400",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves create a simple ko recapture shape"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "打吃",
+          "problemCount": 32,
+          "ruleStats": {
+            "passed": 2,
+            "failed": 30,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-09dbd254d6c5004426a27632f7c00f4c",
+                "title": "#87822",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-06faf3ae0c9b6bd643daeda27109260b",
+                "title": "#75772",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0181f17c418be7c2e23e847b26cc713a",
+                "title": "#43917",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-20197bbea079330ab5e20bdc03259a3c",
+                "title": "#72400",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-1e32bba32d5ced01fad5dd304873f4c0",
+                "title": "#43683",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0519de49bbb005bf765362ce6c864ea8",
+                "title": "#43399",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-52ed7319de462ed95145aa556057d14f",
+                "title": "#71213",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-007e45abdac43066842bbd6d2ce6e082",
+                "title": "#43426",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0194423888352195d2a253418e1cf9c5",
+                "title": "#43088",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-09b2054c02a375ee0d32fc9fc55d2403",
+                "title": "#36545",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-04b0163cb5bff3b16f8aaf36ee07e0f7",
+                "title": "#46743",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-21e93239520e547bf61697b83d0199ec",
+                "title": "#68482",
+                "difficulty": "14K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0c1f1476d743b2b3ad21a716897bddcc",
+                "title": "#72267",
+                "difficulty": "14K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-105d17e71ae3753ac300a6361e1fa5d0",
+                "title": "#73317",
+                "difficulty": "14K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-13c1ae8b7a8cb01de7d96179045c2c1a",
+                "title": "#35768",
+                "difficulty": "13K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
+                "title": "#33741",
+                "difficulty": "11K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0d6f1eb46ded516448bf0c36d3fcf43d",
+                "title": "#65914",
+                "difficulty": "11K",
+                "status": "passed",
+                "evidence": "1 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-00988fc7b52734d46aa9e8b4b2bf514b",
+                "title": "#68210",
+                "difficulty": "11K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-16bd28b71669e368f5cf189e66c6fc5f",
+                "title": "#5090",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0b4a85e13de81f911944bef8ac8796e8",
+                "title": "#87889",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-4cac7892c933a24fb4532fadcb0d1010",
+                "title": "#81939",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-02cb39e93fff4b01fa70096c724aaab3",
+                "title": "#52134",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-02d84b62766d3a7b760c0bc66a97a697",
+                "title": "#92900",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-04465b43fdf712dad16f5c0da250f2f7",
+                "title": "#42272",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0f9aa8fb4af755caf22df477ec8d6689",
+                "title": "#43181",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-325bdca50b1f846c7f768575c49e36e1",
+                "title": "#85506",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-09ab29e243fece5f3e570e53629747ac",
+                "title": "#89506",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-2b4a3ea8d29f8022b0d13595b5d6d80f",
+                "title": "#77342",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-173b08760eae500c35d7740d1b2fd42e",
+                "title": "#97335",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-005964cffbb56c01ea4b90f98d135ae6",
+                "title": "#8367",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-1bf61a7e54aeaf1bfbca5a7ff9aab1c1",
+                "title": "#73151",
+                "difficulty": "12K",
+                "status": "passed",
+                "evidence": "1 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-03cc2075dea615937f3a30a034df5600",
+                "title": "#43953",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "扳",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-034126e6dfd6d59c735f3866e9ef97bf",
+                "title": "#44243",
+                "difficulty": "12K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "挖",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-11c4c7942f8a57784af2e290da2f8455",
+                "title": "#90746",
+                "difficulty": "11K+",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "挤",
+          "problemCount": 4,
+          "ruleStats": {
+            "passed": 1,
+            "failed": 3,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-02b19fd107aa3cc15f5e3fbafceab917",
+                "title": "#46172",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 moves reduced liberties of at least two adjacent enemy groups at once"
+              },
+              {
+                "problemId": "plm-wqbot-012eb09aa3eb3ec6d112ea8a107f21ee",
+                "title": "#43514",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "1 moves reduced liberties of at least two adjacent enemy groups at once"
+              },
+              {
+                "problemId": "plm-wqbot-084a08c683a0b8520dcc7e25f5ce39c3",
+                "title": "#44744",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 moves reduced liberties of at least two adjacent enemy groups at once"
+              },
+              {
+                "problemId": "plm-wqbot-0368bf263550b965e965f8990b12439d",
+                "title": "#82707",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 moves reduced liberties of at least two adjacent enemy groups at once"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "提子",
+          "problemCount": 7,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 7,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-110a31a686cd93036fafedf6e42ac8b7",
+                "title": "#37706",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-20197bbea079330ab5e20bdc03259a3c",
+                "title": "#72400",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-2eaa2800a22ceecfdc0ab8a17d9745cb",
+                "title": "#46030",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-16865a20a87e168f73ab39512f7d5dd0",
+                "title": "#33741",
+                "difficulty": "11K+",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-04465b43fdf712dad16f5c0da250f2f7",
+                "title": "#42272",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-2b4a3ea8d29f8022b0d13595b5d6d80f",
+                "title": "#77342",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-1bf61a7e54aeaf1bfbca5a7ff9aab1c1",
+                "title": "#73151",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "收气",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-2eaa2800a22ceecfdc0ab8a17d9745cb",
+                "title": "#46030",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "0 stones captured; 1 moves reduced adjacent enemy liberties"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "直接提子",
+          "problemCount": 3,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 3,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-0468bc14dd9787f070cb813ead91070b",
+                "title": "#80961",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0ac5d61d0430d903f6021e468b53592c",
+                "title": "#76389",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-000f42f1da14d6dbae32953c25459473",
+                "title": "#77639",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "紧气",
+          "problemCount": 29,
+          "ruleStats": {
+            "passed": 18,
+            "failed": 11,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-0b9bdbcaf53d31dae8eb9459b19e7ad1",
+                "title": "#50915",
+                "difficulty": "15K+",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-0af99a826b1429d640870072ca315608",
+                "title": "#88176",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-06dc1d69a1637115b58acc92d0a396b7",
+                "title": "#64538",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-019b8132ce84a99f310ea6d9a4699841",
+                "title": "#78837",
+                "difficulty": "15K+",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-2f40b216c2692cc2032122094e97e76f",
+                "title": "#46616",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-07f169304503fd940c1004db49c17ee1",
+                "title": "#43767",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-05c330648b750678ce03df537592ad9c",
+                "title": "#44133",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-1e88cabbb8c289ad729ca2cf6450fa09",
+                "title": "#44586",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-19ce80ce823d77983082621b331167f5",
+                "title": "#43085",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-02b19fd107aa3cc15f5e3fbafceab917",
+                "title": "#46172",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-2eaa2800a22ceecfdc0ab8a17d9745cb",
+                "title": "#46030",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-012eb09aa3eb3ec6d112ea8a107f21ee",
+                "title": "#43514",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-16e8deb45bf390c5b7d2047515df4e73",
+                "title": "#55993",
+                "difficulty": "14K+",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-064383cd1e2a3189d062e26f3c8cb26d",
+                "title": "#96010",
+                "difficulty": "14K",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-084a08c683a0b8520dcc7e25f5ce39c3",
+                "title": "#44744",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-0368bf263550b965e965f8990b12439d",
+                "title": "#82707",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-2032dfe85477f32dc3cbbd377040aea6",
+                "title": "#78381",
+                "difficulty": "14K+",
+                "status": "passed",
+                "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-10b271c24d052174e6cc478e470acc08",
+                "title": "#91228",
+                "difficulty": "14K",
+                "status": "passed",
+                "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-11203ced2cec961f0a0b9be5a2122759",
+                "title": "#42973",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-09d2953df70eb5d3623a4e0610a61bd8",
+                "title": "#36518",
+                "difficulty": "14K",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-21e93239520e547bf61697b83d0199ec",
+                "title": "#68482",
+                "difficulty": "14K+",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-02d104697c60ad2b3e390f951fffac8e",
+                "title": "#54026",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-01e8826dd338e619e06c41e55b2f7079",
+                "title": "#65801",
+                "difficulty": "14K",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-13c1ae8b7a8cb01de7d96179045c2c1a",
+                "title": "#35768",
+                "difficulty": "13K+",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-0b4a85e13de81f911944bef8ac8796e8",
+                "title": "#87889",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-02cb39e93fff4b01fa70096c724aaab3",
+                "title": "#52134",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-0f9aa8fb4af755caf22df477ec8d6689",
+                "title": "#43181",
+                "difficulty": "12K",
+                "status": "passed",
+                "evidence": "8 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-2b4a3ea8d29f8022b0d13595b5d6d80f",
+                "title": "#77342",
+                "difficulty": "12K+",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-03cc2075dea615937f3a30a034df5600",
+                "title": "#43953",
+                "difficulty": "12K",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "补断",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-01d1424445b9a44341ecc590548fa3ad",
+                "title": "#65396",
+                "difficulty": "11K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "连接",
+          "problemCount": 18,
+          "ruleStats": {
+            "passed": 1,
+            "failed": 17,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-09dbd254d6c5004426a27632f7c00f4c",
+                "title": "#87822",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-09255a867638411d553f3d424da74026",
+                "title": "#43377",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-2a34ee12f2e4309573a9c2a3d0777db8",
+                "title": "#47342",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-0076f7db19c2b8fced140105cb4406c8",
+                "title": "#47420",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-0530f4956c79b7763f7d20ba1f33e887",
+                "title": "#71863",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-140c992fe1a56c6ed49052afdced5064",
+                "title": "#47593",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-0b9bdbcaf53d31dae8eb9459b19e7ad1",
+                "title": "#50915",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-06faf3ae0c9b6bd643daeda27109260b",
+                "title": "#75772",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-2f40b216c2692cc2032122094e97e76f",
+                "title": "#46616",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-047120503cf705629d26980eea73a8c1",
+                "title": "#43004",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-05c330648b750678ce03df537592ad9c",
+                "title": "#44133",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-028d3bdc11d54088a340b3936c3a5224",
+                "title": "#70393",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-007e45abdac43066842bbd6d2ce6e082",
+                "title": "#43426",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-16e8deb45bf390c5b7d2047515df4e73",
+                "title": "#55993",
+                "difficulty": "14K+",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-05b27548d2c00e6bffaf8785bb4f376d",
+                "title": "#44201",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-01e8826dd338e619e06c41e55b2f7079",
+                "title": "#65801",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-01d1424445b9a44341ecc590548fa3ad",
+                "title": "#65396",
+                "difficulty": "11K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-325bdca50b1f846c7f768575c49e36e1",
+                "title": "#85506",
+                "difficulty": "12K",
+                "status": "passed",
+                "evidence": "1 answer moves joined at least two previously separate friendly groups"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "连环打吃",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-0f9aa8fb4af755caf22df477ec8d6689",
+                "title": "#43181",
+                "difficulty": "12K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "逃出",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 1,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-19612562dc8b9b3a7c20bbd64f1660da",
+                "title": "#44306",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 moves extended a friendly group from one liberty to more than one without capturing"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "长气",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 1,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-19612562dc8b9b3a7c20bbd64f1660da",
+                "title": "#44306",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 moves extended a friendly group from one liberty to more than one without capturing"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "防止连接",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 1,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-25f0d2dbf9d8f6605a9fd3120ed84321",
+                "title": "#46133",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 moves were played adjacent to at least two distinct enemy groups without capturing"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "靠",
+          "problemCount": 14,
+          "ruleStats": {
+            "passed": 6,
+            "failed": 8,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-0b9bdbcaf53d31dae8eb9459b19e7ad1",
+                "title": "#50915",
+                "difficulty": "15K+",
+                "status": "passed",
+                "evidence": "1 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-0af99a826b1429d640870072ca315608",
+                "title": "#88176",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-06dc1d69a1637115b58acc92d0a396b7",
+                "title": "#64538",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-019b8132ce84a99f310ea6d9a4699841",
+                "title": "#78837",
+                "difficulty": "15K+",
+                "status": "passed",
+                "evidence": "1 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-07f169304503fd940c1004db49c17ee1",
+                "title": "#43767",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-1e88cabbb8c289ad729ca2cf6450fa09",
+                "title": "#44586",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "3 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-19ce80ce823d77983082621b331167f5",
+                "title": "#43085",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-064383cd1e2a3189d062e26f3c8cb26d",
+                "title": "#96010",
+                "difficulty": "14K",
+                "status": "passed",
+                "evidence": "1 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-2032dfe85477f32dc3cbbd377040aea6",
+                "title": "#78381",
+                "difficulty": "14K+",
+                "status": "passed",
+                "evidence": "2 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-10b271c24d052174e6cc478e470acc08",
+                "title": "#91228",
+                "difficulty": "14K",
+                "status": "passed",
+                "evidence": "2 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-11203ced2cec961f0a0b9be5a2122759",
+                "title": "#42973",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-02d104697c60ad2b3e390f951fffac8e",
+                "title": "#54026",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-07ffb606073c42df86142535f46c9432",
+                "title": "#60653",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-034126e6dfd6d59c735f3866e9ef97bf",
+                "title": "#44243",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              }
+            ]
+          },
+          "modelStats": {}
+        }
+      ]
     },
     {
       "id": "dev",
-      "problemCount": 0,
-      "knowledgePoints": []
+      "problemCount": 24,
+      "knowledgePoints": [
+        {
+          "tag": "切断",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 1,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261",
+                "title": "#89112",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 moves were played adjacent to at least two distinct enemy groups without capturing"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "双打",
+          "problemCount": 2,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 2,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d",
+                "title": "#58420",
+                "difficulty": "11K",
+                "status": "failed",
+                "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+              },
+              {
+                "problemId": "plm-wqbot-0c230450c8050e1bd2aa701da7372889",
+                "title": "#8009",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 answer moves put at least two distinct enemy groups in atari simultaneously"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "弃子",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f",
+                "title": "#25564",
+                "difficulty": "11K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "打吃",
+          "problemCount": 13,
+          "ruleStats": {
+            "passed": 1,
+            "failed": 12,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-051301cabb1d2920cc98a0b0026d7a64",
+                "title": "#44420",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "2 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-026fd95d575f37fd195e371a425a6879",
+                "title": "#42277",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0265d23f0852c518771532b3766ec889",
+                "title": "#55489",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171",
+                "title": "#83247",
+                "difficulty": "13K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-04cdf389f753787fb7e0e40360cc471f",
+                "title": "#95103",
+                "difficulty": "13K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e",
+                "title": "#48871",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d",
+                "title": "#58420",
+                "difficulty": "11K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-03bc9f869956d9a84938a5fd1316cae3",
+                "title": "#22846",
+                "difficulty": "11K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f",
+                "title": "#25564",
+                "difficulty": "11K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0ef0b44adb1eabd5240056449cec29cf",
+                "title": "#79231",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0c230450c8050e1bd2aa701da7372889",
+                "title": "#8009",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0863913a21be5605e4adfdd287ab5263",
+                "title": "#42548",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-02a1d9a9e0f6f53385a8150276e3e97a",
+                "title": "#80115",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "挤",
+          "problemCount": 2,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 2,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-635e4fbb557a2f15df75da2b66d37120",
+                "title": "#56192",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 moves reduced liberties of at least two adjacent enemy groups at once"
+              },
+              {
+                "problemId": "plm-wqbot-1087c1c2e49fbd315131fe3d13c5ca20",
+                "title": "#45740",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 moves reduced liberties of at least two adjacent enemy groups at once"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "提子",
+          "problemCount": 6,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 6,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171",
+                "title": "#83247",
+                "difficulty": "13K",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-04cdf389f753787fb7e0e40360cc471f",
+                "title": "#95103",
+                "difficulty": "13K+",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d",
+                "title": "#58420",
+                "difficulty": "11K",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0ef0b44adb1eabd5240056449cec29cf",
+                "title": "#79231",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0c230450c8050e1bd2aa701da7372889",
+                "title": "#8009",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0863913a21be5605e4adfdd287ab5263",
+                "title": "#42548",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "收气",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 1,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171",
+                "title": "#83247",
+                "difficulty": "13K",
+                "status": "failed",
+                "evidence": "0 stones captured; 0 moves reduced adjacent enemy liberties"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "直接提子",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 1,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-0fbe6a5d9593f87d476bd417506dbc8a",
+                "title": "#70727",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "紧气",
+          "problemCount": 14,
+          "ruleStats": {
+            "passed": 6,
+            "failed": 8,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292",
+                "title": "#43068",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-042bc3c8b90bc2f72f91e828f47aa803",
+                "title": "#53075",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-051301cabb1d2920cc98a0b0026d7a64",
+                "title": "#44420",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-00d0e117cda37843476e728c7d15182c",
+                "title": "#47412",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-635e4fbb557a2f15df75da2b66d37120",
+                "title": "#56192",
+                "difficulty": "15K+",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-1087c1c2e49fbd315131fe3d13c5ca20",
+                "title": "#45740",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-08c0367fc1eb3fc42df2a51b29f5deea",
+                "title": "#90869",
+                "difficulty": "14K",
+                "status": "passed",
+                "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-137992a1f4a8ad80933c856d9125b40b",
+                "title": "#70209",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-0265d23f0852c518771532b3766ec889",
+                "title": "#55489",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-10b8d211ade7209469e77817494d704a",
+                "title": "#57063",
+                "difficulty": "14K+",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-04cdf389f753787fb7e0e40360cc471f",
+                "title": "#95103",
+                "difficulty": "13K+",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-03bc9f869956d9a84938a5fd1316cae3",
+                "title": "#22846",
+                "difficulty": "11K+",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-0ef0b44adb1eabd5240056449cec29cf",
+                "title": "#79231",
+                "difficulty": "12K+",
+                "status": "passed",
+                "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-02a1d9a9e0f6f53385a8150276e3e97a",
+                "title": "#80115",
+                "difficulty": "12K",
+                "status": "passed",
+                "evidence": "2 answer moves reduced liberties of adjacent enemy groups"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "连接",
+          "problemCount": 3,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 3,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292",
+                "title": "#43068",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-01bda33c3ebf7229ec5ed6d7a45b3e8c",
+                "title": "#2315",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261",
+                "title": "#89112",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "靠",
+          "problemCount": 6,
+          "ruleStats": {
+            "passed": 2,
+            "failed": 4,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-042bc3c8b90bc2f72f91e828f47aa803",
+                "title": "#53075",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-00d0e117cda37843476e728c7d15182c",
+                "title": "#47412",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-08c0367fc1eb3fc42df2a51b29f5deea",
+                "title": "#90869",
+                "difficulty": "14K",
+                "status": "passed",
+                "evidence": "2 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-137992a1f4a8ad80933c856d9125b40b",
+                "title": "#70209",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-10b8d211ade7209469e77817494d704a",
+                "title": "#57063",
+                "difficulty": "14K+",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e",
+                "title": "#48871",
+                "difficulty": "12K+",
+                "status": "passed",
+                "evidence": "1 answer moves were played in direct contact with an enemy group"
+              }
+            ]
+          },
+          "modelStats": {}
+        }
+      ]
     },
     {
       "id": "challenge",
-      "problemCount": 0,
-      "knowledgePoints": []
+      "problemCount": 25,
+      "knowledgePoints": [
+        {
+          "tag": "二间跳",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 1,
+            "failed": 0,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-0f7d6b0f77e47992922a421c07e26173",
+                "title": "#67369",
+                "difficulty": "13K",
+                "status": "passed",
+                "evidence": "1 answer moves make a two-space jump from an existing friendly stone"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "弃子",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-00171ed9259a831491676241959541a6",
+                "title": "#60827",
+                "difficulty": "13K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "弃子换取连接",
+          "problemCount": 2,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 2,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-3a1a12ceb915e7c9abb730524562d610",
+                "title": "#86628",
+                "difficulty": "12K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              },
+              {
+                "problemId": "plm-wqbot-2806e239d59310b351cd7b837416c28a",
+                "title": "#63400",
+                "difficulty": "12K+",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "征子",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-12b51b707ba17e2cbba872585717cc1b",
+                "title": "#94928",
+                "difficulty": "14K+",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "扑",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-0fec86fbbb890b812946c45f47717c54",
+                "title": "#81796",
+                "difficulty": "11K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "打吃",
+          "problemCount": 9,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 9,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-09a0d397fbb467bcdb255b6ad523d45f",
+                "title": "#76159",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-1e49d3c14be559c0ce9d2f8cbe05f4fc",
+                "title": "#46463",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-12b51b707ba17e2cbba872585717cc1b",
+                "title": "#94928",
+                "difficulty": "14K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0fb1c1c1ce97f013b11ec5a21240a6a5",
+                "title": "#72766",
+                "difficulty": "13K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-00171ed9259a831491676241959541a6",
+                "title": "#60827",
+                "difficulty": "13K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-358944eacab599b610f5f860bf69657a",
+                "title": "#72627",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f",
+                "title": "#97323",
+                "difficulty": "11K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0fec86fbbb890b812946c45f47717c54",
+                "title": "#81796",
+                "difficulty": "11K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              },
+              {
+                "problemId": "plm-wqbot-0800e70924812db0e94d0d6bf9c0d102",
+                "title": "#95344",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 adjacent groups were put in atari by the answer"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "挖",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07",
+                "title": "#6383",
+                "difficulty": "11K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "提子",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 1,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-12b51b707ba17e2cbba872585717cc1b",
+                "title": "#94928",
+                "difficulty": "14K+",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "棋形补强",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-0f7d6b0f77e47992922a421c07e26173",
+                "title": "#67369",
+                "difficulty": "13K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "直接提子",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 1,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-2559426aef8be1fbf70f7ed4504d32c3",
+                "title": "#80893",
+                "difficulty": "14K+",
+                "status": "failed",
+                "evidence": "0 stones captured by the answer"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "破眼",
+          "problemCount": 2,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 2,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-01133be49390e3243e72d8ad85109523",
+                "title": "#77707",
+                "difficulty": "14K+",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              },
+              {
+                "problemId": "plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f",
+                "title": "#97323",
+                "difficulty": "11K",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "紧气",
+          "problemCount": 12,
+          "ruleStats": {
+            "passed": 5,
+            "failed": 7,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-01d8b95b5cdface0801c3509800f3459",
+                "title": "#85187",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-09a0d397fbb467bcdb255b6ad523d45f",
+                "title": "#76159",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-0eb85688c9016b9a99f324ae616c9c22",
+                "title": "#51472",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-0d2a301370967f26593fc3516489bb1a",
+                "title": "#70481",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-00fc06de368ccc72762aee1464a20267",
+                "title": "#85860",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-01d0fe195c929a4f7f9e9d1ce6bf0ec3",
+                "title": "#45152",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-0a896202e534e51fa8d92bcfd88adddf",
+                "title": "#43438",
+                "difficulty": "14K",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-01133be49390e3243e72d8ad85109523",
+                "title": "#77707",
+                "difficulty": "14K+",
+                "status": "passed",
+                "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-2bc10a0f9ff6d3dba9a01e89648751a0",
+                "title": "#69480",
+                "difficulty": "14K+",
+                "status": "passed",
+                "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-1ede5de6e44fb4f71bce1b62547e2784",
+                "title": "#62992",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-064534e58c27a8e6660aad606159dd2d",
+                "title": "#57442",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              },
+              {
+                "problemId": "plm-wqbot-0800e70924812db0e94d0d6bf9c0d102",
+                "title": "#95344",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "角部死活",
+          "problemCount": 1,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 0,
+            "pending": 1,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-01133be49390e3243e72d8ad85109523",
+                "title": "#77707",
+                "difficulty": "14K+",
+                "status": "pending",
+                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "连接",
+          "problemCount": 5,
+          "ruleStats": {
+            "passed": 0,
+            "failed": 5,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-0d2a301370967f26593fc3516489bb1a",
+                "title": "#70481",
+                "difficulty": "15K+",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-1e49d3c14be559c0ce9d2f8cbe05f4fc",
+                "title": "#46463",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-3a1a12ceb915e7c9abb730524562d610",
+                "title": "#86628",
+                "difficulty": "12K",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-08d4a4fcafb6f385527dc57253dc083b",
+                "title": "#65717",
+                "difficulty": "11K+",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              },
+              {
+                "problemId": "plm-wqbot-2806e239d59310b351cd7b837416c28a",
+                "title": "#63400",
+                "difficulty": "12K+",
+                "status": "failed",
+                "evidence": "0 answer moves joined at least two previously separate friendly groups"
+              }
+            ]
+          },
+          "modelStats": {}
+        },
+        {
+          "tag": "靠",
+          "problemCount": 11,
+          "ruleStats": {
+            "passed": 7,
+            "failed": 4,
+            "pending": 0,
+            "problems": [
+              {
+                "problemId": "plm-wqbot-0eb85688c9016b9a99f324ae616c9c22",
+                "title": "#51472",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "1 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-00fc06de368ccc72762aee1464a20267",
+                "title": "#85860",
+                "difficulty": "15K",
+                "status": "passed",
+                "evidence": "1 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-01d0fe195c929a4f7f9e9d1ce6bf0ec3",
+                "title": "#45152",
+                "difficulty": "15K",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-0a896202e534e51fa8d92bcfd88adddf",
+                "title": "#43438",
+                "difficulty": "14K",
+                "status": "passed",
+                "evidence": "1 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-2bc10a0f9ff6d3dba9a01e89648751a0",
+                "title": "#69480",
+                "difficulty": "14K+",
+                "status": "passed",
+                "evidence": "1 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-1ede5de6e44fb4f71bce1b62547e2784",
+                "title": "#62992",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-064534e58c27a8e6660aad606159dd2d",
+                "title": "#57442",
+                "difficulty": "14K",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-00171ed9259a831491676241959541a6",
+                "title": "#60827",
+                "difficulty": "13K",
+                "status": "passed",
+                "evidence": "1 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-358944eacab599b610f5f860bf69657a",
+                "title": "#72627",
+                "difficulty": "12K+",
+                "status": "passed",
+                "evidence": "1 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-08d4a4fcafb6f385527dc57253dc083b",
+                "title": "#65717",
+                "difficulty": "11K+",
+                "status": "failed",
+                "evidence": "0 answer moves were played in direct contact with an enemy group"
+              },
+              {
+                "problemId": "plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07",
+                "title": "#6383",
+                "difficulty": "11K",
+                "status": "passed",
+                "evidence": "1 answer moves were played in direct contact with an enemy group"
+              }
+            ]
+          },
+          "modelStats": {}
+        }
+      ]
     }
   ]
 }

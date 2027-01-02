@@ -159,10 +159,7 @@
           "points": [
             "hb"
           ],
-          "evidence": "B[hb] leaves the adjacent white stone at ib with exactly one liberty.",
-          "opponentResponseMoveIndices": [
-            1
-          ]
+          "evidence": "B[hb] leaves the adjacent white stone at ib with exactly one liberty."
         },
         {
           "tag": "靠",
@@ -174,10 +171,7 @@
           "points": [
             "hb"
           ],
-          "evidence": "B[hb] is directly adjacent to the white stone at ib.",
-          "opponentResponseMoveIndices": [
-            1
-          ]
+          "evidence": "B[hb] is directly adjacent to the white stone at ib."
         },
         {
           "tag": "紧气",
@@ -189,10 +183,7 @@
           "points": [
             "hb"
           ],
-          "evidence": "B[hb] removes one of the two liberties of W[ib].",
-          "opponentResponseMoveIndices": [
-            1
-          ]
+          "evidence": "B[hb] removes one of the two liberties of W[ib]."
         }
       ]
     },

@@ -639,7 +639,7 @@ def main():
         },
         "conceptNames": concepts,
         "supervisedConceptNames": sorted({target["concept"] for row in rows["train"] for target in row["targets"]} | {tag for row in rows["train"] for tag in row.get("untypedTargets", [])} | {tag for row in rows["train"] for tag in row.get("negativeTargets", [])}),
-        "unsupportedConceptNames": sorted(set(concepts) - ({target["concept"] for row in rows["train"] for target in row["targets"]} | {tag for row in rows["train"] for tag in row.get("untypedTargets", [])})),
+        "unsupportedConceptNames": sorted(set(concepts) - ({target["concept"] for row in rows["train"] for target in row["targets"]} | {tag for row in rows["train"] for tag in row.get("untypedTargets", [])} | {tag for row in rows["train"] for tag in row.get("negativeTargets", [])})),
         "explicitlyNegativeConceptNames": sorted({tag for row in rows["train"] for tag in row.get("negativeTargets", [])}),
         "primaryTargetMaskedSequenceCount": sum(row.get("primaryConcept") is None for split in SPLITS for row in rows[split]),
         "problemSharedSequenceCount": sum(row.get("evidenceScope") == "problem-shared" for split in SPLITS for row in rows[split]),

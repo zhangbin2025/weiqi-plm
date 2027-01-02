@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-41",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T06:55:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "d2614f5fdd0988ec5d8a6c7aab6730d858ddad44",
+  "reviewedCount": 6,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-122853dce077587f5b30592aa5ad85ac",
+      "verdict": "approved",
+      "primaryConcept": "二间跳",
+      "secondaryConcepts": [],
+      "tags": [
+        "二间跳"
+      ],
+      "evidence": [
+        "B[ee] is a straight two-point jump from the existing black stone at ec, with ed empty; it is also a two-point jump from B[ge], with fe empty."
+      ],
+      "variationReview": "Reviewed the only supplied correct move and both correct continuations. The point ee is a two-space jump from the existing black stones at ec and ge; no adjacent enemy group, atari, or capture is claimed.",
+      "tagEvidence": [
+        {
+          "tag": "二间跳",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] is two grid points from B[ec] on the same line, with ed empty; it is also two grid points from B[ge], with fe empty."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-290bcee1c9000799d325b97c0c35ff45",
+      "verdict": "approved",
+      "primaryConcept": "二间跳",
+      "secondaryConcepts": [],
+      "tags": [
+        "二间跳"
+      ],
+      "evidence": [
+        "B[cb] is a straight two-point jump from the existing black stone at eb, with db empty."
+      ],
+      "variationReview": "Reviewed the correct move B[cb] and failed alternative B[db]. The correct point is a two-space jump from B[eb]; no atari or capture is inferred.",
+      "tagEvidence": [
+        {
+          "tag": "二间跳",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "cb"
+          ],
+          "evidence": "B[cb] is two grid points from B[eb] on the same line, with db empty."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-05504447cf5bbbbe2da611b8fd363b23",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[da] directly contacts the white group at ab/bb/cb/db and reduces its liberties."
+      ],
+      "variationReview": "Reviewed the correct sequence B[da]-W[eb]-B[ea]-W[ca]-B[fa] and both alternatives. The first move contacts W[db] and reduces liberties; the subsequent sequence continues the tactical fight, but the first move itself does not put the group in atari.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "da"
+          ],
+          "evidence": "B[da] is orthogonally adjacent to W[db]."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "da"
+          ],
+          "evidence": "B[da] removes a liberty from the connected white group at ab/bb/cb/db."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-062dea80a77fd091293a769809650948",
+      "verdict": "approved",
+      "primaryConcept": "小飞",
+      "secondaryConcepts": [],
+      "tags": [
+        "小飞"
+      ],
+      "evidence": [
+        "B[ba] is a small-knight 2-by-1 offset from the existing black stone at ac."
+      ],
+      "variationReview": "Reviewed the correct move B[ba] and the alternative B[bb]-W[ba]-B[aa]-W[ab]. The 2-by-1 small-knight geometry from B[ac] is directly verifiable; no capture or atari is inferred.",
+      "tagEvidence": [
+        {
+          "tag": "小飞",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ba"
+          ],
+          "evidence": "B[ba] is at a 2-by-1 small-knight offset from B[ac]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0bd55e5a05b255fb4ba31e28d28b8b27",
+      "verdict": "approved",
+      "primaryConcept": "二间跳",
+      "secondaryConcepts": [
+        "靠",
+        "紧气"
+      ],
+      "tags": [
+        "二间跳",
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[id] is a straight two-point jump from the existing black stone at if, with ie empty, and directly contacts the large white group at hd."
+      ],
+      "variationReview": "Reviewed the full supplied correct line B[id]-W[ic]-B[hc]-W[ie]-B[he]. The first move is a two-point jump from B[if] and contacts the adjacent white group at hd; the white group remains large with many liberties, so no atari or capture is claimed.",
+      "tagEvidence": [
+        {
+          "tag": "二间跳",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "id"
+          ],
+          "evidence": "B[id] is two grid points from B[if] on the same line, with ie empty."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "id"
+          ],
+          "evidence": "B[id] is orthogonally adjacent to the white group at hd."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "id"
+          ],
+          "evidence": "B[id] removes a liberty from the adjacent white group at hd."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0d275cfab5ecb4ac55c6b65fffa73a0f",
+      "verdict": "approved",
+      "primaryConcept": "小飞",
+      "secondaryConcepts": [
+        "靠",
+        "紧气"
+      ],
+      "tags": [
+        "小飞",
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[ib] is a small-knight 2-by-1 offset from the existing black stone at hc and directly contacts W[hb], reducing its liberties."
+      ],
+      "variationReview": "Reviewed the correct move B[ib] and failed alternative B[ia]-W[ib]. B[ib] has the 2-by-1 small-knight relation to B[hc] and directly contacts W[hb]; the white stone retains two liberties, so no atari or capture is claimed.",
+      "tagEvidence": [
+        {
+          "tag": "小飞",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ib"
+          ],
+          "evidence": "B[ib] is at a 2-by-1 small-knight offset from B[hc]."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ib"
+          ],
+          "evidence": "B[ib] is orthogonally adjacent to W[hb]."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ib"
+          ],
+          "evidence": "B[ib] removes one liberty from W[hb], leaving two liberties."
+        }
+      ]
+    }
+  ]
+}

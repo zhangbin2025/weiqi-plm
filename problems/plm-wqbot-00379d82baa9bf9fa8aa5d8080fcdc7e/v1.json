@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_12K+"
+    "source_rank_12K+",
+    "靠",
+    "打吃"
   ],
   "designGoal": "来源题型：棋理；原题：#48871。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[gb]AW[bc]AW[cc]AW[ec]AB[hc]AB[cd]AW[dd]AB[ed]AB[gd]AB[gf](;C[正解图];B[de]))",
@@ -52,11 +54,18 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:45:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：打吃",
+      "B[de] is a direct contact play against W[dd] and the resulting position puts an adjacent white group into atari. It is a contact tesuji with a forcing liberty effect.",
+      "Only one correct move is supplied. The label is limited to the direct contact and atari visible after B[de]."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

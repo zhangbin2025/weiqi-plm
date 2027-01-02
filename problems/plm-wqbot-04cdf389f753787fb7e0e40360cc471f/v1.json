@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_对杀",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "提子",
+    "打吃",
+    "紧气"
   ],
   "designGoal": "来源题型：对杀；原题：#95103。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[lb]AB[kd]AB[ld]AW[md]AB[ke]AW[le]AB[jf]AW[kf]AW[lf]AB[mf]AB[jg]AW[kg]AB[mg]AW[jh]AB[kh]AB[lh]AB[mh]AW[ji]AW[ki]AW[li]AW[mi](;C[正解图];B[mc];W[me];B[lg])(;C[失败图];B[lg];W[me])(;C[失败图];B[me];W[lg]))",
@@ -82,11 +85,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:45:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：提子",
+      "次要棋理/效果：打吃、对杀中的紧气",
+      "B[mc] puts the adjacent white group under atari pressure. W[me] connects/extends the white stones but leaves the relevant group with one liberty; B[lg] then captures six white stones. This is a capturing-race resolution, not simply a local contact move.",
+      "Reviewed the correct three-move branch and both supplied incorrect two-move branches separately. The incorrect branches do not establish the final capture shown in the correct line."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "提子",
+      "打吃",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

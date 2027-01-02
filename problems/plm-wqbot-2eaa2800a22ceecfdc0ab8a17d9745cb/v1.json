@@ -89,7 +89,7 @@
     }
   ],
   "validation": {
-    "status": "pending",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -143,18 +143,18 @@
       },
       {
         "id": "tag:收气",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "status": "passed",
+        "evidence": "0 stones captured; 1 moves reduced adjacent enemy liberties"
       },
       {
         "id": "tag:紧气",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       },
       {
         "id": "tag:提子",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "status": "failed",
+        "evidence": "0 stones captured by the answer"
       }
     ]
   },

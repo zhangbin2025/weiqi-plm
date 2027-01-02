@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_12K+"
+    "source_rank_12K+",
+    "尖",
+    "靠"
   ],
   "designGoal": "来源题型：棋理；原题：#60653。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fb]AW[gc]AB[fd]AW[gd]AW[ef]AB[ff]AB[gf]AW[fg]AW[gh](;C[正解图];B[ee]))",
@@ -52,11 +54,18 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:45:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：尖",
+      "次要棋理/效果：靠",
+      "B[ee] is played in direct contact with W[ef] and forms a diagonal one-point extension from the existing black stone at ff. The primary shape idea is the diagonal extension (尖); the contact with white is a secondary tactical effect.",
+      "Only one correct move is supplied. No capture, atari, or later continuation is claimed beyond the local board facts."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "尖",
+      "靠"
+    ]
   },
   "humanReview": {
     "events": [

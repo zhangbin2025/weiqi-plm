@@ -69,13 +69,13 @@
       },
       {
         "id": "tag:二间跳",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "status": "passed",
+        "evidence": "1 answer moves make a two-space jump from an existing friendly stone"
       },
       {
         "id": "tag:棋形补强",
         "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
       }
     ]
   },

@@ -30,7 +30,7 @@
     }
   ],
   "validation": {
-    "status": "pending",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -54,13 +54,13 @@
       },
       {
         "id": "tag:挤",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "status": "failed",
+        "evidence": "0 moves reduced liberties of at least two adjacent enemy groups at once"
       },
       {
         "id": "tag:紧气",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },

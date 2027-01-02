@@ -62,7 +62,7 @@
     }
   ],
   "validation": {
-    "status": "pending",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -106,13 +106,13 @@
       },
       {
         "id": "tag:靠",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "status": "failed",
+        "evidence": "0 answer moves were played in direct contact with an enemy group"
       },
       {
         "id": "tag:紧气",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "status": "failed",
+        "evidence": "0 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },

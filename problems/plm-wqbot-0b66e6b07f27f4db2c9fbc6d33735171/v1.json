@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_对杀",
-    "source_rank_13K"
+    "source_rank_13K",
+    "提子",
+    "打吃",
+    "收气"
   ],
   "designGoal": "来源题型：对杀；原题：#83247。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[bb]AW[cb]AB[db]AB[eb]AW[fb]AB[hb]AB[cc]AW[dc]AW[ec]AW[gc]AB[hc]AB[cd]AB[dd]AW[ed]AW[fd]AW[gd]AB[hd]AB[ee]AB[fe]AB[ge](;C[正解图];B[gb];W[da];B[fc])(;C[失败图];B[fa];W[da]))",
@@ -69,11 +72,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:45:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：提子",
+      "次要棋理/效果：打吃、对杀中的收气",
+      "B[gb] creates an atari pressure point; after W[da], B[fc] captures six white stones. The decisive result is the capture, with the preceding forcing move belonging to the capturing-race sequence.",
+      "Reviewed correct sequence B[gb]-W[da]-B[fc] and incorrect branch B[fa]-W[da] independently. The wrong branch does not contain the six-stone capture."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "提子",
+      "打吃",
+      "收气"
+    ]
   },
   "humanReview": {
     "events": [

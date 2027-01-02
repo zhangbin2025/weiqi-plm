@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_对杀",
-    "source_rank_12K"
+    "source_rank_12K",
+    "弃子换取连接",
+    "连接"
   ],
   "designGoal": "来源题型：对杀；原题：#86628。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[da]AW[ea]AB[fa]AB[ha]AW[db]AB[eb]AB[fb]AB[gb]AB[hb]AW[ib]AW[dc]AW[ec]AW[fc]AB[gc]AW[hc]AW[ic]AB[fd]AW[gd]AW[hd]AB[id]AW[de]AB[fe]AW[ge]AW[he]AB[ff]AB[gf]AW[hf]AB[hg]AB[gh](;C[正解图];B[if];W[ie];B[ig])(;C[失败图];B[ie];W[if];B[ig];W[ia]))",
@@ -71,11 +73,18 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:45:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：弃子换取连接",
+      "次要棋理/效果：连接",
+      "B[if] is an offered stone which W[ie] captures. B[ig] then joins two previously separate black groups. The sequence trades the local stone for a strategic connection.",
+      "Reviewed the correct line B[if]-W[ie]-B[ig] and the supplied incorrect branch B[ie]-W[ib] separately. The label is limited to the visible sacrifice-and-connect sequence."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "弃子换取连接",
+      "连接"
+    ]
   },
   "humanReview": {
     "events": [

@@ -80,7 +80,7 @@
       {
         "id": "tag:打入",
         "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
       }
     ]
   },

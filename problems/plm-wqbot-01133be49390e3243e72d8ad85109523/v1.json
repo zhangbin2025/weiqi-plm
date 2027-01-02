@@ -113,17 +113,17 @@
       {
         "id": "tag:破眼",
         "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
       },
       {
         "id": "tag:紧气",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "status": "passed",
+        "evidence": "3 answer moves reduced liberties of adjacent enemy groups"
       },
       {
         "id": "tag:角部死活",
         "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
       }
     ]
   },

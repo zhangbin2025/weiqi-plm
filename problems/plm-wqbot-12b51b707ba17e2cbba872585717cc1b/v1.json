@@ -39,7 +39,7 @@
     }
   ],
   "validation": {
-    "status": "pending",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -64,17 +64,17 @@
       {
         "id": "tag:征子",
         "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
       },
       {
         "id": "tag:打吃",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
       },
       {
         "id": "tag:提子",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "status": "failed",
+        "evidence": "0 stones captured by the answer"
       }
     ]
   },

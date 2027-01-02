@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_对杀",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "打吃",
+    "紧气"
   ],
   "designGoal": "来源题型：对杀；原题：#35768。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fa]AB[ga]AW[ia]AW[fb]AB[gb]AB[hb]AB[ib]AW[dc]AW[fc]AB[gc]AW[ic]AW[fd]AB[gd]AW[hd]AB[fe]AW[ge]AW[he]AB[ie]AB[ff]AB[gf]AW[if]AB[gh](;C[正解图];B[hf]))",
@@ -52,11 +54,18 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:45:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打吃",
+      "次要棋理/效果：对杀中的紧气",
+      "B[hf] is played adjacent to two separate white groups and puts one of them into atari while reinforcing the adjacent black chain. The move is a liberty-race forcing move; no capture occurs immediately.",
+      "Only one correct move is supplied. The conclusion is limited to the visible atari/liberty effect; no later capture sequence is invented."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打吃",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

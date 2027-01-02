@@ -9,7 +9,9 @@
     "source_type_手筋",
     "source_rank_15K",
     "concept_tesuji",
-    "打吃"
+    "打吃",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#85860。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ga]AB[ha]AB[ia]AW[gb]AB[hb]AW[ib]AW[ic](;C[正解图];B[hc]))",
@@ -29,7 +31,7 @@
     }
   ],
   "validation": {
-    "status": "pending",
+    "status": "failed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -53,22 +55,24 @@
       },
       {
         "id": "tag:打吃",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet"
+        "status": "failed",
+        "evidence": "0 adjacent groups were put in atari by the answer"
       }
     ]
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T00:08:16.121Z",
+    "reviewedAt": "2027-01-02T00:24:06.496Z",
     "findings": [
-      "主旨棋理：打吃",
-      "The white group ib-ic has two liberties, hc and id, before the move.",
-      "B[hc] takes one liberty and leaves id as the sole liberty, putting the two-stone group in atari; no capture occurs immediately.",
-      "Only the correct one-move line is supplied."
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "Correction: B[hc] extends the existing black chain at ic and contacts W[hd], reducing the adjacent white group from five liberties to four.",
+      "It does not join two previously separate friendly groups, so the earlier 连接 label is withdrawn.",
+      "The supplied alternatives remain reviewed as separate branches; only the primary/secondary concept tags are corrected."
     ],
     "verifiedTags": [
-      "打吃"
+      "靠",
+      "紧气"
     ]
   },
   "humanReview": {

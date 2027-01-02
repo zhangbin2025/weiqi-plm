@@ -34,6 +34,26 @@ describe("training sample extraction", () => {
     expect(samples[0]?.source).toEqual({ problemId: problem.problemId, revision: 1 });
   });
 
+  it("includes the full variation tree and teacher evidence in each verified sample", () => {
+    const enriched: ProblemRecord = {
+      ...problem,
+      variations: [
+        { id: "correct-1", purpose: "correct", moves: ["dd", "ee", "ff"] },
+        { id: "wrong-1", purpose: "incorrect", moves: ["cc", "dd"] },
+      ],
+      teacherReview: {
+        ...problem.teacherReview,
+        findings: ["主旨棋理：做眼", "The move secures a second eye."],
+        verifiedTags: ["eye_making"],
+      },
+    };
+    const sample = extractTrainingSamples(enriched)[0]!;
+    expect(sample.input.designGoal).toBe("Make an eye.");
+    expect(sample.input.variations).toEqual(enriched.variations);
+    expect(sample.target.teacherEvidence).toEqual(enriched.teacherReview.findings);
+    expect(sample.target.allVerifiedTags).toEqual(["eye_making"]);
+  });
+
   it("does not treat a user's retain decision as a training label", () => {
     const pendingTeacher = {
       ...problem,

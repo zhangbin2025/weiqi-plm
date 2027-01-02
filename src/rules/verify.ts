@@ -5,7 +5,7 @@ import type { SgfPosition } from "./sgf.js";
 
 type RuleConcept = "atari" | "doubleAtari" | "capture" | "connection" | "extension" | "escape"
   | "cutting" | "pressure" | "squeeze" | "contact" | "ko" | "snapback" | "jump" | "captureOrPressure" | "eyeMaking"
-  | "sacrifice" | "sacrificeCapture" | "sacrificeConnection" | "sacrificeAtari" | "sequentialAtari" | "smallKnight" | "threeSpaceJump" | "tigerMouth" | "peep" | "smallPoint";
+  | "sacrifice" | "sacrificeCapture" | "sacrificeConnection" | "sacrificeAtari" | "sequentialAtari" | "smallKnight" | "threeSpaceJump" | "tigerMouth" | "peep" | "smallPoint" | "hane";
 const ruleConceptByTag = new Map<string, RuleConcept>([
   ["atari", "atari"], ["打吃", "atari"],
   ["双打", "doubleAtari"],
@@ -20,7 +20,7 @@ const ruleConceptByTag = new Map<string, RuleConcept>([
   ["弃子换取连接", "sacrificeConnection"], ["弃子引征", "sacrificeAtari"],
   ["连环打吃", "sequentialAtari"], ["小飞", "smallKnight"], ["三间跳", "threeSpaceJump"],
   ["做眼", "eyeMaking"], ["eye_making", "eyeMaking"],
-  ["虎", "tigerMouth"], ["虎口", "tigerMouth"], ["刺", "peep"], ["尖", "smallPoint"], ["小尖", "smallPoint"],
+  ["虎", "tigerMouth"], ["虎口", "tigerMouth"], ["刺", "peep"], ["尖", "smallPoint"], ["小尖", "smallPoint"], ["扳", "hane"],
 ]);
 const isSourceMetadata = (tag: string): boolean =>
   tag === "imported_from_weiqi_bot" || tag.startsWith("source_type_")
@@ -182,6 +182,28 @@ function isSmallPointMove(board: GoBoard, move: Move): boolean {
   return diagonalFriendly >= 1 && orthogonalFriendly === 0;
 }
 
+function sameGroup(board: GoBoard, first: Point, second: Point): boolean {
+  const firstStones = board.groupAt(first).stones;
+  const secondStones = board.groupAt(second).stones;
+  return firstStones.length === secondStones.length
+    && firstStones.every((stone) => secondStones.some((candidate) => samePoint(stone, candidate)));
+}
+
+function isHaneMove(board: GoBoard, move: Move): boolean {
+  const enemy: StoneColor = move.color === "B" ? "W" : "B";
+  const orthogonal = [[-1, 0], [1, 0], [0, -1], [0, 1]]
+    .map(([dx, dy]) => ({ x: move.x + dx!, y: move.y + dy! }))
+    .filter((point) => board.isOnBoard(point));
+  const diagonal = [[-1, -1], [1, -1], [-1, 1], [1, 1]]
+    .map(([dx, dy]) => ({ x: move.x + dx!, y: move.y + dy! }))
+    .filter((point) => board.isOnBoard(point));
+  const friendlyOrthogonal = orthogonal.filter((point) => board.get(point) === move.color);
+  const enemyOrthogonal = orthogonal.filter((point) => board.get(point) === enemy);
+  const enemyDiagonal = diagonal.filter((point) => board.get(point) === enemy);
+  return friendlyOrthogonal.length > 0
+    && enemyOrthogonal.some((orthogonalEnemy) => enemyDiagonal.some((diagonalEnemy) => sameGroup(board, orthogonalEnemy, diagonalEnemy)));
+}
+
 type VerifiableProblem = Pick<ProblemRecord, "sgf" | "answer" | "tags">
   & Partial<Pick<ProblemRecord, "variations">>
   & { teacherReview?: Pick<ProblemRecord["teacherReview"], "tagEvidence"> };
@@ -272,6 +294,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
   let tigerMouthFacts = 0;
   let peepFacts = 0;
   let smallPointFacts = 0;
+  let haneFacts = 0;
   const eyeMakingFacts: { moveIndex: number; move: Move; createdPoints: Point[] }[] = [];
   const vulnerableSolverGroups: { moveIndex: number; stones: Point[]; forcingKinds: string[] }[] = [];
   const sacrificeEvents: {
@@ -305,6 +328,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       const tigerMouthBefore = isTigerMouthMove(board, move);
       const peepBefore = isPeepMove(board, move);
       const smallPointBefore = isSmallPointMove(board, move);
+      const haneBefore = isHaneMove(board, move);
       const eyesBefore = toPlay === solverColor ? singlePointEyeMap(board, solverColor) : undefined;
       const beforeMove = board;
       const result = board.play(move);
@@ -345,6 +369,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       if (move.color === solverColor && tigerMouthBefore) tigerMouthFacts++;
       if (move.color === solverColor && peepBefore) peepFacts++;
       if (move.color === solverColor && smallPointBefore) smallPointFacts++;
+      if (move.color === solverColor && haneBefore) haneFacts++;
       if (isSimpleKo(board, move, result.board, result.captured)) koFacts++;
       if (move.color === solverColor && previousOpponentCapture
           && previousOpponentCapture.moveIndex === moveIndex - 1
@@ -480,6 +505,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       case "tigerMouth": passed = tigerMouthFacts > 0; evidence = `${tigerMouthFacts} solver moves complete a tiger-mouth shape: at least two diagonal friendly stones and an orthogonally adjacent enemy stone`; break;
       case "peep": passed = peepFacts > 0; evidence = `${peepFacts} solver moves occupy a shared point between two distinct enemy groups on opposite sides`; break;
       case "smallPoint": passed = smallPointFacts > 0; evidence = `${smallPointFacts} solver moves make a one-point diagonal extension from a friendly stone without an orthogonally adjacent friendly stone`; break;
+      case "hane": passed = haneFacts > 0; evidence = `${haneFacts} solver moves turn around an enemy group while remaining orthogonally connected to a friendly group`; break;
       case "captureOrPressure": passed = captures > 0 || pressureFacts > 0; evidence = `${captures} stones captured; ${pressureFacts} moves reduced adjacent enemy liberties`; break;
       case "eyeMaking": {
         passed = eyeMakingFacts.length > 0;

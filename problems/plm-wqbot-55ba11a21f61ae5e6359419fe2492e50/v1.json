@@ -8,7 +8,8 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_14K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "打入"
   ],
   "designGoal": "来源题型：手筋；原题：#77403。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AB[ec]AW[be]AW[ce]AW[ge]AW[he]AB[eg]AB[eh](;C[正解图];B[ee])(;C[失败图];B[ef];W[ee])(;C[失败图];B[ed];W[ee]))",
@@ -79,11 +80,17 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:11:09.472Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：打入",
+      "B[ee] invades the open point between separate white groups be-ce and ge-he.",
+      "It does not contact or capture either group and creates no atari; the visible lesson is invasion.",
+      "Reviewed correct one-move line and failed alternatives ef-ee and ed-ee."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "打入"
+    ]
   },
   "humanReview": {
     "events": [

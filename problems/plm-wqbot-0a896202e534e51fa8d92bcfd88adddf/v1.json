@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_14K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#43438。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ee]AW[fe]AW[ge]AW[he]AW[ef]AB[ff]AB[gf]AB[dg]AB[eg]AW[fg]AB[gg]AW[fh](;C[正解图];B[gh])(;C[正解图];B[hh])(;C[正解图];B[hg];W[gh];B[hh])(;C[变化图];B[eh];W[gh];B[hh];W[hg])(;C[变化图];B[fi];W[gh])(;C[变化图];B[hf];W[gh];B[hh];W[if];B[hg];W[hi])(;C[变化图];B[ig];W[gh];B[hh];W[hf];B[hg];W[hi]))",
@@ -141,11 +143,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:11:09.472Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[gh] contacts white fg-fh and extends from black ff-gf-gg.",
+      "It removes liberty gh from the two-stone white group (three to two), without capture or atari.",
+      "Reviewed all seven supplied branches independently."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

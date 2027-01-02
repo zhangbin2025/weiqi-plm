@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_14K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#96010。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[bb]AW[ac]AW[cc]AW[ec]AW[fc]AW[bd]AB[cd]AB[dd]AB[ed]AB[be]AW[ce]AW[de]AW[fe]AB[bf]AB[cg]AB[eg](;C[正解图];B[ee])(;C[失败图];B[fd];W[gd];B[ee];W[ef];B[df];W[dc])(;C[失败图];B[fd];W[gd];B[ee];W[ef];B[ff];W[dc]))",
@@ -87,11 +89,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:11:09.472Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[ee] is a contact play adjacent to white ce-de and extends from black cd-dd-ed.",
+      "White ce-de loses liberty ee (three to two); no capture or atari.",
+      "Both incorrect fd-gd branches were inspected as separate counterexamples."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

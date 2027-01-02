@@ -8,7 +8,10 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_14K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "挤",
+    "连接",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#82707。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AW[fb]AW[cc]AW[dc]AW[fc]AB[hc]AW[cd]AB[dd]AB[hd]AB[ee]AB[fe]AB[ge](;C[正解图];B[ec]))",
@@ -53,11 +56,20 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:11:09.472Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：连接、紧气",
+      "B[ec] is inserted between the white formations around dc and fc, contacting both sides.",
+      "It joins the new black stone to black eb and reduces liberties of both adjacent white groups; neither is in atari.",
+      "Only the correct one-move line is supplied."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "连接",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

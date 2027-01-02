@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "挤",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#43514。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[bf]AW[cf]AW[df]AW[ef]AB[cg]AB[fg]AB[gg]AB[bh]AW[eh](;C[正解图];B[eg];W[dg];B[dh])(;C[变化图];B[dh];W[eg])(;C[变化图];B[dg];W[eg])(;C[变化图];B[fh];W[dh]))",
@@ -96,11 +98,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:11:09.472Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：紧气",
+      "B[eg] is inserted between the white groups around ef and eh, contacting both sides while joining nearby black stones around fg-gg.",
+      "It removes a liberty from each adjacent white formation; neither is in atari.",
+      "Reviewed eg-dg-dh and alternatives dh-eg, dg-eg, fh-dh independently."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

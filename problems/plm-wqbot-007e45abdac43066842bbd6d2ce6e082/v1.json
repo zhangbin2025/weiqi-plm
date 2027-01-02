@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "连接",
+    "打吃"
   ],
   "designGoal": "来源题型：手筋；原题：#43426。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[cd]AB[ed]AB[be]AW[ce]AW[de]AW[ee]AB[fe]AB[bf]AW[cf]AW[ef]AB[ff]AW[bg]AB[cg]AW[dg]AB[eg]AW[fg]AW[bh]AB[ch]AB[eh]AW[fh]AW[bi]AB[ci]AB[ei]AW[fi](;C[正解图];B[dd];W[dh];B[df])(;C[变化图];B[dh];W[di])(;C[变化图];B[ag];W[dh])(;C[变化图];B[gg];W[dh]))",
@@ -96,11 +98,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:11:09.472Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "次要棋理/效果：打吃",
+      "B[dd] fills the gap between black cd and ed, connecting them.",
+      "The five-stone white group ce-de-ee-cf-ef has two liberties (dd,df); B[dd] leaves df as its only liberty. B[df] captures it if White tenukis.",
+      "Reviewed main line dd-dh-df and alternatives dh-di, ag-dh, gg-dh separately."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接",
+      "打吃"
+    ]
   },
   "humanReview": {
     "events": [

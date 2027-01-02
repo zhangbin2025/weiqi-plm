@@ -8,7 +8,9 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_14K",
-    "concept_tesuji"
+    "concept_tesuji",
+    "挤",
+    "紧气"
   ],
   "designGoal": "来源题型：手筋；原题：#44744。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ca]AW[ea]AB[bb]AW[cb]AW[db]AW[fb]AB[gb]AB[cc]AW[dc]AW[ec]AB[fc]AB[gc]AB[cd]AW[dd]AB[ed]AB[gd]AB[be]AW[ee]AB[fe]AB[cf]AW[ef]AB[ff]AW[eg]AW[dh](;C[正解图];B[de];W[fd])(;C[变化图];B[dg];W[de])(;C[变化图];B[eh];W[de]))",
@@ -81,11 +83,19 @@
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T00:11:09.472Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：挤",
+      "次要棋理/效果：紧气",
+      "B[de] is played between white cb-db-dc-ec-dd and white ee-ef, removing one liberty from each.",
+      "Both groups retain two liberties; no atari or capture.",
+      "Reviewed de-fd and alternatives dg-de, eh-de separately."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "挤",
+      "紧气"
+    ]
   },
   "humanReview": {
     "events": [

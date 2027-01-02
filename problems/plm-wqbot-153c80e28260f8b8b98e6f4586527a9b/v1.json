@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-153c80e28260f8b8b98e6f4586527a9b",
+  "revision": 1,
+  "createdAt": "2027-01-02T05:16:25.053Z",
+  "difficultyKyu": 7,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_手筋",
+    "source_rank_7K+"
+  ],
+  "designGoal": "来源题型：手筋；原题：#96745。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cb]AW[db]AB[eb]AB[fb]AB[hb]AW[cc]AB[dc]AW[ec]AB[dd]AW[ed]AW[gd]AB[hd]AW[be]AB[ee]AW[fe]AW[dg]AW[fg]AW[gg]AW[hg](;C[正解图];B[fd];W[gc];B[fc];W[gb];B[hc];W[ge];B[ga])(;C[正解图];B[fd];W[gc];B[fc];W[gb];B[ga];W[ge];B[hc])(;C[正解图];B[fd];W[gc];B[fc];W[gb];B[ge];W[he];B[hc];W[gf];B[ga])(;C[正解图];B[fd];W[gc];B[fc];W[gb];B[ge];W[he];B[ga];W[gf];B[hc])(;C[变化图];B[fd];W[fc];B[gc];W[fd];B[ff];W[ge];B[gf];W[he];B[hf])(;C[变化图];B[fd];W[gc];B[fc];W[gb];B[ga];W[he];B[hc];W[ge]))",
+  "answer": {
+    "moves": [
+      "fd",
+      "gc",
+      "fc",
+      "gb",
+      "hc",
+      "ge",
+      "ga"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "fd",
+        "gc",
+        "fc",
+        "gb",
+        "hc",
+        "ge",
+        "ga"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "correct",
+      "moves": [
+        "fd",
+        "gc",
+        "fc",
+        "gb",
+        "ga",
+        "ge",
+        "hc"
+      ]
+    },
+    {
+      "id": "variation-0003",
+      "purpose": "correct",
+      "moves": [
+        "fd",
+        "gc",
+        "fc",
+        "gb",
+        "ge",
+        "he",
+        "hc",
+        "gf",
+        "ga"
+      ]
+    },
+    {
+      "id": "variation-0004",
+      "purpose": "correct",
+      "moves": [
+        "fd",
+        "gc",
+        "fc",
+        "gb",
+        "ge",
+        "he",
+        "ga",
+        "gf",
+        "hc"
+      ]
+    },
+    {
+      "id": "variation-0005",
+      "purpose": "alternative",
+      "moves": [
+        "fd",
+        "fc",
+        "gc",
+        "fd",
+        "ff",
+        "ge",
+        "gf",
+        "he",
+        "hf"
+      ]
+    },
+    {
+      "id": "variation-0006",
+      "purpose": "alternative",
+      "moves": [
+        "fd",
+        "gc",
+        "fc",
+        "gb",
+        "ga",
+        "he",
+        "hc",
+        "ge"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/153c80e28260f8b8b98e6f4586527a9b",
+    "sourceProblemId": "wqbot-153c80e28260f8b8b98e6f4586527a9b",
+    "title": "#96745",
+    "puzzleType": "手筋",
+    "difficulty": "7K+",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T05:16:25.053Z",
+    "answerRole": "correct"
+  }
+}

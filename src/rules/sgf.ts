@@ -45,7 +45,7 @@ function parseTree(source: string): SgfNode[] {
         skip();
       }
       if (!values.length) throw new Error("SGF property has no value: " + key);
-      properties[key] = values;
+      properties[key] = [...(properties[key] ?? []), ...values];
     }
     return properties;
   };

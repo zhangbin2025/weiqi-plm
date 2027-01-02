@@ -1,20 +1,22 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T00:10:45.321Z",
-  "sourceCommit": "3a8536a8cec3aefa3b892844f8f5bf577094d71d",
-  "sourceProblemCount": 117,
-  "readableProblemCount": 117,
+  "generatedAt": "2027-01-02T00:13:28.906Z",
+  "sourceCommit": "8ad84a45a4714ab78d5383f7fdc523b885c0753a",
+  "sourceProblemCount": 122,
+  "readableProblemCount": 122,
   "teacherReview": {
-    "approved": 47,
+    "approved": 67,
     "needs_revision": 3,
-    "pending": 67
+    "pending": 52
   },
   "knowledgePointTags": [
     "倒脱靴",
     "切断",
     "双打",
+    "弃子",
     "弃子换取提子",
     "征子",
+    "打入",
     "打劫",
     "打吃",
     "挤",
@@ -47,6 +49,11 @@
       "modelStats": {}
     },
     {
+      "tag": "弃子",
+      "problemCount": 1,
+      "modelStats": {}
+    },
+    {
       "tag": "弃子换取提子",
       "problemCount": 1,
       "modelStats": {}
@@ -57,18 +64,23 @@
       "modelStats": {}
     },
     {
+      "tag": "打入",
+      "problemCount": 1,
+      "modelStats": {}
+    },
+    {
       "tag": "打劫",
       "problemCount": 2,
       "modelStats": {}
     },
     {
       "tag": "打吃",
-      "problemCount": 11,
+      "problemCount": 17,
       "modelStats": {}
     },
     {
       "tag": "挤",
-      "problemCount": 3,
+      "problemCount": 6,
       "modelStats": {}
     },
     {
@@ -83,17 +95,17 @@
     },
     {
       "tag": "直接提子",
-      "problemCount": 4,
+      "problemCount": 5,
       "modelStats": {}
     },
     {
       "tag": "紧气",
-      "problemCount": 22,
+      "problemCount": 34,
       "modelStats": {}
     },
     {
       "tag": "连接",
-      "problemCount": 16,
+      "problemCount": 20,
       "modelStats": {}
     },
     {
@@ -113,7 +125,7 @@
     },
     {
       "tag": "靠",
-      "problemCount": 11,
+      "problemCount": 17,
       "modelStats": {}
     }
   ],

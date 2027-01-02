@@ -116,6 +116,16 @@ describe("rule verification", () => {
     expect(result.checks.find((check) => check.id === "tag:做眼")?.evidence).toContain("true-eye");
   });
 
+  it("does not count a shared eye between disconnected groups as eye-making", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[de][fe][ed][ef])",
+      answer: { moves: ["aa"], explanation: "Black plays away from a shared eye point." },
+      tags: ["做眼"],
+    });
+    expect(result.status).toBe("failed");
+    expect(result.checks.find((check) => check.id === "tag:做眼")?.status).toBe("failed");
+  });
+
   it("does not mistake an ordinary move for eye-making", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[dd][fd]AW[ed])",

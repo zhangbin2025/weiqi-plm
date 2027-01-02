@@ -35,12 +35,26 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add problems
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: persist daily problem verification"
-            git push
-          fi
+          git config user.email "41898282+users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            npm run validate:problems
+            npm run apply:model-assessments
+            git add problems
+            if git diff --cached --quiet; then
+              echo "Problem records are already current."
+              break
+            fi
+            git commit -m "chore: persist daily problem verification and model assessment"
+            if git push; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Could not persist problem records after three retries."
+              exit 1
+            fi
+          done
       - run: npm run build:dataset
       - name: Run weiqi-evolution V4 comparison only
         run: npm run compare:evolution-v4

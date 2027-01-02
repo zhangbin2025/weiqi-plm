@@ -245,6 +245,17 @@ for (const prediction of modelInference) {
         model: v4.model,
         primaryConcept: purpose?.primaryConcept ?? understanding.primaryConcept ?? null,
         conceptRoles: understanding.conceptRoles ?? purpose?.conceptRoles ?? [],
+        variationPredictions: Array.isArray(understanding.variationAnalyses)
+          ? (understanding.variationAnalyses as JsonObject[]).map((analysis) => {
+            const hypothesis = analysis.modelHypothesis as JsonObject | undefined;
+            return {
+              variationId: analysis.variationId ?? null,
+              primaryConcept: hypothesis?.primaryConcept ?? null,
+              conceptRoles: hypothesis?.conceptRoles ?? [],
+              variationOutcome: hypothesis?.variationOutcome ?? "unresolved",
+              variationOutcomeConfidence: hypothesis?.variationOutcomeConfidence ?? 0,
+            };
+          }) : [],
         uncertainty: understanding.uncertainty ?? null,
       },
       plmV4Purpose: (() => {
@@ -256,6 +267,9 @@ for (const prediction of modelInference) {
             primaryConcept: prediction.predictedPrimaryConcept ?? null,
             conceptRoles: prediction.predictedConceptRoles ?? [],
             conceptPresence: prediction.predictedConceptPresence ?? [],
+            teacherVariationOutcome: prediction.teacherVariationOutcome ?? "unresolved",
+            predictedVariationOutcome: prediction.predictedVariationOutcome ?? "unresolved",
+            variationOutcomeConfidence: prediction.variationOutcomeConfidence ?? 0,
           })),
         } : null;
       })(),
@@ -327,8 +341,15 @@ const manifest = {
     primaryTargetMaskedSequenceCount: v4PurposeManifest.primaryTargetMaskedSequenceCount ?? 0,
     problemSharedSequenceCount: v4PurposeManifest.problemSharedSequenceCount ?? 0,
     untypedTagTargetCount: v4PurposeManifest.untypedTagTargetCount ?? 0,
+    variationOutcomeSupport: v4PurposeManifest.splits ?? {},
   },
   comparisonModels: {
+    plmV4Purpose: {
+      available: true,
+      modelVersion: plmV4PurposeManifest.version ?? null,
+      trainingAlgorithmVersion: plmV4PurposeReport.trainingAlgorithmVersion ?? null,
+      challengePredictionCount: plmV4PurposePredictions.length,
+    },
     evolutionV4: evolutionV4Manifest ? {
       available: true,
       model: evolutionV4Manifest.model ?? null,

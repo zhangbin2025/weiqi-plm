@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-0fec86fbbb890b812946c45f47717c54",
+  "revision": 1,
+  "createdAt": "2027-01-02T00:00:44.120Z",
+  "difficultyKyu": 11,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_死活",
+    "source_rank_11K"
+  ],
+  "designGoal": "来源题型：死活；原题：#81796。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fa]AW[ga]AW[fb]AB[gb]AW[ib]AW[fc]AB[gc]AW[ic]AW[fd]AB[gd]AB[hd]AB[id]AW[fe]AB[he]AW[gf]AB[hf]AB[if]AW[gg]AW[hg](;C[正解图];B[ha];W[hb];B[hc])(;C[失败图];B[hb];W[ha]))",
+  "answer": {
+    "moves": [
+      "ha",
+      "hb",
+      "hc"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "ha",
+        "hb",
+        "hc"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "incorrect",
+      "moves": [
+        "hb",
+        "ha"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/0fec86fbbb890b812946c45f47717c54",
+    "sourceProblemId": "wqbot-0fec86fbbb890b812946c45f47717c54",
+    "title": "#81796",
+    "puzzleType": "死活",
+    "difficulty": "11K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T00:00:44.120Z",
+    "answerRole": "correct"
+  }
+}

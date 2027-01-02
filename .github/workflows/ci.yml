@@ -99,6 +99,8 @@ jobs:
             --output-dir /tmp/plm-v4-purpose-reproduction \
             --epochs 200 --patience 25 --seed 42
           diff -r models/plm-v4-purpose/current /tmp/plm-v4-purpose-reproduction
+      - name: Smoke-test the newly trained PLM V4 ONNX artifact
+        run: npm test -- tests/plm-v4-artifact.test.ts
       - run: npm run train:concepts
       - run: npm run evaluate:concepts
       - run: npm run infer:evolution-v4

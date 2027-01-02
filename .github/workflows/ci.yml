@@ -13,7 +13,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: plm-pages
+  # Bulk puzzle imports can arrive continuously. Keep their pending CI run
+  # separate so they cannot cancel a code-validation run.
+  group: ${{ startsWith(github.event.head_commit.message || '', 'import:') && 'plm-pages-imports' || 'plm-pages-code' }}
   cancel-in-progress: false
 
 jobs:

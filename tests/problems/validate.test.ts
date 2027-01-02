@@ -24,6 +24,15 @@ const baseProblem: ProblemRecord = {
 };
 
 describe("problem records", () => {
+  it("accepts an arbitrary ChatGPT-reviewed concept tag such as 挖", () => {
+    const problem: ProblemRecord = {
+      ...baseProblem,
+      tags: [...baseProblem.tags, "挖"],
+      teacherReview: { status: "approved", reviewedAt: "2027-01-02T00:00:00.000Z", findings: ["Teacher evidence"], verifiedTags: ["挖"] },
+    };
+    expect(validateProblem(problem)).toEqual([]);
+  });
+
   it("tracks model mastery only against teacher-verified dynamic knowledge tags", () => {
     const problem: ProblemRecord = {
       ...baseProblem,

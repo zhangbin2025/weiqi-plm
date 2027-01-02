@@ -23,7 +23,7 @@ interface SupervisionRow {
   variationId: string;
   features: number[][];
   targets: { concept: string; role: "primary" | "supporting" }[];
-  primaryConcept: string;
+  primaryConcept: string | null;
   evidenceMoveIndices: number[];
 }
 
@@ -82,11 +82,11 @@ for (const [problemId, groups] of evidenceByProblem) {
   if (!problem) throw new Error("teacher-evidenced problem is missing: " + problemId);
   const split = splitByProblem.get(problemId);
   if (!split) throw new Error("teacher-evidenced problem has no dataset split: " + problemId);
-  const input = toEvolutionV4Problem(problem);
+  const input = toEvolutionV4Problem(problem, { includeAlternative: true });
   for (const group of groups.values()) {
     const primary = [...group.tags].filter(([, role]) => role === "primary").map(([tag]) => tag);
-    if (primary.length !== 1) {
-      skipped.push({ problemId, variationId: group.variationId, reason: "expected exactly one primary tag, got " + primary.length });
+    if (primary.length > 1) {
+      skipped.push({ problemId, variationId: group.variationId, reason: "multiple primary tags: " + primary.join(", ") });
       continue;
     }
     const lastMoveIndex = Math.max(...group.moveIndices);
@@ -104,7 +104,7 @@ for (const [problemId, groups] of evidenceByProblem) {
         features,
         targets: [...group.tags].map(([concept, role]) => ({ concept, role }))
           .sort((a, b) => a.concept.localeCompare(b.concept)),
-        primaryConcept: primary[0]!,
+        primaryConcept: primary[0] ?? null,
         evidenceMoveIndices: [...group.moveIndices].sort((a, b) => a - b),
       });
     } catch (error) {
@@ -148,6 +148,8 @@ const manifest = {
     },
   ])),
   skippedVariationCount: skipped.length,
+  primaryTargetMaskedSequenceCount: [...outputs.train, ...outputs.dev, ...outputs.challenge]
+    .filter((row) => row.primaryConcept === null).length,
   skippedReasons: Object.fromEntries([...new Set(skipped.map((item) => item.reason))].map((reason) => [
     reason, skipped.filter((item) => item.reason === reason).length,
   ])),

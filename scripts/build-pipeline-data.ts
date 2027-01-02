@@ -311,6 +311,7 @@ const manifest = {
     bestEpoch: plmV4PurposeReport.bestEpoch ?? null,
     bestDevelopmentScore: plmV4PurposeReport.bestDevelopmentScore ?? null,
     decisionThresholds: plmV4PurposeReport.decisionThresholds ?? plmV4PurposeManifest.decisionThresholds ?? null,
+    candidateThresholdCalibration: plmV4PurposeReport.candidateThresholdCalibration ?? null,
     splits: plmV4PurposeReport.splits ?? {},
     training: plmV4PurposeReport.training ?? {},
     development: plmV4PurposeReport.development ?? {},

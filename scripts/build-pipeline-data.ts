@@ -185,7 +185,13 @@ const plmV4PurposePredictions = await readOptionalJsonl("models/plm-v4-purpose/c
 if (!plmV4PurposeReport || !plmV4PurposeManifest) {
   throw new Error("PLM-owned V4 purpose model training artifacts are missing");
 }
-const plmV4PurposeByProblem = new Map(plmV4PurposePredictions.map((row) => [String(row.problemId), row]));
+const plmV4PurposeByProblem = new Map<string, JsonObject[]>();
+for (const row of plmV4PurposePredictions) {
+  const problemId = String(row.problemId);
+  const existing = plmV4PurposeByProblem.get(problemId) ?? [];
+  existing.push(row);
+  plmV4PurposeByProblem.set(problemId, existing);
+}
 const evolutionV4Manifest = await readOptionalJson("dist/comparison/weiqi-evolution-v4/manifest.json");
 const evolutionV4Inference = await readOptionalJsonl("dist/comparison/weiqi-evolution-v4/predictions.jsonl");
 evolutionV4Inference.sort((a, b) => String(a.problemId).localeCompare(String(b.problemId)));
@@ -242,11 +248,14 @@ for (const prediction of modelInference) {
         uncertainty: understanding.uncertainty ?? null,
       },
       plmV4Purpose: (() => {
-        const prediction = plmV4PurposeByProblem.get(problemId);
-        return prediction ? {
+        const predictions = plmV4PurposeByProblem.get(problemId);
+        return predictions ? {
           modelVersion: plmV4PurposeManifest.version ?? null,
-          primaryConcept: prediction.predictedPrimaryConcept ?? null,
-          conceptRoles: prediction.predictedConceptRoles ?? [],
+          variationPredictions: predictions.map((prediction) => ({
+            variationId: prediction.variationId,
+            primaryConcept: prediction.predictedPrimaryConcept ?? null,
+            conceptRoles: prediction.predictedConceptRoles ?? [],
+          })),
         } : null;
       })(),
     },

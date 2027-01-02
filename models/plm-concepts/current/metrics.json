@@ -1,10 +1,19 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "plm-concepts-b7b4838d9744",
-  "evaluatedAt": "2027-01-02T04:58:34.416Z",
+  "modelVersion": "plm-concepts-2ff2cc09c161",
+  "evaluatedAt": "2027-01-02T05:00:54.627Z",
   "dev": {
-    "problemCount": 25,
+    "problemCount": 27,
     "perTag": [
+      {
+        "tag": "二间跳",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
       {
         "tag": "倒脱靴",
         "support": 0,
@@ -71,7 +80,7 @@
       {
         "tag": "弃子",
         "support": 1,
-        "predicted": 2,
+        "predicted": 1,
         "truePositive": 0,
         "precision": 0,
         "recall": 0,
@@ -133,12 +142,12 @@
       },
       {
         "tag": "打吃",
-        "support": 13,
-        "predicted": 14,
-        "truePositive": 13,
-        "precision": 0.9285714285714286,
+        "support": 14,
+        "predicted": 15,
+        "truePositive": 14,
+        "precision": 0.9333333333333333,
         "recall": 1,
-        "f1": 0.962962962962963
+        "f1": 0.9655172413793104
       },
       {
         "tag": "扳",
@@ -196,12 +205,12 @@
       },
       {
         "tag": "紧气",
-        "support": 15,
-        "predicted": 9,
-        "truePositive": 8,
-        "precision": 0.8888888888888888,
-        "recall": 0.5333333333333333,
-        "f1": 0.6666666666666667
+        "support": 14,
+        "predicted": 10,
+        "truePositive": 7,
+        "precision": 0.7,
+        "recall": 0.5,
+        "f1": 0.5833333333333334
       },
       {
         "tag": "虎",
@@ -223,12 +232,12 @@
       },
       {
         "tag": "连接",
-        "support": 3,
-        "predicted": 6,
+        "support": 4,
+        "predicted": 7,
         "truePositive": 3,
-        "precision": 0.5,
-        "recall": 1,
-        "f1": 0.6666666666666666
+        "precision": 0.42857142857142855,
+        "recall": 0.75,
+        "f1": 0.5454545454545454
       },
       {
         "tag": "连环打吃",
@@ -278,8 +287,17 @@
     ]
   },
   "challenge": {
-    "problemCount": 27,
+    "problemCount": 29,
     "perTag": [
+      {
+        "tag": "二间跳",
+        "support": 1,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
       {
         "tag": "倒脱靴",
         "support": 0,
@@ -445,11 +463,11 @@
       {
         "tag": "提子",
         "support": 1,
-        "predicted": 5,
+        "predicted": 4,
         "truePositive": 1,
-        "precision": 0.2,
+        "precision": 0.25,
         "recall": 1,
-        "f1": 0.33333333333333337
+        "f1": 0.4
       },
       {
         "tag": "收气",
@@ -472,11 +490,11 @@
       {
         "tag": "紧气",
         "support": 12,
-        "predicted": 13,
+        "predicted": 15,
         "truePositive": 6,
-        "precision": 0.46153846153846156,
+        "precision": 0.4,
         "recall": 0.5,
-        "f1": 0.48000000000000004
+        "f1": 0.4444444444444445
       },
       {
         "tag": "虎",
@@ -543,17 +561,17 @@
       },
       {
         "tag": "靠",
-        "support": 11,
-        "predicted": 11,
-        "truePositive": 5,
-        "precision": 0.45454545454545453,
-        "recall": 0.45454545454545453,
-        "f1": 0.45454545454545453
+        "support": 13,
+        "predicted": 12,
+        "truePositive": 6,
+        "precision": 0.5,
+        "recall": 0.46153846153846156,
+        "f1": 0.48000000000000004
       }
     ]
   },
   "evaluationReference": {
-    "problemCount": 52,
+    "problemCount": 56,
     "labelSource": "teacher-verified",
     "storedSeparatelyFromModelInference": true
   },

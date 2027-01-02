@@ -1,0 +1,878 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-model-assessment-760c56da0505-2027-01-02-01",
+  "reviewer": "ChatGPT",
+  "modelVersion": "plm-concepts-760c56da0505",
+  "assessedAt": "2027-01-02T02:09:29.746Z",
+  "workflow": "Independent dev/challenge review of every teacher-verified tag. Label hits without model-generated Go-theory reasoning remain unassessed; missed in-vocabulary teacher tags are bad; out-of-vocabulary tags remain unassessed.",
+  "problems": [
+    {
+      "problemId": "plm-wqbot-00171ed9259a831491676241959541a6",
+      "assessments": [
+        {
+          "tag": "弃子",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.500），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+        },
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.662），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.179，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00171ed9259a831491676241959541a6"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-00fc06de368ccc72762aee1464a20267",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.383，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00fc06de368ccc72762aee1464a20267"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.183，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-00fc06de368ccc72762aee1464a20267"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01133be49390e3243e72d8ad85109523",
+      "assessments": [
+        {
+          "tag": "破眼",
+          "status": "unassessed",
+          "evidence": "该标签不在本模型概念词表中，模型无法对该棋理作出预测，保持unassessed。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.319，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        },
+        {
+          "tag": "角部死活",
+          "status": "unassessed",
+          "evidence": "该标签不在本模型概念词表中，模型无法对该棋理作出预测，保持unassessed。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-01133be49390e3243e72d8ad85109523"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01d0fe195c929a4f7f9e9d1ce6bf0ec3",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.400，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-01d0fe195c929a4f7f9e9d1ce6bf0ec3"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.176，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-01d0fe195c929a4f7f9e9d1ce6bf0ec3"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01d8b95b5cdface0801c3509800f3459",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.484，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-01d8b95b5cdface0801c3509800f3459"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-064534e58c27a8e6660aad606159dd2d",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.626），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-064534e58c27a8e6660aad606159dd2d"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.648），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-064534e58c27a8e6660aad606159dd2d"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0800e70924812db0e94d0d6bf9c0d102",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.790），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0800e70924812db0e94d0d6bf9c0d102"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.365，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0800e70924812db0e94d0d6bf9c0d102"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-08d4a4fcafb6f385527dc57253dc083b",
+      "assessments": [
+        {
+          "tag": "连接",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.909），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-08d4a4fcafb6f385527dc57253dc083b"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.226，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-08d4a4fcafb6f385527dc57253dc083b"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-09a0d397fbb467bcdb255b6ad523d45f",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.400，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-09a0d397fbb467bcdb255b6ad523d45f"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.398，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-09a0d397fbb467bcdb255b6ad523d45f"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0a896202e534e51fa8d92bcfd88adddf",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.652），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0a896202e534e51fa8d92bcfd88adddf"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.489，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0a896202e534e51fa8d92bcfd88adddf"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07",
+      "assessments": [
+        {
+          "tag": "挖",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.080，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.250，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0c93d7a8fb0b0183de719e22b62d6d07"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0d2a301370967f26593fc3516489bb1a",
+      "assessments": [
+        {
+          "tag": "延伸",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.068，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0d2a301370967f26593fc3516489bb1a"
+        },
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.556），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0d2a301370967f26593fc3516489bb1a"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.672），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f"
+        },
+        {
+          "tag": "破眼",
+          "status": "unassessed",
+          "evidence": "该标签不在本模型概念词表中，模型无法对该棋理作出预测，保持unassessed。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0e39f86cf1fde49a6f0acd04456c522f"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0eb85688c9016b9a99f324ae616c9c22",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.660），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0eb85688c9016b9a99f324ae616c9c22"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.671），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0eb85688c9016b9a99f324ae616c9c22"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0f7d6b0f77e47992922a421c07e26173",
+      "assessments": [
+        {
+          "tag": "二间跳",
+          "status": "unassessed",
+          "evidence": "该标签不在本模型概念词表中，模型无法对该棋理作出预测，保持unassessed。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
+        },
+        {
+          "tag": "棋形补强",
+          "status": "unassessed",
+          "evidence": "该标签不在本模型概念词表中，模型无法对该棋理作出预测，保持unassessed。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0f7d6b0f77e47992922a421c07e26173"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0fb1c1c1ce97f013b11ec5a21240a6a5",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.436，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0fb1c1c1ce97f013b11ec5a21240a6a5"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0fec86fbbb890b812946c45f47717c54",
+      "assessments": [
+        {
+          "tag": "扑",
+          "status": "unassessed",
+          "evidence": "该标签不在本模型概念词表中，模型无法对该棋理作出预测，保持unassessed。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0fec86fbbb890b812946c45f47717c54"
+        },
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.716），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-0fec86fbbb890b812946c45f47717c54"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-12b51b707ba17e2cbba872585717cc1b",
+      "assessments": [
+        {
+          "tag": "征子",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.142，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-12b51b707ba17e2cbba872585717cc1b"
+        },
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.674），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-12b51b707ba17e2cbba872585717cc1b"
+        },
+        {
+          "tag": "提子",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.464，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-12b51b707ba17e2cbba872585717cc1b"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1e49d3c14be559c0ce9d2f8cbe05f4fc",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.428，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-1e49d3c14be559c0ce9d2f8cbe05f4fc"
+        },
+        {
+          "tag": "连接",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.732），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-1e49d3c14be559c0ce9d2f8cbe05f4fc"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1ede5de6e44fb4f71bce1b62547e2784",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.665），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-1ede5de6e44fb4f71bce1b62547e2784"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.783），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-1ede5de6e44fb4f71bce1b62547e2784"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-2559426aef8be1fbf70f7ed4504d32c3",
+      "assessments": [
+        {
+          "tag": "直接提子",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.099，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-2559426aef8be1fbf70f7ed4504d32c3"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-2806e239d59310b351cd7b837416c28a",
+      "assessments": [
+        {
+          "tag": "弃子换取连接",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.054，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-2806e239d59310b351cd7b837416c28a"
+        },
+        {
+          "tag": "连接",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.132，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-2806e239d59310b351cd7b837416c28a"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-2bc10a0f9ff6d3dba9a01e89648751a0",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.579），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-2bc10a0f9ff6d3dba9a01e89648751a0"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.573），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-2bc10a0f9ff6d3dba9a01e89648751a0"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-358944eacab599b610f5f860bf69657a",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.671），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-358944eacab599b610f5f860bf69657a"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.281，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-358944eacab599b610f5f860bf69657a"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-3a1a12ceb915e7c9abb730524562d610",
+      "assessments": [
+        {
+          "tag": "弃子换取连接",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.082，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-3a1a12ceb915e7c9abb730524562d610"
+        },
+        {
+          "tag": "连接",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.225，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-challenge.jsonl#plm-wqbot-3a1a12ceb915e7c9abb730524562d610"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.432，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.816），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00379d82baa9bf9fa8aa5d8080fcdc7e"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-00d0e117cda37843476e728c7d15182c",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.799），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00d0e117cda37843476e728c7d15182c"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.912），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-00d0e117cda37843476e728c7d15182c"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261",
+      "assessments": [
+        {
+          "tag": "切断",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.069，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261"
+        },
+        {
+          "tag": "连接",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.796），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-01ab76f0eedfbf5271afc37a9c6bd261"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-01bda33c3ebf7229ec5ed6d7a45b3e8c",
+      "assessments": [
+        {
+          "tag": "连接",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.958），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-01bda33c3ebf7229ec5ed6d7a45b3e8c"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0265d23f0852c518771532b3766ec889",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.680），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0265d23f0852c518771532b3766ec889"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.280，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0265d23f0852c518771532b3766ec889"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-026fd95d575f37fd195e371a425a6879",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.694），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-026fd95d575f37fd195e371a425a6879"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-02a1d9a9e0f6f53385a8150276e3e97a",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.710），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-02a1d9a9e0f6f53385a8150276e3e97a"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.303，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-02a1d9a9e0f6f53385a8150276e3e97a"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-03bc9f869956d9a84938a5fd1316cae3",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.677），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-03bc9f869956d9a84938a5fd1316cae3"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.414，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-03bc9f869956d9a84938a5fd1316cae3"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-042bc3c8b90bc2f72f91e828f47aa803",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.729），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-042bc3c8b90bc2f72f91e828f47aa803"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.782），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-042bc3c8b90bc2f72f91e828f47aa803"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-04cdf389f753787fb7e0e40360cc471f",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.896），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-04cdf389f753787fb7e0e40360cc471f"
+        },
+        {
+          "tag": "提子",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.551），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-04cdf389f753787fb7e0e40360cc471f"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.276，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-04cdf389f753787fb7e0e40360cc471f"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-051301cabb1d2920cc98a0b0026d7a64",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.703），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-051301cabb1d2920cc98a0b0026d7a64"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.315，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-051301cabb1d2920cc98a0b0026d7a64"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0863913a21be5605e4adfdd287ab5263",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.758），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0863913a21be5605e4adfdd287ab5263"
+        },
+        {
+          "tag": "提子",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.496，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0863913a21be5605e4adfdd287ab5263"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f",
+      "assessments": [
+        {
+          "tag": "弃子",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.248，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f"
+        },
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.858），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-089855d6b3bbd61f5f2183a838fbfc5f"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-08c0367fc1eb3fc42df2a51b29f5deea",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.568），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-08c0367fc1eb3fc42df2a51b29f5deea"
+        },
+        {
+          "tag": "靠",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.479，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-08c0367fc1eb3fc42df2a51b29f5deea"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.643），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171"
+        },
+        {
+          "tag": "提子",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.110，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171"
+        },
+        {
+          "tag": "收气",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.032，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0b66e6b07f27f4db2c9fbc6d33735171"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0c230450c8050e1bd2aa701da7372889",
+      "assessments": [
+        {
+          "tag": "双打",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.246，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0c230450c8050e1bd2aa701da7372889"
+        },
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.884），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0c230450c8050e1bd2aa701da7372889"
+        },
+        {
+          "tag": "提子",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.383，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0c230450c8050e1bd2aa701da7372889"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0ef0b44adb1eabd5240056449cec29cf",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.798），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0ef0b44adb1eabd5240056449cec29cf"
+        },
+        {
+          "tag": "提子",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.623），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0ef0b44adb1eabd5240056449cec29cf"
+        },
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.418，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0ef0b44adb1eabd5240056449cec29cf"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0fbe6a5d9593f87d476bd417506dbc8a",
+      "assessments": [
+        {
+          "tag": "直接提子",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.062，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-0fbe6a5d9593f87d476bd417506dbc8a"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d",
+      "assessments": [
+        {
+          "tag": "双打",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.217，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
+        },
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.876），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
+        },
+        {
+          "tag": "提子",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.570），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1070cb7aa293dca09357a9eafb0c5b4d"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1087c1c2e49fbd315131fe3d13c5ca20",
+      "assessments": [
+        {
+          "tag": "挤",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.559），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1087c1c2e49fbd315131fe3d13c5ca20"
+        },
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.660），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1087c1c2e49fbd315131fe3d13c5ca20"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-10b8d211ade7209469e77817494d704a",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.686），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-10b8d211ade7209469e77817494d704a"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.834），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-10b8d211ade7209469e77817494d704a"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-10dcd2cf1881a31c73c5fa096c1716b1",
+      "assessments": [
+        {
+          "tag": "打吃",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.798），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-10dcd2cf1881a31c73c5fa096c1716b1"
+        },
+        {
+          "tag": "提子",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.617），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-10dcd2cf1881a31c73c5fa096c1716b1"
+        },
+        {
+          "tag": "连环打吃",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.094，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-10dcd2cf1881a31c73c5fa096c1716b1"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-137992a1f4a8ad80933c856d9125b40b",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.675），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-137992a1f4a8ad80933c856d9125b40b"
+        },
+        {
+          "tag": "靠",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.698），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-137992a1f4a8ad80933c856d9125b40b"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292",
+      "assessments": [
+        {
+          "tag": "紧气",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.317，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292"
+        },
+        {
+          "tag": "连接",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.941），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-1a7c664e9935f5ab7d2c3d1f00c68292"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-635e4fbb557a2f15df75da2b66d37120",
+      "assessments": [
+        {
+          "tag": "挤",
+          "status": "bad",
+          "evidence": "模型未识别教师确认的棋理标签（概率 0.423，低于0.5预测阈值）；该标签在本次独立推理中判bad。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-635e4fbb557a2f15df75da2b66d37120"
+        },
+        {
+          "tag": "紧气",
+          "status": "unassessed",
+          "evidence": "模型预测命中教师标签（概率 0.690），但输出只有标签概率，没有模型自己的棋理解释或变化依据；不能将分类命中等同于理解。",
+          "outputRef": "github-actions-artifact:18438938444/models/plm-concepts/current/predictions-dev.jsonl#plm-wqbot-635e4fbb557a2f15df75da2b66d37120"
+        }
+      ]
+    }
+  ]
+}

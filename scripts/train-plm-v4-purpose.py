@@ -51,6 +51,9 @@ def read_rows(directory: Path):
             untyped_tags = row.get("untypedTargets", [])
             if len(untyped_tags) != len(set(untyped_tags)) or explicit_tags.intersection(untyped_tags):
                 raise ValueError(f"{problem_id}/{row['variationId']}: duplicate or conflicting untyped tag targets")
+            negative_tags = set(row.get("negativeTargets", []))
+            if negative_tags.intersection(explicit_tags | set(untyped_tags)):
+                raise ValueError(f"{problem_id}/{row['variationId']}: explicit negative tag conflicts with a positive target")
             if row.get("variationOutcome", "unresolved") not in {"works", "fails", "unresolved"}:
                 raise ValueError("invalid variation outcome target")
             if row.get("evidenceScope") == "problem-shared" and not untyped_tags:

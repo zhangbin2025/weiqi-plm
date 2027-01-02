@@ -42,11 +42,14 @@
     {
       "problemId": "plm-wqbot-1156fb9c6230a930d8436869f3ca1c9d",
       "verdict": "uncertain",
-      "primaryConcept": "待进一步判定",
+      "primaryConcept": "靠",
       "secondaryConcepts": [],
-      "tags": [],
+      "tags": [
+        "靠"
+      ],
       "evidence": [
-        "White to play W[ba] on the 19x19 edge position. The move is a legal local extension with two liberties, but the SGF has no continuation to prove whether the purpose is eye-making, a connection, or an endgame threat. No fine-grained tag is assigned from the single move alone."
+        "White to play W[ba] on the 19x19 edge position. The move is a legal local extension with two liberties, but the SGF has no continuation to prove whether the purpose is eye-making, a connection, or an endgame threat. No fine-grained tag is assigned from the single move alone.",
+        "W[ba] is directly adjacent to the black stone B[bb] on the edge, establishing a local contact/靠 pattern. The broader strategic purpose remains uncertain."
       ],
       "variationReview": "Reviewed the correct one-move line and all thirteen supplied alternatives independently. The alternatives are short local replies but do not establish the final life/death or territory result."
     },

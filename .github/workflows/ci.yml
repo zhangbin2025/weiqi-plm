@@ -41,6 +41,8 @@ jobs:
             git push
           fi
       - run: npm run build:dataset
+      - name: Run weiqi-evolution V4 comparison only
+        run: npm run compare:evolution-v4
       - run: npm run train:baseline
       - run: npm run evaluate:baseline
       - run: npm run check:miniapp
@@ -59,6 +61,7 @@ jobs:
             dist/dataset/
             dist/model/
             dist/evaluation/
+            dist/comparison/
             dashboard/data.json
           if-no-files-found: error
           retention-days: 30

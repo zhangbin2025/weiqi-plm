@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T03:27:50.538Z",
-  "sourceCommit": "852f203f78b6b3985430badade46816c77f4ef52",
+  "generatedAt": "2027-01-02T03:29:16.164Z",
+  "sourceCommit": "d806ad6809657789e6eb9d098d589dfa5ebf1705",
   "sourceProblemCount": 316,
   "readableProblemCount": 316,
   "humanSelection": {
@@ -296,9 +296,9 @@
       "靠": 14
     },
     "datasetSha256": "2626df61f3bf3eb429fb0750d40d5d6f149851c0623aea008d80e5ada31fa7b5",
-    "trainedAt": "2027-01-02T03:26:34.730Z",
+    "trainedAt": "2027-01-02T03:28:23.021Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T03:26:35.336Z",
+    "evaluatedAt": "2027-01-02T03:28:23.451Z",
     "devProblemCount": 25,
     "challengeProblemCount": 25,
     "evaluationReferenceProblemCount": 50,
@@ -307,9 +307,9 @@
   "globalKnowledgePoints": [
     {
       "tag": "二间跳",
-      "problemCount": 9,
+      "problemCount": 10,
       "ruleStats": {
-        "passed": 9,
+        "passed": 10,
         "failed": 0,
         "pending": 0,
         "problems": [
@@ -425,6 +425,19 @@
               "B[eh] directly contacts W[eg], reduces that white group's liberties, and is a straight two-point jump from the existing black stone at gh with fh empty.",
               "Reviewed the only supplied correct move. The contact, liberty reduction, and straight two-point jump geometry are independently verifiable; no continuation is supplied."
             ]
+          },
+          {
+            "problemId": "plm-wqbot-1738b3475fcd9b4b72451d92bde846c5",
+            "title": "#49624",
+            "difficulty": "11K",
+            "status": "passed",
+            "evidence": "1 answer moves make a two-space jump from an existing friendly stone",
+            "teacherEvidence": [
+              "主旨棋理：靠",
+              "次要棋理/效果：紧气、二间跳",
+              "B[dc] directly contacts W[cc] and reduces that white group's liberties. Rechecking the setup shows no orthogonally adjacent friendly black group, so 延伸 is withdrawn; B[dc] is instead a straight two-point jump from B[fc] with ec empty.",
+              "Reviewed the only supplied correct move. The supported facts are direct contact, liberty reduction, and the two-space jump from fc; the earlier extension label was incorrect."
+            ]
           }
         ]
       },
@@ -432,7 +445,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 0,
           "bad": 0,
-          "unassessed": 9,
+          "unassessed": 10,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -506,13 +519,21 @@
               "difficulty": "11K+",
               "status": "unassessed",
               "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1738b3475fcd9b4b72451d92bde846c5",
+              "revision": 1,
+              "title": "#49624",
+              "difficulty": "11K",
+              "status": "unassessed",
+              "assessedAt": null
             }
           ]
         },
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 1,
-          "unassessed": 8,
+          "unassessed": 9,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -586,13 +607,21 @@
               "difficulty": "11K+",
               "status": "unassessed",
               "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1738b3475fcd9b4b72451d92bde846c5",
+              "revision": 1,
+              "title": "#49624",
+              "difficulty": "11K",
+              "status": "unassessed",
+              "assessedAt": null
             }
           ]
         },
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 0,
-          "unassessed": 9,
+          "unassessed": 10,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -666,13 +695,21 @@
               "difficulty": "11K+",
               "status": "unassessed",
               "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1738b3475fcd9b4b72451d92bde846c5",
+              "revision": 1,
+              "title": "#49624",
+              "difficulty": "11K",
+              "status": "unassessed",
+              "assessedAt": null
             }
           ]
         },
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 0,
-          "unassessed": 9,
+          "unassessed": 10,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -746,13 +783,21 @@
               "difficulty": "11K+",
               "status": "unassessed",
               "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1738b3475fcd9b4b72451d92bde846c5",
+              "revision": 1,
+              "title": "#49624",
+              "difficulty": "11K",
+              "status": "unassessed",
+              "assessedAt": null
             }
           ]
         },
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 0,
-          "unassessed": 9,
+          "unassessed": 10,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -824,6 +869,14 @@
               "revision": 1,
               "title": "#53468",
               "difficulty": "11K+",
+              "status": "unassessed",
+              "assessedAt": null
+            },
+            {
+              "problemId": "plm-wqbot-1738b3475fcd9b4b72451d92bde846c5",
+              "revision": 1,
+              "title": "#49624",
+              "difficulty": "11K",
               "status": "unassessed",
               "assessedAt": null
             }
@@ -3498,10 +3551,10 @@
     },
     {
       "tag": "延伸",
-      "problemCount": 28,
+      "problemCount": 27,
       "ruleStats": {
         "passed": 27,
-        "failed": 1,
+        "failed": 0,
         "pending": 0,
         "problems": [
           {
@@ -3802,19 +3855,6 @@
             ]
           },
           {
-            "problemId": "plm-wqbot-1738b3475fcd9b4b72451d92bde846c5",
-            "title": "#49624",
-            "difficulty": "11K",
-            "status": "failed",
-            "evidence": "0 answer moves extended one existing friendly group without bridging two separate groups",
-            "teacherEvidence": [
-              "主旨棋理：靠",
-              "次要棋理/效果：延伸、紧气",
-              "B[dc] extends the existing black group at ec, directly contacts W[cc], and reduces the liberties of the adjacent white group.",
-              "Reviewed the only supplied correct move. The local extension, contact, and liberty reduction are concrete; no continuation is supplied."
-            ]
-          },
-          {
             "problemId": "plm-wqbot-0052188bd7b6ccab6fc50169e3cb2d74",
             "title": "#54071",
             "difficulty": "11K",
@@ -3868,7 +3908,7 @@
         "0.5.23-purpose-eye-focused-loss-r53069506453": {
           "good": 0,
           "bad": 0,
-          "unassessed": 28,
+          "unassessed": 27,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -4056,14 +4096,6 @@
               "assessedAt": null
             },
             {
-              "problemId": "plm-wqbot-1738b3475fcd9b4b72451d92bde846c5",
-              "revision": 1,
-              "title": "#49624",
-              "difficulty": "11K",
-              "status": "unassessed",
-              "assessedAt": null
-            },
-            {
               "problemId": "plm-wqbot-0052188bd7b6ccab6fc50169e3cb2d74",
               "revision": 1,
               "title": "#54071",
@@ -4100,7 +4132,7 @@
         "plm-concepts-2626df61f3bf": {
           "good": 0,
           "bad": 1,
-          "unassessed": 27,
+          "unassessed": 26,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -4288,14 +4320,6 @@
               "assessedAt": null
             },
             {
-              "problemId": "plm-wqbot-1738b3475fcd9b4b72451d92bde846c5",
-              "revision": 1,
-              "title": "#49624",
-              "difficulty": "11K",
-              "status": "unassessed",
-              "assessedAt": null
-            },
-            {
               "problemId": "plm-wqbot-0052188bd7b6ccab6fc50169e3cb2d74",
               "revision": 1,
               "title": "#54071",
@@ -4332,7 +4356,7 @@
         "plm-concepts-729c56c835c8": {
           "good": 0,
           "bad": 0,
-          "unassessed": 28,
+          "unassessed": 27,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -4520,14 +4544,6 @@
               "assessedAt": null
             },
             {
-              "problemId": "plm-wqbot-1738b3475fcd9b4b72451d92bde846c5",
-              "revision": 1,
-              "title": "#49624",
-              "difficulty": "11K",
-              "status": "unassessed",
-              "assessedAt": null
-            },
-            {
               "problemId": "plm-wqbot-0052188bd7b6ccab6fc50169e3cb2d74",
               "revision": 1,
               "title": "#54071",
@@ -4564,7 +4580,7 @@
         "plm-concepts-760c56da0505": {
           "good": 0,
           "bad": 1,
-          "unassessed": 27,
+          "unassessed": 26,
           "masteryStatus": "bad",
           "problems": [
             {
@@ -4752,14 +4768,6 @@
               "assessedAt": null
             },
             {
-              "problemId": "plm-wqbot-1738b3475fcd9b4b72451d92bde846c5",
-              "revision": 1,
-              "title": "#49624",
-              "difficulty": "11K",
-              "status": "unassessed",
-              "assessedAt": null
-            },
-            {
               "problemId": "plm-wqbot-0052188bd7b6ccab6fc50169e3cb2d74",
               "revision": 1,
               "title": "#54071",
@@ -4796,7 +4804,7 @@
         "plm-concepts-e2c84a33f087": {
           "good": 0,
           "bad": 0,
-          "unassessed": 28,
+          "unassessed": 27,
           "masteryStatus": "unassessed",
           "problems": [
             {
@@ -4979,14 +4987,6 @@
               "problemId": "plm-wqbot-01f5d3d04cf21dd3077226367030aa1f",
               "revision": 1,
               "title": "#85107",
-              "difficulty": "11K",
-              "status": "unassessed",
-              "assessedAt": null
-            },
-            {
-              "problemId": "plm-wqbot-1738b3475fcd9b4b72451d92bde846c5",
-              "revision": 1,
-              "title": "#49624",
               "difficulty": "11K",
               "status": "unassessed",
               "assessedAt": null
@@ -14289,9 +14289,9 @@
             "evidence": "1 answer moves reduced liberties of adjacent enemy groups",
             "teacherEvidence": [
               "主旨棋理：靠",
-              "次要棋理/效果：延伸、紧气",
-              "B[dc] extends the existing black group at ec, directly contacts W[cc], and reduces the liberties of the adjacent white group.",
-              "Reviewed the only supplied correct move. The local extension, contact, and liberty reduction are concrete; no continuation is supplied."
+              "次要棋理/效果：紧气、二间跳",
+              "B[dc] directly contacts W[cc] and reduces that white group's liberties. Rechecking the setup shows no orthogonally adjacent friendly black group, so 延伸 is withdrawn; B[dc] is instead a straight two-point jump from B[fc] with ec empty.",
+              "Reviewed the only supplied correct move. The supported facts are direct contact, liberty reduction, and the two-space jump from fc; the earlier extension label was incorrect."
             ]
           },
           {
@@ -22396,9 +22396,9 @@
             "evidence": "1 answer moves were played in direct contact with an enemy group",
             "teacherEvidence": [
               "主旨棋理：靠",
-              "次要棋理/效果：延伸、紧气",
-              "B[dc] extends the existing black group at ec, directly contacts W[cc], and reduces the liberties of the adjacent white group.",
-              "Reviewed the only supplied correct move. The local extension, contact, and liberty reduction are concrete; no continuation is supplied."
+              "次要棋理/效果：紧气、二间跳",
+              "B[dc] directly contacts W[cc] and reduces that white group's liberties. Rechecking the setup shows no orthogonally adjacent friendly black group, so 延伸 is withdrawn; B[dc] is instead a straight two-point jump from B[fc] with ec empty.",
+              "Reviewed the only supplied correct move. The supported facts are direct contact, liberty reduction, and the two-space jump from fc; the earlier extension label was incorrect."
             ]
           },
           {

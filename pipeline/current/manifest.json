@@ -1,21 +1,17 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "f874699de5aca6590449a49c69110a027715385b",
-  "workflowRunId": "53254159374",
-  "snapshotPath": "pipeline/runs/53254159374",
+  "sourceCommit": "94b053f8924990de2064506b3b436756e2c52281",
+  "workflowRunId": "53254257545",
+  "snapshotPath": "pipeline/runs/53254257545",
   "modelVersion": "plm-concepts-ce2e289db872",
   "comparisonModels": {
     "evolutionV4": {
-      "available": true,
-      "model": {
-        "modelId": "weiqi-explainer-v4-purpose",
-        "version": "0.5.23-purpose-eye-focused-loss-r53069506453"
-      },
-      "successfulPredictionCount": 138,
+      "available": false,
+      "successfulPredictionCount": 0,
       "errorCount": 0
     }
   },
-  "sourceProblemCount": 381,
+  "sourceProblemCount": 383,
   "reviewedProblemCount": 358,
   "orphanedReviewRecordCount": 0,
   "orphanedReviewProblemIds": [],
@@ -40,8 +36,8 @@
       "sha256": "3d6bb28897ea98b88719729286ef284470835413843ddc8adfdd813e97f7c786"
     },
     "rule-checks.jsonl": {
-      "recordCount": 2831,
-      "sha256": "15bb6c9647bd3facec9d49a9a6a8807c63b869224e8c6ac0c87cabc196f6acee"
+      "recordCount": 2849,
+      "sha256": "0e9e097d5f2274db23d4df85ca68911bf852399e3d8e1e62f6b58e2fad3a3926"
     },
     "rule-test-cases.jsonl": {
       "recordCount": 787,
@@ -49,15 +45,15 @@
     },
     "model-inference.jsonl": {
       "recordCount": 42,
-      "sha256": "535100ad23259d302effc4ab682b3e2fa8f94cb0b6ab693b04cd1e1c2047f52e"
+      "sha256": "b6d96ff13f230ed3167ca31b496b24e57bfaccb5434f3c25ba1d428a488355f8"
     },
     "evaluation-references.jsonl": {
       "recordCount": 42,
       "sha256": "c256a6dea3e13849129aca12d621d628c4eb3efdaa9ba8f9cbfd103aaf23df35"
     },
     "evolution-v4-inference.jsonl": {
-      "recordCount": 138,
-      "sha256": "0793f736f25767af8e0b6e94de5460aeb726d79fc11cdf37bedb266a88c41c1b"
+      "recordCount": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "model-assessments.jsonl": {
       "recordCount": 593,

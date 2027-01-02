@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-04",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T03:27:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "2db4a18d542ab0e0af52215b4b2cf72db9e027c0",
+  "reviewedCount": 3,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-021004e181a562320e5a5989d8899ba8",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[hb] directly contacts W[ib] and removes one liberty from that white stone. Rechecking the 13x13 board shows the stone is not in atari after the move; the earlier 打吃 label was too strong and is withdrawn."
+      ],
+      "variationReview": "Reviewed the one-move correct branch B[hb], the longer alternative continuation, and the failed B[hc] branch. The supported facts are contact and liberty reduction only; no atari or capture is claimed.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hb"
+          ],
+          "evidence": "B[hb] is directly adjacent to the white stone at ib."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hb"
+          ],
+          "evidence": "B[hb] removes one liberty from the adjacent white group at ib; the remaining liberties do not reduce to one."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1d93453f2dd1c9314603c35108985b1f",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气",
+        "小飞"
+      ],
+      "tags": [
+        "靠",
+        "紧气",
+        "小飞"
+      ],
+      "evidence": [
+        "B[eg] directly contacts W[ef] and reduces that white group's liberties. The move is also a small-knight 2-by-1 offset from B[gf]; it does not extend an orthogonally adjacent black group."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The earlier 延伸 label is withdrawn because no black group is orthogonally adjacent to eg; the verified shape relation is the small-knight offset from gf.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "eg"
+          ],
+          "evidence": "B[eg] is directly adjacent to the white group at ef."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "eg"
+          ],
+          "evidence": "B[eg] removes a liberty from the adjacent white group at ef."
+        },
+        {
+          "tag": "小飞",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "eg"
+          ],
+          "evidence": "B[eg] is at a 2-by-1 small-knight offset from the existing black stone at gf."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-05254574e9cc4961635f27107d9e82ca",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[gf] directly contacts W[ff] and reduces that white group's liberties. The nearby black stone at fe is diagonal to gf, not orthogonally adjacent, so the earlier 延伸 label is withdrawn."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The supported local facts are contact and liberty reduction; gf does not extend an orthogonally adjacent friendly group in this position.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gf"
+          ],
+          "evidence": "B[gf] is directly adjacent to the white group at ff."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gf"
+          ],
+          "evidence": "B[gf] removes a liberty from the adjacent white group at ff."
+        }
+      ]
+    }
+  ]
+}

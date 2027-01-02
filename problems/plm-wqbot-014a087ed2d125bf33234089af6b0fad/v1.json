@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-014a087ed2d125bf33234089af6b0fad",
+  "revision": 1,
+  "createdAt": "2027-01-02T02:27:25.010Z",
+  "difficultyKyu": 15,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_手筋",
+    "source_rank_15K"
+  ],
+  "designGoal": "来源题型：手筋；原题：#39903。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ba]AW[ca]AB[bb]AW[cb]AB[db](;C[正解图];B[cc])(;C[变化图];B[da];W[cc]))",
+  "answer": {
+    "moves": [
+      "cc"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "cc"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "alternative",
+      "moves": [
+        "da",
+        "cc"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/014a087ed2d125bf33234089af6b0fad",
+    "sourceProblemId": "wqbot-014a087ed2d125bf33234089af6b0fad",
+    "title": "#39903",
+    "puzzleType": "手筋",
+    "difficulty": "15K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T02:27:25.010Z",
+    "answerRole": "correct"
+  }
+}

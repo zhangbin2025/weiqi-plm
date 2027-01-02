@@ -56,7 +56,7 @@
     }
   ],
   "validation": {
-    "status": "pending",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -85,8 +85,8 @@
       },
       {
         "id": "tag:连环打吃",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+        "status": "passed",
+        "evidence": "3 solver moves created new atari pressure at indices [0,2,4]; repeated forcing sequence=true"
       },
       {
         "id": "tag:打吃",

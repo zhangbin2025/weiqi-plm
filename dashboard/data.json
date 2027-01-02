@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T05:10:58.966Z",
-  "sourceCommit": "3383106372520a5214a9589df95f5cfcc5d8a97d",
+  "generatedAt": "2027-01-02T05:13:48.128Z",
+  "sourceCommit": "052a55684a5adf82aeb430e0bff1c9b0d7a46f10",
   "sourceProblemCount": 358,
   "readableProblemCount": 358,
   "humanSelection": {
@@ -156,9 +156,9 @@
       "靠": 17
     },
     "datasetSha256": "6adc9603da693ffb98dfe3219838cf28bf93e289cdd0985c77b8affa19a6c840",
-    "trainedAt": "2027-01-02T05:09:39.590Z",
+    "trainedAt": "2027-01-02T05:11:58.715Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T05:09:39.950Z",
+    "evaluatedAt": "2027-01-02T05:11:59.258Z",
     "devProblemCount": 27,
     "challengeProblemCount": 29,
     "evaluationReferenceProblemCount": 56,
@@ -28484,7 +28484,7 @@
             "title": "#77707",
             "difficulty": "14K+",
             "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "evidence": "no directly verified single-point true-eye break; multi-point eye destruction remains unverified",
             "teacherEvidence": [
               "主旨棋理：破眼",
               "次要棋理/效果：紧气、角部死活",
@@ -28498,7 +28498,7 @@
             "title": "#97323",
             "difficulty": "11K",
             "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "evidence": "no directly verified single-point true-eye break; multi-point eye destruction remains unverified",
             "teacherEvidence": [
               "主旨棋理：破眼",
               "次要棋理/效果：打吃",
@@ -77504,7 +77504,7 @@
                 "title": "#77707",
                 "difficulty": "14K+",
                 "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "evidence": "no directly verified single-point true-eye break; multi-point eye destruction remains unverified",
                 "teacherEvidence": [
                   "主旨棋理：破眼",
                   "次要棋理/效果：紧气、角部死活",
@@ -77518,7 +77518,7 @@
                 "title": "#97323",
                 "difficulty": "11K",
                 "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "evidence": "no directly verified single-point true-eye break; multi-point eye destruction remains unverified",
                 "teacherEvidence": [
                   "主旨棋理：破眼",
                   "次要棋理/效果：打吃",

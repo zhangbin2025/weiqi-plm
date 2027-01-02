@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-06",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T04:41:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "918c6ba7532ba861c3c0c2315824e8ad1968974f",
+  "reviewedCount": 1,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-1b27b62f246ad95ebc7581de9a7fd917",
+      "verdict": "approved",
+      "primaryConcept": "提子",
+      "secondaryConcepts": [],
+      "tags": [
+        "提子"
+      ],
+      "evidence": [
+        "In B[ea]-W[eb]-B[ec], White captures the two black stones at ec/ed, then B[ec] captures the single white stone at eb. The correct answer supports a capture label, but does not demonstrate a snapback/倒脱靴 or a sacrificed black stone."
+      ],
+      "variationReview": "Corrected the previous over-assignment. B[ea] is not captured; W[eb] captures the black stones at ec/ed, and B[ec] captures W[eb]. Black does not recapture a larger group, and no black solver group is sacrificed. The unsupported tags 倒脱靴 and 弃子 are withdrawn; only 提子 is retained.",
+      "tagEvidence": [
+        {
+          "tag": "提子",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            2
+          ],
+          "points": [
+            "ec"
+          ],
+          "evidence": "B[ec] captures the white stone at eb after W[eb]."
+        }
+      ]
+    }
+  ]
+}

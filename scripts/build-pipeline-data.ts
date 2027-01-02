@@ -306,6 +306,7 @@ const manifest = {
     available: true,
     modelVersion: plmV4PurposeManifest.version ?? null,
     architecture: plmV4PurposeReport.architecture ?? null,
+    trainingAlgorithmVersion: plmV4PurposeReport.trainingAlgorithmVersion ?? null,
     featureCount: plmV4PurposeReport.featureCount ?? null,
     bestEpoch: plmV4PurposeReport.bestEpoch ?? null,
     bestDevelopmentScore: plmV4PurposeReport.bestDevelopmentScore ?? null,

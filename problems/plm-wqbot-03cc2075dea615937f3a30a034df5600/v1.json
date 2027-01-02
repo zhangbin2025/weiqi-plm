@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-03cc2075dea615937f3a30a034df5600",
+  "revision": 1,
+  "createdAt": "2027-01-02T00:18:59.042Z",
+  "difficultyKyu": 12,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_手筋",
+    "source_rank_12K"
+  ],
+  "designGoal": "来源题型：手筋；原题：#43953。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[bc]AW[cc]AB[dc]AB[cd]AW[dd]AB[ed]AB[fd]AB[ce]AW[de]AW[cg]AW[fg](;C[正解图];B[df];W[ee];B[ff])(;C[变化图];B[db];W[cf])(;C[变化图];B[cf];W[df])(;C[变化图];B[ef];W[df])(;C[变化图];B[bd];W[cf])(;C[变化图];B[dg];W[df])(;C[变化图];B[cb];W[cf]))",
+  "answer": {
+    "moves": [
+      "df",
+      "ee",
+      "ff"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "df",
+        "ee",
+        "ff"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "alternative",
+      "moves": [
+        "db",
+        "cf"
+      ]
+    },
+    {
+      "id": "variation-0003",
+      "purpose": "alternative",
+      "moves": [
+        "cf",
+        "df"
+      ]
+    },
+    {
+      "id": "variation-0004",
+      "purpose": "alternative",
+      "moves": [
+        "ef",
+        "df"
+      ]
+    },
+    {
+      "id": "variation-0005",
+      "purpose": "alternative",
+      "moves": [
+        "bd",
+        "cf"
+      ]
+    },
+    {
+      "id": "variation-0006",
+      "purpose": "alternative",
+      "moves": [
+        "dg",
+        "df"
+      ]
+    },
+    {
+      "id": "variation-0007",
+      "purpose": "alternative",
+      "moves": [
+        "cb",
+        "cf"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/03cc2075dea615937f3a30a034df5600",
+    "sourceProblemId": "wqbot-03cc2075dea615937f3a30a034df5600",
+    "title": "#43953",
+    "puzzleType": "手筋",
+    "difficulty": "12K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T00:18:59.042Z",
+    "answerRole": "correct"
+  }
+}

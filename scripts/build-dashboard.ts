@@ -28,8 +28,15 @@ const splitIds = Object.fromEntries(
     new Set(manifest?.splits?.[split]?.problemIds ?? []),
   ]),
 ) as Record<"train" | "dev" | "challenge", Set<string>>;
-const modelVersions = [...new Set(records.flatMap((p) => (p.modelAssessments ?? []).map((a) => a.modelVersion)))].sort();
-const selectedModelVersion = modelVersions.at(-1) ?? null;
+const conceptModelManifest = await readJson<{
+  modelVersion: string; trainingProblemCount: number; conceptCount: number; featureCount: number;
+  datasetSha256: string; evaluatedAt?: string;
+}>("models/plm-concepts/current/manifest.json");
+const modelVersions = [...new Set([
+  ...records.flatMap((p) => (p.modelAssessments ?? []).map((a) => a.modelVersion)),
+  ...(conceptModelManifest?.modelVersion ? [conceptModelManifest.modelVersion] : []),
+])].sort();
+const selectedModelVersion = conceptModelManifest?.modelVersion ?? modelVersions.at(-1) ?? null;
 const statusFor = (problem: ProblemRecord, tag: string, version: string | null): ModelKnowledgeStatus => {
   if (!version) return "unassessed";
   const record = [...(problem.modelAssessments ?? [])]
@@ -102,6 +109,7 @@ const report = {
   knowledgePointTags: tags,
   modelVersions,
   selectedModelVersion,
+  conceptModel: conceptModelManifest ?? null,
   globalKnowledgePoints,
   datasets,
 };

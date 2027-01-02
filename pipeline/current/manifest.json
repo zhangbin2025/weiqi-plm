@@ -6,8 +6,12 @@
   "modelVersion": "plm-concepts-760c56da0505",
   "comparisonModels": {
     "evolutionV4": {
-      "available": false,
-      "successfulPredictionCount": 0,
+      "available": true,
+      "model": {
+        "modelId": "weiqi-explainer-v4-purpose",
+        "version": "0.5.23-purpose-eye-focused-loss-r53069506453"
+      },
+      "successfulPredictionCount": 125,
       "errorCount": 0
     }
   },
@@ -35,8 +39,8 @@
       "sha256": "43550708471d0fc838a614c7b181ab839aee33d2b440bfe259d3d86a3cd167f2"
     },
     "evolution-v4-inference.jsonl": {
-      "recordCount": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "recordCount": 125,
+      "sha256": "2e5dd666daa588a91f16a79cf4784790d436fd92bb3c838fbec922c9b0b35b20"
     },
     "model-assessments.jsonl": {
       "recordCount": 411,

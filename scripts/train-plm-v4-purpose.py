@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import random
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -13,6 +14,8 @@ import numpy as np
 import torch
 from torch import nn
 import torch.nn.functional as F
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from training.v4_purpose_model import (
     INPUT_FEATURE_COUNT, PURPOSE_ROLE_NAMES, GoPurposeUnderstandingV4, ExportablePurposeModel,

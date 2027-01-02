@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-17",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T13:00:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "c77e874ff5e67696ee05bf0e02fe7555fed51c60",
+  "reviewedCount": 2,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-0326b1c8ba395dfe21d610f9eac529ee",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [],
+      "tags": [
+        "连接"
+      ],
+      "verifiedTags": [
+        "连接"
+      ],
+      "candidateTags": [],
+      "evidence": [
+        "更正连接发生手数：首手 B[fc] 只与既有 B[fd] 相邻，是延伸；正解第 5 手 B[ec] 与既有 B[eb]、前序 B[fc] 正交相邻，才把原本分离的黑棋块连接起来。"
+      ],
+      "variationReview": "Move the connection evidence from move index 0 to move index 4. B[ec] is adjacent to B[eb] and B[fc]; B[fc] is already connected to B[fd]. The first move B[fc] alone does not connect the two root groups.",
+      "tagEvidence": [
+        {
+          "tag": "连接",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            4
+          ],
+          "points": [
+            "ec"
+          ],
+          "evidence": "At move index 4, B[ec] is orthogonally adjacent to pre-existing B[eb] and prior B[fc], which is connected to B[fd]; this move joins the previously separate friendly groups."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-199f637fd0529c57efd9b6f84031521f",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [],
+      "tags": [
+        "连接"
+      ],
+      "verifiedTags": [
+        "连接"
+      ],
+      "candidateTags": [],
+      "evidence": [
+        "更正棋理标签：根局面 B[ka] 与 B[kc] 属于分离棋块，正解 B[kb] 同时与二者正交相邻，填入中间点将两块连接；不是单纯延伸。"
+      ],
+      "variationReview": "Correct the concept from extension to connection. B[kb] bridges the two separate root-position stones/groups B[ka] and B[kc] by occupying the point between them.",
+      "tagEvidence": [
+        {
+          "tag": "连接",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "kb"
+          ],
+          "evidence": "B[kb] is orthogonally adjacent to both pre-existing B[ka] and B[kc], joining the two previously separate friendly groups."
+        }
+      ]
+    }
+  ]
+}

@@ -160,14 +160,6 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
       const enemyGroupsBefore = board.groups(enemy);
       const adjacentEnemyBefore = enemyGroupsBefore.filter((group) =>
         group.stones.some((stone) => adjacent(stone, move)));
-      const reducedEnemyGroups = adjacentEnemyBefore.filter((group) => {
-        const survivingStone = group.stones.find((stone) => board.get(stone) === enemy);
-        if (!survivingStone) return false;
-        const afterGroup = (() => {
-          try { return board.groupAt(survivingStone); } catch { return undefined; }
-        })();
-        return afterGroup !== undefined && afterGroup.liberties.length < group.liberties.length;
-      });
       const endangeredFriendly = board.groups(toPlay).filter((group) =>
         group.liberties.length === 1 && samePoint(group.liberties[0]!, move));
       const jumpBefore = isTwoSpaceJump(board, move);
@@ -177,6 +169,12 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
         throw new Error("illegal immediate ko recapture");
       }
       previousAnswerBoard = beforeMove;
+      const reducedEnemyGroups = adjacentEnemyBefore.filter((group) => {
+        const survivingStone = group.stones.find((stone) => result.board.get(stone) === enemy);
+        if (!survivingStone) return false;
+        const afterGroup = result.board.groupAt(survivingStone);
+        return afterGroup.liberties.length < group.liberties.length;
+      });
       captures += result.captured.length;
       if (endangeredFriendly.length > 0 && result.captured.length === 0
           && result.board.groupAt(move).liberties.length > 1) escapeFacts++;
@@ -238,7 +236,7 @@ export function verifyProblemFacts(problem: VerifiableProblem): {
   if (checks.some((check) => check.status === "failed")) return { status: "failed", checks };
   // Unknown or not-yet-implemented concept verifiers are visible as pending
   // coverage, but do not invalidate legal SGF/answer replay or teacher-approved data.
-  if (checks.some((check) => check.status === "pending" && !check.id.startsWith("tag:"))) {
+  if (checks.some((check) => check.status === "pending")) {
     return { status: "pending", checks };
   }
   return { status: "passed", checks };

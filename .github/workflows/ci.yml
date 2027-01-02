@@ -30,6 +30,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run validate:problems
+      - run: npm run apply:model-assessments
       - name: Persist machine verification results
         if: github.event_name != 'pull_request'
         run: |

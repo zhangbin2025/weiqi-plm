@@ -31,14 +31,29 @@ export function validateProblem(problem: ProblemRecord): string[] {
     if (checkIds.has(check.id)) errors.push(`duplicate rule check: ${check.id}`);
     checkIds.add(check.id);
   }
-  if (problem.teacherReview.status === "approved" && (!problem.teacherReview.reviewedAt || !isTimestamp(problem.teacherReview.reviewedAt))) {
-    errors.push("approved teacher review requires reviewedAt");
+  if (problem.teacherReview.status !== "pending" && (!problem.teacherReview.reviewedAt || !isTimestamp(problem.teacherReview.reviewedAt))) {
+    errors.push("completed teacher review requires reviewedAt");
+  }
+  if (problem.teacherReview.status === "approved" && problem.teacherReview.verifiedTags.length === 0) {
+    errors.push("approved teacher review requires at least one verified Go-concept tag");
   }
   const verifiedTags = new Set<string>();
   for (const tag of problem.teacherReview.verifiedTags) {
     if (!problem.tags.includes(tag)) errors.push(`verified tag is not a problem tag: ${tag}`);
     if (verifiedTags.has(tag)) errors.push(`duplicate verified tag: ${tag}`);
     verifiedTags.add(tag);
+  }
+  const candidateTags = new Set<string>();
+  for (const tag of problem.teacherReview.candidateTags ?? []) {
+    if (!tag.trim()) errors.push("candidate tags must be non-empty");
+    if (!problem.tags.includes(tag)) errors.push(`candidate tag is not a problem tag: ${tag}`);
+    if (verifiedTags.has(tag)) errors.push(`candidate tag cannot also be verified: ${tag}`);
+    if (candidateTags.has(tag)) errors.push(`duplicate candidate tag: ${tag}`);
+    candidateTags.add(tag);
+  }
+  if (problem.teacherReview.status !== "pending" && problem.teacherReview.status !== "approved"
+      && candidateTags.size === 0) {
+    errors.push("non-approved completed teacher review requires candidateTags");
   }
   const modelAssessmentKeys = new Set<string>();
   for (const record of problem.modelAssessments ?? []) {

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "6630d2b61b10c44895312f221928d0b8ce263f25",
+  "workflowRunId": "53249145681",
+  "snapshotPath": "pipeline/runs/53249145681",
+  "modelVersion": "plm-concepts-56c9628f17af",
+  "comparisonModels": {
+    "evolutionV4": {
+      "available": false,
+      "successfulPredictionCount": 0,
+      "errorCount": 0
+    }
+  },
+  "sourceProblemCount": 357,
+  "reviewedProblemCount": 357,
+  "orphanedReviewRecordCount": 1,
+  "orphanedReviewProblemIds": [
+    "plm-wqbot-09e2a209597579c70116bce2bdaf89c4"
+  ],
+  "evaluationReferenceProblemCount": 50,
+  "ruleTestCaseCount": 771,
+  "inferenceContainsTeacherLabels": false,
+  "artifacts": {
+    "teacher-reviews.jsonl": {
+      "recordCount": 357,
+      "sha256": "fcb6942858d2363e779e7c5fae50c922fc479dd4f7489cafc9214faad6026a62"
+    },
+    "orphaned-review-records.jsonl": {
+      "recordCount": 1,
+      "sha256": "5bcee0ddf7e003b8e88c8b6654a3b830e9e7644ea4cc1a135018ce8c89c4f13f"
+    },
+    "concept-tags.jsonl": {
+      "recordCount": 788,
+      "sha256": "af1801a6e47c28497f1ae55214c2b0a30229efc51b45c42ab5424beef3036d2a"
+    },
+    "training-samples.jsonl": {
+      "recordCount": 255,
+      "sha256": "777c64b176d457a81bab36e03275f012f82ea203daf4896849992a1772d2fd86"
+    },
+    "rule-checks.jsonl": {
+      "recordCount": 2630,
+      "sha256": "1d317cca077b2da6e934b073ffe9373f96e3466af9e46926c7cd0d4eea5b1a3f"
+    },
+    "rule-test-cases.jsonl": {
+      "recordCount": 771,
+      "sha256": "319bacd555210b6039418d23b2dd4c45d1adfd8966cf463a97f1c5acaed96225"
+    },
+    "model-inference.jsonl": {
+      "recordCount": 50,
+      "sha256": "f269fbf57b4086fd891988b13571c33fa793f00f9f5893f805a61f1a1a17b18a"
+    },
+    "evaluation-references.jsonl": {
+      "recordCount": 50,
+      "sha256": "ca5146bd22741ad91ce1e92683bd5f8eb51201a31c7c243ade85575fde4dae57"
+    },
+    "evolution-v4-inference.jsonl": {
+      "recordCount": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "model-assessments.jsonl": {
+      "recordCount": 581,
+      "sha256": "1d94d69282ceff2edee86cd474c1001a2e09ed43cf083cf494473cd5b98f2d5a"
+    }
+  }
+}

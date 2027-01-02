@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-03dfe74e9b381d3edc399b65558b694a",
+  "revision": 1,
+  "createdAt": "2027-01-02T02:19:00.846Z",
+  "difficultyKyu": 15,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_棋理",
+    "source_rank_15K"
+  ],
+  "designGoal": "V4 teacher-reviewed eye_making seed; PLM human retention pending. 逐题教师复核V3已审核目标：先E3提子形成第一眼，再E7形成第二眼；次序颠倒会被白棋抢占E3。提子是手段，主目的明确是两眼成形，因此增加eye_making支持概念。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[gd][gc][gg][fd][ee][fa][ef][ff][gh][gf][fh][fb][fi][gb][ed]AW[dg][dd][dc][ea][fc][fg][eh][de][df][dh][ei][eb])",
+  "answer": {
+    "moves": [
+      "ec",
+      "db",
+      "eg"
+    ],
+    "explanation": "逐题教师复核V3已审核目标：先E3提子形成第一眼，再E7形成第二眼；次序颠倒会被白棋抢占E3。提子是手段，主目的明确是两眼成形，因此增加eye_making支持概念。"
+  },
+  "variations": [
+    {
+      "id": "wqbot-03dfe74e9b381d3edc399b65558b694a-v0001",
+      "purpose": "correct",
+      "moves": [
+        "ec",
+        "db",
+        "eg"
+      ]
+    },
+    {
+      "id": "wqbot-03dfe74e9b381d3edc399b65558b694a-v0002",
+      "purpose": "incorrect",
+      "moves": [
+        "eg",
+        "ec"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [],
+    "verifiedTags": [],
+    "candidateTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "modelAssessments": [],
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/03dfe74e9b381d3edc399b65558b694a",
+    "sourceProblemId": "wqbot-03dfe74e9b381d3edc399b65558b694a",
+    "title": "wqbot-03dfe74e9b381d3edc399b65558b694a",
+    "puzzleType": "棋理",
+    "difficulty": "15K+",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T02:19:00.846Z",
+    "answerRole": "correct"
+  }
+}

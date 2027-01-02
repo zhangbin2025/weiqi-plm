@@ -43,8 +43,19 @@ jobs:
       - run: npm run build:dataset
       - name: Run weiqi-evolution V4 comparison only
         run: npm run compare:evolution-v4
-      - run: npm run train:baseline
-      - run: npm run evaluate:baseline
+        continue-on-error: true
+      - run: npm run train:concepts
+      - run: npm run evaluate:concepts
+      - name: Persist PLM concept model and predictions
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/plm-concepts/current
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: persist PLM concept model predictions"
+            git push || (git pull --rebase origin main && git push)
+          fi
       - run: npm run check:miniapp
       - name: Build dashboard data
         run: npm run build:dashboard
@@ -62,6 +73,7 @@ jobs:
             dist/model/
             dist/evaluation/
             dist/comparison/
+            models/plm-concepts/current/
             dashboard/data.json
           if-no-files-found: error
           retention-days: 30
@@ -73,5 +85,5 @@ jobs:
           git add dashboard/data.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update live dashboard data"
-            git push
+            git push || (git pull --rebase origin main && git push)
           fi

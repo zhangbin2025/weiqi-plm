@@ -283,6 +283,7 @@ const manifest = {
     concepts: v4PurposeManifest.concepts ?? [],
     splits: v4PurposeManifest.splits ?? {},
     skippedVariationCount: v4PurposeManifest.skippedVariationCount ?? v4PurposeSkipped.length,
+    primaryTargetMaskedSequenceCount: v4PurposeManifest.primaryTargetMaskedSequenceCount ?? 0,
   },
   comparisonModels: {
     evolutionV4: evolutionV4Manifest ? {

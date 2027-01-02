@@ -82,8 +82,7 @@ def collate(rows, concepts, device):
                 untyped[i, ci] = 1.0
                 presence[i, ci] = 1.0
                 # Presence is teacher-verified, but its primary/supporting role is unknown.
-                role_mask[i, ci, role_index["primary"]] = 0.0
-                role_mask[i, ci, role_index["supporting"]] = 0.0
+                role_mask[i, ci, :] = 0.0
         if row.get("primaryConcept") in concept_index:
             primary[i] = concept_index[row["primaryConcept"]]
     return (
@@ -134,10 +133,7 @@ def metrics(model, rows, concepts, device):
             role_valid = role_mask.cpu().numpy() > 0
             presence_targets = presence.cpu().numpy() > 0
             primary_targets = primary.cpu().numpy()
-            presence_probabilities = 1.0 - (
-                (1.0 - probabilities[:, :, PURPOSE_ROLE_NAMES.index("primary")])
-                * (1.0 - probabilities[:, :, PURPOSE_ROLE_NAMES.index("supporting")])
-            )
+            presence_probabilities = 1.0 - np.prod(1.0 - probabilities, axis=2)
             for index, row in enumerate(batch):
                 weight = 1.0 / problem_branch_counts[row["problemId"]]
                 predicted_roles = probabilities[index] >= 0.5
@@ -405,10 +401,7 @@ def main():
             )
             role_loss = (role_loss_values * role_mask).sum(dim=(1, 2)) / role_mask.sum(dim=(1, 2)).clamp(min=1.0)
             role_probabilities = output["concept_roles"].sigmoid()
-            presence_probabilities = 1.0 - (
-                (1.0 - role_probabilities[:, :, PURPOSE_ROLE_NAMES.index("primary")])
-                * (1.0 - role_probabilities[:, :, PURPOSE_ROLE_NAMES.index("supporting")])
-            )
+            presence_probabilities = 1.0 - torch.prod(1.0 - role_probabilities, dim=2)
             untyped_loss = -(
                 torch.log(presence_probabilities.clamp(min=1e-6)) * untyped_targets
             ).sum(dim=1) / untyped_targets.sum(dim=1).clamp(min=1.0)

@@ -1,16 +1,16 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-02T02:57:13.647Z",
-  "sourceCommit": "7e40d28c62b09ec3ec3bdd5d3659c43d98db29c6",
-  "sourceProblemCount": 263,
-  "readableProblemCount": 263,
+  "generatedAt": "2027-01-02T02:59:19.457Z",
+  "sourceCommit": "b4c279c37d5097302474ae72cbac45953775ed65",
+  "sourceProblemCount": 265,
+  "readableProblemCount": 265,
   "humanSelection": {
     "retained": 139,
-    "pending": 124
+    "pending": 126
   },
   "teacherReview": {
     "approved": 133,
-    "pending": 116,
+    "pending": 118,
     "uncertain": 10,
     "needs_revision": 4
   },
@@ -295,9 +295,9 @@
       "靠": 14
     },
     "datasetSha256": "2626df61f3bf3eb429fb0750d40d5d6f149851c0623aea008d80e5ada31fa7b5",
-    "trainedAt": "2027-01-02T02:56:11.094Z",
+    "trainedAt": "2027-01-02T02:58:24.931Z",
     "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-    "evaluatedAt": "2027-01-02T02:56:11.422Z",
+    "evaluatedAt": "2027-01-02T02:58:25.290Z",
     "devProblemCount": 25,
     "challengeProblemCount": 25,
     "evaluationReferenceProblemCount": 50,
@@ -13942,16 +13942,16 @@
       "tag": "连环打吃",
       "problemCount": 2,
       "ruleStats": {
-        "passed": 0,
+        "passed": 2,
         "failed": 0,
-        "pending": 2,
+        "pending": 0,
         "problems": [
           {
             "problemId": "plm-wqbot-0f9aa8fb4af755caf22df477ec8d6689",
             "title": "#43181",
             "difficulty": "12K",
-            "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "status": "passed",
+            "evidence": "5 solver moves created new atari pressure at indices [0,2,4,6,8]; repeated forcing sequence=true",
             "teacherEvidence": [
               "主旨棋理：连环打吃",
               "次要棋理/效果：紧气",
@@ -13963,8 +13963,8 @@
             "problemId": "plm-wqbot-10dcd2cf1881a31c73c5fa096c1716b1",
             "title": "#68517",
             "difficulty": "12K",
-            "status": "pending",
-            "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+            "status": "passed",
+            "evidence": "3 solver moves created new atari pressure at indices [0,2,4]; repeated forcing sequence=true",
             "teacherEvidence": [
               "主旨棋理：连环打吃",
               "次要棋理/效果：提子",
@@ -24059,16 +24059,16 @@
           "tag": "连环打吃",
           "problemCount": 1,
           "ruleStats": {
-            "passed": 0,
+            "passed": 1,
             "failed": 0,
-            "pending": 1,
+            "pending": 0,
             "problems": [
               {
                 "problemId": "plm-wqbot-0f9aa8fb4af755caf22df477ec8d6689",
                 "title": "#43181",
                 "difficulty": "12K",
-                "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "status": "passed",
+                "evidence": "5 solver moves created new atari pressure at indices [0,2,4,6,8]; repeated forcing sequence=true",
                 "teacherEvidence": [
                   "主旨棋理：连环打吃",
                   "次要棋理/效果：紧气",
@@ -28283,16 +28283,16 @@
           "tag": "连环打吃",
           "problemCount": 1,
           "ruleStats": {
-            "passed": 0,
+            "passed": 1,
             "failed": 0,
-            "pending": 1,
+            "pending": 0,
             "problems": [
               {
                 "problemId": "plm-wqbot-10dcd2cf1881a31c73c5fa096c1716b1",
                 "title": "#68517",
                 "difficulty": "12K",
-                "status": "pending",
-                "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction",
+                "status": "passed",
+                "evidence": "3 solver moves created new atari pressure at indices [0,2,4]; repeated forcing sequence=true",
                 "teacherEvidence": [
                   "主旨棋理：连环打吃",
                   "次要棋理/效果：提子",

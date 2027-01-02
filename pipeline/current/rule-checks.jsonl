@@ -482,6 +482,10 @@
 {"problemId":"plm-wqbot-03bc9f869956d9a84938a5fd1316cae3","revision":1,"checkId":"variation:variation-0007:legal","tag":null,"status":"passed","evidence":"2 moves replayed independently from the root position (incorrect)"}
 {"problemId":"plm-wqbot-03bc9f869956d9a84938a5fd1316cae3","revision":1,"checkId":"variation:variation-0008:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (incorrect)"}
 {"problemId":"plm-wqbot-03bc9f869956d9a84938a5fd1316cae3","revision":1,"checkId":"variation:variation-0009:legal","tag":null,"status":"passed","evidence":"4 moves replayed independently from the root position (incorrect)"}
+{"problemId":"plm-wqbot-03c5974eaf0e024436b9f8e4184f679f","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"1 legal answer moves from the root position"}
+{"problemId":"plm-wqbot-03c5974eaf0e024436b9f8e4184f679f","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
+{"problemId":"plm-wqbot-03c5974eaf0e024436b9f8e4184f679f","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}
+{"problemId":"plm-wqbot-03c5974eaf0e024436b9f8e4184f679f","revision":1,"checkId":"variation:variation-0001:legal","tag":null,"status":"passed","evidence":"1 moves replayed independently from the root position (correct)"}
 {"problemId":"plm-wqbot-03cc2075dea615937f3a30a034df5600","revision":1,"checkId":"answer_legal","tag":null,"status":"passed","evidence":"3 legal answer moves from the root position"}
 {"problemId":"plm-wqbot-03cc2075dea615937f3a30a034df5600","revision":1,"checkId":"sgf_parse","tag":null,"status":"passed","evidence":"valid 9x9 SGF root position; variations kept separate"}
 {"problemId":"plm-wqbot-03cc2075dea615937f3a30a034df5600","revision":1,"checkId":"sgf_replay","tag":null,"status":"passed","evidence":"0 root-sequence moves replayed"}

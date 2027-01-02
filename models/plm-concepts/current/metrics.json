@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "plm-concepts-0c567ceb7413",
-  "evaluatedAt": "2027-01-02T04:27:58.546Z",
+  "modelVersion": "plm-concepts-ecb9b4ca1a1f",
+  "evaluatedAt": "2027-01-02T04:30:06.748Z",
   "dev": {
     "problemCount": 25,
     "perTag": [
@@ -161,11 +161,11 @@
       {
         "tag": "挤",
         "support": 2,
-        "predicted": 2,
-        "truePositive": 2,
+        "predicted": 1,
+        "truePositive": 1,
         "precision": 1,
-        "recall": 1,
-        "f1": 1
+        "recall": 0.5,
+        "f1": 0.6666666666666666
       },
       {
         "tag": "提子",
@@ -202,6 +202,15 @@
         "precision": 0.8,
         "recall": 0.5333333333333333,
         "f1": 0.64
+      },
+      {
+        "tag": "虎",
+        "support": 1,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": 0,
+        "f1": null
       },
       {
         "tag": "补断",
@@ -470,6 +479,15 @@
         "f1": 0.5
       },
       {
+        "tag": "虎",
+        "support": 0,
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
         "tag": "补断",
         "support": 0,
         "predicted": 0,
@@ -526,11 +544,11 @@
       {
         "tag": "靠",
         "support": 11,
-        "predicted": 9,
+        "predicted": 8,
         "truePositive": 4,
-        "precision": 0.4444444444444444,
+        "precision": 0.5,
         "recall": 0.36363636363636365,
-        "f1": 0.39999999999999997
+        "f1": 0.4210526315789474
       }
     ]
   },

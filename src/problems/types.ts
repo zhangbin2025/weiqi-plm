@@ -100,3 +100,14 @@ export function getHumanReviewStatus(
 ): "pending" | "retained" | "discarded" | "voided" {
   return problem.humanReview.events.at(-1)?.decision ?? "pending";
 }
+
+/**
+ * A problem imported through the PLM mini-app is already user-selected:
+ * pressing its import action is the retention decision. Older host writes may
+ * omit the event, so restore that decision from trusted source provenance.
+ * Explicit retained/discarded/voided events are never overwritten.
+ */
+export function normalizeMiniAppSelection(problem: ProblemRecord): ProblemRecord {
+  if (problem.source?.provider !== "weiqi-bot-builtin-library" || problem.humanReview.events.length > 0) return problem;
+  return { ...problem, humanReview: { events: [{ decision: "retained", decidedAt: problem.source.importedAt, reason: "用户通过 PLM 小程序主动提交来源题目；提交即代表已筛选。" }] } };
+}

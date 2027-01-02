@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getHumanReviewStatus, type ProblemRecord } from "../../src/problems/types.js";
+import { getHumanReviewStatus, normalizeMiniAppSelection, type ProblemRecord } from "../../src/problems/types.js";
 import { validateProblem } from "../../src/problems/validate.js";
 
 const baseProblem: ProblemRecord = {
@@ -24,6 +24,28 @@ const baseProblem: ProblemRecord = {
 };
 
 describe("problem records", () => {
+
+  it("treats a mini-app import as the user's selection without a second retention step", () => {
+    const imported: ProblemRecord = {
+      ...baseProblem,
+      source: { provider: "weiqi-bot-builtin-library", reference: "lib://life-and-death/one", sourceProblemId: "one", title: "Source puzzle", puzzleType: "死活", difficulty: "15K", date: "2027-01-02", importedAt: "2027-01-02T00:00:00.000Z", answerRole: "correct" },
+      humanReview: { events: [] },
+    };
+    const normalized = normalizeMiniAppSelection(imported);
+    expect(getHumanReviewStatus(normalized)).toBe("retained");
+    expect(normalized.humanReview.events[0]?.decidedAt).toBe(imported.source?.importedAt);
+  });
+
+  it("does not override an explicit discard or a non-mini-app source", () => {
+    const discarded: ProblemRecord = {
+      ...baseProblem,
+      source: { provider: "weiqi-bot-builtin-library", reference: "lib://life-and-death/two", sourceProblemId: "two", title: "Source puzzle", puzzleType: "死活", difficulty: "15K", date: "2027-01-02", importedAt: "2027-01-02T00:00:00.000Z", answerRole: "correct" },
+      humanReview: { events: [{ decision: "discarded", decidedAt: "2027-01-02T00:01:00.000Z" }] },
+    };
+    expect(getHumanReviewStatus(normalizeMiniAppSelection(discarded))).toBe("discarded");
+    expect(normalizeMiniAppSelection(baseProblem)).toBe(baseProblem);
+  });
+
   it("accepts an arbitrary ChatGPT-reviewed concept tag such as 挖", () => {
     const problem: ProblemRecord = {
       ...baseProblem,

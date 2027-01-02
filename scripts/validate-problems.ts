@@ -1,6 +1,6 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { processProblemForBatch } from "../src/problems/batch.js";
-import { getHumanReviewStatus, type ProblemRecord, type TeacherTagEvidence } from "../src/problems/types.js";
+import { getHumanReviewStatus, normalizeMiniAppSelection, type ProblemRecord, type TeacherTagEvidence } from "../src/problems/types.js";
 import { validateProblem } from "../src/problems/validate.js";
 import { reconcileProblemTags } from "../src/problems/tags.js";
 
@@ -63,12 +63,8 @@ for (const item of index.problems) {
   seen.add(item.path);
   try {
     const original = await readFile(item.path, "utf8");
-    const problem = JSON.parse(original) as ProblemRecord;
+    const problem = normalizeMiniAppSelection(JSON.parse(original) as ProblemRecord);
     if (problem.problemId !== item.problemId || problem.revision !== item.revision) throw new Error("index identity mismatch");
-    if (problem.source?.provider === "weiqi-bot-builtin-library" && problem.humanReview.events.length === 0
-        && item.humanReviewDecision === "retained") {
-      problem.humanReview = { events: [{ decision: "retained", decidedAt: problem.source.importedAt, reason: "用户在 PLM 中明确收录来源题目。" }] };
-    }
     const teacher = reviews.get(problem.problemId);
     if (teacher) {
       const { entry, reviewedAt } = teacher;

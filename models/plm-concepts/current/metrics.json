@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "plm-concepts-56c9628f17af",
-  "evaluatedAt": "2027-01-02T04:40:54.675Z",
+  "modelVersion": "plm-concepts-b7b4838d9744",
+  "evaluatedAt": "2027-01-02T04:55:46.514Z",
   "dev": {
     "problemCount": 25,
     "perTag": [
@@ -134,11 +134,11 @@
       {
         "tag": "打吃",
         "support": 13,
-        "predicted": 13,
+        "predicted": 14,
         "truePositive": 13,
-        "precision": 1,
+        "precision": 0.9285714285714286,
         "recall": 1,
-        "f1": 1
+        "f1": 0.962962962962963
       },
       {
         "tag": "扳",
@@ -197,11 +197,11 @@
       {
         "tag": "紧气",
         "support": 15,
-        "predicted": 10,
+        "predicted": 9,
         "truePositive": 8,
-        "precision": 0.8,
+        "precision": 0.8888888888888888,
         "recall": 0.5333333333333333,
-        "f1": 0.64
+        "f1": 0.6666666666666667
       },
       {
         "tag": "虎",
@@ -269,16 +269,16 @@
       {
         "tag": "靠",
         "support": 6,
-        "predicted": 8,
-        "truePositive": 6,
-        "precision": 0.75,
-        "recall": 1,
-        "f1": 0.8571428571428571
+        "predicted": 6,
+        "truePositive": 5,
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1": 0.8333333333333334
       }
     ]
   },
   "challenge": {
-    "problemCount": 25,
+    "problemCount": 27,
     "perTag": [
       {
         "tag": "倒脱靴",
@@ -346,11 +346,11 @@
       {
         "tag": "弃子",
         "support": 1,
-        "predicted": 1,
-        "truePositive": 1,
-        "precision": 1,
-        "recall": 1,
-        "f1": 1
+        "predicted": 0,
+        "truePositive": 0,
+        "precision": null,
+        "recall": 0,
+        "f1": null
       },
       {
         "tag": "弃子引征",
@@ -408,12 +408,12 @@
       },
       {
         "tag": "打吃",
-        "support": 11,
-        "predicted": 14,
-        "truePositive": 8,
-        "precision": 0.5714285714285714,
-        "recall": 0.7272727272727273,
-        "f1": 0.64
+        "support": 13,
+        "predicted": 16,
+        "truePositive": 10,
+        "precision": 0.625,
+        "recall": 0.7692307692307693,
+        "f1": 0.6896551724137931
       },
       {
         "tag": "扳",
@@ -472,11 +472,11 @@
       {
         "tag": "紧气",
         "support": 12,
-        "predicted": 12,
+        "predicted": 13,
         "truePositive": 6,
-        "precision": 0.5,
+        "precision": 0.46153846153846156,
         "recall": 0.5,
-        "f1": 0.5
+        "f1": 0.48000000000000004
       },
       {
         "tag": "虎",
@@ -544,16 +544,16 @@
       {
         "tag": "靠",
         "support": 11,
-        "predicted": 8,
-        "truePositive": 4,
-        "precision": 0.5,
-        "recall": 0.36363636363636365,
-        "f1": 0.4210526315789474
+        "predicted": 11,
+        "truePositive": 5,
+        "precision": 0.45454545454545453,
+        "recall": 0.45454545454545453,
+        "f1": 0.45454545454545453
       }
     ]
   },
   "evaluationReference": {
-    "problemCount": 50,
+    "problemCount": 52,
     "labelSource": "teacher-verified",
     "storedSeparatelyFromModelInference": true
   },

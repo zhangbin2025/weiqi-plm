@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "modelSchemaVersion": 2,
-  "modelVersion": "plm-concepts-56c9628f17af",
+  "modelVersion": "plm-concepts-b7b4838d9744",
   "modelType": "multilabel-go-concept-sequence-classifier",
-  "trainingProblemCount": 75,
+  "trainingProblemCount": 77,
   "conceptCount": 30,
   "featureCount": 59,
   "concepts": [
@@ -53,7 +53,7 @@
     "征子": 2,
     "打入": 1,
     "打劫": 2,
-    "打吃": 33,
+    "打吃": 34,
     "扳": 1,
     "挖": 1,
     "挤": 4,
@@ -68,14 +68,14 @@
     "逃出": 1,
     "长气": 1,
     "防止连接": 1,
-    "靠": 15
+    "靠": 16
   },
-  "datasetSha256": "56c9628f17aff0d594f933613f1f8d5fc4bba6ecd434e7121860df635d7941fc",
-  "trainedAt": "2027-01-02T04:40:54.296Z",
+  "datasetSha256": "b7b4838d97443429b1e5f2c3d1cc418e8bd7f3447bc094cc5e3c0f0604d3cdca",
+  "trainedAt": "2027-01-02T04:55:45.996Z",
   "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-  "evaluatedAt": "2027-01-02T04:40:54.676Z",
+  "evaluatedAt": "2027-01-02T04:55:46.515Z",
   "devProblemCount": 25,
-  "challengeProblemCount": 25,
-  "evaluationReferenceProblemCount": 50,
+  "challengeProblemCount": 27,
+  "evaluationReferenceProblemCount": 52,
   "inferenceContainsTeacherLabels": false
 }

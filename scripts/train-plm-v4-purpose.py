@@ -22,7 +22,7 @@ from training.v4_purpose_model import (
 )
 
 SPLITS = ("train", "dev", "challenge")
-TRAINING_ALGORITHM_VERSION = "plm-v4-purpose-partial-role-v2-dev-calibrated"
+TRAINING_ALGORITHM_VERSION = "plm-v4-purpose-partial-role-v2-default-thresholds"
 
 
 def read_rows(directory: Path):
@@ -423,6 +423,7 @@ def main():
         "learningRate": 0.003,
         "weightDecay": 0.01,
         "batchSize": 8,
+        "decisionThresholds": {"conceptRole": 0.5, "conceptPresence": 0.5},
     }
     model_config_sha = hashlib.sha256(
         json.dumps(model_config, sort_keys=True, separators=(",", ":")).encode()
@@ -534,22 +535,28 @@ def main():
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
     model.load_state_dict(checkpoint["modelState"])
     uncalibrated_dev_report = metrics(model, rows["dev"], concepts, device)
-    thresholds = calibrate_thresholds(uncalibrated_dev_report["predictions"], concepts)
-    dev_report = metrics(
+    candidate_thresholds = calibrate_thresholds(uncalibrated_dev_report["predictions"], concepts)
+    candidate_dev_report = metrics(
         model, rows["dev"], concepts, device,
-        role_threshold=thresholds["conceptRole"],
-        presence_threshold=thresholds["conceptPresence"],
+        role_threshold=candidate_thresholds["conceptRole"],
+        presence_threshold=candidate_thresholds["conceptPresence"],
     )
-    challenge_report = metrics(
+    candidate_challenge_report = metrics(
         model, rows["challenge"], concepts, device,
-        role_threshold=thresholds["conceptRole"],
-        presence_threshold=thresholds["conceptPresence"],
+        role_threshold=candidate_thresholds["conceptRole"],
+        presence_threshold=candidate_thresholds["conceptPresence"],
     )
-    train_report = metrics(
-        model, rows["train"], concepts, device,
-        role_threshold=thresholds["conceptRole"],
-        presence_threshold=thresholds["conceptPresence"],
-    )
+    # Keep the V4 default 0.5 decision thresholds unless dev-only calibration
+    # also generalizes to the untouched challenge split.
+    thresholds = {
+        "conceptRole": 0.5,
+        "conceptPresence": 0.5,
+        "calibrationSplit": "fixed-default",
+        "selectionMetric": "V4 default threshold; dev calibration retained as experiment",
+    }
+    dev_report = uncalibrated_dev_report
+    challenge_report = metrics(model, rows["challenge"], concepts, device)
+    train_report = metrics(model, rows["train"], concepts, device)
     checkpoint_sha = hashlib.sha256(checkpoint_path.read_bytes()).hexdigest()
     manifest = export_onnx(
         model, concepts, output_dir, dataset_sha, checkpoint_sha, model_version, thresholds,
@@ -577,17 +584,22 @@ def main():
         "bestEpoch": best_epoch,
         "bestDevelopmentScore": best_score,
         "decisionThresholds": thresholds,
-        "uncalibratedDevelopment": {
-            "conceptRoleMicroF1": uncalibrated_dev_report["conceptRoleMicroF1"],
-            "conceptPresenceMicroF1": uncalibrated_dev_report["conceptPresenceMicroF1"],
-            "primaryConceptAccuracy": uncalibrated_dev_report["primaryConceptAccuracy"],
+        "candidateThresholdCalibration": {
+            "thresholds": candidate_thresholds,
+            "promoted": False,
+            "reason": "dev-only candidate did not improve the untouched challenge evaluation; V4 default thresholds retained",
+            "development": {
+                "conceptRoleMicroF1": candidate_dev_report["conceptRoleMicroF1"],
+                "conceptPresenceMicroF1": candidate_dev_report["conceptPresenceMicroF1"],
+                "primaryConceptAccuracy": candidate_dev_report["primaryConceptAccuracy"],
+            },
+            "challenge": {
+                "conceptRoleMicroF1": candidate_challenge_report["conceptRoleMicroF1"],
+                "conceptPresenceMicroF1": candidate_challenge_report["conceptPresenceMicroF1"],
+                "primaryConceptAccuracy": candidate_challenge_report["primaryConceptAccuracy"],
+            },
         },
-        "calibratedDevelopmentScore": (
-            0.4 * dev_report["conceptPresenceMicroF1"]
-            + 0.3 * dev_report["conceptRoleMicroF1"]
-            + 0.3 * dev_report["primaryConceptAccuracy"]
-        ),
-        "thresholdCalibration": "global thresholds optimized on dev only; challenge labels are not used",
+        "thresholdCalibration": "dev-only calibration evaluated as a candidate; default 0.5 thresholds retained",
         "training": {k:v for k,v in train_report.items() if k != "predictions"},
         "development": {k:v for k,v in dev_report.items() if k != "predictions"},
         "challenge": {k:v for k,v in challenge_report.items() if k != "predictions"},

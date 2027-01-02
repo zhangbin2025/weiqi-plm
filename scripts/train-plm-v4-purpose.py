@@ -396,7 +396,7 @@ def export_onnx(model, concepts, output_dir: Path, dataset_sha: str, checkpoint_
         "modelId": "weiqi-plm-v4-purpose",
         "version": model_version,
         "trainingAlgorithmVersion": TRAINING_ALGORITHM_VERSION,
-        "modelType": "rule-conditioned-branch-consistent-sequence-purpose-classifier",
+        "modelType": "rule-conditioned-branch-outcome-sequence-purpose-classifier",
         "sourceRepository": "zhangbin2025/weiqi-evolution",
         "architecture": "GoPurposeUnderstandingV4",
         "preprocessingVersion": "counterfactual-rule-features-v5",

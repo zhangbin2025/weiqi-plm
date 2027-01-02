@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-06f50e978266c206ac7041b2407f4a12",
+  "revision": 1,
+  "createdAt": "2027-01-02T05:20:21.506Z",
+  "difficultyKyu": 9,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_手筋",
+    "source_rank_9K+"
+  ],
+  "designGoal": "来源题型：手筋；原题：#8136。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[da]AB[ea]AW[db]AB[eb]AB[hb]AW[dc]AB[ec]AW[fc]AW[gc]AW[dd]AW[ed]AB[fd]AW[gd]AB[hd]AB[fe]AB[ge]AB[gg](;C[正解图];B[ga];W[hc];B[ic];W[he];B[id];W[ib];B[ia];W[ie];B[ib])(;C[正解图];B[ga];W[fa];B[fb])(;C[正解图];B[ga];W[hc];B[ic];W[he];B[gb];W[id];B[ib];W[fb];B[fa];W[hd];B[hf])(;C[正解图];B[ga];W[hc];B[ic];W[he];B[fb];W[id];B[ib])(;C[变化图];B[ga];W[hc];B[ic];W[he];B[gb];W[id];B[ib];W[hf];B[fb];W[hd];B[hg])(;C[变化图];B[ga];W[hc];B[ic];W[he];B[fb];W[id];B[ib];W[hf];B[gb];W[hd];B[fh])(;C[变化图];B[ga];W[hc];B[ic];W[he];B[gb];W[id];B[ib];W[hf];B[fb];W[hd];B[fh])(;C[变化图];B[ga];W[fb];B[fa])(;C[变化图];B[ga];W[gb];B[hc])(;C[失败图];B[fb];W[gb])(;C[失败图];B[fa];W[ga])(;C[失败图];B[gb];W[fb])(;C[失败图];B[ha];W[fb])(;C[失败图];B[hc];W[fb])(;C[失败图];B[ga];W[hc];B[ic];W[he];B[ie];W[id]))",
+  "answer": {
+    "moves": [
+      "ga",
+      "hc",
+      "ic",
+      "he",
+      "id",
+      "ib",
+      "ia",
+      "ie",
+      "ib"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "ga",
+        "hc",
+        "ic",
+        "he",
+        "id",
+        "ib",
+        "ia",
+        "ie",
+        "ib"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "correct",
+      "moves": [
+        "ga",
+        "fa",
+        "fb"
+      ]
+    },
+    {
+      "id": "variation-0003",
+      "purpose": "correct",
+      "moves": [
+        "ga",
+        "hc",
+        "ic",
+        "he",
+        "gb",
+        "id",
+        "ib",
+        "fb",
+        "fa",
+        "hd",
+        "hf"
+      ]
+    },
+    {
+      "id": "variation-0004",
+      "purpose": "correct",
+      "moves": [
+        "ga",
+        "hc",
+        "ic",
+        "he",
+        "fb",
+        "id",
+        "ib"
+      ]
+    },
+    {
+      "id": "variation-0005",
+      "purpose": "alternative",
+      "moves": [
+        "ga",
+        "hc",
+        "ic",
+        "he",
+        "gb",
+        "id",
+        "ib",
+        "hf",
+        "fb",
+        "hd",
+        "hg"
+      ]
+    },
+    {
+      "id": "variation-0006",
+      "purpose": "alternative",
+      "moves": [
+        "ga",
+        "hc",
+        "ic",
+        "he",
+        "fb",
+        "id",
+        "ib",
+        "hf",
+        "gb",
+        "hd",
+        "fh"
+      ]
+    },
+    {
+      "id": "variation-0007",
+      "purpose": "alternative",
+      "moves": [
+        "ga",
+        "hc",
+        "ic",
+        "he",
+        "gb",
+        "id",
+        "ib",
+        "hf",
+        "fb",
+        "hd",
+        "fh"
+      ]
+    },
+    {
+      "id": "variation-0008",
+      "purpose": "alternative",
+      "moves": [
+        "ga",
+        "fb",
+        "fa"
+      ]
+    },
+    {
+      "id": "variation-0009",
+      "purpose": "alternative",
+      "moves": [
+        "ga",
+        "gb",
+        "hc"
+      ]
+    },
+    {
+      "id": "variation-0010",
+      "purpose": "incorrect",
+      "moves": [
+        "fb",
+        "gb"
+      ]
+    },
+    {
+      "id": "variation-0011",
+      "purpose": "incorrect",
+      "moves": [
+        "fa",
+        "ga"
+      ]
+    },
+    {
+      "id": "variation-0012",
+      "purpose": "incorrect",
+      "moves": [
+        "gb",
+        "fb"
+      ]
+    },
+    {
+      "id": "variation-0013",
+      "purpose": "incorrect",
+      "moves": [
+        "ha",
+        "fb"
+      ]
+    },
+    {
+      "id": "variation-0014",
+      "purpose": "incorrect",
+      "moves": [
+        "hc",
+        "fb"
+      ]
+    },
+    {
+      "id": "variation-0015",
+      "purpose": "incorrect",
+      "moves": [
+        "ga",
+        "hc",
+        "ic",
+        "he",
+        "ie",
+        "id"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/06f50e978266c206ac7041b2407f4a12",
+    "sourceProblemId": "wqbot-06f50e978266c206ac7041b2407f4a12",
+    "title": "#8136",
+    "puzzleType": "手筋",
+    "difficulty": "9K+",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T05:20:21.506Z",
+    "answerRole": "correct"
+  }
+}

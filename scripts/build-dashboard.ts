@@ -58,6 +58,7 @@ const aggregateTag = (tag: string, members: ProblemRecord[]) => {
       difficulty: p.source?.difficulty ?? `${p.difficultyKyu}K`,
       status: check?.status ?? "pending",
       evidence: check?.evidence ?? "规则引擎尚未覆盖此标签",
+      teacherEvidence: p.teacherReview.findings,
     };
   });
   const ruleStats = {
@@ -110,6 +111,14 @@ const report = {
     acc[p.teacherReview.status] = (acc[p.teacherReview.status] ?? 0) + 1;
     return acc;
   }, {}),
+  reviewCoverage: {
+    reviewed: records.filter((p) => Boolean(p.teacherReview.reviewedAt)).length,
+    approved: records.filter((p) => p.teacherReview.status === "approved").length,
+    approvedWithTags: records.filter((p) => p.teacherReview.status === "approved" && p.teacherReview.verifiedTags.length > 0).length,
+    reviewedWithoutTags: records.filter((p) => Boolean(p.teacherReview.reviewedAt) && p.teacherReview.verifiedTags.length === 0).length,
+    missingTagProblems: records.filter((p) => Boolean(p.teacherReview.reviewedAt) && p.teacherReview.verifiedTags.length === 0)
+      .map((p) => ({ problemId: p.problemId, revision: p.revision, status: p.teacherReview.status, findings: p.teacherReview.findings })),
+  },
   knowledgePointTags: tags,
   modelVersions,
   selectedModelVersion,

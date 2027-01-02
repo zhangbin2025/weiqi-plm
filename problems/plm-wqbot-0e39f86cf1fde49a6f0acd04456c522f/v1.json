@@ -67,7 +67,7 @@
       {
         "id": "tag:破眼",
         "status": "pending",
-        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
+        "evidence": "no directly verified single-point true-eye break; multi-point eye destruction remains unverified"
       },
       {
         "id": "tag:打吃",

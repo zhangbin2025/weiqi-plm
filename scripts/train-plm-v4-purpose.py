@@ -94,6 +94,7 @@ def metrics(model, rows, concepts, device):
 
     tp = fp = fn = 0.0
     primary_correct = primary_total = 0.0
+    primary_evaluated_problem_ids = set()
     with torch.inference_mode():
         for offset in range(0, len(rows), 8):
             batch = rows[offset:offset + 8]
@@ -119,6 +120,7 @@ def metrics(model, rows, concepts, device):
                 primary_target = int(primary_targets[index])
                 primary_prediction = int(np.argmax(primary_logits[index]))
                 if primary_target >= 0:
+                    primary_evaluated_problem_ids.add(row["problemId"])
                     primary_total += weight
                     primary_correct += weight * int(primary_prediction == primary_target)
                     primary_totals[primary_target, 0] += weight
@@ -174,7 +176,7 @@ def metrics(model, rows, concepts, device):
         "conceptRoleMetrics": per_concept_roles,
         "primaryConceptAccuracy": primary_correct / max(1e-12, primary_total),
         "primaryConceptMetrics": primary_by_concept,
-        "primaryEvaluatedProblemCount": primary_total,
+        "primaryEvaluatedProblemCount": len(primary_evaluated_problem_ids),
         "unseenTeacherRoleTargetCount": len(unseen_role_targets),
         "unseenTeacherRoleTargets": [
             {"problemId": problem_id, "concept": concept, "role": role}

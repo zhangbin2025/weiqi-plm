@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-33",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T06:35:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "ff29031bacf2e680b92848d8c641b96df00ef74f",
+  "reviewedCount": 2,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-009371f4a8f4de47c6e89a4521ab0cbe",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "打吃",
+        "紧气"
+      ],
+      "evidence": [
+        "正解第一变化B[de]-W[dd]-B[cd]-W[ee]-B[ef]中，最后B[ef]落下后白棋群只剩一口气，形成打吃。第二条正解变化B[de]-W[cc]-B[dc]-W[cd]-B[dd]中，最后B[dd]也将白棋群压至一气。"
+      ],
+      "variationReview": "两条正解变化分别回放核验。打吃只标在最后造成白棋群一气的着手；变化没有实际提子，不标提子，也不把题型标签当作棋理证据。",
+      "tagEvidence": [
+        {
+          "tag": "打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            4
+          ],
+          "points": [
+            "ef"
+          ],
+          "evidence": "B[ef]后，包含W[ee]、W[ed]的白棋群只剩一口气。"
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            4
+          ],
+          "points": [
+            "ef"
+          ],
+          "evidence": "B[ef]占据白棋群气点，将其气数压至一口。"
+        },
+        {
+          "tag": "打吃",
+          "role": "primary",
+          "variationId": "variation-0002",
+          "moveIndices": [
+            4
+          ],
+          "points": [
+            "dd"
+          ],
+          "evidence": "第二条正解变化中，B[dd]落下后白棋群只剩一口气。"
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0002",
+          "moveIndices": [
+            4
+          ],
+          "points": [
+            "dd"
+          ],
+          "evidence": "B[dd]占据白棋群气点，将其气数压至一口。"
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-00a300234d24a3f7eaeb2446e4feead5",
+      "verdict": "approved",
+      "primaryConcept": "提子",
+      "secondaryConcepts": [
+        "打吃",
+        "靠",
+        "延伸"
+      ],
+      "tags": [
+        "提子",
+        "打吃",
+        "靠",
+        "延伸"
+      ],
+      "evidence": [
+        "完整正解B[hg]-W[hh]-B[ih]-W[if]-B[hi]中，B[ih]使白棋群只剩一口气，最终B[hi]实际提掉该白棋群；规则回放确认提掉14枚白子。",
+        "起手B[hg]与己方B[hf]正交相连，同时与W[gg]正交接触。"
+      ],
+      "variationReview": "逐手回放唯一提供的完整正解。B[hg]延伸己方棋并贴靠白棋；B[ih]形成打吃；白棋W[if]应对后，B[hi]完成提子。提子列为主概念，其他标签落在有明确棋盘事实的具体着手。",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hg"
+          ],
+          "evidence": "B[hg]与W[gg]正交相邻，直接贴靠白棋。"
+        },
+        {
+          "tag": "延伸",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hg"
+          ],
+          "evidence": "B[hg]与己方B[hf]正交相邻，延伸并连接现有黑棋群。"
+        },
+        {
+          "tag": "打吃",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            2
+          ],
+          "points": [
+            "ih"
+          ],
+          "evidence": "B[ih]后，W[hh]所在白棋群只剩一口气，形成打吃。"
+        },
+        {
+          "tag": "提子",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            4
+          ],
+          "points": [
+            "hi"
+          ],
+          "evidence": "B[hi]落下后实际提掉被围白棋群，共14枚白子。"
+        }
+      ]
+    }
+  ]
+}

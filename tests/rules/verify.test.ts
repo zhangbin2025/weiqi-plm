@@ -120,6 +120,24 @@ describe("rule verification", () => {
     expect(result.checks.find((check) => check.id === "tag:弃子")?.status).toBe("pending");
   });
 
+  it("verifies a three-space jump with two empty intermediate points", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[id][jd][kd][ke][kj]AW[hc][jc][kc][hd][he])",
+      answer: { moves: ["jg"], explanation: "Black makes a three-space jump from jd with je and jf empty." },
+      tags: ["三间跳"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:三间跳")?.status).toBe("passed");
+  });
+
+  it("does not call a three-space jump when an intermediate point is occupied", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[id][jd][jf][kd][ke][kj]AW[hc][jc][kc][hd][he])",
+      answer: { moves: ["jg"], explanation: "The path from jd is blocked by jf." },
+      tags: ["三间跳"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:三间跳")?.status).toBe("failed");
+  });
+
   it("verifies a teacher-tagged capture in a cited variation beyond the primary answer", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AW[fb]AW[gb]AB[dc]AB[fc]AW[gc]AB[fd]AW[gd]AW[hd]AW[fe]AB[ge]AW[he]AB[gf]AB[hf]AB[gg](;C[正解图];B[ee])(;C[变化图];B[ee];W[ff];B[eg])(;C[变化图];B[ee];W[ff];B[eg];W[ed];B[ec];W[ef];B[df];W[de];B[fg])(;C[失败图];B[ef];W[ce]))",

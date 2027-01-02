@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-037468a023b4216e4f2db4e6eb2a74da",
+  "revision": 1,
+  "createdAt": "2027-01-02T05:28:49.332Z",
+  "difficultyKyu": 9,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_手筋",
+    "source_rank_9K+"
+  ],
+  "designGoal": "来源题型：手筋；原题：#56352。请重新核验棋盘事实、正解与全部变化。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[W]AB[db]AW[eb]AB[fb]AB[bc]AB[cc]AB[ec]AW[fc]AB[gc]AB[hc]AW[kc]AW[fd]AW[gd]AW[id]AW[de]AW[ie]AB[ke](;C[正解图];W[gb];B[ea];W[hb];B[ic];W[ib];B[jc];W[jd];B[jb];W[kb])(;C[变化图];W[gb];B[ea];W[hb];B[ic];W[ib];B[jc];W[jd];B[jb];W[kb];B[ia];W[hd])(;C[失败图];W[gb];B[ea];W[ic];B[hb])(;C[失败图];W[gb];B[ea];W[ib];B[hb])(;C[失败图];W[gb];B[ea];W[hb];B[ic];W[hd];B[ib])(;C[失败图];W[gb];B[ea];W[hb];B[ic];W[jb];B[ib])(;C[失败图];W[gb];B[ea];W[hb];B[ic];W[jc];B[ib])(;C[失败图];W[gb];B[ea];W[hb];B[ic];W[ib];B[jc];W[jb];B[jd]))",
+  "answer": {
+    "moves": [
+      "gb",
+      "ea",
+      "hb",
+      "ic",
+      "ib",
+      "jc",
+      "jd",
+      "jb",
+      "kb"
+    ],
+    "explanation": "保留来源题库标注的正解分支；尚未在 PLM 中独立完成规则验证与教师审核。"
+  },
+  "variations": [
+    {
+      "id": "variation-0001",
+      "purpose": "correct",
+      "moves": [
+        "gb",
+        "ea",
+        "hb",
+        "ic",
+        "ib",
+        "jc",
+        "jd",
+        "jb",
+        "kb"
+      ]
+    },
+    {
+      "id": "variation-0002",
+      "purpose": "alternative",
+      "moves": [
+        "gb",
+        "ea",
+        "hb",
+        "ic",
+        "ib",
+        "jc",
+        "jd",
+        "jb",
+        "kb",
+        "ia",
+        "hd"
+      ]
+    },
+    {
+      "id": "variation-0003",
+      "purpose": "incorrect",
+      "moves": [
+        "gb",
+        "ea",
+        "ic",
+        "hb"
+      ]
+    },
+    {
+      "id": "variation-0004",
+      "purpose": "incorrect",
+      "moves": [
+        "gb",
+        "ea",
+        "ib",
+        "hb"
+      ]
+    },
+    {
+      "id": "variation-0005",
+      "purpose": "incorrect",
+      "moves": [
+        "gb",
+        "ea",
+        "hb",
+        "ic",
+        "hd",
+        "ib"
+      ]
+    },
+    {
+      "id": "variation-0006",
+      "purpose": "incorrect",
+      "moves": [
+        "gb",
+        "ea",
+        "hb",
+        "ic",
+        "jb",
+        "ib"
+      ]
+    },
+    {
+      "id": "variation-0007",
+      "purpose": "incorrect",
+      "moves": [
+        "gb",
+        "ea",
+        "hb",
+        "ic",
+        "jc",
+        "ib"
+      ]
+    },
+    {
+      "id": "variation-0008",
+      "purpose": "incorrect",
+      "moves": [
+        "gb",
+        "ea",
+        "hb",
+        "ic",
+        "ib",
+        "jc",
+        "jb",
+        "jd"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [
+      "来源题目已导入，必须重新进行独立教师审核。"
+    ],
+    "verifiedTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/037468a023b4216e4f2db4e6eb2a74da",
+    "sourceProblemId": "wqbot-037468a023b4216e4f2db4e6eb2a74da",
+    "title": "#56352",
+    "puzzleType": "手筋",
+    "difficulty": "9K+",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T05:28:49.332Z",
+    "answerRole": "correct"
+  }
+}

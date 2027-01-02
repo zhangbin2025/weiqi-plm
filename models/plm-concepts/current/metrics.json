@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "plm-concepts-ecb9b4ca1a1f",
-  "evaluatedAt": "2027-01-02T04:32:47.314Z",
+  "modelVersion": "plm-concepts-56c9628f17af",
+  "evaluatedAt": "2027-01-02T04:34:32.929Z",
   "dev": {
     "problemCount": 25,
     "perTag": [
@@ -51,7 +51,7 @@
         "f1": null
       },
       {
-        "tag": "尖",
+        "tag": "小尖",
         "support": 0,
         "predicted": 0,
         "truePositive": 0,
@@ -326,7 +326,7 @@
         "f1": null
       },
       {
-        "tag": "尖",
+        "tag": "小尖",
         "support": 0,
         "predicted": 0,
         "truePositive": 0,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "modelType": "multilabel-go-concept-sequence-classifier",
-  "modelVersion": "plm-concepts-ecb9b4ca1a1f",
+  "modelVersion": "plm-concepts-56c9628f17af",
   "featureNames": [
     "bias",
     "board_size",
@@ -69,7 +69,7 @@
     "切断",
     "刺",
     "双打",
-    "尖",
+    "小尖",
     "延伸",
     "弃子",
     "弃子引征",
@@ -101,7 +101,7 @@
     "切断": 2,
     "刺": 2,
     "双打": 4,
-    "尖": 1,
+    "小尖": 1,
     "延伸": 1,
     "弃子": 7,
     "弃子引征": 2,
@@ -1995,5 +1995,5 @@
   "epochs": 500,
   "learningRate": 0.08,
   "l2": 0.001,
-  "trainedAt": "2027-01-02T04:32:46.926Z"
+  "trainedAt": "2027-01-02T04:34:32.523Z"
 }

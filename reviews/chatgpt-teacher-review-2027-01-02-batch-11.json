@@ -10,18 +10,18 @@
     {
       "problemId": "plm-wqbot-00171ed9259a831491676241959541a6",
       "verdict": "approved",
-      "primaryConcept": "弃子换取连接",
+      "primaryConcept": "弃子",
       "secondaryConcepts": [
-        "连接",
-        "靠"
+        "靠",
+        "打吃"
       ],
       "tags": [
-        "弃子换取连接",
-        "连接",
-        "靠"
+        "弃子",
+        "靠",
+        "打吃"
       ],
       "evidence": [
-        "B[ee] makes direct contact with the white group around ef. W[fg] captures the offered black stone; B[ed] then joins two previously separate black groups. The key is the forcing sacrifice that secures the connection, not a generic life-and-death label."
+        "B[ee] is a direct contact play against the white group around ef. W[fg] captures the offered black stone; B[ed] then creates a forcing liberty threat against the adjacent white group. The line is a sacrifice followed by a forcing attack, not a confirmed connection label."
       ],
       "variationReview": "Reviewed the correct line B[ee]-W[fg]-B[ed] as a single tactical sequence. The two supplied duplicate correct branches contain the same moves and are treated as duplicate source annotations, not independent evidence."
     },

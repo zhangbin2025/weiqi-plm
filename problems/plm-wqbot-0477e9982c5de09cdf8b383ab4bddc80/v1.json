@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-0477e9982c5de09cdf8b383ab4bddc80",
+  "revision": 1,
+  "createdAt": "2027-01-02T02:19:00.846Z",
+  "difficultyKyu": 15,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_死活",
+    "source_rank_15K",
+    "concept_life_and_death"
+  ],
+  "designGoal": "V4 teacher-reviewed eye_making seed; PLM human retention pending. 逐题教师复核V3已审核目标与棋盘连通性：黑(10,18)连接两块原本分离的黑棋，落子后(9,18)与原有(13,18)两只真眼均归属于同一连通黑棋块。连接是手段，做眼活棋是明确目标。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[19]PL[B]AB[kr][jr][ir][iq][ls][mr][nr][or][os][ms][hr][is]AW[hq][er][rr][ip][jq][kq][lq][lr][mq][nq][oq][pr][gr][qq][gp][fq])",
+  "answer": {
+    "moves": [
+      "ks"
+    ],
+    "explanation": "逐题教师复核V3已审核目标与棋盘连通性：黑(10,18)连接两块原本分离的黑棋，落子后(9,18)与原有(13,18)两只真眼均归属于同一连通黑棋块。连接是手段，做眼活棋是明确目标。"
+  },
+  "variations": [
+    {
+      "id": "wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0001",
+      "purpose": "correct",
+      "moves": [
+        "ks"
+      ]
+    },
+    {
+      "id": "wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0002",
+      "purpose": "alternative",
+      "moves": [
+        "gs",
+        "ks"
+      ]
+    },
+    {
+      "id": "wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0003",
+      "purpose": "alternative",
+      "moves": [
+        "hs",
+        "ks"
+      ]
+    },
+    {
+      "id": "wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0004",
+      "purpose": "alternative",
+      "moves": [
+        "ps",
+        "ks"
+      ]
+    },
+    {
+      "id": "wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0005",
+      "purpose": "alternative",
+      "moves": [
+        "qs",
+        "ks"
+      ]
+    },
+    {
+      "id": "wqbot-0477e9982c5de09cdf8b383ab4bddc80-v0006",
+      "purpose": "alternative",
+      "moves": [
+        "fs",
+        "ks"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [],
+    "verifiedTags": [],
+    "candidateTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "modelAssessments": [],
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/0477e9982c5de09cdf8b383ab4bddc80",
+    "sourceProblemId": "wqbot-0477e9982c5de09cdf8b383ab4bddc80",
+    "title": "wqbot-0477e9982c5de09cdf8b383ab4bddc80",
+    "puzzleType": "死活",
+    "difficulty": "15K",
+    "date": "unknown",
+    "importedAt": "2027-01-02T02:19:00.846Z",
+    "answerRole": "correct"
+  }
+}

@@ -16,7 +16,6 @@
     "train:baseline": "tsx scripts/train.ts",
     "evaluate:baseline": "tsx scripts/evaluate.ts",
     "build:dashboard": "tsx scripts/build-dashboard.ts",
-    "compare:evolution-v4": "tsx scripts/compare-evolution-v4.ts",
     "train:concepts": "tsx scripts/train-concepts.ts",
     "evaluate:concepts": "tsx scripts/evaluate-concepts.ts",
     "build:pipeline-data": "tsx scripts/build-pipeline-data.ts",

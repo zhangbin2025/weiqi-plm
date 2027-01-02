@@ -17,11 +17,12 @@ export interface PlmProblem {
   }>;
 }
 export interface PlmModelInfo {
-  modelId: "weiqi-plm";
+  modelId: "weiqi-plm-v4-purpose";
   version: string;
-  trainingProblemCount: number;
   conceptCount: number;
-  featureCount: number;
+  featureCount: 191;
+  artifactSha256?: string;
+  manifestSha256?: string;
 }
 export interface PlmInstance {
   initialize(): Promise<PlmModelInfo>;

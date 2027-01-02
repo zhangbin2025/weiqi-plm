@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：死活；原题：#36765。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ea]AW[db]AB[eb]AB[gb]AB[hb]AB[ib]AW[cc]AW[ec]AW[fc]AW[gc]AW[hc]AB[ic]AW[he](;C[正解图];B[fb]))",
@@ -48,15 +50,60 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T07:40:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "唯一正解B[fb]与白棋fc正交相邻，贴靠由ec/fc/gc/hc组成的白棋群。",
+      "B[fb]落下后，该白棋群的气数由六口减为五口；仍有多口气，不构成打吃或提子。",
+      "只审核一手正解B[fb]。可确认靠与减气，不将来源题型“死活”直接转成做眼、杀棋等棋理标签。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fb"
+        ],
+        "evidence": "B[fb]与W[fc]正交相邻。"
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "fb"
+        ],
+        "evidence": "B[fb]使白棋ec/fc/gc/hc群气数从6减至5。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

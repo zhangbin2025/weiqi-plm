@@ -8,6 +8,7 @@
     "imported_from_weiqi_bot",
     "source_type_死活",
     "source_rank_13K+",
+    "小飞",
     "靠",
     "紧气"
   ],
@@ -65,6 +66,11 @@
         "evidence": "1 legal answer moves from the root position"
       },
       {
+        "id": "tag:小飞",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves use a 2-by-1 knight-move offset from an existing friendly stone"
+      },
+      {
         "id": "tag:靠",
         "status": "passed",
         "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
@@ -78,22 +84,35 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:34:00.000Z",
+    "reviewedAt": "2027-01-02T06:55:00.000Z",
     "findings": [
-      "主旨棋理：靠",
-      "次要棋理/效果：紧气",
-      "B[ib] directly contacts the white stone at hb and reduces its liberties from three to two.",
-      "Reviewed the correct move B[ib] and failed alternative B[ia]-W[ib]. The correct move contacts W[hb] and reduces its liberties, but does not put it in atari or capture it."
+      "主旨棋理：小飞",
+      "次要棋理/效果：靠、紧气",
+      "B[ib] is a small-knight 2-by-1 offset from the existing black stone at hc and directly contacts W[hb], reducing its liberties.",
+      "Reviewed the correct move B[ib] and failed alternative B[ia]-W[ib]. B[ib] has the 2-by-1 small-knight relation to B[hc] and directly contacts W[hb]; the white stone retains two liberties, so no atari or capture is claimed."
     ],
     "verifiedTags": [
+      "小飞",
       "靠",
       "紧气"
     ],
     "candidateTags": [],
     "tagEvidence": [
       {
-        "tag": "靠",
+        "tag": "小飞",
         "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ib"
+        ],
+        "evidence": "B[ib] is at a 2-by-1 small-knight offset from B[hc]."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
         "variationId": "variation-0001",
         "moveIndices": [
           0

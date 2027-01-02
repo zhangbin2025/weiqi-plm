@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_10K"
+    "source_rank_10K",
+    "二间跳"
   ],
   "designGoal": "来源题型：棋理；原题：#61343。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ea]AB[fa]AW[ga]AB[eb]AW[fb]AW[gb]AB[dc]AW[ec]AB[dd]AW[ed]AW[ee](;C[正解图];B[cb])(;C[失败图];B[db]))",
@@ -60,15 +61,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:二间跳",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves make a two-space jump from an existing friendly stone"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:55:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：二间跳",
+      "B[cb] is a straight two-point jump from the existing black stone at eb, with db empty.",
+      "Reviewed the correct move B[cb] and failed alternative B[db]. The correct point is a two-space jump from B[eb]; no atari or capture is inferred."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "二间跳"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "二间跳",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "cb"
+        ],
+        "evidence": "B[cb] is two grid points from B[eb] on the same line, with db empty."
+      }
+    ]
   },
   "humanReview": {
     "events": []

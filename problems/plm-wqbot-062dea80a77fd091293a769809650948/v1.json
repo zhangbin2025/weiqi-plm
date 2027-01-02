@@ -74,11 +74,11 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T05:46:00.000Z",
+    "reviewedAt": "2027-01-02T06:55:00.000Z",
     "findings": [
       "主旨棋理：小飞",
       "B[ba] is a small-knight 2-by-1 offset from the existing black stone at ac.",
-      "Reviewed the correct move B[ba] and the alternative B[bb]-W[ba]-B[aa]-W[ab]. The correct move's 2-by-1 small-knight relation to B[ac] is directly verifiable; no capture or atari is inferred."
+      "Reviewed the correct move B[ba] and the alternative B[bb]-W[ba]-B[aa]-W[ab]. The 2-by-1 small-knight geometry from B[ac] is directly verifiable; no capture or atari is inferred."
     ],
     "verifiedTags": [
       "小飞"

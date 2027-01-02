@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "二间跳"
   ],
   "designGoal": "来源题型：死活；原题：#79571。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cb]AW[db]AW[eb]AB[fb]AB[gb]AB[dc]AB[ec]AW[fc]AW[gc]AB[hc]AW[fd]AB[hd]AW[ce]AB[ge]AW[df](;C[正解图];B[ee])(;C[正解图];B[ee];W[ed];B[dd];W[de];B[fe])(;C[正解图];B[ee];W[ed];B[dd];W[de];B[gd]))",
@@ -80,15 +81,40 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:二间跳",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves make a two-space jump from an existing friendly stone"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T06:55:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：二间跳",
+      "B[ee] is a straight two-point jump from the existing black stone at ec, with ed empty; it is also a two-point jump from B[ge], with fe empty.",
+      "Reviewed the only supplied correct move and both correct continuations. The point ee is a two-space jump from the existing black stones at ec and ge; no adjacent enemy group, atari, or capture is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "二间跳"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "二间跳",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "B[ee] is two grid points from B[ec] on the same line, with ed empty; it is also two grid points from B[ge], with fe empty."
+      }
+    ]
   },
   "humanReview": {
     "events": []

@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K"
+    "source_rank_13K",
+    "延伸"
   ],
   "designGoal": "来源题型：死活；原题：#48169。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[ea]AB[fa]AB[ia]AW[eb]AB[fb]AB[gb]AB[ib]AW[ec]AW[fc]AB[gc]AB[hc]AW[gd]AW[hd]AB[id]AW[fe]AW[he]AW[gf](;C[正解图];B[ha]))",
@@ -48,15 +49,41 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves extended one existing friendly group without bridging two separate groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T08:05:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：延伸",
+      "唯一正解B[ha]与原有黑棋ia正交相邻，沿顶边连接延伸黑棋群。",
+      "该手不直接接触白棋，不形成当前可证实的打吃或提子；不推断其后续死活结果。",
+      "只审核一手正解B[ha]。棋盘上明确成立的是与B[ia]的正交连接，因此仅标延伸。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "延伸"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "延伸",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ha"
+        ],
+        "evidence": "B[ha]与原有B[ia]正交相邻，形成一步延伸。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

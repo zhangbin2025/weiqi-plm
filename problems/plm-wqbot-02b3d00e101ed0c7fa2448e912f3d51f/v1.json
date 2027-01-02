@@ -7,7 +7,8 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K"
+    "source_rank_13K",
+    "延伸"
   ],
   "designGoal": "来源题型：死活；原题：#40430。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[W]AB[ga]AW[ha]AB[ia]AB[gb]AW[hb]AB[ib]AB[gc]AW[hc]AB[gd]AW[hd]AW[id]AB[ge]AW[he]AB[gf]AW[hf]AB[gg]AB[hg](;C[正解图];W[if])(;C[失败图];W[ig];B[if]))",
@@ -61,15 +62,41 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves extended one existing friendly group without bridging two separate groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T08:05:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：延伸",
+      "唯一正解W[if]与原有白棋hf正交相邻，落子后并入同一白棋群，是沿hf向if的一步延伸。",
+      "失败变化W[ig]-B[if]与正解不同；当前正解W[if]没有直接接触黑棋，也没有提子或打吃证据。",
+      "审核一手正解及失败变化。只标明确的延伸，不额外推断逃出、做眼或杀棋。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "延伸"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "延伸",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "if"
+        ],
+        "evidence": "W[if]与既有W[hf]正交相邻，形成连续白棋群。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

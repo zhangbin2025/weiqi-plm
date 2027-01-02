@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_14K+"
+    "source_rank_14K+",
+    "连环打吃",
+    "打吃",
+    "提子"
   ],
   "designGoal": "来源题型：死活；原题：#67077。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[ce]AB[de]AB[ee]AB[fe]AB[ge]AB[he]AB[bf]AW[cf]AW[df]AB[hf]AB[cg]AW[hg]AW[ch]AW[dh]AW[eh]AW[fh]AW[gh](;C[正解图];B[dg];W[ef];B[eg];W[ff];B[fg];W[gf];B[gg]))",
@@ -60,15 +63,91 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "7 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连环打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,4,1,3,5]: 3 solver moves created new atari pressure at indices [0,2,4]; repeated forcing sequence=true"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,4]: 3 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [6]: 5 stones captured by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T07:40:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连环打吃",
+      "次要棋理/效果：打吃、提子",
+      "正解B[dg]-W[ef]-B[eg]-W[ff]-B[fg]-W[gf]-B[gg]中，B[dg]使白棋cf/df两子群只剩eg一口气；B[eg]后该白棋群扩展为cf/df/ef三子，仍只剩fg一口气；B[fg]后扩展为cf/df/ef/ff四子，仍只剩gg一口气。",
+      "最后B[gg]实际提掉白棋cf、df、ef、ff、gf共5子。",
+      "逐手回放全部7手正解。三次黑棋着手连续对同一白棋群制造打吃，白棋每次以延伸应对，最终B[gg]提掉5子。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连环打吃",
+      "打吃",
+      "提子"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连环打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2,
+          4
+        ],
+        "points": [
+          "dg",
+          "eg",
+          "fg"
+        ],
+        "opponentResponseMoveIndices": [
+          1,
+          3,
+          5
+        ],
+        "evidence": "B[dg]、B[eg]、B[fg]依次将扩大的同一白棋群压至一口气。"
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2,
+          4
+        ],
+        "points": [
+          "dg",
+          "eg",
+          "fg"
+        ],
+        "evidence": "三次着手分别使白棋群只剩eg、fg、gg一口气。"
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          6
+        ],
+        "points": [
+          "gg"
+        ],
+        "evidence": "B[gg]实际提掉白棋cf/df/ef/ff/gf共5子。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

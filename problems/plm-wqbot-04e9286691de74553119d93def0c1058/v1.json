@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_9K"
+    "source_rank_9K",
+    "小飞",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#70033。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[lb]AW[fc]AW[hc]AW[jc]AW[kc]AB[lc]AW[id]AB[jd]AB[kd]AB[ld]AB[he]AB[ie]AW[kf]AW[ki](;C[正解图];B[jf]))",
@@ -27,15 +30,98 @@
     }
   ],
   "validation": {
-    "status": "pending",
-    "checks": []
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 13x13 SGF root position; variations kept separate"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:variation-0001:legal",
+        "status": "passed",
+        "evidence": "1 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:小飞",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves use a 2-by-1 knight-move offset from an existing friendly stone"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
+      }
+    ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T07:02:00.000Z",
     "findings": [
-      "来源题目已导入，必须重新进行独立教师审核。"
+      "主旨棋理：小飞",
+      "次要棋理/效果：靠、紧气",
+      "On the 13x13 board, B[jf] is a small-knight 2-by-1 offset from B[he] and directly contacts W[kf], reducing its liberties.",
+      "Reviewed the only supplied correct move. The small-knight relation from B[he], contact with W[kf], and liberty reduction are locally verifiable; the white stone retains multiple liberties."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "小飞",
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "小飞",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "jf"
+        ],
+        "evidence": "B[jf] is at a 2-by-1 small-knight offset from B[he]."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "jf"
+        ],
+        "evidence": "B[jf] is orthogonally adjacent to W[kf]."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "jf"
+        ],
+        "evidence": "B[jf] removes a liberty from W[kf]."
+      }
+    ]
   },
   "humanReview": {
     "events": []
@@ -50,5 +136,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T03:58:52.684Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

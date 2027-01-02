@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_13K+"
+    "source_rank_13K+",
+    "连接",
+    "打吃",
+    "提子"
   ],
   "designGoal": "来源题型：手筋；原题：#87769。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[db]AW[eb]AW[fb]AB[bc]AB[dc]AW[ec]AB[fc]AW[gc]AW[hc]AB[cd]AW[dd]AB[ed]AB[fd]AW[de]AW[fe]AW[ge]AB[he]AW[ef]AB[ff]AW[gf]AB[hf]AB[fg]AB[gg]AB[hg](;C[正解图];B[gd];W[ee];B[hd])(;C[变化图];B[gd];W[hd];B[ee]))",
@@ -66,15 +69,79 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [2]: 2 answer moves joined at least two previously separate friendly groups"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0002 moves [2]: 3 stones captured by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T07:40:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "次要棋理/效果：打吃、提子",
+      "正解B[gd]-W[ee]-B[hd]中，B[gd]先使白棋fe/ge/gf三子群只剩ee一口气。",
+      "随后B[hd]与先前B[gd]及原有B[he]正交相连，连接两处黑棋。",
+      "替代变化B[gd]-W[hd]-B[ee]中，最后B[ee]实际提掉白棋fe/ge/gf三子。",
+      "核验正解及替代变化。正解的关键事实是先打吃、后连接；替代变化也有明确的三子提取。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接",
+      "打吃",
+      "提子"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gd"
+        ],
+        "evidence": "B[gd]后，白棋fe/ge/gf群只剩ee一口气。"
+      },
+      {
+        "tag": "连接",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "hd"
+        ],
+        "evidence": "B[hd]同时与本变化B[gd]及原有B[he]正交相邻，形成两处黑棋的连接。"
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0002",
+        "moveIndices": [
+          2
+        ],
+        "points": [
+          "ee"
+        ],
+        "evidence": "替代变化中B[ee]实际提掉白棋fe/ge/gf三子。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

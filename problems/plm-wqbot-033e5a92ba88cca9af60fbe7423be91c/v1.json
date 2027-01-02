@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_13K"
+    "source_rank_13K",
+    "连环打吃",
+    "打吃",
+    "提子"
   ],
   "designGoal": "来源题型：死活；原题：#60257。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[cc]AB[dc]AB[ec]AB[fc]AB[bd]AW[cd]AW[gd]AW[be]AB[fe]AW[bf]AW[cg](;C[正解图];B[ce];W[dd];B[de];W[ed];B[fd];W[ee];B[ef]))",
@@ -60,15 +63,91 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "7 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连环打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,4,1,3,5]: 3 solver moves created new atari pressure at indices [0,2,4]; repeated forcing sequence=true"
+      },
+      {
+        "id": "tag:打吃",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0,2,4]: 3 adjacent groups were put in atari by the answer"
+      },
+      {
+        "id": "tag:提子",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [6]: 4 stones captured by the answer"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T07:40:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连环打吃",
+      "次要棋理/效果：打吃、提子",
+      "正解中B[ce]使白棋cd单子只剩dd一口气；W[dd]连接后，B[de]又使cd/dd两子群只剩ed一口气。",
+      "W[ed]继续连接后，B[fd]将cd/dd/ed三子群压至ee一口气；W[ee]再延伸后，B[ef]提掉cd/dd/ed/ee共4子。",
+      "完整核验7手正解。B[ce]、B[de]、B[fd]形成连续打吃，白棋逐次连接/延伸，最后B[ef]提掉4子。B[fd]后白棋仍有ee一气，因此该手是打吃而非提子。"
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连环打吃",
+      "打吃",
+      "提子"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连环打吃",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2,
+          4
+        ],
+        "points": [
+          "ce",
+          "de",
+          "fd"
+        ],
+        "opponentResponseMoveIndices": [
+          1,
+          3,
+          5
+        ],
+        "evidence": "三次黑棋落点分别将白棋cd、cd/dd、cd/dd/ed群压至一口气。"
+      },
+      {
+        "tag": "打吃",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0,
+          2,
+          4
+        ],
+        "points": [
+          "ce",
+          "de",
+          "fd"
+        ],
+        "evidence": "B[ce]、B[de]、B[fd]之后，目标白棋群均保留且只剩一口气。"
+      },
+      {
+        "tag": "提子",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          6
+        ],
+        "points": [
+          "ef"
+        ],
+        "evidence": "B[ef]实际提掉白棋cd、dd、ed、ee共4子。"
+      }
+    ]
   },
   "humanReview": {
     "events": []

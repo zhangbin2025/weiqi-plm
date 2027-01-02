@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_9K"
+    "source_rank_9K",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#52419。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[eb]AW[fb]AW[cc]AB[fc]AB[fd]AB[gf](;C[正解图];B[gb]))",
@@ -27,15 +29,80 @@
     }
   ],
   "validation": {
-    "status": "pending",
-    "checks": []
+    "status": "passed",
+    "checks": [
+      {
+        "id": "sgf_parse",
+        "status": "passed",
+        "evidence": "valid 9x9 SGF root position; variations kept separate"
+      },
+      {
+        "id": "sgf_replay",
+        "status": "passed",
+        "evidence": "0 root-sequence moves replayed"
+      },
+      {
+        "id": "variation:variation-0001:legal",
+        "status": "passed",
+        "evidence": "1 moves replayed independently from the root position (correct)"
+      },
+      {
+        "id": "answer_legal",
+        "status": "passed",
+        "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "verified on teacher-cited variation evidence: variation-0001 moves [0]: 1 answer moves reduced liberties of adjacent enemy groups"
+      }
+    ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T07:02:00.000Z",
     "findings": [
-      "来源题目已导入，必须重新进行独立教师审核。"
+      "主旨棋理：靠",
+      "次要棋理/效果：紧气",
+      "B[gb] directly contacts the white group at eb/fb and reduces its liberties.",
+      "Reviewed the only supplied correct move. The contact and liberty reduction are concrete; the white group retains multiple liberties, so no atari or capture is claimed."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gb"
+        ],
+        "evidence": "B[gb] is orthogonally adjacent to the white group at eb/fb."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "gb"
+        ],
+        "evidence": "B[gb] removes a liberty from the adjacent white group at eb/fb."
+      }
+    ]
   },
   "humanReview": {
     "events": []
@@ -50,5 +117,6 @@
     "date": "2026-12-05",
     "importedAt": "2027-01-02T03:58:30.022Z",
     "answerRole": "correct"
-  }
+  },
+  "modelAssessments": []
 }

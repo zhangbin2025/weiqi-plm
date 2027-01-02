@@ -22,7 +22,7 @@ from training.v4_purpose_model import (
 )
 
 SPLITS = ("train", "dev", "challenge")
-TRAINING_ALGORITHM_VERSION = "plm-v4-purpose-concept-role-branch-outcome-v4"
+TRAINING_ALGORITHM_VERSION = "plm-v4-purpose-reviewed-negative-mask-v5"
 
 
 def read_rows(directory: Path):
@@ -65,7 +65,8 @@ def collate(rows, concepts, device):
     lengths = torch.tensor([len(row["features"]) for row in rows], dtype=torch.long)
     sequences = np.zeros((len(rows), int(lengths.max()), INPUT_FEATURE_COUNT), dtype=np.float32)
     roles = np.zeros((len(rows), len(concepts), len(PURPOSE_ROLE_NAMES)), dtype=np.float32)
-    role_mask = np.ones_like(roles, dtype=np.float32)
+    role_mask = np.zeros_like(roles, dtype=np.float32)
+    presence_mask = np.zeros((len(rows), len(concepts)), dtype=np.float32)
     untyped = np.zeros((len(rows), len(concepts)), dtype=np.float32)
     presence = np.zeros((len(rows), len(concepts)), dtype=np.float32)
     primary = np.full((len(rows),), -1, dtype=np.int64)
@@ -75,14 +76,28 @@ def collate(rows, concepts, device):
     for i, row in enumerate(rows):
         features = np.asarray(row["features"], dtype=np.float32)
         sequences[i, :len(features)] = features
-        if not row["targets"] and not row.get("untypedTargets"):
-            # Outcome-only counterfactual branches have no concept-role negatives.
-            role_mask[i, :, :] = 0.0
+        reviewed = set(row.get("reviewedConcepts", []))
+        # A reviewed problem's absent tags are valid negatives; unreviewed vocabulary
+        # and reviewed tags on other branches remain unknown for this sequence.
+        for concept in reviewed:
+            if concept in concept_index and concept not in {
+                item["concept"] for item in row["targets"]
+            } and concept not in row.get("untypedTargets", []):
+                continue
+        for concept in concepts:
+            if concept not in reviewed:
+                continue
+            if concept not in {item["concept"] for item in row["targets"]} and concept not in row.get("untypedTargets", []):
+                ci = concept_index[concept]
+                role_mask[i, ci, :] = 1.0
+                presence_mask[i, ci] = 1.0
         for target in row["targets"]:
             if target["concept"] in concept_index:
                 ci = concept_index[target["concept"]]
                 roles[i, ci, role_index[target["role"]]] = 1.0
+                role_mask[i, ci, :] = 1.0
                 presence[i, ci] = 1.0
+                presence_mask[i, ci] = 1.0
         for concept in row.get("untypedTargets", []):
             if concept in concept_index:
                 ci = concept_index[concept]
@@ -90,6 +105,7 @@ def collate(rows, concepts, device):
                 presence[i, ci] = 1.0
                 # Presence is teacher-verified, but its primary/supporting role is unknown.
                 role_mask[i, ci, :] = 0.0
+                presence_mask[i, ci] = 1.0
         if row.get("primaryConcept") in concept_index:
             primary[i] = concept_index[row["primaryConcept"]]
         if row.get("variationOutcome") == "works":
@@ -104,6 +120,7 @@ def collate(rows, concepts, device):
         torch.from_numpy(role_mask).to(device),
         torch.from_numpy(untyped).to(device),
         torch.from_numpy(presence).to(device),
+        torch.from_numpy(presence_mask).to(device),
         torch.from_numpy(outcomes).to(device),
     )
 
@@ -138,7 +155,7 @@ def metrics(model, rows, concepts, device, role_threshold=0.5, presence_threshol
     with torch.inference_mode():
         for offset in range(0, len(rows), 8):
             batch = rows[offset:offset + 8]
-            sequences, lengths, roles, primary, role_mask, untyped, presence, outcomes = collate(batch, concepts, device)
+            sequences, lengths, roles, primary, role_mask, untyped, presence, presence_mask, outcomes = collate(batch, concepts, device)
             output = model(sequences, lengths)
             probabilities = output["concept_roles"].sigmoid().cpu().numpy()
             primary_logits = output["primary_concept"].cpu().numpy()
@@ -147,6 +164,7 @@ def metrics(model, rows, concepts, device, role_threshold=0.5, presence_threshol
             role_targets = roles.cpu().numpy()
             role_valid = role_mask.cpu().numpy() > 0
             presence_targets = presence.cpu().numpy() > 0
+            presence_valid = presence_mask.cpu().numpy() > 0
             primary_targets = primary.cpu().numpy()
             presence_probabilities = 1.0 - np.prod(1.0 - probabilities, axis=2)
             for index, row in enumerate(batch):
@@ -167,14 +185,16 @@ def metrics(model, rows, concepts, device, role_threshold=0.5, presence_threshol
                         role_totals[concept_position, role_position, 3] += weight * int(actual_roles[concept_position, role_position])
                 predicted_presence = presence_probabilities[index] >= presence_threshold
                 actual_presence = presence_targets[index]
-                presence_tp += weight * int(np.logical_and(predicted_presence, actual_presence).sum())
-                presence_fp += weight * int(np.logical_and(predicted_presence, np.logical_not(actual_presence)).sum())
-                presence_fn += weight * int(np.logical_and(np.logical_not(predicted_presence), actual_presence).sum())
+                presence_valid_row = presence_valid[index]
+                presence_tp += weight * int(np.logical_and(np.logical_and(predicted_presence, actual_presence), presence_valid_row).sum())
+                presence_fp += weight * int(np.logical_and(np.logical_and(predicted_presence, np.logical_not(actual_presence)), presence_valid_row).sum())
+                presence_fn += weight * int(np.logical_and(np.logical_and(np.logical_not(predicted_presence), actual_presence), presence_valid_row).sum())
                 for concept_position in range(len(concepts)):
-                    presence_totals[concept_position, 0] += weight * int(predicted_presence[concept_position] and actual_presence[concept_position])
-                    presence_totals[concept_position, 1] += weight * int(predicted_presence[concept_position] and not actual_presence[concept_position])
-                    presence_totals[concept_position, 2] += weight * int(not predicted_presence[concept_position] and actual_presence[concept_position])
-                    presence_totals[concept_position, 3] += weight * int(actual_presence[concept_position])
+                    if presence_valid_row[concept_position]:
+                        presence_totals[concept_position, 0] += weight * int(predicted_presence[concept_position] and actual_presence[concept_position])
+                        presence_totals[concept_position, 1] += weight * int(predicted_presence[concept_position] and not actual_presence[concept_position])
+                        presence_totals[concept_position, 2] += weight * int(not predicted_presence[concept_position] and actual_presence[concept_position])
+                        presence_totals[concept_position, 3] += weight * int(actual_presence[concept_position])
                 outcome_target = int(outcome_targets[index])
                 outcome_prediction = int(np.argmax(outcome_logits[index]))
                 if outcome_target >= 0:
@@ -213,6 +233,7 @@ def metrics(model, rows, concepts, device, role_threshold=0.5, presence_threshol
                     ],
                     "roleProbabilities": probabilities[index].tolist(),
                     "conceptPresenceProbabilities": presence_probabilities[index].tolist(),
+                    "teacherPresenceMask": [concepts[i] for i in range(len(concepts)) if presence_valid_row[i]],
                     "teacherConceptPresence": [
                         concepts[concept_position]
                         for concept_position in range(len(concepts))
@@ -336,9 +357,10 @@ def calibrate_thresholds(dev_predictions, concepts):
             predicted = probabilities >= threshold
             actual_names = set(row["teacherConceptPresence"])
             actual = np.asarray([name in actual_names for name in concepts], dtype=bool)
-            tp += weight * int(np.logical_and(predicted, actual).sum())
-            fp += weight * int(np.logical_and(predicted, np.logical_not(actual)).sum())
-            fn += weight * int(np.logical_and(np.logical_not(predicted), actual).sum())
+            valid = np.asarray([name in set(row.get("teacherPresenceMask", [])) for name in concepts], dtype=bool)
+            tp += weight * int(np.logical_and(np.logical_and(predicted, actual), valid).sum())
+            fp += weight * int(np.logical_and(np.logical_and(predicted, np.logical_not(actual)), valid).sum())
+            fn += weight * int(np.logical_and(np.logical_and(np.logical_not(predicted), actual), valid).sum())
         precision = tp / max(1e-12, tp + fp)
         recall = tp / max(1e-12, tp + fn)
         return 2 * precision * recall / max(1e-12, precision + recall)
@@ -428,11 +450,17 @@ def main():
     parser.add_argument("--weight-decay", type=float, default=0.05)
     args = parser.parse_args()
     rows = read_rows(args.dataset_dir)
-    concepts = sorted({
-        concept
-        for row in rows["train"]
-        for concept in [*(target["concept"] for target in row["targets"]), *row.get("untypedTargets", [])]
-    })
+    vocabulary_manifest = json.loads((args.dataset_dir / "manifest.json").read_text(encoding="utf-8"))
+    concepts = vocabulary_manifest.get("concepts", [])
+    if not concepts or len(concepts) != len(set(concepts)):
+        raise ValueError("supervision manifest must provide a non-empty unique concept vocabulary")
+    observed_tags = {
+        concept for split in SPLITS for row in rows[split]
+        for concept in [*(target["concept"] for target in row["targets"]), *row.get("untypedTargets", []), *row.get("reviewedConcepts", [])]
+    }
+    missing_tags = observed_tags.difference(concepts)
+    if missing_tags:
+        raise ValueError("concept vocabulary omits approved teacher tags: " + ", ".join(sorted(missing_tags)))
     if not concepts:
         raise ValueError("training split has no approved concept targets")
     concept_index = {name: index for index, name in enumerate(concepts)}
@@ -509,7 +537,7 @@ def main():
         for offset in range(0, len(order), 8):
             indices = order[offset:offset + 8]
             batch = [rows["train"][i] for i in indices]
-            sequences, lengths, role_targets, primary_targets, role_mask, untyped_targets, _, outcome_targets = collate(batch, concepts, device)
+            sequences, lengths, role_targets, primary_targets, role_mask, untyped_targets, _, _, outcome_targets = collate(batch, concepts, device)
             weights = sample_weights[indices]
             optimizer.zero_grad(set_to_none=True)
             output = model(sequences, lengths)
@@ -600,7 +628,7 @@ def main():
     )
     report = {
         "schemaVersion": 1,
-        "qualification": "experimental-plm-v4-purpose-model",
+        "qualification": "plm-v4-purpose-model",
         "trainingAlgorithmVersion": TRAINING_ALGORITHM_VERSION,
         "modelConfig": model_config,
         "architecture": "weiqi-evolution GoPurposeUnderstandingV4 bidirectional GRU + attention",
@@ -614,7 +642,9 @@ def main():
                 "problemCount": len({row["problemId"] for row in rows[split]}),
             } for split in SPLITS
         },
-        "conceptNamesFromTrainingOnly": concepts,
+        "conceptNames": concepts,
+        "supervisedConceptNames": sorted({target["concept"] for row in rows["train"] for target in row["targets"]} | {tag for row in rows["train"] for tag in row.get("untypedTargets", [])}),
+        "unsupportedConceptNames": sorted(set(concepts) - ({target["concept"] for row in rows["train"] for target in row["targets"]} | {tag for row in rows["train"] for tag in row.get("untypedTargets", [])})),
         "primaryTargetMaskedSequenceCount": sum(row.get("primaryConcept") is None for split in SPLITS for row in rows[split]),
         "problemSharedSequenceCount": sum(row.get("evidenceScope") == "problem-shared" for split in SPLITS for row in rows[split]),
         "untypedTagTargetCount": sum(len(row.get("untypedTargets", [])) for split in SPLITS for row in rows[split]),

@@ -1,6 +1,6 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { processProblemForBatch } from "../src/problems/batch.js";
-import { getHumanReviewStatus, type ProblemRecord } from "../src/problems/types.js";
+import { getHumanReviewStatus, type ProblemRecord, type TeacherTagEvidence } from "../src/problems/types.js";
 import { validateProblem } from "../src/problems/validate.js";
 import { reconcileProblemTags } from "../src/problems/tags.js";
 
@@ -17,6 +17,7 @@ interface ReviewEntry {
   tags: string[];
   evidence: string[];
   variationReview: string;
+  tagEvidence?: TeacherTagEvidence[];
 }
 interface ReviewBatch {
   schemaVersion: 1; reviewId: string; reviewer: "ChatGPT"; reviewedAt: string;
@@ -87,6 +88,7 @@ for (const item of index.problems) {
         ],
         verifiedTags,
         candidateTags,
+        ...(entry.tagEvidence ? { tagEvidence: entry.tagEvidence.map((item) => ({ ...item })) } : {}),
       };
     } else {
       // The former 85-problem manifest only confirmed broad source puzzle types.

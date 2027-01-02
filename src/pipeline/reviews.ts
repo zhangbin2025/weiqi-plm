@@ -1,8 +1,4 @@
-export interface ProblemReviewRecord {
-  problemId: string;
-}
-
-export function partitionProblemReviewRecords<T extends ProblemReviewRecord>(
+export function partitionProblemReviewRecords<T extends { problemId: string }>(
   records: readonly T[],
   currentProblemIds: ReadonlySet<string>,
 ): { active: T[]; orphaned: T[] } {

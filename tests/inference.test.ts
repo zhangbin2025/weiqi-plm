@@ -63,6 +63,7 @@ async function fixtures() {
   sessionRun.mockResolvedValue({
     concept_roles: { data: roles },
     primary_concept: { data: primary },
+    variation_outcome: { data: new Float32Array([2, 0]) },
   });
   createSession.mockResolvedValue({
     run: sessionRun,

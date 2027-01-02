@@ -56,9 +56,6 @@ jobs:
             fi
           done
       - run: npm run build:dataset
-      - name: Run weiqi-evolution V4 comparison only
-        run: npm run compare:evolution-v4
-        continue-on-error: true
       - run: npm run train:concepts
       - run: npm run evaluate:concepts
       - name: Persist PLM concept model and predictions
@@ -82,6 +79,10 @@ jobs:
             git commit -m "chore: persist PLM pipeline stage records"
             git push || (git pull --rebase origin main && git push)
           fi
+      - name: Run weiqi-evolution V4 comparison only
+        run: npm run compare:evolution-v4
+        timeout-minutes: 5
+        continue-on-error: true
       - run: npm run check:miniapp
       - name: Build dashboard data
         run: npm run build:dashboard

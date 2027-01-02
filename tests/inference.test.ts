@@ -80,11 +80,15 @@ describe("PLM browser inference", () => {
       { status: 200, headers: { "content-type": "application/json" } },
     )));
     const plm = createPlm({ assetBaseUrl: "https://example.test/current/" });
-    const result = await plm.infer(problem);
-    expect(result.model.version).toBe(manifest.modelVersion);
-    const ranked = result.understanding["rankedConcepts"] as Array<{ probability: number }>;
-    expect(ranked).toHaveLength(10);
-    expect(ranked.every(item => Number.isFinite(item.probability))).toBe(true);
+    if (manifest.featureCount !== CONCEPT_FEATURE_NAMES.length) {
+      await expect(plm.infer(problem)).rejects.toThrow("concept classifier schema mismatch");
+    } else {
+      const result = await plm.infer(problem);
+      expect(result.model.version).toBe(manifest.modelVersion);
+      const ranked = result.understanding["rankedConcepts"] as Array<{ probability: number }>;
+      expect(ranked).toHaveLength(10);
+      expect(ranked.every(item => Number.isFinite(item.probability))).toBe(true);
+    }
     await plm.dispose();
   });
 

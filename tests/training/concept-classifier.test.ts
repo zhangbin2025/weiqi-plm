@@ -64,9 +64,12 @@ describe("dynamic Go-concept classifier", () => {
     const model = trainConceptClassifier(examples, { modelVersion: "test-dynamic-tags", epochs: 40 });
     expect(model.concepts).toEqual(["倒脱靴", "做眼", "打吃", "挖"]);
     expect(model.trainingProblemCount).toBe(5);
+    expect(model.conceptSupport["做眼"]).toBe(2);
+    expect(model.conceptSupport["倒脱靴"]).toBe(1);
     const output = predictConcepts(model, examples[0]!.features);
     expect(output).toHaveLength(4);
     expect(output.every((row) => Number.isFinite(row.probability))).toBe(true);
+    expect(output.every((row) => row.trainingProblemCount >= 1)).toBe(true);
     const report = evaluateConceptClassifier(model, examples);
     expect(report.predictions).toHaveLength(5);
     expect(report.perTag.map((row) => row.tag)).toEqual(model.concepts);

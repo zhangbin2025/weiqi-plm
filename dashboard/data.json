@@ -1,19 +1,25 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T00:08:09.649Z",
-  "sourceCommit": "5365c3d301b20059933091626932c3f005c6e3f5",
-  "sourceProblemCount": 113,
-  "readableProblemCount": 113,
+  "generatedAt": "2027-01-02T00:10:45.321Z",
+  "sourceCommit": "3a8536a8cec3aefa3b892844f8f5bf577094d71d",
+  "sourceProblemCount": 117,
+  "readableProblemCount": 117,
   "teacherReview": {
-    "approved": 27,
+    "approved": 47,
     "needs_revision": 3,
-    "pending": 83
+    "pending": 67
   },
   "knowledgePointTags": [
+    "倒脱靴",
     "切断",
+    "双打",
+    "弃子换取提子",
+    "征子",
     "打劫",
     "打吃",
+    "挤",
     "提子",
+    "收气",
     "直接提子",
     "紧气",
     "连接",
@@ -26,22 +32,52 @@
   "selectedModelVersion": null,
   "globalKnowledgePoints": [
     {
+      "tag": "倒脱靴",
+      "problemCount": 1,
+      "modelStats": {}
+    },
+    {
       "tag": "切断",
       "problemCount": 1,
       "modelStats": {}
     },
     {
-      "tag": "打劫",
+      "tag": "双打",
       "problemCount": 1,
       "modelStats": {}
     },
     {
+      "tag": "弃子换取提子",
+      "problemCount": 1,
+      "modelStats": {}
+    },
+    {
+      "tag": "征子",
+      "problemCount": 1,
+      "modelStats": {}
+    },
+    {
+      "tag": "打劫",
+      "problemCount": 2,
+      "modelStats": {}
+    },
+    {
       "tag": "打吃",
-      "problemCount": 4,
+      "problemCount": 11,
+      "modelStats": {}
+    },
+    {
+      "tag": "挤",
+      "problemCount": 3,
       "modelStats": {}
     },
     {
       "tag": "提子",
+      "problemCount": 3,
+      "modelStats": {}
+    },
+    {
+      "tag": "收气",
       "problemCount": 1,
       "modelStats": {}
     },
@@ -52,12 +88,12 @@
     },
     {
       "tag": "紧气",
-      "problemCount": 11,
+      "problemCount": 22,
       "modelStats": {}
     },
     {
       "tag": "连接",
-      "problemCount": 12,
+      "problemCount": 16,
       "modelStats": {}
     },
     {
@@ -77,7 +113,7 @@
     },
     {
       "tag": "靠",
-      "problemCount": 6,
+      "problemCount": 11,
       "modelStats": {}
     }
   ],

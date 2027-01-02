@@ -7,8 +7,7 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_官子",
-    "source_rank_12K+",
-    "连接"
+    "source_rank_12K+"
   ],
   "designGoal": "来源题型：官子；原题：#54303。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AB[ka]AW[la]AB[hb]AB[ib]AW[lb]AB[ec]AB[gc]AW[ic]AB[jc]AB[kc]AW[lc]AW[id]AW[jd]AW[kd](;C[正解图];B[kb]))",
@@ -49,11 +48,6 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
-      },
-      {
-        "id": "tag:连接",
-        "status": "passed",
-        "evidence": "1 answer moves joined at least two previously separate friendly groups"
       }
     ]
   },

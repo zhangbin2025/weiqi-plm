@@ -7,8 +7,7 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_11K",
-    "靠"
+    "source_rank_11K"
   ],
   "designGoal": "来源题型：死活；原题：#39545。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[W]AW[fb]AW[gb]AW[hb]AW[ib]AW[ec]AB[fc]AB[gc]AB[hc]AB[ic]AW[kc]AW[ed]AB[fd]AB[hd]AB[kd]AW[ld]AW[ee]AB[fe]AB[ge]AB[ie]AB[je]AB[ke]AW[le]AW[ef]AW[ff]AW[gf]AW[hf]AW[if]AW[jf]AW[kf](;C[正解图];W[jc];B[he];W[jd])(;C[变化图];W[jd];B[jc])(;C[变化图];W[he];B[jc]))",
@@ -79,11 +78,6 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
-      },
-      {
-        "id": "tag:靠",
-        "status": "passed",
-        "evidence": "3 answer moves were played in direct contact with an enemy group"
       }
     ]
   },

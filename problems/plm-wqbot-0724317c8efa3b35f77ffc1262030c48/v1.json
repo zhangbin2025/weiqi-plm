@@ -8,8 +8,7 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji",
-    "打吃"
+    "concept_tesuji"
   ],
   "designGoal": "来源题型：手筋；原题：#43253。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[be]AW[ee]AW[bf]AB[cf]AB[df]AW[ef]AW[bg]AB[cg]AW[dg]AB[eg]AB[fg]AW[bh]AB[ch]AW[dh]AW[eh]AB[fh]AW[ci](;C[正解图];B[ei];W[de];B[di])(;C[正解图];B[di];W[ei];B[fi];W[ce];B[di])(;C[正解图];B[bi];W[ai];B[ei])(;C[变化图];B[ce];W[cd])(;C[变化图];B[de];W[dd])(;C[变化图];B[dd];W[de])(;C[变化图];B[cd];W[ce]))",
@@ -136,11 +135,6 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
-      },
-      {
-        "id": "tag:打吃",
-        "status": "passed",
-        "evidence": "3 adjacent groups were put in atari by the answer"
       }
     ]
   },

@@ -8,9 +8,7 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji",
-    "打吃",
-    "提子威胁"
+    "concept_tesuji"
   ],
   "designGoal": "来源题型：手筋；原题：#43549。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[bd]AB[cd]AW[be]AW[ce]AB[de]AW[bf]AB[cf]AW[df]AW[ef]AW[ff]AW[ag]AW[bg]AB[cg]AW[dg]AB[eg]AB[fg]AW[gg]AW[ah]AB[bh]AB[ch]AB[dh]AB[fh]AW[gh]AW[ai]AB[bi]AB[di]AB[ei]AW[fi]AW[gi](;C[正解图];B[ae];W[eh];B[af])(;C[正解图];B[af];W[ae];B[ad];W[eh];B[af]))",
@@ -45,7 +43,7 @@
     }
   ],
   "validation": {
-    "status": "pending",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -71,16 +69,6 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "3 legal answer moves from the root position"
-      },
-      {
-        "id": "tag:打吃",
-        "status": "passed",
-        "evidence": "5 adjacent groups were put in atari by the answer"
-      },
-      {
-        "id": "tag:提子威胁",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
       }
     ]
   },

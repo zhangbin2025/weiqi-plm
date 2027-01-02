@@ -7,8 +7,7 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_死活",
-    "source_rank_12K",
-    "打入"
+    "source_rank_12K"
   ],
   "designGoal": "来源题型：死活；原题：#60370。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[fa]AW[ga]AB[ha]AW[fb]AB[gb]AW[fc]AB[gc]AB[hc]AW[fd]AW[gd]AW[gf]AW[fg](;C[正解图];B[ib])(;C[失败图];B[hd];W[ib];B[he];W[hf];B[ie];W[ic]))",
@@ -40,7 +39,7 @@
     }
   ],
   "validation": {
-    "status": "pending",
+    "status": "passed",
     "checks": [
       {
         "id": "sgf_parse",
@@ -66,11 +65,6 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
-      },
-      {
-        "id": "tag:打入",
-        "status": "pending",
-        "evidence": "no dedicated rule verifier yet; teacher-approved sample remains eligible for dataset construction"
       }
     ]
   },

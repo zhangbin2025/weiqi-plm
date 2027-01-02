@@ -8,8 +8,7 @@
     "imported_from_weiqi_bot",
     "source_type_手筋",
     "source_rank_15K",
-    "concept_tesuji",
-    "靠"
+    "concept_tesuji"
   ],
   "designGoal": "来源题型：手筋；原题：#45964。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[13]PL[B]AW[ch]AW[di]AW[bj]AW[cj]AB[dj]AB[ej]AB[gj]AB[ij]AW[ak]AB[bk]AB[ck]AW[dk]AB[ek]AW[al]AB[bl]AW[cl]AW[dl]AW[el]AB[fl]AB[bm](;C[正解图];B[em];W[aj];B[dm];W[am];B[cm])(;C[正解图];B[cm];W[aj];B[dm];W[am];B[em])(;C[正解图];B[dm];W[em];B[fm];W[cm];B[dm])(;C[变化图];B[fm];W[cm]))",
@@ -103,11 +102,6 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "5 legal answer moves from the root position"
-      },
-      {
-        "id": "tag:靠",
-        "status": "passed",
-        "evidence": "4 answer moves were played in direct contact with an enemy group"
       }
     ]
   },

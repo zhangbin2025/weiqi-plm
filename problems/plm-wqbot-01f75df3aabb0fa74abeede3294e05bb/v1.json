@@ -7,8 +7,7 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_手筋",
-    "source_rank_11K",
-    "靠"
+    "source_rank_11K"
   ],
   "designGoal": "来源题型：手筋；原题：#17432。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[eb]AW[ec]AB[fc]AB[gc]AW[dd]AB[ed]AB[fd]AW[gd]AW[de]AW[fe]AW[ge]AB[he]AW[df]AW[ff]AB[fg]AB[gg](;C[正解图];B[hd])(;C[失败图];B[hc];W[hd];B[id];W[hf];B[ie];W[if];B[ic];W[gf];B[fb];W[fa];B[ga];W[hb])(;C[失败图];B[hf];W[hd]))",
@@ -85,11 +84,6 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
-      },
-      {
-        "id": "tag:靠",
-        "status": "passed",
-        "evidence": "1 answer moves were played in direct contact with an enemy group"
       }
     ]
   },

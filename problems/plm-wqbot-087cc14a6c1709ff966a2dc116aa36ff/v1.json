@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_11K"
+    "source_rank_11K",
+    "靠",
+    "延伸",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#51735。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[gb]AW[cc]AB[ec]AB[gc]AW[hc]AW[fd]AW[gd]AB[ef]AW[gf](;C[正解图];B[ed]))",
@@ -48,15 +51,77 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:延伸",
+        "status": "passed",
+        "evidence": "1 answer moves extended one existing friendly group without bridging two separate groups"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:16:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：靠",
+      "次要棋理/效果：延伸、紧气",
+      "B[ed] extends the existing black group at ec, directly contacts W[fd], and reduces that white group's liberties.",
+      "Reviewed the only supplied correct move. The local extension, contact, and liberty reduction are concrete; no continuation is supplied."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "靠",
+      "延伸",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "靠",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ed"
+        ],
+        "evidence": "B[ed] is directly adjacent to the white group at fd."
+      },
+      {
+        "tag": "延伸",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ed"
+        ],
+        "evidence": "B[ed] extends the existing black group at ec."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "ed"
+        ],
+        "evidence": "The adjacent white group at fd loses a liberty after B[ed]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

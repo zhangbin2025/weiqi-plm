@@ -7,7 +7,9 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_11K"
+    "source_rank_11K",
+    "小飞",
+    "二间跳"
   ],
   "designGoal": "来源题型：棋理；原题：#77874。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[fc]AB[bd]AW[de]AW[fe](;C[正解图];B[dc])(;C[失败图];B[gd];W[dc]))",
@@ -61,15 +63,59 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:小飞",
+        "status": "passed",
+        "evidence": "1 answer moves use a 2-by-1 knight-move offset from an existing friendly stone"
+      },
+      {
+        "id": "tag:二间跳",
+        "status": "passed",
+        "evidence": "1 answer moves make a two-space jump from an existing friendly stone"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:16:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：小飞",
+      "次要棋理/效果：二间跳",
+      "B[dc] is a small-knight 2-by-1 move from B[bd] and a straight two-point jump from B[fc], with ec empty.",
+      "Reviewed the correct move B[dc] and the failed alternative B[gd]-W[dc]. The correct move's two geometric shape relations are directly verifiable; the failed branch starts at a different point and does not reproduce them."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "小飞",
+      "二间跳"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "小飞",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "dc"
+        ],
+        "evidence": "B[dc] is at a 2-by-1 small-knight offset from B[bd]."
+      },
+      {
+        "tag": "二间跳",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "dc"
+        ],
+        "evidence": "B[dc] is two grid points from B[fc] on the same line, with ec empty."
+      }
+    ]
   },
   "humanReview": {
     "events": []

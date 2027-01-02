@@ -7,7 +7,10 @@
   "tags": [
     "imported_from_weiqi_bot",
     "source_type_棋理",
-    "source_rank_12K+"
+    "source_rank_12K+",
+    "连接",
+    "靠",
+    "紧气"
   ],
   "designGoal": "来源题型：棋理；原题：#70029。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[cc]AW[dc]AW[ec]AB[bd]AB[dd]AB[ed]AW[fd]AW[gd]AW[ce](;C[正解图];B[cd]))",
@@ -48,15 +51,77 @@
         "id": "answer_legal",
         "status": "passed",
         "evidence": "1 legal answer moves from the root position"
+      },
+      {
+        "id": "tag:连接",
+        "status": "passed",
+        "evidence": "1 answer moves joined at least two previously separate friendly groups"
+      },
+      {
+        "id": "tag:靠",
+        "status": "passed",
+        "evidence": "1 answer moves were played in direct contact with an enemy group"
+      },
+      {
+        "id": "tag:紧气",
+        "status": "passed",
+        "evidence": "1 answer moves reduced liberties of adjacent enemy groups"
       }
     ]
   },
   "teacherReview": {
-    "status": "pending",
+    "status": "approved",
+    "reviewedAt": "2027-01-02T03:16:00.000Z",
     "findings": [
-      "等待 ChatGPT 按棋盘、正解和全部变化完成细粒度棋理审核；旧题型级记录不作为棋理标签依据。"
+      "主旨棋理：连接",
+      "次要棋理/效果：靠、紧气",
+      "B[cd] joins the previously separate black groups at cc, bd, and dd. It also contacts W[ce] and reduces that white group's liberties.",
+      "Reviewed the only supplied correct move. The multi-group connection and adjacent liberty pressure are concrete; no opponent continuation is supplied."
     ],
-    "verifiedTags": []
+    "verifiedTags": [
+      "连接",
+      "靠",
+      "紧气"
+    ],
+    "candidateTags": [],
+    "tagEvidence": [
+      {
+        "tag": "连接",
+        "role": "primary",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "cd"
+        ],
+        "evidence": "B[cd] joins three previously separate friendly groups at cc, bd, and dd."
+      },
+      {
+        "tag": "靠",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "cd"
+        ],
+        "evidence": "B[cd] is directly adjacent to the white stone at ce."
+      },
+      {
+        "tag": "紧气",
+        "role": "supporting",
+        "variationId": "variation-0001",
+        "moveIndices": [
+          0
+        ],
+        "points": [
+          "cd"
+        ],
+        "evidence": "The adjacent white group at ce loses a liberty after B[cd]."
+      }
+    ]
   },
   "humanReview": {
     "events": []

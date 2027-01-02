@@ -179,6 +179,13 @@ if (evaluationReferences.some((row) => row.referenceType !== "teacher-verified"
   throw new Error("evaluation reference artifact has an invalid schema");
 }
 
+const plmV4PurposeReport = await readOptionalJson("models/plm-v4-purpose/current/training-report.json");
+const plmV4PurposeManifest = await readOptionalJson("models/plm-v4-purpose/current/manifest.json");
+const plmV4PurposePredictions = await readOptionalJsonl("models/plm-v4-purpose/current/challenge-predictions.jsonl");
+if (!plmV4PurposeReport || !plmV4PurposeManifest) {
+  throw new Error("PLM-owned V4 purpose model training artifacts are missing");
+}
+const plmV4PurposeByProblem = new Map(plmV4PurposePredictions.map((row) => [String(row.problemId), row]));
 const evolutionV4Manifest = await readOptionalJson("dist/comparison/weiqi-evolution-v4/manifest.json");
 const evolutionV4Inference = await readOptionalJsonl("dist/comparison/weiqi-evolution-v4/predictions.jsonl");
 evolutionV4Inference.sort((a, b) => String(a.problemId).localeCompare(String(b.problemId)));
@@ -234,6 +241,14 @@ for (const prediction of modelInference) {
         conceptRoles: understanding.conceptRoles ?? purpose?.conceptRoles ?? [],
         uncertainty: understanding.uncertainty ?? null,
       },
+      plmV4Purpose: (() => {
+        const prediction = plmV4PurposeByProblem.get(problemId);
+        return prediction ? {
+          modelVersion: plmV4PurposeManifest.version ?? null,
+          primaryConcept: prediction.predictedPrimaryConcept ?? null,
+          conceptRoles: prediction.predictedConceptRoles ?? [],
+        } : null;
+      })(),
     },
     reference: {
       type: reference.referenceType,
@@ -254,6 +269,7 @@ const outputs: Array<[string, JsonObject[]]> = [
   ["v4-purpose-supervision-dev.jsonl", v4PurposeSupervision.dev],
   ["v4-purpose-supervision-challenge.jsonl", v4PurposeSupervision.challenge],
   ["v4-purpose-supervision-skipped.jsonl", v4PurposeSkipped],
+  ["plm-v4-purpose-challenge-predictions.jsonl", plmV4PurposePredictions],
   ["rule-checks.jsonl", ruleChecks],
   ["rule-test-cases.jsonl", ruleTestCases],
   ["model-inference.jsonl", modelInference],
@@ -276,6 +292,18 @@ const manifest = {
   workflowRunId,
   snapshotPath: snapshotDir,
   modelVersion: modelManifest.modelVersion,
+  plmV4PurposeModel: {
+    available: true,
+    modelVersion: plmV4PurposeManifest.version ?? null,
+    architecture: plmV4PurposeReport.architecture ?? null,
+    featureCount: plmV4PurposeReport.featureCount ?? null,
+    bestEpoch: plmV4PurposeReport.bestEpoch ?? null,
+    bestDevelopmentScore: plmV4PurposeReport.bestDevelopmentScore ?? null,
+    splits: plmV4PurposeReport.splits ?? {},
+    training: plmV4PurposeReport.training ?? {},
+    development: plmV4PurposeReport.development ?? {},
+    challenge: plmV4PurposeReport.challenge ?? {},
+  },
   v4PurposeSupervision: {
     modelArchitecture: v4PurposeManifest.modelArchitecture ?? null,
     preprocessingVersion: v4PurposeManifest.preprocessingVersion ?? null,
@@ -301,6 +329,12 @@ const manifest = {
   ruleTestCaseCount: ruleTestCases.length,
   inferenceContainsTeacherLabels: false,
   artifacts,
+};
+const reportBody = JSON.stringify(plmV4PurposeReport, null, 2) + "\n";
+await writeFile(`${outputDir}/plm-v4-purpose-training-report.json`, reportBody);
+await writeFile(`${snapshotDir}/plm-v4-purpose-training-report.json`, reportBody);
+artifacts["plm-v4-purpose-training-report.json"] = {
+  recordCount: 1, sha256: sha256(reportBody),
 };
 const manifestBody = JSON.stringify(manifest, null, 2) + "\n";
 await writeFile(`${outputDir}/manifest.json`, manifestBody);

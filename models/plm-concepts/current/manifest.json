@@ -71,9 +71,9 @@
     "靠": 15
   },
   "datasetSha256": "ecb9b4ca1a1ff511de309ce9285ba4678ef5df5add2175b366e5634e07743405",
-  "trainedAt": "2027-01-02T04:30:06.417Z",
+  "trainedAt": "2027-01-02T04:32:46.926Z",
   "qualification": "experimental-concept-classifier; ChatGPT tag-by-tag output review required before any good status",
-  "evaluatedAt": "2027-01-02T04:30:06.748Z",
+  "evaluatedAt": "2027-01-02T04:32:47.315Z",
   "devProblemCount": 25,
   "challengeProblemCount": 25,
   "evaluationReferenceProblemCount": 50,

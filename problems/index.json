@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T03:05:37.154Z",
+  "updatedAt": "2027-01-02T03:05:53.689Z",
   "problems": [
     {
       "problemId": "plm-wqbot-000f42f1da14d6dbae32953c25459473",
@@ -2455,28 +2455,36 @@
       "revision": 1,
       "path": "problems/plm-wqbot-061eb8def63a8ca9ddbd24de9a049377/v1.json",
       "humanReviewDecision": "pending",
-      "sourceReference": "lib://life-and-death/061eb8def63a8ca9ddbd24de9a049377"
+      "sourceReference": "lib://life-and-death/061eb8def63a8ca9ddbd24de9a049377",
+      "machineValidationStatus": "passed",
+      "teacherReviewStatus": "pending"
     },
     {
       "problemId": "plm-wqbot-1d93453f2dd1c9314603c35108985b1f",
       "revision": 1,
       "path": "problems/plm-wqbot-1d93453f2dd1c9314603c35108985b1f/v1.json",
       "humanReviewDecision": "pending",
-      "sourceReference": "lib://life-and-death/1d93453f2dd1c9314603c35108985b1f"
+      "sourceReference": "lib://life-and-death/1d93453f2dd1c9314603c35108985b1f",
+      "machineValidationStatus": "passed",
+      "teacherReviewStatus": "pending"
     },
     {
       "problemId": "plm-wqbot-0984ec270212aba744806947b7f74d98",
       "revision": 1,
       "path": "problems/plm-wqbot-0984ec270212aba744806947b7f74d98/v1.json",
       "humanReviewDecision": "pending",
-      "sourceReference": "lib://life-and-death/0984ec270212aba744806947b7f74d98"
+      "sourceReference": "lib://life-and-death/0984ec270212aba744806947b7f74d98",
+      "machineValidationStatus": "passed",
+      "teacherReviewStatus": "pending"
     },
     {
       "problemId": "plm-wqbot-0bc96d65a6fdd218dea9cb756c0beed0",
       "revision": 1,
       "path": "problems/plm-wqbot-0bc96d65a6fdd218dea9cb756c0beed0/v1.json",
       "humanReviewDecision": "pending",
-      "sourceReference": "lib://life-and-death/0bc96d65a6fdd218dea9cb756c0beed0"
+      "sourceReference": "lib://life-and-death/0bc96d65a6fdd218dea9cb756c0beed0",
+      "machineValidationStatus": "passed",
+      "teacherReviewStatus": "pending"
     }
   ]
 }

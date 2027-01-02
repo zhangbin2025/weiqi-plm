@@ -23,7 +23,7 @@ interface ReviewBatch {
 }
 
 const files = (await readdir("reviews"))
-  .filter((name) => /^chatgpt-teacher-review-.*-batch-\d+\.json$/.test(name)).sort();
+  .filter((name) => /^chatgpt-teacher-review-.*-(?:batch-\d+|corrections-\d+)\.json$/.test(name)).sort();
 const reviews = new Map<string, { entry: ReviewEntry; reviewedAt: string }>();
 for (const name of files) {
   const batch = JSON.parse(await readFile(`reviews/${name}`, "utf8")) as ReviewBatch;
@@ -50,7 +50,7 @@ const index = JSON.parse(await readFile(indexPath, "utf8")) as ProblemIndex;
 if (index.schemaVersion !== 1 || !Array.isArray(index.problems)) throw new Error("unsupported problems index");
 const seen = new Set<string>();
 const failures: string[] = [];
-const counts = { passed: 0, pending: 0, failed: 0, changed: 0, retained: 0, teacherApproved: 0, needsRevision: 0, teacherPending: 0 };
+const counts = { passed: 0, pending: 0, failed: 0, changed: 0, retained: 0, teacherApproved: 0, needsRevision: 0, uncertain: 0, teacherPending: 0 };
 for (const item of index.problems) {
   if (!/^problems\/[a-zA-Z0-9_-]+\/v[1-9][0-9]*\.json$/.test(item.path) || seen.has(item.path)) {
     failures.push(`${item.problemId}: invalid or duplicate path ${item.path}`); continue;
@@ -69,12 +69,14 @@ for (const item of index.problems) {
       const { entry, reviewedAt } = teacher;
       const status = entry.verdict === "approved" ? "approved"
         : entry.verdict === "needs_revision" ? "needs_revision"
-          : entry.verdict === "rejected" ? "rejected" : "pending";
-      const verifiedTags = entry.verdict === "approved" ? [...new Set(entry.tags)] : [];
+          : entry.verdict === "rejected" ? "rejected" : "uncertain";
+      const reviewedTags = [...new Set(entry.tags.map((tag) => tag.trim()).filter(Boolean))];
+      const verifiedTags = entry.verdict === "approved" ? reviewedTags : [];
+      const candidateTags = entry.verdict === "approved" ? [] : reviewedTags;
       if (status === "approved" && (!entry.primaryConcept.trim() || !verifiedTags.length)) {
         throw new Error("approved teacher review requires a primary concept and tags");
       }
-      problem.tags = [...new Set([...problem.tags, ...verifiedTags])];
+      problem.tags = [...new Set([...problem.tags, ...reviewedTags])];
       problem.teacherReview = {
         status, reviewedAt,
         findings: [
@@ -83,6 +85,7 @@ for (const item of index.problems) {
           ...entry.evidence, entry.variationReview,
         ],
         verifiedTags,
+        candidateTags,
       };
     } else {
       // The former 85-problem manifest only confirmed broad source puzzle types.
@@ -101,6 +104,7 @@ for (const item of index.problems) {
     if (getHumanReviewStatus(result.problem) === "retained") counts.retained++;
     if (result.problem.teacherReview.status === "approved") counts.teacherApproved++;
     else if (result.problem.teacherReview.status === "needs_revision") counts.needsRevision++;
+    else if (result.problem.teacherReview.status === "uncertain") counts.uncertain++;
     else counts.teacherPending++;
     const updated = JSON.stringify(result.problem, null, 2) + "\n";
     if (updated !== original) { await writeFile(item.path, updated); counts.changed++; }
@@ -115,5 +119,5 @@ if (counts.changed) {
   index.updatedAt = new Date().toISOString();
   await writeFile(indexPath, JSON.stringify(index, null, 2) + "\n");
 }
-process.stdout.write(`Processed ${index.problems.length}: passed=${counts.passed}, pending=${counts.pending}, failed=${counts.failed}, retained=${counts.retained}, teacherApproved=${counts.teacherApproved}, needsRevision=${counts.needsRevision}, teacherPending=${counts.teacherPending}, changed=${counts.changed}.\n`);
+process.stdout.write(`Processed ${index.problems.length}: passed=${counts.passed}, pending=${counts.pending}, failed=${counts.failed}, retained=${counts.retained}, teacherApproved=${counts.teacherApproved}, needsRevision=${counts.needsRevision}, uncertain=${counts.uncertain}, teacherPending=${counts.teacherPending}, changed=${counts.changed}.\n`);
 if (failures.length) { for (const failure of failures) process.stderr.write(failure + "\n"); process.exitCode = 1; }

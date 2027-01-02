@@ -127,11 +127,17 @@ const modelManifest = JSON.parse(await readFile("models/plm-concepts/current/man
 const modelInference: JsonObject[] = [];
 for (const split of ["dev", "challenge"] as const) {
   const rows = await readJsonl(`models/plm-concepts/current/predictions-${split}.jsonl`);
-  for (const row of rows) modelInference.push({
-    ...row, split, modelVersion: modelManifest.modelVersion,
-    outputRef: `${snapshotDir}/model-inference.jsonl#${String(row.problemId)}`,
-    reasoningCapability: "label-probabilities-only; no generated Go-theory explanation",
-  });
+  for (const row of rows) {
+    if (Object.hasOwn(row, "trueTags") || Object.hasOwn(row, "teacherEvidence")
+        || Object.hasOwn(row, "teacherExplanation")) {
+      throw new Error("model inference record contains teacher-only reference data: " + String(row.problemId));
+    }
+    modelInference.push({
+      ...row, split, modelVersion: modelManifest.modelVersion,
+      outputRef: `${snapshotDir}/model-inference.jsonl#${String(row.problemId)}`,
+      reasoningCapability: "sequence-feature probabilities; no generated Go-theory explanation",
+    });
+  }
 }
 modelInference.sort((a, b) => String(a.split).localeCompare(String(b.split))
   || String(a.problemId).localeCompare(String(b.problemId)));
@@ -139,6 +145,14 @@ modelInference.sort((a, b) => String(a.split).localeCompare(String(b.split))
 // V4 is a separately trained comparison model, not a PLM training input.
 // Preserve its richer per-problem understanding output so ChatGPT can review
 // the two models against the same teacher-reviewed positions.
+const evaluationReferences = await readOptionalJsonl("models/plm-concepts/current/evaluation-references.jsonl");
+evaluationReferences.sort((a, b) => String(a.split).localeCompare(String(b.split))
+  || String(a.problemId).localeCompare(String(b.problemId)));
+if (evaluationReferences.some((row) => row.referenceType !== "teacher-verified"
+    || !Array.isArray(row.verifiedTags) || !Array.isArray(row.teacherEvidence))) {
+  throw new Error("evaluation reference artifact has an invalid schema");
+}
+
 const evolutionV4Manifest = await readOptionalJson("dist/comparison/weiqi-evolution-v4/manifest.json");
 const evolutionV4Inference = await readOptionalJsonl("dist/comparison/weiqi-evolution-v4/predictions.jsonl");
 evolutionV4Inference.sort((a, b) => String(a.problemId).localeCompare(String(b.problemId)));
@@ -153,6 +167,7 @@ const outputs: Array<[string, JsonObject[]]> = [
   ["training-samples.jsonl", trainingSamples],
   ["rule-checks.jsonl", ruleChecks],
   ["model-inference.jsonl", modelInference],
+  ["evaluation-references.jsonl", evaluationReferences],
   ["evolution-v4-inference.jsonl", evolutionV4Inference],
   ["model-assessments.jsonl", modelAssessments],
 ];
@@ -180,6 +195,8 @@ const manifest = {
   },
   sourceProblemCount: problems.length,
   reviewedProblemCount: teacherReviews.length,
+  evaluationReferenceProblemCount: evaluationReferences.length,
+  inferenceContainsTeacherLabels: false,
   artifacts,
 };
 const manifestBody = JSON.stringify(manifest, null, 2) + "\n";

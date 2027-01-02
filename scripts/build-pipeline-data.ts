@@ -81,6 +81,8 @@ for (const problem of problems) {
     conceptTags.push({
       problemId: problem.problemId, revision: problem.revision, tag,
       labelStatus: "verified", teacherVerdict: review.status,
+      evidenceScope: (review.tagEvidence ?? []).some((item) => item.tag === tag) ? "tag-specific" : "problem-shared",
+      tagEvidence: (review.tagEvidence ?? []).filter((item) => item.tag === tag),
       evidence: review.findings,
     });
   }
@@ -88,6 +90,8 @@ for (const problem of problems) {
     conceptTags.push({
       problemId: problem.problemId, revision: problem.revision, tag,
       labelStatus: "candidate", teacherVerdict: review.status,
+      evidenceScope: (review.tagEvidence ?? []).some((item) => item.tag === tag) ? "tag-specific" : "problem-shared",
+      tagEvidence: (review.tagEvidence ?? []).filter((item) => item.tag === tag),
       evidence: review.findings,
     });
   }

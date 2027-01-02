@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ProblemRecord } from "../../src/problems/types.js";
 import { buildRuleRegressionCases } from "../../src/rules/test-cases.js";
 
-function problem(decision?: "retained" | "discarded"): ProblemRecord {
+function problem(decision: "retained" | "discarded" | "pending" = "retained"): ProblemRecord {
   return {
     schemaVersion: 1,
     problemId: "p1",
@@ -25,7 +25,7 @@ function problem(decision?: "retained" | "discarded"): ProblemRecord {
         moveIndices: [0], points: ["dd"], evidence: "The move creates a distinct eye point.",
       }],
     },
-    humanReview: { events: decision ? [{ decision, decidedAt: "2027-01-01T00:02:00.000Z" }] : [] },
+    humanReview: { events: decision === "pending" ? [] : [{ decision, decidedAt: "2027-01-01T00:02:00.000Z" }] },
   };
 }
 
@@ -45,7 +45,7 @@ describe("teacher-positive rule regression cases", () => {
   });
 
   it("includes teacher-approved pending puzzles without retaining them", () => {
-    const [row] = buildRuleRegressionCases([problem()]);
+    const [row] = buildRuleRegressionCases([problem("pending")]);
     expect(row?.humanReviewStatus).toBe("pending");
     expect(row?.outcome).toBe("passed");
   });

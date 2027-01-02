@@ -185,6 +185,24 @@ describe("rule verification", () => {
     expect(result.checks.find((check) => check.id === "tag:刺")?.status).toBe("failed");
   });
 
+  it("verifies a small-point diagonal extension from one friendly stone", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[ff]AW[ef])",
+      answer: { moves: ["ee"], explanation: "Black makes a one-point diagonal extension from ff." },
+      tags: ["小尖"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:小尖")?.status).toBe("passed");
+  });
+
+  it("does not classify a diagonal point as a small point when it extends an orthogonal friendly chain", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AB[ff][ef])",
+      answer: { moves: ["ee"], explanation: "The move is orthogonally connected to the friendly chain." },
+      tags: ["小尖"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:小尖")?.status).toBe("failed");
+  });
+
   it("verifies a teacher-tagged capture in a cited variation beyond the primary answer", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AW[fb]AW[gb]AB[dc]AB[fc]AW[gc]AB[fd]AW[gd]AW[hd]AW[fe]AB[ge]AW[he]AB[gf]AB[hf]AB[gg](;C[正解图];B[ee])(;C[变化图];B[ee];W[ff];B[eg])(;C[变化图];B[ee];W[ff];B[eg];W[ed];B[ec];W[ef];B[df];W[de];B[fg])(;C[失败图];B[ef];W[ce]))",

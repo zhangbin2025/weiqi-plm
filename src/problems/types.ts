@@ -52,10 +52,12 @@ export interface ProblemRecord {
     checks: RuleCheck[];
   };
   teacherReview: {
-    status: "pending" | "approved" | "needs_revision" | "rejected";
+    status: "pending" | "approved" | "needs_revision" | "rejected" | "uncertain";
     reviewedAt?: string;
     findings: string[];
     verifiedTags: string[];
+    /** Reviewed but not admitted as ground truth; never enters training. */
+    candidateTags?: string[];
   };
   /** Per-model performance on each teacher-verified knowledge point. Missing entries mean unassessed. */
   modelAssessments?: ModelAssessmentRecord[];

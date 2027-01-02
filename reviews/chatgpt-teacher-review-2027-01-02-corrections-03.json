@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-corrections-03",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T03:25:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "e51025e0a60d362348e398ee05e17e146cbb0baa",
+  "reviewedCount": 1,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-0198c43a249d09ee0e15781c4bdcfcd7",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [
+        "靠",
+        "紧气"
+      ],
+      "tags": [
+        "连接",
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[ee] bridges the two previously separate black groups at ef and fe. The same move directly contacts W[ed] and reduces the liberties of the adjacent white group."
+      ],
+      "variationReview": "Rechecked the correct move B[ee] against the failed alternative B[eg]-W[ee]. The correct point joins both friendly groups at ef and fe; the failed branch does not make that same connection at ee.",
+      "tagEvidence": [
+        {
+          "tag": "连接",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] joins the previously separate friendly groups at ef and fe."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] is directly adjacent to the white group at ed."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ee"
+          ],
+          "evidence": "B[ee] reduces the liberties of the adjacent white group at ed."
+        }
+      ]
+    }
+  ]
+}

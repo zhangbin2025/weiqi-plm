@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "12aacfc9ee05a009351b24e3ad14a9fb87afd4e7",
-  "workflowRunId": "53272146129",
-  "snapshotPath": "pipeline/runs/53272146129",
+  "sourceCommit": "bf3df234ed0423565e5ec458c038c9a5333b78c1",
+  "workflowRunId": "53272377724",
+  "snapshotPath": "pipeline/runs/53272377724",
   "modelVersion": "plm-concepts-6ecaa3cc3620",
   "plmV4PurposeModel": {
     "available": true,
@@ -45,6 +45,7 @@
         0.8
       ]
     },
+    "candidateThresholdCalibration": null,
     "splits": {
       "train": {
         "sequenceCount": 288,
@@ -4577,7 +4578,7 @@
     },
     "model-inference.jsonl": {
       "recordCount": 115,
-      "sha256": "36867ae360d601622388a8abb460711d99bb0e9aedd9c3b6efa0831625de1fef"
+      "sha256": "c4472b492ccb52a5b8c6eca6ec17859d9e1cbc1d97e2f97ed0b1a284a7959078"
     },
     "evaluation-references.jsonl": {
       "recordCount": 115,
@@ -4585,7 +4586,7 @@
     },
     "evolution-v4-inference.jsonl": {
       "recordCount": 115,
-      "sha256": "08f33b3f3d06fc2ae94b10955e8cbb3fe54be6965cea08b06e9d302d5b75066c"
+      "sha256": "34aa1a06ba82b8ecc2cf45a56dea8565be6a9ee37677df9f18dd804104f298f3"
     },
     "model-assessments.jsonl": {
       "recordCount": 593,

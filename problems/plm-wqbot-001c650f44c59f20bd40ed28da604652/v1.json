@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "problemId": "plm-wqbot-001c650f44c59f20bd40ed28da604652",
+  "revision": 1,
+  "createdAt": "2027-01-02T02:19:00.846Z",
+  "difficultyKyu": 10,
+  "tags": [
+    "imported_from_weiqi_bot",
+    "source_type_死活",
+    "source_rank_10K",
+    "concept_life_and_death"
+  ],
+  "designGoal": "V4 teacher-reviewed eye_making seed; PLM human retention pending. 逐题教师复核V3已审核目标：正确变化按次序占据I3/I5一带，在I4形成第二眼；错误次序让白棋抢占要点。eye_making是life_death主目标下的明确支持概念。",
+  "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[gb][gc][hc][fd][hd][ge][he]AW[ga][ia][fb][hb][ec][ed][ee][ff][gf][hf])",
+  "answer": {
+    "moves": [
+      "ic",
+      "ha",
+      "ie",
+      "fc",
+      "fe"
+    ],
+    "explanation": "逐题教师复核V3已审核目标：正确变化按次序占据I3/I5一带，在I4形成第二眼；错误次序让白棋抢占要点。eye_making是life_death主目标下的明确支持概念。"
+  },
+  "variations": [
+    {
+      "id": "wqbot-001c650f44c59f20bd40ed28da604652-v0001",
+      "purpose": "correct",
+      "moves": [
+        "ic",
+        "ha",
+        "ie",
+        "fc",
+        "fe"
+      ]
+    },
+    {
+      "id": "wqbot-001c650f44c59f20bd40ed28da604652-v0002",
+      "purpose": "correct",
+      "moves": [
+        "fc",
+        "eb",
+        "ic",
+        "ha",
+        "ie"
+      ]
+    },
+    {
+      "id": "wqbot-001c650f44c59f20bd40ed28da604652-v0003",
+      "purpose": "correct",
+      "moves": [
+        "fc",
+        "eb",
+        "ic",
+        "ha",
+        "ib",
+        "fa",
+        "ie"
+      ]
+    },
+    {
+      "id": "wqbot-001c650f44c59f20bd40ed28da604652-v0004",
+      "purpose": "correct",
+      "moves": [
+        "ic",
+        "ha",
+        "ib",
+        "fa",
+        "ie"
+      ]
+    },
+    {
+      "id": "wqbot-001c650f44c59f20bd40ed28da604652-v0005",
+      "purpose": "correct",
+      "moves": [
+        "ic",
+        "ha",
+        "ib",
+        "fa",
+        "fc",
+        "eb",
+        "ie"
+      ]
+    },
+    {
+      "id": "wqbot-001c650f44c59f20bd40ed28da604652-v0006",
+      "purpose": "correct",
+      "moves": [
+        "ic",
+        "ha",
+        "fc",
+        "db",
+        "ie"
+      ]
+    },
+    {
+      "id": "wqbot-001c650f44c59f20bd40ed28da604652-v0007",
+      "purpose": "incorrect",
+      "moves": [
+        "ib",
+        "ic",
+        "id",
+        "fa",
+        "ib",
+        "ha"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "pending",
+    "checks": []
+  },
+  "teacherReview": {
+    "status": "pending",
+    "findings": [],
+    "verifiedTags": [],
+    "candidateTags": []
+  },
+  "humanReview": {
+    "events": []
+  },
+  "modelAssessments": [],
+  "source": {
+    "provider": "weiqi-bot-builtin-library",
+    "reference": "lib://life-and-death/001c650f44c59f20bd40ed28da604652",
+    "sourceProblemId": "wqbot-001c650f44c59f20bd40ed28da604652",
+    "title": "wqbot-001c650f44c59f20bd40ed28da604652",
+    "puzzleType": "死活",
+    "difficulty": "10K",
+    "date": "2026-12-05",
+    "importedAt": "2027-01-02T02:19:00.846Z",
+    "answerRole": "correct"
+  }
+}

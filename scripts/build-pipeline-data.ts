@@ -55,7 +55,7 @@ const problems: ProblemRecord[] = await Promise.all(
 const reviewFiles = (await readdir("reviews"))
   .filter((name) => /^chatgpt-teacher-review-.*-(?:batch-\d+|corrections-\d+)\.json$/.test(name))
   .sort();
-const latestReviews = new Map<string, JsonObject>();
+const latestReviews = new Map<string, JsonObject & { problemId: string }>();
 for (const name of reviewFiles) {
   const batch = JSON.parse(await readFile(`reviews/${name}`, "utf8")) as {
     reviewId: string; reviewedAt: string; sourceRevision: string;

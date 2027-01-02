@@ -11,7 +11,7 @@
     "打吃",
     "靠",
     "紧气",
-    "延伸"
+    "连接"
   ],
   "designGoal": "来源题型：棋理；原题：#82843。请重新核验棋盘事实、正解与全部变化。",
   "sgf": "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AW[cc]AW[ec]AW[fc]AW[cd]AB[dd]AB[ed]AW[fd]AW[be]AB[ce]AW[de]AW[ee]AB[fe]AB[ge]AB[bf]AB[cf](;C[正解图];B[ef];W[dc];B[df]))",
@@ -81,18 +81,18 @@
   },
   "teacherReview": {
     "status": "approved",
-    "reviewedAt": "2027-01-02T08:18:00.000Z",
+    "reviewedAt": "2027-01-02T07:31:00.000Z",
     "findings": [
       "主旨棋理：打吃",
-      "次要棋理/效果：靠、紧气、延伸",
-      "B[ef] directly contacts W[ee] and leaves the white group at de/ee with one liberty. After W[dc] captures the separate black group at dd/ed, B[df] extends the black group at cf and directly contacts W[de].",
-      "Reviewed the full line B[ef]-W[dc]-B[df]. The first move creates an atari on the white group at de/ee; White's reply captures a separate black group that was already in atari; the final black move is an extension/contact against W[de]. No Black capture is claimed."
+      "次要棋理/效果：靠、紧气、连接",
+      "B[ef] directly contacts W[ee] and leaves the white group at de/ee with one liberty. After W[dc] captures the separate black group at dd/ed, B[df] bridges the previously separate black groups at cf and ef.",
+      "Corrected the final-move label. B[df] is not a simple extension of one black group: before it is played, the black group at cf and the separate black stone at ef are disconnected; B[df] joins them. Replace 延伸 with 连接. The atari, contact, and liberty-reduction evidence remains valid; no Black capture is claimed."
     ],
     "verifiedTags": [
       "打吃",
       "靠",
       "紧气",
-      "延伸"
+      "连接"
     ],
     "candidateTags": [],
     "tagEvidence": [
@@ -106,10 +106,7 @@
         "points": [
           "ef"
         ],
-        "evidence": "B[ef] leaves the white group at de/ee with exactly one liberty at ef.",
-        "opponentResponseMoveIndices": [
-          1
-        ]
+        "evidence": "B[ef] leaves the white group at de/ee with exactly one liberty at df."
       },
       {
         "tag": "靠",
@@ -137,10 +134,10 @@
           "ef",
           "df"
         ],
-        "evidence": "Both black moves reduce liberties of the adjacent white groups."
+        "evidence": "Both black moves reduce liberties of adjacent white groups."
       },
       {
-        "tag": "延伸",
+        "tag": "连接",
         "role": "supporting",
         "variationId": "variation-0001",
         "moveIndices": [
@@ -149,7 +146,7 @@
         "points": [
           "df"
         ],
-        "evidence": "B[df] extends the existing black group at cf."
+        "evidence": "B[df] joins the previously separate black groups at cf and ef."
       }
     ]
   },

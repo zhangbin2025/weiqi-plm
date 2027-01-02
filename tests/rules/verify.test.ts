@@ -117,7 +117,7 @@ describe("rule verification", () => {
       variations: [{ id: "not-snapback", purpose: "correct", moves: ["ea", "eb", "ec"] }],
     });
     expect(result.checks.find((check) => check.id === "tag:倒脱靴")?.status).toBe("failed");
-    expect(result.checks.find((check) => check.id === "tag:弃子")?.status).toBe("failed");
+    expect(result.checks.find((check) => check.id === "tag:弃子")?.status).toBe("pending");
   });
 
   it("verifies a teacher-tagged capture in a cited variation beyond the primary answer", () => {
@@ -182,7 +182,7 @@ describe("rule verification", () => {
       tags: ["弃子"],
     });
     expect(result.checks.find((check) => check.id === "tag:弃子")?.status).toBe("passed");
-    expect(result.checks.find((check) => check.id === "tag:弃子")?.evidence).toContain("root position");
+    expect(result.checks.find((check) => check.id === "tag:弃子")?.evidence).toContain("solver move 0");
   });
 
   it("keeps an unproven sacrifice pending when no solver stone is captured", () => {

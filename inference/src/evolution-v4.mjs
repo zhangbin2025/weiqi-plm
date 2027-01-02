@@ -1637,9 +1637,8 @@ export function createExplainerV4({ assetBaseUrl = '', maxTokens: _unused = 0 } 
       const state = await initializeState();
       const initial = stateFromProblem(problem);
       const ordered = [...problem.variations].sort((a, b) => String(a.id).localeCompare(String(b.id)));
-      const selected = ordered.filter(item => item.role === 'correct');
-      const sequences = selected.length ? selected : ordered;
-      const roleOutputs = [], primaryOutputs = [];
+      const sequences = ordered;
+      const variationOutputs = [];
       const ort = state.ort;
       for (const variation of sequences) {
         if (!variation.id || !Array.isArray(variation.moves) || !variation.moves.length) continue;
@@ -1670,31 +1669,43 @@ export function createExplainerV4({ assetBaseUrl = '', maxTokens: _unused = 0 } 
           || primary.length !== state.manifest.conceptNames.length) {
           throw new Error('V4 purpose model returned an unexpected output shape');
         }
-        roleOutputs.push(Array.from(roles));
-        primaryOutputs.push(Array.from(primary));
+        variationOutputs.push({
+          variationId: variation.id,
+          isCorrect: variation.role === 'correct',
+          roleLogits: Array.from(roles),
+          primaryLogits: Array.from(primary),
+        });
       }
-      if (!roleOutputs.length) throw new Error('No non-empty variation could be encoded for V4 inference');
+      if (!variationOutputs.length) throw new Error('No non-empty variation could be encoded for V4 inference');
       const average = rows => rows[0].map((_, index) =>
         rows.reduce((sum, row) => sum + row[index], 0) / rows.length);
-      const roleLogits = average(roleOutputs);
-      const primaryLogits = average(primaryOutputs);
-      const primaryScores = softmax(primaryLogits);
-      const concepts = state.manifest.conceptNames.map((concept, index) => {
-        const roleScores = ROLE_NAMES.map((role, roleIndex) => ({
-          role, score: sigmoid(roleLogits[index * 3 + roleIndex]),
-        })).sort((a, b) => b.score - a.score);
-        return {
-          concept,
-          role: roleScores[0].role,
-          roleConfidence: Number(roleScores[0].score.toFixed(5)),
-          primaryConfidence: Number(primaryScores[index].toFixed(5)),
-        };
-      }).sort((a, b) => b.primaryConfidence - a.primaryConfidence);
-      const primaryConcept = concepts[0]?.concept || 'unknown';
-      const confidence = primaryScores[0] || 0;
-      const conceptRoles = concepts
-        .filter(item => item.roleConfidence >= 0.35 || item.primaryConfidence >= 0.15)
-        .slice(0, 10);
+      const decodePurpose = (roleLogits, primaryLogits) => {
+        const primaryScores = softmax(primaryLogits);
+        const concepts = state.manifest.conceptNames.map((concept, index) => {
+          const roleScores = ROLE_NAMES.map((role, roleIndex) => ({
+            role, score: sigmoid(roleLogits[index * 3 + roleIndex]),
+          })).sort((a, b) => b.score - a.score);
+          return {
+            concept,
+            role: roleScores[0].role,
+            roleConfidence: Number(roleScores[0].score.toFixed(5)),
+            primaryConfidence: Number(primaryScores[index].toFixed(5)),
+          };
+        }).sort((a, b) => b.primaryConfidence - a.primaryConfidence);
+        const primaryConcept = concepts[0]?.concept || 'unknown';
+        const confidence = primaryScores[0] || 0;
+        const conceptRoles = concepts
+          .filter(item => item.roleConfidence >= 0.35 || item.primaryConfidence >= 0.15)
+          .slice(0, 10);
+        return { primaryConcept, confidence, conceptRoles, concepts };
+      };
+      const correctOutputs = variationOutputs.filter(item => item.isCorrect);
+      const aggregateOutputs = correctOutputs.length ? correctOutputs : variationOutputs;
+      const decoded = decodePurpose(
+        average(aggregateOutputs.map(item => item.roleLogits)),
+        average(aggregateOutputs.map(item => item.primaryLogits)),
+      );
+      const { primaryConcept, confidence, conceptRoles, concepts } = decoded;
       const understanding = {
         schemaVersion: '4.0.0',
         recordType: 'understanding',
@@ -1713,13 +1724,22 @@ export function createExplainerV4({ assetBaseUrl = '', maxTokens: _unused = 0 } 
         },
         uncertainty: {
           level: confidence >= 0.75 ? 'medium' : 'high',
-          reasons: ['experimental-purpose-classifier', 'concept-role-prediction-is-not-a-causal-proof'],
+          reasons: ['purpose-prediction-is-a-model-hypothesis', 'concept-role-prediction-is-not-a-causal-proof'],
         },
-        variationAnalyses: ordered.map(variation => ({
-          variationId: variation.id,
-          assessment: 'unresolved',
-          reasoning: [],
-        })),
+        variationAnalyses: variationOutputs.map(item => {
+          const hypothesis = decodePurpose(item.roleLogits, item.primaryLogits);
+          return {
+            variationId: item.variationId,
+            assessment: 'unresolved',
+            reasoning: [],
+            modelHypothesis: {
+              primaryConcept: hypothesis.primaryConcept,
+              confidence: Number(hypothesis.confidence.toFixed(5)),
+              conceptRoles: hypothesis.conceptRoles,
+            },
+            limitation: 'Model prediction only; no teacher-verified variation judgment is available for this branch.',
+          };
+        }),
         verifiedVariationFacts: ordered.map(variation => replayVariationFacts(problem, variation)),
         limitations: [
           'Deterministic replay facts report local captures, liberties, atari, group joins, eye changes, ko points, true-eye groups, suicide-protected liberties, and bounded one-liberty throw-in/snapback candidates under the configured simple-ko rules.',

@@ -24,6 +24,13 @@ describe("rule verification", () => {
     });
     expect(connection.status, JSON.stringify(connection.checks)).toBe("passed");
 
+    const extension = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]AB[de]PL[B])",
+      answer: { moves: ["ee"], explanation: "Black extends the existing chain by one point." },
+      tags: ["延伸"],
+    });
+    expect(extension.status, JSON.stringify(extension.checks)).toBe("passed");
+
     const contact = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]SZ[9]AB[bc][cb]AW[cc]PL[B])",
       answer: { moves: ["dc"], explanation: "Black makes a contact play and reduces liberties." },

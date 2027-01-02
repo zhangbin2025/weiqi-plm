@@ -451,7 +451,7 @@ def main():
         raise ValueError("supervision manifest must provide a non-empty unique concept vocabulary")
     observed_tags = {
         concept for split in SPLITS for row in rows[split]
-        for concept in [*(target["concept"] for target in row["targets"]), *row.get("untypedTargets", []), *row.get("reviewedConcepts", [])]
+        for concept in [*(target["concept"] for target in row["targets"]), *row.get("untypedTargets", []), *row.get("negativeTargets", [])]
     }
     missing_tags = observed_tags.difference(concepts)
     if missing_tags:
@@ -638,7 +638,7 @@ def main():
             } for split in SPLITS
         },
         "conceptNames": concepts,
-        "supervisedConceptNames": sorted({target["concept"] for row in rows["train"] for target in row["targets"]} | {tag for row in rows["train"] for tag in row.get("untypedTargets", [])}),
+        "supervisedConceptNames": sorted({target["concept"] for row in rows["train"] for target in row["targets"]} | {tag for row in rows["train"] for tag in row.get("untypedTargets", [])} | {tag for row in rows["train"] for tag in row.get("negativeTargets", [])}),
         "unsupportedConceptNames": sorted(set(concepts) - ({target["concept"] for row in rows["train"] for target in row["targets"]} | {tag for row in rows["train"] for tag in row.get("untypedTargets", [])})),
         "explicitlyNegativeConceptNames": sorted({tag for row in rows["train"] for tag in row.get("negativeTargets", [])}),
         "primaryTargetMaskedSequenceCount": sum(row.get("primaryConcept") is None for split in SPLITS for row in rows[split]),

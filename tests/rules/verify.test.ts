@@ -157,6 +157,34 @@ describe("rule verification", () => {
     expect(result.checks.find((check) => check.id === "tag:虎")?.status).toBe("failed");
   });
 
+  it("verifies a peep at the shared point between two distinct enemy groups", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AW[fe][he])",
+      answer: { moves: ["ge"], explanation: "Black peeps at the shared point between two separate white groups." },
+      tags: ["刺"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:刺")?.status).toBe("passed");
+    expect(result.checks.find((check) => check.id === "tag:刺")?.evidence).toContain("two distinct enemy groups");
+  });
+
+  it("does not call an ordinary contact move a peep when there is no opposing enemy stone", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AW[fe])",
+      answer: { moves: ["ge"], explanation: "Only one adjacent white group is present." },
+      tags: ["刺"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:刺")?.status).toBe("failed");
+  });
+
+  it("does not call a shared point a peep when the enemy stones already belong to one connected group", () => {
+    const result = verifyProblemFacts({
+      sgf: "(;GM[1]FF[4]SZ[9]PL[B]AW[fe][he][ff][fg][gg][hg][hf])",
+      answer: { moves: ["ge"], explanation: "The white stones are already connected around the other side." },
+      tags: ["刺"],
+    });
+    expect(result.checks.find((check) => check.id === "tag:刺")?.status).toBe("failed");
+  });
+
   it("verifies a teacher-tagged capture in a cited variation beyond the primary answer", () => {
     const result = verifyProblemFacts({
       sgf: "(;GM[1]FF[4]CA[UTF-8]SZ[9]PL[B]AB[eb]AW[fb]AW[gb]AB[dc]AB[fc]AW[gc]AB[fd]AW[gd]AW[hd]AW[fe]AB[ge]AW[he]AB[gf]AB[hf]AB[gg](;C[正解图];B[ee])(;C[变化图];B[ee];W[ff];B[eg])(;C[变化图];B[ee];W[ff];B[eg];W[ed];B[ec];W[ef];B[df];W[de];B[fg])(;C[失败图];B[ef];W[ce]))",

@@ -1,7 +1,5 @@
 /** V4 inference adapted from weiqi-evolution for Node/CI comparison runs. */
 import * as ort from 'onnxruntime-web';
-import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 const BOARD_LIMIT = 19;
 const ROLE_NAMES = ['primary', 'supporting', 'incidental'];
 
@@ -18,6 +16,7 @@ async function sha256(bytes) {
 
 async function fetchBytes(url) {
   if (url.startsWith('file://')) {
+    const [{ readFile }, { fileURLToPath }] = await Promise.all([import('node:fs/promises'), import('node:url')]);
     const path = fileURLToPath(url);
     if (path.endsWith('.onnx')) {
       const encoded = (await readFile(path + '.base64', 'utf8')).replace(/\\s+/g, '');
@@ -25,9 +24,7 @@ async function fetchBytes(url) {
     }
     return new Uint8Array(await readFile(path));
   }
-  const headers = { Accept: 'application/vnd.github.raw' };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
-  const response = await fetch(url, { headers });
+  const response = await fetch(url, { headers: { Accept: 'application/vnd.github.raw' }, cache: 'no-store' });
   if (!response.ok) throw new Error('V4 model asset request failed (' + response.status + '): ' + url);
   return new Uint8Array(await response.arrayBuffer());
 }
@@ -1561,11 +1558,10 @@ export function createExplainerV4({ assetBaseUrl = '', maxTokens: _unused = 0 } 
       ) || (
         manifest.preprocessingVersion === 'counterfactual-rule-features-v5'
         && manifest.inputFeatureCount === 191
-        && manifest.inputFeatureNames?.length === 191
       );
       if (manifest.schemaVersion !== '4.0.0'
-        || manifest.modelId !== 'weiqi-explainer-v4-purpose'
-        || !/^rule-conditioned-(?:attention-|branch-consistent-)?sequence-purpose-classifier$/.test(manifest.modelType || '')
+        || !['weiqi-explainer-v4-purpose', 'weiqi-plm-v4-purpose'].includes(manifest.modelId)
+        || !/^rule-conditioned-(?:(?:attention-|branch-consistent-)?sequence-purpose-classifier|bidirectional-gru-purpose-classifier)$/.test(manifest.modelType || '')
         || !featureContractSupported
         || manifest.runtime !== 'onnxruntime-web'
         || !Array.isArray(manifest.inputFeatureNames)

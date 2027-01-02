@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "chatgpt-plm-2027-01-02-batch-22",
+  "reviewer": "ChatGPT",
+  "reviewedAt": "2027-01-02T03:50:00.000Z",
+  "sourceRepository": "zhangbin2025/weiqi-plm",
+  "sourceRevision": "f7dab7a508e5525048dea92797bb2215f3fe583a",
+  "reviewedCount": 12,
+  "problems": [
+    {
+      "problemId": "plm-wqbot-4e3d69b05dcfa15bcdb3cc2e02a2024c",
+      "verdict": "approved",
+      "primaryConcept": "双打",
+      "secondaryConcepts": [
+        "挤",
+        "切断",
+        "靠",
+        "紧气"
+      ],
+      "tags": [
+        "双打",
+        "挤",
+        "切断",
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "White W[hb] is played between the separate black groups at gb and hc, reducing both groups' liberties from two to one and creating a simultaneous double-atari."
+      ],
+      "variationReview": "Reviewed the correct move W[hb] and both failed alternatives W[ib]-B[hb] and W[ha]-B[hb]. Only W[hb] attacks both adjacent black groups at once.",
+      "tagEvidence": [
+        {
+          "tag": "双打",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hb"
+          ],
+          "evidence": "W[hb] leaves both separate adjacent black groups at gb and hc with one liberty each."
+        },
+        {
+          "tag": "挤",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hb"
+          ],
+          "evidence": "W[hb] reduces liberties of two separate adjacent black groups simultaneously."
+        },
+        {
+          "tag": "切断",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hb"
+          ],
+          "evidence": "W[hb] is adjacent to two separate black groups without capturing either."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hb"
+          ],
+          "evidence": "W[hb] is in direct contact with the black groups at gb and hc."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hb"
+          ],
+          "evidence": "Both adjacent black groups lose one liberty after W[hb]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-004e67d894f7236246846b4471a04722",
+      "verdict": "approved",
+      "primaryConcept": "连接",
+      "secondaryConcepts": [],
+      "tags": [
+        "连接"
+      ],
+      "evidence": [
+        "B[id] joins the previously separate black groups at ic and ie into one connected group."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The connection is directly verifiable; the second supplied correct branch is a different continuation and is not needed to establish this fact.",
+      "tagEvidence": [
+        {
+          "tag": "连接",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "id"
+          ],
+          "evidence": "B[id] bridges the previously separate friendly groups at ic and ie."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-2069a23c397cfbd5d8161674da0c2fa3",
+      "verdict": "approved",
+      "primaryConcept": "打吃",
+      "secondaryConcepts": [
+        "挤",
+        "切断",
+        "靠",
+        "紧气"
+      ],
+      "tags": [
+        "打吃",
+        "挤",
+        "切断",
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "On the 13x13 board, W[hg] contacts the large black group around gg/ig and the separate black stone at hh. It reduces both groups' liberties and leaves the hh stone in atari."
+      ],
+      "variationReview": "Reviewed the correct move W[hg], the alternative continuation W[hg]-B[hf]-W[hi], and the failed W[hi]-B[hg] branch. The supported facts are the initial squeeze and atari; no capture is claimed.",
+      "tagEvidence": [
+        {
+          "tag": "打吃",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hg"
+          ],
+          "evidence": "W[hg] leaves the adjacent black stone at hh with exactly one liberty."
+        },
+        {
+          "tag": "挤",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hg"
+          ],
+          "evidence": "W[hg] reduces liberties of both the large black group and the separate stone at hh."
+        },
+        {
+          "tag": "切断",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hg"
+          ],
+          "evidence": "W[hg] is adjacent to two separate black groups without capturing either."
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hg"
+          ],
+          "evidence": "W[hg] is in direct contact with the black groups on both sides."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hg"
+          ],
+          "evidence": "The move reduces liberties of the adjacent black groups."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-152bbe2baf727e48d7dfa416fd1c3718",
+      "verdict": "approved",
+      "primaryConcept": "倒脱靴",
+      "secondaryConcepts": [
+        "提子",
+        "打吃",
+        "靠"
+      ],
+      "tags": [
+        "倒脱靴",
+        "提子",
+        "打吃",
+        "靠"
+      ],
+      "evidence": [
+        "In the correct line B[hd]-W[id]-B[hd], White captures the offered black stone at hd, then Black immediately recaptures three white stones at the same point: a snapback/倒脱靴 sequence."
+      ],
+      "variationReview": "Reviewed both supplied correct continuations B[hd]-W[id]-B[hd] and B[hd]-W[if]-B[id]. The first branch demonstrates the snapback because the initial black stone is captured and the recapture at hd removes three white stones; the second branch is a different continuation and is not used as snapback evidence.",
+      "tagEvidence": [
+        {
+          "tag": "倒脱靴",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0,
+            2
+          ],
+          "points": [
+            "hd"
+          ],
+          "evidence": "W[id] captures the first B[hd]; the immediate B[hd] recapture removes three white stones.",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        },
+        {
+          "tag": "提子",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            2
+          ],
+          "points": [
+            "hd"
+          ],
+          "evidence": "The second B[hd] captures three white stones."
+        },
+        {
+          "tag": "打吃",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hd"
+          ],
+          "evidence": "The initial B[hd] creates the forcing liberty threat that induces W[id].",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "hd"
+          ],
+          "evidence": "B[hd] is played in direct contact with the surrounding white groups.",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-11acd1c38f283b7b5e1f2b106fb9dcfa",
+      "verdict": "approved",
+      "primaryConcept": "挤",
+      "secondaryConcepts": [
+        "连接",
+        "靠",
+        "紧气"
+      ],
+      "tags": [
+        "挤",
+        "连接",
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[gd] is played between the separate white stones at gc and ge, reducing liberties of both groups. Later B[fd] joins the previously separate black groups at fc and fe."
+      ],
+      "variationReview": "Reviewed the full supplied line B[gd]-W[hd]-B[fd]. The first move is a squeeze between two white groups; the final black move joins the two friendly groups at fc and fe.",
+      "tagEvidence": [
+        {
+          "tag": "挤",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gd"
+          ],
+          "evidence": "B[gd] reduces liberties of both adjacent white groups at gc and ge.",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        },
+        {
+          "tag": "靠",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gd"
+          ],
+          "evidence": "B[gd] directly contacts the white groups at gc and ge.",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gd"
+          ],
+          "evidence": "Both adjacent white groups lose a liberty after B[gd].",
+          "opponentResponseMoveIndices": [
+            1
+          ]
+        },
+        {
+          "tag": "连接",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            2
+          ],
+          "points": [
+            "fd"
+          ],
+          "evidence": "B[fd] joins the previously separate black groups at fc and fe."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1738b3475fcd9b4b72451d92bde846c5",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "延伸",
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "延伸",
+        "紧气"
+      ],
+      "evidence": [
+        "B[dc] extends the existing black group at ec, directly contacts W[cc], and reduces the liberties of the adjacent white group."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The local extension, contact, and liberty reduction are concrete; no continuation is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "dc"
+          ],
+          "evidence": "B[dc] is directly adjacent to the white group at cc."
+        },
+        {
+          "tag": "延伸",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "dc"
+          ],
+          "evidence": "B[dc] extends the existing black group at ec."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "dc"
+          ],
+          "evidence": "The adjacent white group at cc loses a liberty after B[dc]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0052188bd7b6ccab6fc50169e3cb2d74",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [],
+      "tags": [
+        "延伸"
+      ],
+      "evidence": [
+        "B[gf] extends the existing black group at ge by one adjacent point."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The local extension is concrete; no opponent reply is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "延伸",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gf"
+          ],
+          "evidence": "B[gf] is orthogonally adjacent to the existing black group at ge."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-079062d9ea787817997251cfae7ce3dc",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[gb] directly contacts W[gc] and reduces that white stone's liberties from three to two."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The contact and liberty reduction are concrete; no opponent reply is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gb"
+          ],
+          "evidence": "B[gb] is directly adjacent to the white stone at gc."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gb"
+          ],
+          "evidence": "W[gc] loses one liberty after B[gb]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-0272da01e0f6b781d492e1753884103d",
+      "verdict": "approved",
+      "primaryConcept": "靠",
+      "secondaryConcepts": [
+        "紧气"
+      ],
+      "tags": [
+        "靠",
+        "紧气"
+      ],
+      "evidence": [
+        "B[gf] directly contacts W[ge] and reduces that white group's liberties."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The contact and liberty reduction are concrete; no opponent reply is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "靠",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gf"
+          ],
+          "evidence": "B[gf] is directly adjacent to the white group at ge."
+        },
+        {
+          "tag": "紧气",
+          "role": "supporting",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "gf"
+          ],
+          "evidence": "The adjacent white group at ge loses a liberty after B[gf]."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-058f738ba62df37a932fa1a2ce6e4d51",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [],
+      "tags": [
+        "延伸"
+      ],
+      "evidence": [
+        "B[ff] extends the existing black group at fe by one adjacent point."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The local extension is concrete; no opponent reply is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "延伸",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ff"
+          ],
+          "evidence": "B[ff] is orthogonally adjacent to the existing black group at fe."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-04ffbbd4b38ce38bc840512c130efe4e",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [],
+      "tags": [
+        "延伸"
+      ],
+      "evidence": [
+        "B[dc] extends the existing black group at ec by one adjacent point."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The local extension is concrete; no opponent reply is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "延伸",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "dc"
+          ],
+          "evidence": "B[dc] is orthogonally adjacent to the existing black group at ec."
+        }
+      ]
+    },
+    {
+      "problemId": "plm-wqbot-1dc278a811c1e306442cd977675e25b1",
+      "verdict": "approved",
+      "primaryConcept": "延伸",
+      "secondaryConcepts": [],
+      "tags": [
+        "延伸"
+      ],
+      "evidence": [
+        "B[ff] extends the existing black group at fe by one adjacent point."
+      ],
+      "variationReview": "Reviewed the only supplied correct move. The local extension is concrete; no opponent reply is supplied.",
+      "tagEvidence": [
+        {
+          "tag": "延伸",
+          "role": "primary",
+          "variationId": "variation-0001",
+          "moveIndices": [
+            0
+          ],
+          "points": [
+            "ff"
+          ],
+          "evidence": "B[ff] is orthogonally adjacent to the existing black group at fe."
+        }
+      ]
+    }
+  ]
+}
